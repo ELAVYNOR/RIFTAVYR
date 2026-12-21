@@ -10,8 +10,8 @@ help:
 	@echo "install       Install the project and development dependencies"
 	@echo "setup         Configure and start the Docker installation (Docker must already be installed)"
 	@echo "bootstrap-docker  Pull/build the image, prepare storage, start the stack"
-	@echo "bootstrap-native  Create .venv, install Quiver and scanner tools, run doctor"
-	@echo "verify-install    Validate the installation with quiver doctor"
+	@echo "bootstrap-native  Create .venv, install RIFTAVYR and scanner tools, run doctor"
+	@echo "verify-install    Validate the installation with riftavyr doctor"
 	@echo "update        Fast-forward the checkout and refresh the installation"
 	@echo "compile       Compile source, tests, and scripts"
 	@echo "test          Run the complete pytest suite"
@@ -61,7 +61,7 @@ docker-build:
 	docker compose -f docker-compose.yml -f deploy/docker-compose.dev.yml build security-analyzer
 
 up:
-	sh scripts/quiver-docker.sh up
+	sh scripts/riftavyr-docker.sh up
 
 down:
 	docker compose down

@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Per-run registry of objects the test owns — mirrored to {state_dir}/test_objects.json
 and, for people, to test_objects.csv beside the report.
 

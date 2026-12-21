@@ -5,15 +5,16 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-import _support  # noqa: F401
 import _browser
+import _support  # noqa: F401
+from test_live_integration import Fixture
+
 from frontend import config, server
 from frontend.monitor import MonitorService, ReportStore
-from test_live_integration import Fixture
 
 JS = Path(config.STATIC_DIR) / "js"
 CHROME, WHY = _browser.probe()
-ROUTES = ("/", "/stages", "/stages/s_part", "/security-analyzer", "/quiver-evolution", "/qito", "/ai-agent", "/browser",
+ROUTES = ("/", "/stages", "/stages/s_part", "/security-analyzer", "/riftavyr-evolution", "/qito", "/ai-agent", "/browser",
           "/findings", "/output-files", "/live-logs", "/run-history", "/settings")
 
 

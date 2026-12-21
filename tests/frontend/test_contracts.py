@@ -4,15 +4,25 @@ import re
 import unittest
 
 import _support  # noqa: F401
+
 from frontend import config
-from frontend.contracts import ROUTES, COMPONENT_IDS, SCOPE_CLASSIFICATIONS, STAGE_STATUSES, is_app_route, is_stage_detail_path, normalize_path, validate_demo_state
+from frontend.contracts import (
+    COMPONENT_IDS,
+    ROUTES,
+    SCOPE_CLASSIFICATIONS,
+    STAGE_STATUSES,
+    is_app_route,
+    is_stage_detail_path,
+    normalize_path,
+    validate_demo_state,
+)
 from frontend.server import load_demo_state
 
 
 class ContractTests(unittest.TestCase):
     def test_required_navigation(self):
         labels = [r.label for r in ROUTES]
-        self.assertEqual(labels, ["Dashboard", "Stages", "Security Analyzer", "Quiver Evolution", "Qito", "AI Agent", "Browser", "Findings", "Output Files", "Live Logs", "Run History", "Settings"])
+        self.assertEqual(labels, ["Dashboard", "Stages", "Security Analyzer", "RIFTAVYR Evolution", "Qito", "AI Agent", "Browser", "Findings", "Output Files", "Live Logs", "Run History", "Settings"])
         self.assertEqual(len({r.path for r in ROUTES}), len(ROUTES))
 
     def test_python_and_js_routes_match(self):

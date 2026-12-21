@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Summaries of agent runs under output/agent_runs for pickers and listings."""
 
 from __future__ import annotations

@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from quiver_local import env_path, read_env
+from riftavyr_local import env_path, read_env
 
 LAST_ENV_FILE: Path | None = None
 

@@ -1,4 +1,4 @@
-"""Unified, immutable evidence ingestion and provenance store for QUIVER.
+"""Unified, immutable evidence ingestion and provenance store for RIFTAVYR.
 
 Original payloads are private mode-0600 artifacts. The index and normalized
 artifacts contain only redacted, agent-safe representations.

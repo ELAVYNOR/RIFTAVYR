@@ -24,21 +24,21 @@ _SIGNATURE_LENGTH = hashlib.sha256().digest_size * 2
 
 
 def shared_key_configured() -> bool:
-    return len((os.environ.get("QUIVER_QITO_RECEIPT_KEY") or "").encode()) >= _MIN_KEY
+    return len((os.environ.get("RIFTAVYR_QITO_RECEIPT_KEY") or "").encode()) >= _MIN_KEY
 
 
 def require_shared_key() -> None:
     if not shared_key_configured():
-        raise RuntimeError(f"QUIVER_QITO_RECEIPT_KEY (>= {_MIN_KEY} bytes) is required for cross-process receipts")
+        raise RuntimeError(f"RIFTAVYR_QITO_RECEIPT_KEY (>= {_MIN_KEY} bytes) is required for cross-process receipts")
 
 
 def _key() -> bytes:
-    k = (os.environ.get("QUIVER_QITO_RECEIPT_KEY") or "").encode()
+    k = (os.environ.get("RIFTAVYR_QITO_RECEIPT_KEY") or "").encode()
     if k:
         if len(k) < _MIN_KEY:
-            raise RuntimeError("QUIVER_QITO_RECEIPT_KEY too short")
+            raise RuntimeError("RIFTAVYR_QITO_RECEIPT_KEY too short")
         return k
-    if os.environ.get("QUIVER_QITO_RECEIPT_REQUIRE_SHARED") == "1":
+    if os.environ.get("RIFTAVYR_QITO_RECEIPT_REQUIRE_SHARED") == "1":
         require_shared_key()
     return _EPHEMERAL
 _REQ: ContextVar[str | None] = ContextVar("qito_request_id", default=None)

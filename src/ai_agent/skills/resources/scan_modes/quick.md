@@ -67,7 +67,7 @@ When a strong primitive is found (auth weakness, injection point, internal acces
 
 Think like a time-boxed bug bounty hunter going for quick wins. Prioritize breadth over depth on critical areas. If something looks exploitable, validate quickly and move on. Don't get stuck—if an attack vector isn't yielding results quickly, pivot.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Quick scan mode
 

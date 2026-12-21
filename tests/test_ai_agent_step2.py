@@ -18,19 +18,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -118,10 +118,10 @@ def test_connection_resolution(monkeypatch):
     assert resolve_connection({"provider": "nope"}, env)[1] == "unknown ai.provider 'nope'"
     assert resolve_connection({"provider": "openai"}, env)[1] == "no model"
     assert resolve_connection({"provider": "openai", "model": "m"}, {})[1] == "no api_key"
-    assert resolve_connection({"provider": "custom", "model": "m", "base_url": "http://x"}, {"QUIVER_LLM_API_KEY": "k"})[1] \
+    assert resolve_connection({"provider": "custom", "model": "m", "base_url": "http://x"}, {"RIFTAVYR_LLM_API_KEY": "k"})[1] \
         == "base_url missing or not HTTPS"
     assert resolve_connection(["x"], env)[1] == "invalid ai configuration"
-    env_over = {"QUIVER_LLM_API_KEY": "generic", "OPENAI_API_KEY": "specific"}
+    env_over = {"RIFTAVYR_LLM_API_KEY": "generic", "OPENAI_API_KEY": "specific"}
     assert resolve_connection({"provider": "openai", "model": "m", "api_key": "lit"}, env_over)[0]["key"] == "generic"
 
 
@@ -132,7 +132,7 @@ def test_validate_options_and_triage_key():
         validate_ai_options({"auto_compact": "yes"})
     with pytest.raises(ConnectionConfigError):
         validate_ai_options({"allowed_hosts": ["bad host!"]})
-    assert resolve_triage_api_key("local", {"QUIVER_LLM_API_KEY": "q"}) == "q"
+    assert resolve_triage_api_key("local", {"RIFTAVYR_LLM_API_KEY": "q"}) == "q"
     assert resolve_triage_api_key("together", {"TOGETHER_API_KEY": "t"}) == "t"
     assert resolve_triage_api_key("openai", {}) == ""
 
@@ -186,11 +186,11 @@ def test_project_shims_delegate_to_central():
     assert easy_config.resolve_ai({"ai": {"provider": "openai", "model": "m", "api_key": "k"}})[0] is not None \
         or "OPENAI" in str(easy_config.resolve_ai({"ai": {}}))
     assert easy_config._AI_KEYS == connection.AI_OPTION_KEYS
-    assert easy_config.resolve_ai({"ai": {"enabled": False}}) == (None, "disabled in quiver.yaml")
+    assert easy_config.resolve_ai({"ai": {"enabled": False}}) == (None, "disabled in riftavyr.yaml")
 
 
 def test_central_package_never_imports_a_project():
-    forbidden = ("security_analyzer", "quiver_evolution", "keyword_evaluation")
+    forbidden = ("security_analyzer", "riftavyr_evolution", "keyword_evaluation")
     offenders = []
     for path in (SRC / "ai_agent").rglob("*.py"):
         if "/tests/" in path.as_posix():
@@ -258,13 +258,13 @@ def test_prompt_library_ids_versions_and_contracts():
 
     reg = PromptRegistry()
     loaded = reg.load_library()
-    from ai_agent.prompts.projects.quiver_evolution import PROMPT_IDS as EVOLUTION_PROMPT_IDS
+    from ai_agent.prompts.projects.riftavyr_evolution import PROMPT_IDS as EVOLUTION_PROMPT_IDS
     from ai_agent.prompts.projects.security_analyzer import PROMPT_DEFINITIONS as SECURITY_PROMPTS
     assert loaded == 2 + len(TEXT_PROMPTS) + len(EVOLUTION_PROMPT_IDS) + len(SECURITY_PROMPTS)
     assert set(TEXT_PROMPTS) <= set(reg.ids())
     assert set(EVOLUTION_PROMPT_IDS) <= set(reg.ids())
     assert {f"{name}" for name in SECURITY_PROMPTS} <= set(reg.ids())
-    assert reg.output_schema("quiver_evolution.root_cause.system") is not None
+    assert reg.output_schema("riftavyr_evolution.root_cause.system") is not None
     assert reg.output_schema("security_analyzer.triage.system") is not None
 
 
@@ -349,14 +349,14 @@ def test_no_old_resource_dependency():
 # ============================================================================
 # Merged from legacy tests/ai_agent/test_step1_project_prompt_ownership.py
 # ============================================================================
-EVOLUTION_PYTHON = SRC / "quiver_evolution" / "python"
+EVOLUTION_PYTHON = SRC / "riftavyr_evolution" / "python"
 if str(EVOLUTION_PYTHON) not in sys.path:
     sys.path.insert(0, str(EVOLUTION_PYTHON))
 
 
 def test_prompt_registry_owns_all_project_prompts_and_schemas():
     from ai_agent.prompts.registry import PromptRegistry
-    from ai_agent.prompts.projects.quiver_evolution import PROMPTS as EVOLUTION_PROMPTS
+    from ai_agent.prompts.projects.riftavyr_evolution import PROMPTS as EVOLUTION_PROMPTS
     from ai_agent.prompts.projects.security_analyzer import PROMPT_DEFINITIONS as SECURITY_PROMPTS
 
     registry = PromptRegistry()
@@ -380,7 +380,7 @@ def test_legacy_prompt_modules_are_delegating_compatibility_facades():
     assert security_legacy.THREAT_REASONER_SYSTEM is security_central.THREAT_REASONER_SYSTEM
     assert security_legacy.TRIAGE_SCHEMA is security_central.TRIAGE_SCHEMA
     evolution_legacy = importlib.import_module("ai.prompts")
-    evolution_central = importlib.import_module("ai_agent.prompts.projects.quiver_evolution")
+    evolution_central = importlib.import_module("ai_agent.prompts.projects.riftavyr_evolution")
     assert evolution_legacy.PROMPTS is evolution_central.PROMPTS
     assert evolution_legacy.build_request is evolution_central.build_request
 

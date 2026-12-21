@@ -93,7 +93,7 @@ formatting-only file and a rewritten auth module are not equal rows.
 State which changed areas you reviewed and cleared, so the author knows
 what a clean result actually covered.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Diff scan mode
 

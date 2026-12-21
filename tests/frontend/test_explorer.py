@@ -8,6 +8,7 @@ import subprocess
 import unittest
 
 import _support  # noqa: F401
+
 from frontend import config, contracts, fileservice
 from frontend.server import start_in_thread
 

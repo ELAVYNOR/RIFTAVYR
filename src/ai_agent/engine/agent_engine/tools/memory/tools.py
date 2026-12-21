@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Agent SDK tools for persistent evidence-aware investigation memory."""
 from __future__ import annotations
 import json

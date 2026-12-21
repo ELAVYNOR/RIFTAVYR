@@ -20,7 +20,7 @@ ROUTES: tuple[Route, ...] = (
     Route("dashboard", "/", "Dashboard", "Monitor"),
     Route("stages", "/stages", "Stages", "Monitor"),
     Route("security-analyzer", "/security-analyzer", "Security Analyzer", "Components"),
-    Route("quiver-evolution", "/quiver-evolution", "Quiver Evolution", "Components"),
+    Route("riftavyr-evolution", "/riftavyr-evolution", "RIFTAVYR Evolution", "Components"),
     Route("qito", "/qito", "Qito", "Components"),
     Route("ai-agent", "/ai-agent", "AI Agent", "Components"),
     Route("browser", "/browser", "Browser", "Components"),
@@ -38,7 +38,7 @@ ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 STAGE_DETAIL_PREFIX = "/stages/"
 RUN_DETAIL_PREFIX = "/run-history/"
 SCHEMA_VERSION = 2
-COMPONENT_IDS = ("security-analyzer", "quiver-evolution", "qito", "ai-agent", "browser")
+COMPONENT_IDS = ("security-analyzer", "riftavyr-evolution", "qito", "ai-agent", "browser")
 
 # Stage statuses (documented display contract):
 #   complete  finished with a recorded successful outcome

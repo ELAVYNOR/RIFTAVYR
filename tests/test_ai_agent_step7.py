@@ -17,19 +17,19 @@ import pytest
 pytest.importorskip("agents")
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -49,9 +49,9 @@ def _hermetic_environment() -> Iterator[None]:
 def _isolate_mcp_config(monkeypatch, tmp_path_factory, _hermetic_environment) -> None:
     """Keep tests from connecting to a developer's configured MCP servers."""
     missing = tmp_path_factory.mktemp("mcp-isolation") / "no-servers.json"
-    monkeypatch.setenv("QUIVER_AGENT_MCP_CONFIG", str(missing))
-    monkeypatch.delenv("QUIVER_AGENT_MCP_ONLY", raising=False)
-    monkeypatch.delenv("QUIVER_AGENT_MCP_EXCLUDE", raising=False)
+    monkeypatch.setenv("RIFTAVYR_AGENT_MCP_CONFIG", str(missing))
+    monkeypatch.delenv("RIFTAVYR_AGENT_MCP_ONLY", raising=False)
+    monkeypatch.delenv("RIFTAVYR_AGENT_MCP_EXCLUDE", raising=False)
 
 
 @pytest.fixture(autouse=True)
@@ -197,7 +197,7 @@ def _patch_engine_scaffold(
             captured["kwargs"] = kwargs
         return object()
 
-    monkeypatch.setattr(runner, "build_quiver_agent_agent", _build_agent)
+    monkeypatch.setattr(runner, "build_riftavyr_agent_agent", _build_agent)
     monkeypatch.setattr(runner, "make_child_factory", lambda **_kwargs: lambda **_k: object())
     monkeypatch.setattr(runner, "open_agent_session", lambda _root_id, _db: object())
 
@@ -226,9 +226,9 @@ def _stop_error() -> Exception:
 # ============================================================================
 """Tests for surviving a hallucinated tool name.
 
-Models regularly invent tool names that Quiver does not register (``read_file``
+Models regularly invent tool names that RIFTAVYR does not register (``read_file``
 is a common one, borrowed from other agent frameworks). The SDK's default is to
-raise ``ModelBehaviorError``, which ends the whole run: nothing in Quiver retries
+raise ``ModelBehaviorError``, which ends the whole run: nothing in RIFTAVYR retries
 it, so one bad token discards a scan. The runner therefore opts into
 ``tool_not_found_behavior="return_error_to_model"`` so the unknown call comes
 back as a tool result and the agent corrects itself on the next turn.
@@ -338,7 +338,7 @@ def _agent() -> Agent[Any]:
     def real_tool(n: int) -> str:
         return f"did {n}"
 
-    return Agent(name="Quiver Agent", instructions="test", tools=[real_tool], model="gw-model")
+    return Agent(name="RIFTAVYR Agent", instructions="test", tools=[real_tool], model="gw-model")
 
 
 def _run_config(base_url: str, **kwargs: Any) -> RunConfig:
@@ -404,7 +404,7 @@ async def _call(context: dict[str, Any]) -> dict[str, Any]:
 
 async def _context(*, interactive: bool, agent_id: str = "root") -> dict[str, Any]:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     return {"coordinator": coordinator, "agent_id": agent_id, "interactive": interactive}
 
 
@@ -827,8 +827,8 @@ async def test_function_patch_approval_wait_preserves_execution_timeout() -> Non
 async def test_legacy_controls_cannot_disable_checks(
     monkeypatch: pytest.MonkeyPatch, tool: str
 ) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_ACTION_APPROVAL_TOOLS", "not JSON")
-    monkeypatch.setenv("QUIVER_AGENT_ACTION_APPROVAL_THRESHOLD", "not a number")
+    monkeypatch.setenv("RIFTAVYR_AGENT_ACTION_APPROVAL_TOOLS", "not JSON")
+    monkeypatch.setenv("RIFTAVYR_AGENT_ACTION_APPROVAL_THRESHOLD", "not a number")
     settings = _settings(tools=[], threshold=1)
     assert "tools" not in settings.model_dump()
     assert "threshold" not in settings.model_dump()
@@ -1249,7 +1249,7 @@ async def test_runner_attaches_scan_override_and_sink_then_closes_guard(
     override = _settings(enabled=enabled)
     events: list[dict[str, Any]] = []
     sink = events.append
-    await runner.run_quiver_agent_scan(
+    await runner.run_riftavyr_agent_scan(
         scan_config={"targets": [], "scan_mode": "deep"},
         scan_id="scan-approvals",
         image="test",
@@ -1277,7 +1277,7 @@ async def test_runner_model_override_is_checker_default_without_environment_mode
     provider, _ = _fake_llm(monkeypatch, '{"risky":false,"category":"safe","reason":"Read only."}')
     monkeypatch.setattr(action_approvals, "load_settings", lambda: settings)
     coordinator = AgentCoordinator()
-    await runner.run_quiver_agent_scan(
+    await runner.run_riftavyr_agent_scan(
         scan_config={"targets": [], "scan_mode": "deep"},
         scan_id="approval-model-override",
         image="test",
@@ -1311,7 +1311,7 @@ async def test_headless_ask_warning_once(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     _patch_engine_scaffold(monkeypatch, tmp_path, {})
-    await runner.run_quiver_agent_scan(
+    await runner.run_riftavyr_agent_scan(
         scan_config={"targets": [], "scan_mode": "deep"},
         scan_id="scan-warning",
         image="test",
@@ -1345,7 +1345,7 @@ def _fake_llm(monkeypatch: pytest.MonkeyPatch, *outputs: str) -> tuple[Mock, Asy
     get_response = AsyncMock(side_effect=responses)
     provider = Mock()
     provider.return_value.get_model.return_value.get_response = get_response
-    monkeypatch.setattr(action_approvals, "QuiverAgentProvider", provider)
+    monkeypatch.setattr(action_approvals, "RiftavyrAgentProvider", provider)
     monkeypatch.setattr(action_approvals, "configure_sdk_model_defaults", Mock())
     monkeypatch.setattr(
         action_approvals,
@@ -1610,11 +1610,11 @@ def test_real_agent_shell_tools_with_approvals_enabled(
     chat_completions: bool,
     strict_schemas: bool,
 ) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_ACTION_APPROVALS", "true")
+    monkeypatch.setenv("RIFTAVYR_AGENT_ACTION_APPROVALS", "true")
     settings = load_settings().model_copy(update={"action_approvals": ActionApprovalSettings()})
     assert settings.action_approvals.enabled
     monkeypatch.setattr(factory, "load_settings", lambda: settings)
-    agent = factory.build_quiver_agent_agent(
+    agent = factory.build_riftavyr_agent_agent(
         is_root=is_root,
         chat_completions_tools=chat_completions,
         strict_tool_schemas=strict_schemas,
@@ -1821,17 +1821,17 @@ async def test_chat_completions_filesystem_custom_tool_becomes_function_tool() -
 
 
 def test_function_tools_are_result_bounded() -> None:
-    agent = factory.build_quiver_agent_agent(is_root=True)
+    agent = factory.build_riftavyr_agent_agent(is_root=True)
     by_name = {t.name: t for t in agent.tools}
 
-    assert getattr(by_name["think"], "_quiver_bounded", False) is True
+    assert getattr(by_name["think"], "_riftavyr_bounded", False) is True
 
 
 @pytest.mark.parametrize(("supports_images", "has_view_image"), [(True, True), (False, False)])
 def test_view_image_is_left_out_for_text_only_models(
     supports_images: bool, has_view_image: bool
 ) -> None:
-    agent = factory.build_quiver_agent_agent(is_root=True, supports_images=supports_images)
+    agent = factory.build_riftavyr_agent_agent(is_root=True, supports_images=supports_images)
     filesystem = agent.capabilities[0]
     filesystem.bind(cast("Any", object()))
 
@@ -2434,7 +2434,7 @@ def _unwrap(model: object) -> object:
 def test_dedupe_key_bound_to_model_client_not_global_env(monkeypatch, managed) -> None:
     from ai_agent.engine.agent_engine.config import qito_model
     monkeypatch.setattr(qito_model, "qito_ai_enabled", lambda: managed)
-    dedupe = DedupeSettings(QUIVER_AGENT_DEDUPE_MODEL="deepseek/cheap", DEDUPE_LLM_API_KEY="dedupe-key")
+    dedupe = DedupeSettings(RIFTAVYR_AGENT_DEDUPE_MODEL="deepseek/cheap", DEDUPE_LLM_API_KEY="dedupe-key")
     model = _unwrap(resolve_dedupe_model(dedupe, "deepseek/cheap"))
     if managed:
         assert isinstance(model, qito_model.QitoBackedModel)
@@ -2451,7 +2451,7 @@ def test_dedupe_key_bound_to_model_client_not_global_env(monkeypatch, managed) -
 
 def test_dedupe_settings_carry_no_request_credentials() -> None:
     dedupe = DedupeSettings(
-        QUIVER_AGENT_DEDUPE_MODEL="deepseek/cheap",
+        RIFTAVYR_AGENT_DEDUPE_MODEL="deepseek/cheap",
         DEDUPE_LLM_API_KEY="dedupe-key",
         DEDUPE_LLM_API_BASE="https://dedupe.example/v1",
     )
@@ -2465,7 +2465,7 @@ def test_dedupe_endpoint_bound_to_model_client(monkeypatch, managed) -> None:
     from ai_agent.engine.agent_engine.config import qito_model
     monkeypatch.setattr(qito_model, "qito_ai_enabled", lambda: managed)
     dedupe = DedupeSettings(
-        QUIVER_AGENT_DEDUPE_MODEL="openai/cheap",
+        RIFTAVYR_AGENT_DEDUPE_MODEL="openai/cheap",
         DEDUPE_LLM_API_KEY="dedupe-key",
         DEDUPE_LLM_API_BASE="https://dedupe.example/v1",
     )
@@ -2485,7 +2485,7 @@ def test_dedupe_endpoint_bound_to_model_client(monkeypatch, managed) -> None:
 def test_dedupe_without_credentials_uses_default_provider(monkeypatch, managed) -> None:
     from ai_agent.engine.agent_engine.config import qito_model
     monkeypatch.setattr(qito_model, "qito_ai_enabled", lambda: managed)
-    dedupe = DedupeSettings(QUIVER_AGENT_DEDUPE_MODEL="deepseek/cheap")
+    dedupe = DedupeSettings(RIFTAVYR_AGENT_DEDUPE_MODEL="deepseek/cheap")
     model = _unwrap(resolve_dedupe_model(dedupe, "deepseek/cheap"))
     if managed:
         assert isinstance(model, qito_model.QitoBackedModel)
@@ -2498,7 +2498,7 @@ def test_dedupe_without_credentials_uses_default_provider(monkeypatch, managed) 
 
 def test_dedicated_dedupe_model_uses_own_headers_not_main() -> None:
     dedupe = DedupeSettings(
-        QUIVER_AGENT_DEDUPE_MODEL="deepseek/cheap",
+        RIFTAVYR_AGENT_DEDUPE_MODEL="deepseek/cheap",
         DEDUPE_LLM_EXTRA_HEADERS={"X-Dedupe": "yes"},
     )
     settings = _dedupe_model_settings(dedupe, "deepseek/cheap", 300)
@@ -2511,7 +2511,7 @@ def test_dedicated_dedupe_model_gets_no_main_headers_by_default(
     monkeypatch.setenv("LLM_EXTRA_HEADERS", json.dumps({"X-Main": "secret"}))
     loader._cached = None
     try:
-        dedupe = DedupeSettings(QUIVER_AGENT_DEDUPE_MODEL="deepseek/cheap")
+        dedupe = DedupeSettings(RIFTAVYR_AGENT_DEDUPE_MODEL="deepseek/cheap")
         settings = _dedupe_model_settings(dedupe, "deepseek/cheap", 300)
         assert settings.extra_headers is None
     finally:
@@ -2536,8 +2536,8 @@ def test_dedupe_defaults_are_empty() -> None:
 
 
 def test_dedupe_model_read_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_DEDUPE_MODEL", "deepseek/deepseek-v4-flash")
-    monkeypatch.setenv("QUIVER_AGENT_DEDUPE_REASONING_EFFORT", "low")
+    monkeypatch.setenv("RIFTAVYR_AGENT_DEDUPE_MODEL", "deepseek/deepseek-v4-flash")
+    monkeypatch.setenv("RIFTAVYR_AGENT_DEDUPE_REASONING_EFFORT", "low")
 
     settings = DedupeSettings()
 
@@ -2550,12 +2550,12 @@ def test_config_file_loads_dedupe_model(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     for key in (
-        "QUIVER_AGENT_LLM",
+        "RIFTAVYR_AGENT_LLM",
         "LLM_API_KEY",
         "OPENAI_API_KEY",
         "LLM_API_BASE",
-        "QUIVER_AGENT_DEDUPE_MODEL",
-        "QUIVER_AGENT_DEDUPE_REASONING_EFFORT",
+        "RIFTAVYR_AGENT_DEDUPE_MODEL",
+        "RIFTAVYR_AGENT_DEDUPE_REASONING_EFFORT",
     ):
         monkeypatch.delenv(key, raising=False)
     path = tmp_path / "config.json"
@@ -2563,9 +2563,9 @@ def test_config_file_loads_dedupe_model(
         json.dumps(
             {
                 "env": {
-                    "QUIVER_AGENT_LLM": "openai/root",
-                    "QUIVER_AGENT_DEDUPE_MODEL": "deepseek/cheap",
-                    "QUIVER_AGENT_DEDUPE_REASONING_EFFORT": "minimal",
+                    "RIFTAVYR_AGENT_LLM": "openai/root",
+                    "RIFTAVYR_AGENT_DEDUPE_MODEL": "deepseek/cheap",
+                    "RIFTAVYR_AGENT_DEDUPE_REASONING_EFFORT": "minimal",
                 }
             }
         ),
@@ -2592,7 +2592,7 @@ def test_dedicated_dedupe_model_uses_own_body_fields_not_main(
     loader._cached = None
     try:
         dedupe = DedupeSettings(
-            QUIVER_AGENT_DEDUPE_MODEL="deepseek/cheap",
+            RIFTAVYR_AGENT_DEDUPE_MODEL="deepseek/cheap",
             DEDUPE_LLM_EXTRA_BODY={"service_tier": "flex"},
         )
         settings = _dedupe_model_settings(dedupe, "deepseek/cheap", 300)
@@ -2607,7 +2607,7 @@ def test_dedicated_dedupe_model_gets_no_main_body_fields_by_default(
     monkeypatch.setenv("LLM_EXTRA_BODY", json.dumps({"safety_identifier": "main"}))
     loader._cached = None
     try:
-        dedupe = DedupeSettings(QUIVER_AGENT_DEDUPE_MODEL="deepseek/cheap")
+        dedupe = DedupeSettings(RIFTAVYR_AGENT_DEDUPE_MODEL="deepseek/cheap")
         settings = _dedupe_model_settings(dedupe, "deepseek/cheap", 300)
         assert settings.extra_body is None
     finally:
@@ -3479,14 +3479,14 @@ def test_openrouter_attribution_rides_on_the_request_headers() -> None:
         None, model_name="openrouter/anthropic/claude-sonnet-4-5"
     ).extra_headers
     assert headers == {
-        "X-Title": "Quiver Agent",
+        "X-Title": "RIFTAVYR Agent",
         "X-OpenRouter-Categories": "cli-agent",
     }
 
 
 def test_vercel_ai_gateway_attribution_rides_on_the_request_headers() -> None:
     headers = make_model_settings(None, model_name="vercel_ai_gateway/zai/glm-5.3").extra_headers
-    assert headers == {"X-Title": "Quiver Agent"}
+    assert headers == {"X-Title": "RIFTAVYR Agent"}
 
 
 def test_openrouter_attribution_absent_for_other_providers() -> None:

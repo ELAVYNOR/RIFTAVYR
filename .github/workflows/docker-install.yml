@@ -13,7 +13,7 @@ on:
       - 'scripts/bootstrap.sh'
       - 'scripts/docker-common.sh'
       - 'scripts/install.sh'
-      - 'scripts/quiver-docker.sh'
+      - 'scripts/riftavyr-docker.sh'
       - 'pyproject.toml'
       - 'src/**'
       - 'tests/test_docker_installation.py'
@@ -55,12 +55,12 @@ jobs:
           file: deploy/Dockerfile
           platforms: linux/amd64
           load: true
-          tags: quiver-install-smoke:local
+          tags: riftavyr-install-smoke:local
           build-args: INSTALL_BROWSER=true
       - name: Offline application and PDF check
         run: |
-          docker run --rm --network none --entrypoint python quiver-install-smoke:local -m pip check
-          docker run --rm --network none --entrypoint python quiver-install-smoke:local -c "from weasyprint import HTML; assert HTML(string='<p>Installation smoke check</p>').write_pdf().startswith(b'%PDF')"
+          docker run --rm --network none --entrypoint python riftavyr-install-smoke:local -m pip check
+          docker run --rm --network none --entrypoint python riftavyr-install-smoke:local -c "from weasyprint import HTML; assert HTML(string='<p>Installation smoke check</p>').write_pdf().startswith(b'%PDF')"
       - name: Offline browser launch check
         run: |
-          docker run --rm --network none --shm-size=512m --entrypoint python quiver-install-smoke:local -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); browser=p.chromium.launch(headless=True); page=browser.new_page(); page.set_content('<title>Ready</title>'); assert page.title() == 'Ready'; browser.close(); p.stop()"
+          docker run --rm --network none --shm-size=512m --entrypoint python riftavyr-install-smoke:local -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); browser=p.chromium.launch(headless=True); page=browser.new_page(); page.set_content('<title>Ready</title>'); assert page.title() == 'Ready'; browser.close(); p.stop()"

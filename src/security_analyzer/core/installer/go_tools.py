@@ -1,4 +1,4 @@
-"""Pinned Go tool installation into a Quiver-owned GOBIN."""
+"""Pinned Go tool installation into a RIFTAVYR-owned GOBIN."""
 from __future__ import annotations
 
 import os
@@ -15,7 +15,7 @@ class GoInstallError(RuntimeError):
 
 class GoToolInstaller:
     def __init__(self, *, gobin: Path | None = None) -> None:
-        self.gobin = gobin or (Path.home() / ".local" / "share" / "quiver" / "bin")
+        self.gobin = gobin or (Path.home() / ".local" / "share" / "riftavyr" / "bin")
 
     def install(self, spec: DependencySpec, *, timeout_sec: int | None = None) -> InstallResult:
         if spec.kind != "go" or not spec.go_module or not spec.executable:
@@ -59,7 +59,7 @@ class GoToolInstaller:
     ) -> bool:
         """Verify tool identity; enforce the registry pin only for newly installed binaries.
 
-        Existing compatible binaries may be newer than Quiver's bootstrap pin and
+        Existing compatible binaries may be newer than RIFTAVYR's bootstrap pin and
         must not be silently replaced or downgraded.
         """
         try:

@@ -26,7 +26,7 @@ class FakeTransport:
 def root(tmp_path, monkeypatch):
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "settings.yaml").write_text("ai:\n  enabled: true\n", encoding="utf-8")
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
     return tmp_path
 
 

@@ -4,7 +4,7 @@ export const ROUTES = Object.freeze([
   { id: "dashboard", path: "/", label: "Dashboard", group: "Monitor", icon: "dashboard" },
   { id: "stages", path: "/stages", label: "Stages", group: "Monitor", icon: "stages" },
   { id: "security-analyzer", path: "/security-analyzer", label: "Security Analyzer", group: "Components", icon: "shield" },
-  { id: "quiver-evolution", path: "/quiver-evolution", label: "Quiver Evolution", group: "Components", icon: "evolution" },
+  { id: "riftavyr-evolution", path: "/riftavyr-evolution", label: "RIFTAVYR Evolution", group: "Components", icon: "evolution" },
   { id: "qito", path: "/qito", label: "Qito", group: "Components", icon: "bolt" },
   { id: "ai-agent", path: "/ai-agent", label: "AI Agent", group: "Components", icon: "agent" },
   { id: "browser", path: "/browser", label: "Browser", group: "Components", icon: "browser" },
@@ -21,7 +21,7 @@ export const DETAIL_ROUTES = Object.freeze([
   { id: "run-detail", prefix: "/run-history/", parent: "run-history", label: "Run details", group: "Results", icon: "history" },
 ]);
 
-export const COMPONENT_ROUTE_IDS = Object.freeze(["security-analyzer", "quiver-evolution", "qito", "ai-agent", "browser"]);
+export const COMPONENT_ROUTE_IDS = Object.freeze(["security-analyzer", "riftavyr-evolution", "qito", "ai-agent", "browser"]);
 
 export function normalizePath(pathname) {
   if (pathname.length > 1 && pathname.endsWith("/")) return pathname.replace(/\/+$/, "") || "/";

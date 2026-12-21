@@ -26,7 +26,7 @@ class APITransportSettings:
     provider: str = ""
     model: str = ""
     base_url: str = ""
-    api_key_env: str = "QUIVER_LLM_API_KEY"
+    api_key_env: str = "RIFTAVYR_LLM_API_KEY"
     input_cost_per_1k: float | None = None
     output_cost_per_1k: float | None = None
     cached_input_cost_per_1k: float | None = None
@@ -93,18 +93,18 @@ def _find_settings_path(path: str | Path | None, environ: Mapping[str, str]) -> 
             raise FileNotFoundError(f"QITO settings file not found: {candidate}")
         return candidate
 
-    configured = str(environ.get("QUIVER_SETTINGS_FILE", "")).strip()
+    configured = str(environ.get("RIFTAVYR_SETTINGS_FILE", "")).strip()
     if configured:
         candidate = Path(configured).expanduser()
         if not candidate.is_absolute():
-            root = str(environ.get("QUIVER_PROJECT_ROOT", "")).strip()
+            root = str(environ.get("RIFTAVYR_PROJECT_ROOT", "")).strip()
             candidate = (Path(root).expanduser() if root else Path.cwd()) / candidate
         candidate = candidate.resolve()
         if not candidate.is_file():
-            raise FileNotFoundError(f"QUIVER_SETTINGS_FILE points to a missing file: {candidate}")
+            raise FileNotFoundError(f"RIFTAVYR_SETTINGS_FILE points to a missing file: {candidate}")
         return candidate
 
-    project_root = str(environ.get("QUIVER_PROJECT_ROOT", "")).strip()
+    project_root = str(environ.get("RIFTAVYR_PROJECT_ROOT", "")).strip()
     if project_root:
         roots = [Path(project_root).expanduser().resolve()]
     else:
@@ -126,7 +126,7 @@ def load_ai_execution_settings(
     The loader never reads API-key values. ``api_key_env`` is only a reference to
     a secret that the QITO credential service will resolve in the next phase.
     """
-    from quiver_local import environment
+    from riftavyr_local import environment
     env = environment() if environ is None else environ
     selected = _find_settings_path(path, env)
     if selected is None:
@@ -168,7 +168,7 @@ def load_ai_execution_settings(
             provider=str(api_raw.get("provider", "")).strip().lower(),
             model=str(api_raw.get("model", "")).strip(),
             base_url=str(api_raw.get("base_url", "")).strip().rstrip("/"),
-            api_key_env=str(api_raw.get("api_key_env", "QUIVER_LLM_API_KEY")).strip(),
+            api_key_env=str(api_raw.get("api_key_env", "RIFTAVYR_LLM_API_KEY")).strip(),
             input_cost_per_1k=api_raw.get("input_cost_per_1k"),
             output_cost_per_1k=api_raw.get("output_cost_per_1k"),
             cached_input_cost_per_1k=api_raw.get("cached_input_cost_per_1k"),

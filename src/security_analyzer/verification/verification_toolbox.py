@@ -126,7 +126,7 @@ def out_of_band_confirmation(
     register_callback: Callable[[], str], check_callback: Callable[[str], bool],
     *, timeout_sec: float, scope_guard: Callable[[], bool],
 ) -> VerificationOutcome:
-    """SSRF/blind issues via a Quiver-owned callback listener."""
+    """SSRF/blind issues via a RIFTAVYR-owned callback listener."""
     _require_scope_guard(scope_guard, method="out_of_band_confirmation")
     if not 0 < timeout_sec <= 30:
         raise ValueError("out-of-band timeout must be in (0, 30] seconds")
@@ -144,7 +144,7 @@ def out_of_band_confirmation(
         result=VerificationResult.CONFIRMED if observed else VerificationResult.INCONCLUSIVE,
         method="out_of_band_confirmation",
         evidence_refs=(token,),
-        control_used="quiver_owned_oob_listener",
+        control_used="riftavyr_owned_oob_listener",
     )
 
 

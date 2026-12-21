@@ -153,7 +153,7 @@ mutation Promote($id:ID!){
 
 Authorization must bind the actor to the specific action at the service boundary on every request and message. UI gates, gateways, or prior steps do not substitute for function-level checks.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Function-level authorization
 

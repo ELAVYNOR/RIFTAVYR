@@ -3,6 +3,7 @@ import json
 import unittest
 
 import _support  # noqa: F401
+
 from frontend import config
 from frontend.contracts import ROUTES
 from frontend.server import PreviewServer, start_in_thread

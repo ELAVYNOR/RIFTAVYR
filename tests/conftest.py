@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 _REPO = Path(__file__).resolve().parents[1]
-_FALLBACK = "ai:\n  enabled: true\n  transport: api\n  api:\n    provider: meta\n    model: muse-spark-1.3\n    base_url: https://api.meta.ai/v1\n    api_key_env: QUIVER_LLM_API_KEY\n  browser:\n    provider: chatgpt\n    profile: default\n"
+_FALLBACK = "ai:\n  enabled: true\n  transport: api\n  api:\n    provider: meta\n    model: muse-spark-1.3\n    base_url: https://api.meta.ai/v1\n    api_key_env: RIFTAVYR_LLM_API_KEY\n  browser:\n    provider: chatgpt\n    profile: default\n"
 
 
 @pytest.fixture
@@ -20,7 +20,7 @@ def qito_project_root(tmp_path, monkeypatch):
             break
     else:
         (config / "settings.yaml").write_text(_FALLBACK, encoding="utf-8")
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
     return tmp_path
 
 
@@ -38,7 +38,7 @@ def offline_qito(monkeypatch):
                 provider=provider,
                 model=model,
                 base_url="https://offline.invalid/v1",
-                api_key_env="QUIVER_UNIT_TEST_KEY",
+                api_key_env="RIFTAVYR_UNIT_TEST_KEY",
                 input_cost_per_1k=input_rate,
                 output_cost_per_1k=output_rate,
             ),

@@ -15,8 +15,8 @@
 *.pcapng
 .auth/
 secrets/
-.quiver/
-.quiver-browser/
+.riftavyr/
+.riftavyr-browser/
 runtime_data/**
 /src/browser/runtime_data/
 /src/browser/env
@@ -26,7 +26,7 @@ runtime_data/**
 /config/scope.yaml
 /config/mcp_servers.json
 /config/*.local.*
-/quiver.local.yaml
+/riftavyr.local.yaml
 
 # Local workspaces
 /output/
@@ -39,24 +39,24 @@ runtime_data/**
 *.sqlite3-*
 *.db
 *.db-*
-/src/quiver_evolution/approvals/
-/src/quiver_evolution/bin/
-/src/quiver_evolution/candidates/
-/src/quiver_evolution/logs/
-/src/quiver_evolution/proposals/
-/src/quiver_evolution/releases/
-/src/quiver_evolution/reports/
-/src/quiver_evolution/rollback/
-/src/quiver_evolution/state/
-/src/quiver_evolution/workspaces/
-# Quiver Burp Bridge
-/quiver-burp-bridge/.gradle/
-/quiver-burp-bridge/build/
-/quiver-burp-bridge/out/
-/quiver-burp-bridge/.idea/
-/quiver-burp-bridge/*.iml
-/quiver-burp-bridge/*.log
-/quiver-burp-bridge/.env
+/src/riftavyr_evolution/approvals/
+/src/riftavyr_evolution/bin/
+/src/riftavyr_evolution/candidates/
+/src/riftavyr_evolution/logs/
+/src/riftavyr_evolution/proposals/
+/src/riftavyr_evolution/releases/
+/src/riftavyr_evolution/reports/
+/src/riftavyr_evolution/rollback/
+/src/riftavyr_evolution/state/
+/src/riftavyr_evolution/workspaces/
+# RIFTAVYR Burp Bridge
+/riftavyr-burp-extension/.gradle/
+/riftavyr-burp-extension/build/
+/riftavyr-burp-extension/out/
+/riftavyr-burp-extension/.idea/
+/riftavyr-burp-extension/*.iml
+/riftavyr-burp-extension/*.log
+/riftavyr-burp-extension/.env
 .tools/
 # Build, packaging and tests
 __pycache__/
@@ -123,18 +123,18 @@ __pycache__/
 *cookies*.json
 .auth/
 config/auth_profiles.yaml
-src/quiver_evolution/state/
-src/quiver_evolution/logs/
-src/quiver_evolution/workspaces/
-src/quiver_evolution/reports/
-src/quiver_evolution/proposals/
-src/quiver_evolution/artifacts/
-src/quiver_evolution/approvals/
-src/quiver_evolution/candidates/
-src/quiver_evolution/releases/
-src/quiver_evolution/queue/
-src/quiver_evolution/rollback/
-src/quiver_evolution/bin/
+src/riftavyr_evolution/state/
+src/riftavyr_evolution/logs/
+src/riftavyr_evolution/workspaces/
+src/riftavyr_evolution/reports/
+src/riftavyr_evolution/proposals/
+src/riftavyr_evolution/artifacts/
+src/riftavyr_evolution/approvals/
+src/riftavyr_evolution/candidates/
+src/riftavyr_evolution/releases/
+src/riftavyr_evolution/queue/
+src/riftavyr_evolution/rollback/
+src/riftavyr_evolution/bin/
 secrets.enc*
 *session_storage*.json
 **/Local State
@@ -146,4 +146,4 @@ secrets.enc*
 config/scope.yaml
 config/auth_profiles.yaml
 config/tool_knowledge.json
-config/nuclei-templates/
+/config/nuclei-templates/

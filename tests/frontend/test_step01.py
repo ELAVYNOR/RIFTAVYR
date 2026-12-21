@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 import _support  # noqa: F401
+
 from frontend import config
 from frontend.contracts import validate_demo_state, validate_display_state
 

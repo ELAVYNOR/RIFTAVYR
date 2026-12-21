@@ -9,29 +9,20 @@ Commands:
 """
 from __future__ import annotations
 
-import os
-import subprocess
-import sys
-import tempfile
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-
-# Release acceptance implementation (kept as module-level API).
-
 import argparse
 import importlib.util
 import json
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any, Iterable
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_DEFAULT_STAGES = 21
-EXPECTED_MAX_STAGES = 27
+EXPECTED_DEFAULT_STAGES = 24  # Empty configuration, before CLI defaults.
+EXPECTED_MAX_STAGES = 30
 REQUIRED_STEP_FILES = (
     "src/security_analyzer/exploitation/proof.py",
     "src/security_analyzer/exploitation/result_processor.py",
@@ -42,7 +33,7 @@ REQUIRED_STEP_FILES = (
     "src/security_analyzer/intelligence/delegation.py",
     "src/security_analyzer/verification/critic.py",
     "src/security_analyzer/reconciliation/root_cause.py",
-    "src/security_analyzer/agent_engine/skills/validate.py",
+    "src/ai_agent/engine/agent_engine/skills/validate.py",
     "src/security_analyzer/agent_engine/agents/factory.py",
 )
 
@@ -191,7 +182,7 @@ def run_audit(root: Path) -> dict[str, Any]:
         ("mcp_live_acceptance", "requires a reachable authenticated MCP test server"),
         ("docker_native_parity", "requires Docker daemon and equivalent native/Docker lab runs"),
         ("authorized_lab_acceptance", "requires an explicitly authorized isolated vulnerable application"),
-        ("full_pipeline_27_stage_run", "requires local toolchain, scope, network policy and full 27-stage execution"),
+        ("full_pipeline_30_stage_run", "requires local toolchain, scope, network policy and full 30-stage execution"),
     ):
         checks.append(_result(name, "MANUAL", detail))
 
@@ -199,7 +190,7 @@ def run_audit(root: Path) -> dict[str, Any]:
     blockers = [item for item in checks if item["status"] in {"FAIL", "BLOCKED", "MANUAL"}]
     return {
         "schema_version": "1.0",
-        "project": "QUIVER",
+        "project": "RIFTAVYR",
         "root": str(root),
         "status": "RELEASE_ACCEPTANCE_OPEN" if blockers else "STATIC_ACCEPTANCE_PASSED",
         "checks": checks,
@@ -252,9 +243,9 @@ def main_acceptance_impl() -> int:
 
 
 _SOURCES = {
-'verify-wheel': '"""Verify an installed Quiver wheel. Run outside the source tree: python -I verify_wheel.py"""\nfrom __future__ import annotations\n\nimport asyncio\nimport importlib\nimport os\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\n\ndef main() -> int:\n    with tempfile.TemporaryDirectory() as tmp:\n        config = Path(tmp) / "config"\n        config.mkdir()\n        (config / "settings.yaml").write_text("assessment: {}\\n")\n        os.environ["QUIVER_PROJECT_ROOT"] = tmp\n\n        for name in ("ai_agent", "qito", "security_analyzer", "quiver_evolution", "ai_agent.api",\n                     "security_analyzer.ai.gateway"):\n            module = importlib.import_module(name)\n            assert "site-packages" in module.__file__, f"{name} imported from {module.__file__}"\n\n        from ai_agent.prompts.registry import PromptRegistry\n        from ai_agent.skills.registry import SkillRegistry\n\n        prompts, skills = PromptRegistry(), SkillRegistry()\n        prompts.load_library()\n        assert "AUTHORITATIVE SCOPE" in prompts.require("scope").render(system_prompt_context={\n            "assessment_mode": "inactive", "authorized_targets": [], "allowed_hosts": [], "allowed_ports": [],\n            "excluded_paths": [], "mcp_available": False, "targets": []})\n        assert skills.load_library() > 0\n\n        from ai.prompts import build_request\n        from ai.providers import OfflineProvider\n        from integrations.ai_agent_client import EvolutionAIClient\n\n        root = Path(importlib.import_module("quiver_evolution").__file__).parent\n        offline = OfflineProvider("offline", {"kind": "offline", "model": "o", "local": True})\n        with EvolutionAIClient(root, usage_db=Path(tmp) / "usage.db", providers={"offline": offline}) as client:\n            client.cfg["routes"] = {"root_cause": ["offline"]}\n            context = {"evidence_ids": ["ev:1"], "items": [], "repeat_count": 2,\n                       "rule_diagnosis": {"cause": "wrong_probe", "confidence": 0.74}}\n            request = build_request("root_cause", context, "diagnose")\n            assert client.call(request).ok\n            assert asyncio.run(client.acall(request)).ok\n        # a worker process must resolve the installed packages without the source tree\n        code = ("import quiver_evolution; from ai.router import ModelRouter; "\n                "from integrations.registration import ensure_registered; ensure_registered()")\n        subprocess.run([sys.executable, "-I", "-c", code], cwd=tmp, check=True, timeout=60)\n    print(f"installed package verified ({len(prompts.ids())} prompts, {len(skills)} skills)")\n    return 0\n\n\nif __name__ == "__main__":\n    sys.exit(main())\n',
-'validate-release': '#!/usr/bin/env bash\nset -Eeuo pipefail\n\nPYTHON_BIN="${PYTHON:-python3}"\nPROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"\ncd "$PROJECT_ROOT"\n\nAUDIT_ROOT="$PROJECT_ROOT/output/audit"\nVALIDATION_ROOT="$AUDIT_ROOT/validation"\nmkdir -p "$VALIDATION_ROOT"\n\nexport PYTHONPATH="$PROJECT_ROOT/src:$PROJECT_ROOT${PYTHONPATH:+:$PYTHONPATH}"\n\n"$PYTHON_BIN" -m compileall -q src/security_analyzer quiver_audit scripts\n"$PYTHON_BIN" scripts/architecture_audit.py semantic \\\n  --root "$PROJECT_ROOT" \\\n  --out "$AUDIT_ROOT/stage1/semantic"\n\n"$PYTHON_BIN" scripts/architecture_audit.py callgraph \\\n  --root "$PROJECT_ROOT" \\\n  --out "$AUDIT_ROOT/stage_callgraph"\n\n"$PYTHON_BIN" scripts/architecture_audit.py restriction-review \\\n  --root "$PROJECT_ROOT"\n\nfor pass in 1 2 3; do\n  "$PYTHON_BIN" -m pytest -q \\\n    >"$VALIDATION_ROOT/pytest-pass-${pass}.log" 2>&1\ndone\n\n"$PYTHON_BIN" -m quiver_audit project \\\n  --root "$PROJECT_ROOT" \\\n  --run-tests \\\n  --non-interactive \\\n  --json "$VALIDATION_ROOT/project-audit.json" \\\n  >"$VALIDATION_ROOT/project-audit.log" 2>&1\n\nif [[ -n "${1:-}" ]]; then\n  "$PYTHON_BIN" -m quiver_audit scan "$1" --output-root output \\\n    >"$VALIDATION_ROOT/scan-audit-${1}.log" 2>&1\nfi\n\nprintf \'QUIVER release validation passed. Evidence: %s\\n\' "$VALIDATION_ROOT"\n',
-'migrate-legacy-outputs': '#!/usr/bin/env bash\nset -Eeuo pipefail\n\nPROJECT_ROOT="${QUIVER_PROJECT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"\ncd "$PROJECT_ROOT"\n\nmkdir -p output/agent_runs output/audit/stage1/previous_semantic\n\nif [[ -d quiver_agent_runs ]]; then\n  shopt -s dotglob nullglob\n  for source in quiver_agent_runs/*; do\n    [[ -e "$source" ]] || continue\n    destination="output/agent_runs/$(basename "$source")"\n    if [[ -e "$destination" ]]; then\n      printf \'CONFLICT: %s already exists; refusing to overwrite %s\\n\' "$source" "$destination" >&2\n      exit 1\n    fi\n    mv -- "$source" "$destination"\n  done\n  rmdir quiver_agent_runs\nfi\n\nif [[ -d quiver_stage1_audit/semantic ]]; then\n  cp -a quiver_stage1_audit/semantic/. output/audit/stage1/previous_semantic/\n  rm -rf -- quiver_stage1_audit\nfi\n\nwhile IFS= read -r -d \'\' duplicate_dir; do\n  scan_dir="${duplicate_dir%/analysis/agent}"\n  removable=true\n  while IFS= read -r -d \'\' duplicate; do\n    name="$(basename "$duplicate")"\n    case "$name" in\n      adaptive_investigation.json|agent_quality.json|agent_engine_findings.json|agent_memory_summary.json|agent_investigation.json) ;;\n      *) removable=false; break ;;\n    esac\n    canonical="$scan_dir/analysis/$name"\n    if [[ ! -f "$canonical" ]] || ! cmp -s "$duplicate" "$canonical"; then\n      removable=false\n      break\n    fi\n  done < <(find "$duplicate_dir" -mindepth 1 -maxdepth 1 -type f -print0)\n  if find "$duplicate_dir" -mindepth 1 -maxdepth 1 ! -type f -print -quit | grep -q .; then\n    removable=false\n  fi\n  if [[ "$removable" == true ]]; then\n    rm -rf -- "$duplicate_dir"\n  fi\ndone < <(find output -type d -path \'*/analysis/agent\' -prune -print0)\n\nprintf \'Legacy output migration complete. All retained agent/audit artifacts are under output/.\\n\'\n',
+'verify-wheel': '"""Verify an installed RIFTAVYR wheel. Run outside the source tree: python -I verify_wheel.py"""\nfrom __future__ import annotations\n\nimport asyncio\nimport importlib\nimport os\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\n\ndef main() -> int:\n    with tempfile.TemporaryDirectory() as tmp:\n        config = Path(tmp) / "config"\n        config.mkdir()\n        (config / "settings.yaml").write_text("assessment: {}\\n")\n        os.environ["RIFTAVYR_PROJECT_ROOT"] = tmp\n\n        for name in ("ai_agent", "qito", "security_analyzer", "riftavyr_evolution", "ai_agent.api",\n                     "security_analyzer.ai.gateway"):\n            module = importlib.import_module(name)\n            assert "site-packages" in module.__file__, f"{name} imported from {module.__file__}"\n\n        from ai_agent.prompts.registry import PromptRegistry\n        from ai_agent.skills.registry import SkillRegistry\n\n        prompts, skills = PromptRegistry(), SkillRegistry()\n        prompts.load_library()\n        assert "AUTHORITATIVE SCOPE" in prompts.require("scope").render(system_prompt_context={\n            "assessment_mode": "inactive", "authorized_targets": [], "allowed_hosts": [], "allowed_ports": [],\n            "excluded_paths": [], "mcp_available": False, "targets": []})\n        assert skills.load_library() > 0\n\n        from ai.prompts import build_request\n        from ai.providers import OfflineProvider\n        from integrations.ai_agent_client import EvolutionAIClient\n\n        root = Path(importlib.import_module("riftavyr_evolution").__file__).parent\n        offline = OfflineProvider("offline", {"kind": "offline", "model": "o", "local": True})\n        with EvolutionAIClient(root, usage_db=Path(tmp) / "usage.db", providers={"offline": offline}) as client:\n            client.cfg["routes"] = {"root_cause": ["offline"]}\n            context = {"evidence_ids": ["ev:1"], "items": [], "repeat_count": 2,\n                       "rule_diagnosis": {"cause": "wrong_probe", "confidence": 0.74}}\n            request = build_request("root_cause", context, "diagnose")\n            assert client.call(request).ok\n            assert asyncio.run(client.acall(request)).ok\n        # a worker process must resolve the installed packages without the source tree\n        code = ("import riftavyr_evolution; from ai.router import ModelRouter; "\n                "from integrations.registration import ensure_registered; ensure_registered()")\n        subprocess.run([sys.executable, "-I", "-c", code], cwd=tmp, check=True, timeout=60)\n    print(f"installed package verified ({len(prompts.ids())} prompts, {len(skills)} skills)")\n    return 0\n\n\nif __name__ == "__main__":\n    sys.exit(main())\n',
+'validate-release': '#!/usr/bin/env bash\nset -Eeuo pipefail\n\nPYTHON_BIN="${PYTHON:-python3}"\nPROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"\ncd "$PROJECT_ROOT"\n\nAUDIT_ROOT="$PROJECT_ROOT/output/audit"\nVALIDATION_ROOT="$AUDIT_ROOT/validation"\nmkdir -p "$VALIDATION_ROOT"\n\nexport PYTHONPATH="$PROJECT_ROOT/src:$PROJECT_ROOT${PYTHONPATH:+:$PYTHONPATH}"\n\n"$PYTHON_BIN" -m compileall -q src/security_analyzer riftavyr_audit scripts\n"$PYTHON_BIN" scripts/architecture_audit.py semantic \\\n  --root "$PROJECT_ROOT" \\\n  --out "$AUDIT_ROOT/stage1/semantic"\n\n"$PYTHON_BIN" scripts/architecture_audit.py callgraph \\\n  --root "$PROJECT_ROOT" \\\n  --out "$AUDIT_ROOT/stage_callgraph"\n\n"$PYTHON_BIN" scripts/architecture_audit.py restriction-review \\\n  --root "$PROJECT_ROOT"\n\nfor pass in 1 2 3; do\n  "$PYTHON_BIN" -m pytest -q \\\n    >"$VALIDATION_ROOT/pytest-pass-${pass}.log" 2>&1\ndone\n\n"$PYTHON_BIN" -m riftavyr_audit project \\\n  --root "$PROJECT_ROOT" \\\n  --run-tests \\\n  --non-interactive \\\n  --json "$VALIDATION_ROOT/project-audit.json" \\\n  >"$VALIDATION_ROOT/project-audit.log" 2>&1\n\nif [[ -n "${1:-}" ]]; then\n  "$PYTHON_BIN" -m riftavyr_audit scan "$1" --output-root output \\\n    >"$VALIDATION_ROOT/scan-audit-${1}.log" 2>&1\nfi\n\nprintf \'RIFTAVYR release validation passed. Evidence: %s\\n\' "$VALIDATION_ROOT"\n',
+'migrate-legacy-outputs': '#!/usr/bin/env bash\nset -Eeuo pipefail\n\nPROJECT_ROOT="${RIFTAVYR_PROJECT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"\ncd "$PROJECT_ROOT"\n\nmkdir -p output/agent_runs output/audit/stage1/previous_semantic\n\nif [[ -d riftavyr_agent_runs ]]; then\n  shopt -s dotglob nullglob\n  for source in riftavyr_agent_runs/*; do\n    [[ -e "$source" ]] || continue\n    destination="output/agent_runs/$(basename "$source")"\n    if [[ -e "$destination" ]]; then\n      printf \'CONFLICT: %s already exists; refusing to overwrite %s\\n\' "$source" "$destination" >&2\n      exit 1\n    fi\n    mv -- "$source" "$destination"\n  done\n  rmdir riftavyr_agent_runs\nfi\n\nif [[ -d riftavyr_stage1_audit/semantic ]]; then\n  cp -a riftavyr_stage1_audit/semantic/. output/audit/stage1/previous_semantic/\n  rm -rf -- riftavyr_stage1_audit\nfi\n\nwhile IFS= read -r -d \'\' duplicate_dir; do\n  scan_dir="${duplicate_dir%/analysis/agent}"\n  removable=true\n  while IFS= read -r -d \'\' duplicate; do\n    name="$(basename "$duplicate")"\n    case "$name" in\n      adaptive_investigation.json|agent_quality.json|agent_engine_findings.json|agent_memory_summary.json|agent_investigation.json) ;;\n      *) removable=false; break ;;\n    esac\n    canonical="$scan_dir/analysis/$name"\n    if [[ ! -f "$canonical" ]] || ! cmp -s "$duplicate" "$canonical"; then\n      removable=false\n      break\n    fi\n  done < <(find "$duplicate_dir" -mindepth 1 -maxdepth 1 -type f -print0)\n  if find "$duplicate_dir" -mindepth 1 -maxdepth 1 ! -type f -print -quit | grep -q .; then\n    removable=false\n  fi\n  if [[ "$removable" == true ]]; then\n    rm -rf -- "$duplicate_dir"\n  fi\ndone < <(find output -type d -path \'*/analysis/agent\' -prune -print0)\n\nprintf \'Legacy output migration complete. All retained agent/audit artifacts are under output/.\\n\'\n',
 }
 
 def _run_shell(name: str, args: list[str]) -> int:
@@ -265,7 +256,7 @@ def _run_shell(name: str, args: list[str]) -> int:
             handle.write(source)
         os.chmod(temporary, 0o700)
         return subprocess.run(["bash", temporary, *args],
-                              cwd=ROOT, env={**os.environ, "QUIVER_PROJECT_ROOT": os.environ.get("QUIVER_PROJECT_ROOT", str(ROOT))}).returncode
+                              cwd=ROOT, env={**os.environ, "RIFTAVYR_PROJECT_ROOT": os.environ.get("RIFTAVYR_PROJECT_ROOT", str(ROOT))}).returncode
     finally:
         Path(temporary).unlink(missing_ok=True)
 

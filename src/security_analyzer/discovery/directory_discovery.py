@@ -597,7 +597,7 @@ def _run_feroxbuster(
             hits.append(hit)
             if on_hit is not None:
                 on_hit(hit)
-    from quiver_local import private_directory
+    from riftavyr_local import private_directory
 
     try:
         proc = governor.run_process(

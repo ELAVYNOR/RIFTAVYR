@@ -52,7 +52,7 @@ def create_checkpoint(workspace: Any, *, repo_path: str, task_id: str, worktree_
     if not (repo / ".git").exists():
         raise CheckpointError(f"not a git repository: {repo}")
     original_commit = _git(repo, "rev-parse", "HEAD")
-    branch = f"quiver-ckpt-{task_id}"
+    branch = f"riftavyr-ckpt-{task_id}"
     worktree_path = (Path(worktree_parent).resolve() / branch)
     if repo in worktree_path.parents or worktree_path == repo:
         raise CheckpointError("checkpoint worktree must not be nested inside the source repository")

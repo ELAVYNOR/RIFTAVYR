@@ -18,7 +18,7 @@ _SECURITY_TASKS = {
     TaskType.TRIAGE: "triage", TaskType.FINAL_REVIEW: "verification", TaskType.THREAT_REASONING: "recon",
     TaskType.REMEDIATION: "report", TaskType.SUMMARIZE: "report",
 }
-_EVOLUTION = "quiver_evolution"
+_EVOLUTION = "riftavyr_evolution"
 
 
 def qito_importable() -> bool:

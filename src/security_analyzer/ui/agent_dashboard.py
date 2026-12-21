@@ -1,4 +1,4 @@
-"""Unified read model for QUIVER's live agent monitoring interface."""
+"""Unified read model for RIFTAVYR's live agent monitoring interface."""
 from __future__ import annotations
 
 from datetime import UTC, datetime
@@ -137,7 +137,7 @@ def render_dashboard_text(snapshot: dict[str, Any]) -> str:
         status = str(node.get("status", "unknown"))
         counts[status] = counts.get(status, 0) + 1
     lines = [
-        "QUIVER AGENT DASHBOARD",
+        "RIFTAVYR AGENT DASHBOARD",
         f"Scan: {snapshot.get('scan_id', '?')}  Target: {snapshot.get('target_origin', '?')}",
         f"Overall: {snapshot.get('overall_status', 'unknown')}",
         "Agents/tasks: " + (", ".join(f"{key}={value}" for key, value in sorted(counts.items())) or "none"),

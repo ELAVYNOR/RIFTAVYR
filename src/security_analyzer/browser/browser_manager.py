@@ -116,7 +116,7 @@ class ScopedBrowserManager:
         self.proxy_server = proxy_server
         self.scope_proxy_server = scope_proxy_server
         if scope_proxy_server and not is_trusted_scope_proxy(scope_proxy_server):
-            raise ValueError("Scope-aware browser proxy must be a trusted local Quiver proxy")
+            raise ValueError("Scope-aware browser proxy must be a trusted local RIFTAVYR proxy")
         self.allow_state_changing_requests = bool(allow_state_changing_requests)
         self.allow_websocket = allow_websocket
         self.block_destructive_get = bool(block_destructive_get)
@@ -170,16 +170,16 @@ class ScopedBrowserManager:
                 launch_options["args"] = ["--disable-dev-shm-usage", "--no-first-run"]
             if proxy_enforced:
                 # Burp is the browser-facing proxy when its listener is healthy.
-                # Burp must be configured with Quiver's scope-aware proxy as its
-                # upstream, so the effective path is Browser -> Burp -> Quiver
+                # Burp must be configured with RIFTAVYR's scope-aware proxy as its
+                # upstream, so the effective path is Browser -> Burp -> RIFTAVYR
                 # scope proxy -> target. If Burp is unavailable, the caller
-                # leaves proxy_server unset and this falls back to Quiver native.
+                # leaves proxy_server unset and this falls back to RIFTAVYR native.
                 launch_options["proxy"] = {
                     "server": self.proxy_server or proxy_url
                 }
             elif self.proxy_server:
                 # This is permitted only in validated private/lab mode; public
-                # scans must always have the Quiver scope proxy enforcement hop.
+                # scans must always have the RIFTAVYR scope proxy enforcement hop.
                 launch_options["proxy"] = {"server": self.proxy_server}
             browser_engine = getattr(self._playwright, self.browser_type, None)
             if browser_engine is None:
@@ -218,7 +218,7 @@ class ScopedBrowserManager:
                 # Older Playwright versions cannot scope-filter WebSocket
                 # handshakes. Block WebSockets rather than permit a scope bypass.
                 self.context.add_init_script("""(() => {
-                  const BlockedWebSocket = function() { throw new Error('WebSocket blocked: Quiver cannot enforce scope with this Playwright version'); };
+                  const BlockedWebSocket = function() { throw new Error('WebSocket blocked: RIFTAVYR cannot enforce scope with this Playwright version'); };
                   BlockedWebSocket.prototype = WebSocket.prototype;
                   window.WebSocket = BlockedWebSocket;
                 })();""")
@@ -356,11 +356,11 @@ class ScopedBrowserManager:
         """Scope-check WebSocket handshakes; ws/wss map to http/https for policy."""
         raw_url = str(getattr(route, "url", "") or "")
         if getattr(self, "allow_websocket", None) is False:
-            route.close(code=1008, reason="WebSocket disabled by Quiver browser policy")
+            route.close(code=1008, reason="WebSocket disabled by RIFTAVYR browser policy")
             self.blocked_requests.append({"url": CoverageTracker._safe_target(raw_url), "reason": "websocket_disabled_by_policy"})
             return
         if not raw_url:
-            route.close(code=1008, reason="Quiver scope validation failed")
+            route.close(code=1008, reason="RIFTAVYR scope validation failed")
             return
         parsed = urlsplit(raw_url)
         scheme = parsed.scheme.lower()
@@ -382,7 +382,7 @@ class ScopedBrowserManager:
                 "reason": str(decision.reason)[:512],
                 "check": "browser_ws_message_url",
             })
-            route.close(code=1008, reason="Blocked by Quiver scope policy")
+            route.close(code=1008, reason="Blocked by RIFTAVYR scope policy")
             return
         acquired_budget = False
         try:
@@ -398,10 +398,10 @@ class ScopedBrowserManager:
                 "url": CoverageTracker._safe_target(raw_url),
                 "reason": f"resource_limit:{scrub_text(str(exc)[:300])}",
             })
-            route.close(code=1008, reason="Blocked by Quiver resource budget")
+            route.close(code=1008, reason="Blocked by RIFTAVYR resource budget")
         except Exception:
             try:
-                route.close(code=1011, reason="Quiver WebSocket policy error")
+                route.close(code=1011, reason="RIFTAVYR WebSocket policy error")
             except Exception:
                 logging.getLogger(__name__).debug("Suppressed non-fatal error; behaviour unchanged", exc_info=True)
             raise

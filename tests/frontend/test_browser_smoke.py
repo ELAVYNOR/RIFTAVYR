@@ -3,6 +3,7 @@ import unittest
 
 import _support  # noqa: F401
 from _browser import dump_dom, probe
+
 from frontend.server import start_in_thread
 
 CHROME, UNAVAILABLE_REASON = probe()
@@ -39,7 +40,7 @@ class BrowserSmokeTests(unittest.TestCase):
     def test_demo_mode_is_labelled_as_demo(self):
         html = self.dom("/")
         self.assertIn('class="demo-banner"', html)
-        self.assertIn("Quiver Monitor (Demo)", html)
+        self.assertIn("RIFTAVYR Monitor (Demo)", html)
         self.assertIn("Overview of the demo run", html)
 
     def test_live_mode_is_disconnected_and_never_shows_demo_data(self):
@@ -63,7 +64,7 @@ class BrowserSmokeTests(unittest.TestCase):
         self.assertIn("Stage not found", self.dom("/stages/does-not-exist"))
 
     def test_every_route_renders_on_desktop_and_narrow_screens(self):
-        paths = ("/", "/stages", "/stages/s05", "/security-analyzer", "/quiver-evolution", "/qito", "/ai-agent", "/browser",
+        paths = ("/", "/stages", "/stages/s05", "/security-analyzer", "/riftavyr-evolution", "/qito", "/ai-agent", "/browser",
                  "/findings", "/output-files", "/live-logs", "/run-history", "/settings")
         for size in ("1280,900", "390,800"):
             for path in paths:

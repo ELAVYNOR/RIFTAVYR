@@ -257,7 +257,7 @@ async def test_real_qito_with_offline_transport(mode, tmp_path, monkeypatch):
 
     (tmp_path / "config").mkdir()
     (tmp_path / "config/settings.yaml").write_text("assessment: {}\n", encoding="utf-8")
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
     settings = AIExecutionSettings(enabled=True, transport=mode, api=APITransportSettings(
         provider="fixture", model="color", base_url="https://example.invalid/v1",
         input_cost_per_1k=1.0, output_cost_per_1k=2.0, cached_input_cost_per_1k=0.5))

@@ -2,7 +2,7 @@
 
 ## Run lifecycle
 
-1. **Config.** `cli.py` / `main.py` merge `quiver.yaml`, `config/settings.yaml`, `.env`, the scope file and CLI flags (`core/easy_config.py`, `core/config_validation.py`).
+1. **Config.** `cli.py` / `main.py` merge `riftavyr.yaml`, `config/settings.yaml`, `.env`, the scope file and CLI flags (`core/easy_config.py`, `core/config_validation.py`).
 2. **Plan.** `definitions_for_config()` in `core/stage_registry.py` picks stages (see [Stages](stages.md)) and wires optional dependencies.
 3. **Orchestrate.** `PipelineOrchestrator` (`core/orchestrator.py`) registers a runner per stage, runs stages when dependencies allow, validates declared artifacts, persists `scan_state.json` and publishes progress to the TUI and monitor.
 4. **Govern.** Tools run through the gateway (`tools/`, `governance/`, `runtime/`): scope check, risk class, approval, concurrency and output caps, egress proxy.
@@ -22,10 +22,10 @@ State and stage inputs are tracked. On resume the orchestrator checks interrupte
 | `qito` | AI transport, compression and accounting |
 | `browser` | Standalone authenticated browser worker |
 | `frontend` | Loopback dashboard and recorded-run reader |
-| `quiver_evolution` | Q-AEE self-improvement engine (Go + Python) |
-| `quiver_local` | Local helpers |
+| `riftavyr_evolution` | Q-AEE self-improvement engine (Go + Python) |
+| `riftavyr_local` | Local helpers |
 
-Outside `src/`: `quiver_audit` (verifiers), `quiver-burp-extension` (Java), `deploy`, `scripts`, `config`.
+Outside `src/`: `riftavyr_audit` (verifiers), `riftavyr-burp-extension` (Java), `deploy`, `scripts`, `config`.
 
 ## Network design (Docker)
 
@@ -35,7 +35,7 @@ flowchart LR
     S -->|OSINT sources| I[intel-egress-proxy :3129<br/>intel-scope.yaml]
     P --> T([authorised target])
     I --> O([crt.sh · CertSpotter · urlscan ...])
-    S -.->|agent tools| X[quiver-sandbox<br/>network none]
+    S -.->|agent tools| X[riftavyr-sandbox<br/>network none]
 ```
 
 ## Output and frontend data path
@@ -52,6 +52,6 @@ Workspace layout is under [Usage](usage.md#reviewing-a-saved-run). The dashboard
 | Scope | `core/scope_engine.py`, `egress_proxy.py` |
 | Reports | `reporting/report_builder.py`, `reporting/export_stage.py` |
 | Installer | `core/installer/` |
-| Independent review | `quiver_audit/project_verifier.py`, `runtime_verifier.py` |
+| Independent review | `riftavyr_audit/project_verifier.py`, `runtime_verifier.py` |
 
 All paths are under `src/security_analyzer/` unless stated.

@@ -91,7 +91,7 @@ class SkillLoader:
         self.root = root.resolve()
         self.last_validation: dict[str, dict[str, object]] = {}
         if not self.root.is_dir():
-            raise FileNotFoundError("configured QUIVER skill root does not exist")
+            raise FileNotFoundError("configured RIFTAVYR skill root does not exist")
 
     def _candidate_paths(self) -> list[tuple[str, Path]]:
         candidates: list[tuple[str, Path]] = []

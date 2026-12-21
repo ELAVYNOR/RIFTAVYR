@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """The generic MCP discovery and dispatch tools every agent carries.
 
 Under the generic-dispatch model an agent does not get one tool per MCP tool.
@@ -322,7 +322,7 @@ async def call_mcp(
     try:
         _enforce_argument_urls(arguments or {})
     except Exception as exc:
-        return f"MCP call blocked by Quiver scope: {type(exc).__name__}: {exc}"
+        return f"MCP call blocked by RIFTAVYR scope: {type(exc).__name__}: {exc}"
     try:
         available = await entry.ensure_catalog()
     except McpConnectionUnavailableError as exc:

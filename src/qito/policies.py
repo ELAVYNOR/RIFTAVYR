@@ -1,4 +1,4 @@
-"""QITO configuration (QUIVER_QITO_* env) and per-mode policies."""
+"""QITO configuration (RIFTAVYR_QITO_* env) and per-mode policies."""
 from __future__ import annotations
 
 import os
@@ -47,22 +47,22 @@ class QitoConfig:
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "QitoConfig":
         env = os.environ if env is None else env
-        raw_mode = (env.get("QUIVER_QITO_MODE") or "balanced").strip().lower()
+        raw_mode = (env.get("RIFTAVYR_QITO_MODE") or "balanced").strip().lower()
         try:
             mode = QitoMode(raw_mode)
         except ValueError as exc:
-            raise ValueError(f"QUIVER_QITO_MODE invalid: {raw_mode!r}") from exc
+            raise ValueError(f"RIFTAVYR_QITO_MODE invalid: {raw_mode!r}") from exc
         d = cls()
         return cls(
             mode=mode,
-            semantic_compression=_flag(env, "QUIVER_QITO_SEMANTIC_COMPRESSION", d.semantic_compression),
-            deduplication=_flag(env, "QUIVER_QITO_DEDUPLICATION", d.deduplication),
-            evidence_preservation=_flag(env, "QUIVER_QITO_EVIDENCE_PRESERVATION", d.evidence_preservation),
-            relevance_filtering=_flag(env, "QUIVER_QITO_RELEVANCE_FILTERING", d.relevance_filtering),
-            telemetry=_flag(env, "QUIVER_QITO_TELEMETRY", d.telemetry),
-            quality_checks=_flag(env, "QUIVER_QITO_QUALITY_CHECKS", d.quality_checks),
-            evidence_dir=(env.get("QUIVER_QITO_EVIDENCE_DIR") or "").strip(),
-            cost_target_tokens=_int(env, "QUIVER_QITO_COST_TARGET_TOKENS", d.cost_target_tokens),
+            semantic_compression=_flag(env, "RIFTAVYR_QITO_SEMANTIC_COMPRESSION", d.semantic_compression),
+            deduplication=_flag(env, "RIFTAVYR_QITO_DEDUPLICATION", d.deduplication),
+            evidence_preservation=_flag(env, "RIFTAVYR_QITO_EVIDENCE_PRESERVATION", d.evidence_preservation),
+            relevance_filtering=_flag(env, "RIFTAVYR_QITO_RELEVANCE_FILTERING", d.relevance_filtering),
+            telemetry=_flag(env, "RIFTAVYR_QITO_TELEMETRY", d.telemetry),
+            quality_checks=_flag(env, "RIFTAVYR_QITO_QUALITY_CHECKS", d.quality_checks),
+            evidence_dir=(env.get("RIFTAVYR_QITO_EVIDENCE_DIR") or "").strip(),
+            cost_target_tokens=_int(env, "RIFTAVYR_QITO_COST_TARGET_TOKENS", d.cost_target_tokens),
         )
 
 

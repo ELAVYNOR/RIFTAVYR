@@ -171,7 +171,7 @@ class ResourceGovernor:
         owner_pid = document.get("owner_pid")
         owner_ticks = document.get("owner_start_ticks")
         if isinstance(owner_pid, int) and isinstance(owner_ticks, int):
-            # Another live Quiver process owns this scan. Never reap its active
+            # Another live RIFTAVYR process owns this scan. Never reap its active
             # children just because a second orchestrator was started.
             if self._process_start_ticks(owner_pid) == owner_ticks:
                 return {

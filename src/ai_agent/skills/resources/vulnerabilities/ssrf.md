@@ -185,7 +185,7 @@ Server-Side Request Forgery enables the server to reach networks and services th
 
 Any feature that fetches remote content on behalf of a user is a potential tunnel to internal networks and control planes. Bind scheme/host/port/headers explicitly or expect an attacker to route through them.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Server-side request behavior
 

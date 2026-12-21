@@ -1,4 +1,4 @@
-"""Loopback-only client for the optional local Quiver Burp Extension."""
+"""Loopback-only client for the optional local RIFTAVYR Burp Extension."""
 from __future__ import annotations
 
 import asyncio
@@ -20,7 +20,7 @@ class BurpBackend(BurpHistoryPaginationMixin):
     def __init__(self, *, base_url: str | None = None, token: str | None = None,
                  timeout: int = 15) -> None:
         self.base_url = (base_url or os.environ.get(
-            "QUIVER_BURP_URL", "http://127.0.0.1:1338"
+            "RIFTAVYR_BURP_URL", "http://127.0.0.1:1338"
         )).rstrip("/")
         # ``token`` is accepted for backward compatibility but intentionally unused.
         # The bridge is unauthenticated and must bind exclusively to loopback.

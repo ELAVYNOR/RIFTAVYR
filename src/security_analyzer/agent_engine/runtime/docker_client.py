@@ -1,10 +1,10 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Hardened Quiver Docker sandbox client.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Hardened RIFTAVYR Docker sandbox client.
 
 The SDK container lifecycle is preserved, but agent containers receive no
 network-administration/raw-socket capabilities, mandatory cgroup limits,
 read-only root filesystems, and only a configured Docker-internal network.
-Scanner binaries and raw-socket operations remain in Quiver's governed host
+Scanner binaries and raw-socket operations remain in RIFTAVYR's governed host
 tool gateway, not inside the agent sandbox.
 
 Pinned to ``openai-agents==0.14.6``. Bumping the SDK requires re-merging the
@@ -41,7 +41,7 @@ from requests.exceptions import RequestException
 logger = logging.getLogger(__name__)
 
 
-_SANDBOX_NETWORK_ENV = "QUIVER_AGENT_DOCKER_SANDBOX_NETWORK"
+_SANDBOX_NETWORK_ENV = "RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK"
 
 
 def _sandbox_network() -> str | None:
@@ -73,7 +73,7 @@ def _validate_internal_sandbox_network(docker_client: Any, network_name: str) ->
     if attrs.get("Internal") is not True:
         raise RuntimeError("Agent sandbox network must be Docker-internal")
     expected_proxy = os.environ.get(
-        "QUIVER_AGENT_EGRESS_PROXY_CONTAINER", "security-analyzer-egress-proxy"
+        "RIFTAVYR_AGENT_EGRESS_PROXY_CONTAINER", "security-analyzer-egress-proxy"
     )
     attached = attrs.get("Containers") or {}
     if not any(
@@ -100,25 +100,25 @@ def _apply_resource_limits(create_kwargs: dict[str, Any]) -> None:
         return value
 
     mem_limit = bounded_size(
-        "QUIVER_AGENT_SANDBOX_MEM_LIMIT", "1g", 64 * 1024**2, 8 * 1024**3
+        "RIFTAVYR_AGENT_SANDBOX_MEM_LIMIT", "1g", 64 * 1024**2, 8 * 1024**3
     )
     shm_size = bounded_size(
-        "QUIVER_AGENT_SANDBOX_SHM_SIZE", "256m", 16 * 1024**2, 1024**3
+        "RIFTAVYR_AGENT_SANDBOX_SHM_SIZE", "256m", 16 * 1024**2, 1024**3
     )
-    cpus_raw = os.environ.get("QUIVER_AGENT_SANDBOX_CPUS", "1.0").strip()
+    cpus_raw = os.environ.get("RIFTAVYR_AGENT_SANDBOX_CPUS", "1.0").strip()
     try:
         cpus = float(cpus_raw)
     except ValueError as exc:
-        raise ValueError("Invalid QUIVER_AGENT_SANDBOX_CPUS") from exc
+        raise ValueError("Invalid RIFTAVYR_AGENT_SANDBOX_CPUS") from exc
     if not math.isfinite(cpus) or not 0.1 <= cpus <= 4.0:
-        raise ValueError("QUIVER_AGENT_SANDBOX_CPUS must be between 0.1 and 4")
-    pids_raw = os.environ.get("QUIVER_AGENT_SANDBOX_PIDS_LIMIT", "128").strip()
+        raise ValueError("RIFTAVYR_AGENT_SANDBOX_CPUS must be between 0.1 and 4")
+    pids_raw = os.environ.get("RIFTAVYR_AGENT_SANDBOX_PIDS_LIMIT", "128").strip()
     try:
         pids_limit = int(pids_raw)
     except ValueError as exc:
-        raise ValueError("Invalid QUIVER_AGENT_SANDBOX_PIDS_LIMIT") from exc
+        raise ValueError("Invalid RIFTAVYR_AGENT_SANDBOX_PIDS_LIMIT") from exc
     if not 16 <= pids_limit <= 512:
-        raise ValueError("QUIVER_AGENT_SANDBOX_PIDS_LIMIT must be between 16 and 512")
+        raise ValueError("RIFTAVYR_AGENT_SANDBOX_PIDS_LIMIT must be between 16 and 512")
 
     create_kwargs["mem_limit"] = mem_limit
     create_kwargs["shm_size"] = shm_size
@@ -130,16 +130,16 @@ def _apply_log_limits(create_kwargs: dict[str, Any]) -> None:
     """Apply bounded Docker json-file log rotation; unbounded logs are forbidden."""
     import re
 
-    max_size = os.environ.get("QUIVER_AGENT_SANDBOX_LOG_MAX_SIZE", "10m").strip().lower()
+    max_size = os.environ.get("RIFTAVYR_AGENT_SANDBOX_LOG_MAX_SIZE", "10m").strip().lower()
     if not re.fullmatch(r"[1-9][0-9]*(?:k|m|g)?", max_size):
-        raise ValueError("QUIVER_AGENT_SANDBOX_LOG_MAX_SIZE must be a bounded size")
-    max_file_raw = os.environ.get("QUIVER_AGENT_SANDBOX_LOG_MAX_FILE", "2").strip() or "2"
+        raise ValueError("RIFTAVYR_AGENT_SANDBOX_LOG_MAX_SIZE must be a bounded size")
+    max_file_raw = os.environ.get("RIFTAVYR_AGENT_SANDBOX_LOG_MAX_FILE", "2").strip() or "2"
     try:
         max_file = int(max_file_raw)
     except ValueError as exc:
-        raise ValueError("Invalid QUIVER_AGENT_SANDBOX_LOG_MAX_FILE") from exc
+        raise ValueError("Invalid RIFTAVYR_AGENT_SANDBOX_LOG_MAX_FILE") from exc
     if not 1 <= max_file <= 5:
-        raise ValueError("QUIVER_AGENT_SANDBOX_LOG_MAX_FILE must be between 1 and 5")
+        raise ValueError("RIFTAVYR_AGENT_SANDBOX_LOG_MAX_FILE must be between 1 and 5")
     create_kwargs["log_config"] = LogConfig(
         type=LogConfig.types.JSON,
         config={"max-size": max_size, "max-file": str(max_file)},
@@ -147,19 +147,19 @@ def _apply_log_limits(create_kwargs: dict[str, Any]) -> None:
 
 
 def _apply_run_labels(create_kwargs: dict[str, Any]) -> None:
-    run_id = os.getenv("QUIVER_AGENT_RUN_ID")
+    run_id = os.getenv("RIFTAVYR_AGENT_RUN_ID")
     if not run_id:
         return
     labels = create_kwargs.setdefault("labels", {})
     if not isinstance(labels, dict):
         return
-    labels["quiver-ai-run-id"] = run_id
-    run_type = os.getenv("QUIVER_AGENT_RUN_TYPE")
+    labels["riftavyr-ai-run-id"] = run_id
+    run_type = os.getenv("RIFTAVYR_AGENT_RUN_TYPE")
     if run_type:
-        labels["quiver-ai-run-type"] = run_type
+        labels["riftavyr-ai-run-type"] = run_type
 
 
-class QuiverAgentDockerSandboxSession(DockerSandboxSession):
+class RiftavyrAgentDockerSandboxSession(DockerSandboxSession):
     sandbox_network: str = ""
 
     async def _resolve_exposed_port(self, port: int) -> ExposedPortEndpoint:
@@ -197,10 +197,10 @@ class QuiverAgentDockerSandboxSession(DockerSandboxSession):
         return ExposedPortEndpoint(host=host, port=port, tls=False)
 
 
-class QuiverAgentDockerSandboxClient(DockerSandboxClient):
+class RiftavyrAgentDockerSandboxClient(DockerSandboxClient):
     # Host directories to bind-mount into the container, set by the docker
     # backend before ``create()``. Each item is ``{source, target, read_only}``.
-    quiver_agent_bind_mounts: list[dict[str, Any]] | None = None
+    riftavyr_agent_bind_mounts: list[dict[str, Any]] | None = None
 
     async def _create_container(
         self,
@@ -220,7 +220,7 @@ class QuiverAgentDockerSandboxClient(DockerSandboxClient):
         environment: dict[str, str] | None = None
         if manifest:
             environment = await manifest.environment.resolve()
-        # Quiver Agent delta from the SDK body: drop ``entrypoint`` override and
+        # RIFTAVYR Agent delta from the SDK body: drop ``entrypoint`` override and
         # supply ``tail -f /dev/null`` as ``command`` so the image's
         # ENTRYPOINT (``docker-entrypoint.sh``) runs setup, then ``exec
         # "$@"`` becomes ``exec tail -f /dev/null`` for the keep-alive.
@@ -273,8 +273,8 @@ class QuiverAgentDockerSandboxClient(DockerSandboxClient):
         _apply_log_limits(create_kwargs)
         _apply_run_labels(create_kwargs)
 
-        # Quiver Agent injection: read-only local source trees, sorted shallowest-first.
-        bind_mounts = self.quiver_agent_bind_mounts or ()
+        # RIFTAVYR Agent injection: read-only local source trees, sorted shallowest-first.
+        bind_mounts = self.riftavyr_agent_bind_mounts or ()
         if bind_mounts:
             mounts = create_kwargs.setdefault("mounts", [])
             for spec in sorted(bind_mounts, key=lambda s: str(s["target"]).count("/")):
@@ -306,8 +306,8 @@ class QuiverAgentDockerSandboxClient(DockerSandboxClient):
         network = _sandbox_network()
         inner = session._inner
         if network and isinstance(inner, DockerSandboxSession):
-            inner.__class__ = QuiverAgentDockerSandboxSession
-            cast("QuiverAgentDockerSandboxSession", inner).sandbox_network = network
+            inner.__class__ = RiftavyrAgentDockerSandboxSession
+            cast("RiftavyrAgentDockerSandboxSession", inner).sandbox_network = network
         return session
 
     async def delete(self, session: SandboxSession) -> SandboxSession:

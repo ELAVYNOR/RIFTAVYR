@@ -24,19 +24,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -121,7 +121,7 @@ def test_evolution_runs_with_only_its_own_directory_on_the_path():
             "print(ModelRouter.__module__, hasattr(p, 'build_evolution_provider'), "
             "'offline' in sync.KINDS, 'security_analyzer' in sync.KINDS)")
     env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
-    out = subprocess.run([sys.executable, "-c", code], cwd=SRC / "quiver_evolution" / "python", env=env,
+    out = subprocess.run([sys.executable, "-c", code], cwd=SRC / "riftavyr_evolution" / "python", env=env,
                          capture_output=True, text=True, timeout=60)
     assert out.returncode == 0, out.stderr
     assert "integrations.sync_router" in out.stdout and "True False False" in out.stdout
@@ -135,14 +135,14 @@ def test_evolution_prompt_library_is_centrally_owned():
         "assert CONTEXT_MARK == 'CONTEXT_JSON:'; "
         "assert set(PROMPTS) == "
         "{'codegen','root_cause','hypothesis','plan_review','summarize'}; "
-        "assert {'quiver_evolution.codegen.system','quiver_evolution.root_cause.system',"
-        "'quiver_evolution.hypothesis.system','quiver_evolution.plan_review.system',"
-        "'quiver_evolution.summarize.system'} <= set(r.ids()); "
+        "assert {'riftavyr_evolution.codegen.system','riftavyr_evolution.root_cause.system',"
+        "'riftavyr_evolution.hypothesis.system','riftavyr_evolution.plan_review.system',"
+        "'riftavyr_evolution.summarize.system'} <= set(r.ids()); "
         "assert all(r.require(spec['prompt_id'], spec['version']).output_schema == spec['schema'] "
         "for spec in PROMPTS.values())"
     )
     env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
-    result = subprocess.run([sys.executable, "-c", code], cwd=SRC / "quiver_evolution" / "python",
+    result = subprocess.run([sys.executable, "-c", code], cwd=SRC / "riftavyr_evolution" / "python",
                             env=env, capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stderr
 
@@ -152,12 +152,12 @@ def test_ai_agent_prompt_registry_loads_project_namespaces():
 
     registry = PromptRegistry()
     registry.load_library()
-    assert registry.require("quiver_evolution.root_cause.system", "rc-v1")
+    assert registry.require("riftavyr_evolution.root_cause.system", "rc-v1")
     assert registry.require("security_analyzer.threat_reasoner.system", "1")
 
 
 def test_projects_hold_no_router_or_wire_provider():
-    ai_dir = SRC / "quiver_evolution" / "python" / "ai"
+    ai_dir = SRC / "riftavyr_evolution" / "python" / "ai"
     text = "".join((ai_dir / n).read_text(encoding="utf-8") for n in ("router.py", "providers.py"))
     assert "class ModelRouter" not in text and "class OpenAICompatProvider" not in text
 
@@ -185,7 +185,7 @@ def test_projects_do_not_import_provider_sdk_or_transport():
     )
     roots = (
         SRC / "security_analyzer",
-        SRC / "quiver_evolution" / "python",
+        SRC / "riftavyr_evolution" / "python",
     )
     violations = []
     for root in roots:
@@ -202,12 +202,12 @@ def test_projects_do_not_import_provider_sdk_or_transport():
 
 
 def test_evolution_prompts_are_centrally_owned():
-    central = (SRC / "ai_agent" / "prompts" / "projects" / "quiver_evolution.py").read_text()
-    compatibility = (SRC / "quiver_evolution" / "python" / "ai" / "prompts.py").read_text()
+    central = (SRC / "ai_agent" / "prompts" / "projects" / "riftavyr_evolution.py").read_text()
+    compatibility = (SRC / "riftavyr_evolution" / "python" / "ai" / "prompts.py").read_text()
     engine_compatibility = (SRC / "ai_agent" / "engine" / "evolution" / "prompts.py").read_text()
     assert "PROMPTS" in central and "ROOT_CAUSE_SCHEMA" in central
-    assert "ai_agent.prompts.projects.quiver_evolution" in compatibility
-    assert "ai_agent.prompts.projects.quiver_evolution" in engine_compatibility
+    assert "ai_agent.prompts.projects.riftavyr_evolution" in compatibility
+    assert "ai_agent.prompts.projects.riftavyr_evolution" in engine_compatibility
     assert "raise ImportError" not in engine_compatibility
 
 
@@ -250,9 +250,9 @@ class Step3Tests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(registry.require("system_prompt"))
         with self.assertRaises(RegistryError):
             registry.require("missing")
-        self.assertTrue(registry.require("quiver_evolution.root_cause.system", "rc-v1"))
+        self.assertTrue(registry.require("riftavyr_evolution.root_cause.system", "rc-v1"))
         self.assertTrue(registry.require("security_analyzer.triage.system", "1"))
-        self.assertIsNotNone(registry.output_schema("quiver_evolution.root_cause.system", "rc-v1"))
+        self.assertIsNotNone(registry.output_schema("riftavyr_evolution.root_cause.system", "rc-v1"))
 
     def test_every_specialist_skill_loads(self):
         missing = {s.agent_id: sorted(set(s.skills) - set(load_skills(list(s.skills))) -
@@ -348,7 +348,7 @@ if __name__ == "__main__":
 # Merged from legacy tests/ai_agent/test_step3_evolution_schema.py
 # ============================================================================
 ROOT = (Path(__file__).resolve().parents[1] / "src")
-EVOLUTION_PYTHON = ROOT / "quiver_evolution" / "python"
+EVOLUTION_PYTHON = ROOT / "riftavyr_evolution" / "python"
 if str(EVOLUTION_PYTHON) not in sys.path:
     sys.path.insert(0, str(EVOLUTION_PYTHON))
 
@@ -383,7 +383,7 @@ def test_ai_agent_app_startup_loads_central_project_prompts_without_engine_compa
         app = await AIAgentApp(AIAgentConfig()).start()
         try:
             assert app.ready
-            assert app.prompts.require("quiver_evolution.root_cause.system", "rc-v1")
+            assert app.prompts.require("riftavyr_evolution.root_cause.system", "rc-v1")
             assert app.prompts.require("security_analyzer.threat_reasoner.system", "1")
             assert "ai_agent.engine.evolution.prompts" not in __import__("sys").modules
         finally:
@@ -410,7 +410,7 @@ def test_sqlite_memory_persists_and_isolates_scope(tmp_path):
     other_scan = MemoryScope("security_analyzer", run_id="scan-b", agent_id="agent-a")
     assert asyncio.run(second.get(other_scan, "finding-context")) is None
 
-    other_project = MemoryScope("quiver_evolution", run_id="scan-a", agent_id="agent-a")
+    other_project = MemoryScope("riftavyr_evolution", run_id="scan-a", agent_id="agent-a")
     assert asyncio.run(second.get(other_project, "finding-context")) is None
 
 

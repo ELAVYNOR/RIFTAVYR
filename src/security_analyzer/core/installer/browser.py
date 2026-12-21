@@ -37,8 +37,8 @@ class BrowserProvisioner:
             "from playwright.sync_api import sync_playwright; "
             "p=sync_playwright().start(); "
             "b=p.chromium.launch(headless=True); "
-            "page=b.new_page(); page.set_content('<title>quiver-check</title>'); "
-            "assert page.title() == 'quiver-check'; "
+            "page=b.new_page(); page.set_content('<title>riftavyr-check</title>'); "
+            "assert page.title() == 'riftavyr-check'; "
             "b.close(); p.stop()"
         )
         try:
@@ -71,7 +71,7 @@ class BrowserProvisioner:
         if platform.system() == "Linux" and apt_dependencies:
             # Playwright's install-deps uses the supported Debian/Ubuntu dependency
             # manifest. Run it with privileges only for OS packages, never for browser
-            # downloads or the complete Quiver installer.
+            # downloads or the complete RIFTAVYR installer.
             if os.geteuid() == 0:
                 deps_command = self._playwright_command(interpreter, "install-deps", "chromium")
             else:

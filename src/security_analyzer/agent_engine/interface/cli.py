@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 import atexit
 import contextlib
 import logging
@@ -34,7 +34,7 @@ def _resolve_sandbox_image() -> str:
     image = load_settings().runtime.image
     if not image:
         raise RuntimeError(
-            "quiver_agent_image is not configured. Set it in ~/.quiver_agent/cli-config.json.",
+            "riftavyr_agent_image is not configured. Set it in ~/.riftavyr_agent/cli-config.json.",
         )
     return image
 
@@ -74,7 +74,7 @@ async def run_cli(args: Any) -> None:  # noqa: PLR0915
             results_text,
             note_text,
         ),
-        title="[bold white]QUIVER AGENT",
+        title="[bold white]RIFTAVYR AGENT",
         title_align="left",
         border_style="#22c55e",
         padding=(1, 2),
@@ -183,7 +183,7 @@ async def run_cli(args: Any) -> None:  # noqa: PLR0915
 
         return Panel(
             status_text,
-            title="[bold white]QUIVER AGENT",
+            title="[bold white]RIFTAVYR AGENT",
             title_align="left",
             border_style="#22c55e",
             padding=(1, 2),
@@ -252,7 +252,7 @@ async def run_cli(args: Any) -> None:  # noqa: PLR0915
                 "\n\n",
                 report_state.final_scan_result,
             ),
-            title="[bold white]QUIVER AGENT",
+            title="[bold white]RIFTAVYR AGENT",
             title_align="left",
             border_style="#60a5fa",
             padding=(1, 2),

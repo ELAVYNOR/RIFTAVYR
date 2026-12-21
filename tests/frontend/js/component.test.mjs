@@ -11,7 +11,7 @@ const { withComponentDetails, componentView, resolveRef, itemTone, normalizeComp
 const { COMPONENT_ROUTE_IDS, resolveRoute, routePath, ROUTES } = await js("routes.js");
 const { queryRows } = await js("tablelogic.js");
 
-const IDS = ["security-analyzer", "quiver-evolution", "qito", "ai-agent", "browser"];
+const IDS = ["security-analyzer", "riftavyr-evolution", "qito", "ai-agent", "browser"];
 const raw = () => JSON.parse(readFileSync(path.join(root, "fixtures", "demo_state.json"), "utf8"));
 const build = (r = raw()) => withComponentDetails(normalizeState(r), r);
 const mutate = (id, patch) => { const r = raw(); Object.assign(r.components.find((c) => c.id === id), patch); return r; };
@@ -33,7 +33,7 @@ test("demo states cover healthy, degraded, idle and unavailable honestly", () =>
   const model = build();
   const attention = Object.fromEntries(IDS.map((id) => [id, componentView(model, id).attention]));
   assert.equal(attention["security-analyzer"], "errors"); // healthy status, but its failed stage recorded an error
-  assert.equal(attention["quiver-evolution"], "ok");
+  assert.equal(attention["riftavyr-evolution"], "ok");
   assert.equal(attention.qito, "degraded");
   assert.equal(attention["ai-agent"], "ok");
   assert.equal(attention.browser, "unavailable");
@@ -64,14 +64,14 @@ test("state matrix: each component renders a coherent view in healthy, degraded,
 
 test("unavailable metrics stay null and are never turned into zero", () => {
   const r = raw();
-  const qe = r.components.find((c) => c.id === "quiver-evolution");
+  const qe = r.components.find((c) => c.id === "riftavyr-evolution");
   const usage = qe.sections.find((s) => s.id === "usage");
   const model = build(r);
-  const metrics = componentView(model, "quiver-evolution").detail.sections.find((s) => s.id === "usage").metrics;
+  const metrics = componentView(model, "riftavyr-evolution").detail.sections.find((s) => s.id === "usage").metrics;
   assert.equal(metrics.find((m) => m.label === "Compute time").value, null);
   assert.equal(metrics.find((m) => m.label === "Evaluations").value, 48);
   usage.metrics.push({ label: "Zero", value: 0 }, { label: "Blank", value: "" }, { label: "NaN", value: Number.NaN });
-  const again = componentView(build(r), "quiver-evolution").detail.sections.find((s) => s.id === "usage").metrics;
+  const again = componentView(build(r), "riftavyr-evolution").detail.sections.find((s) => s.id === "usage").metrics;
   assert.equal(again.find((m) => m.label === "Zero").value, 0);
   assert.equal(again.find((m) => m.label === "Blank").value, null);
   assert.equal(again.find((m) => m.label === "NaN").value, null);

@@ -16,7 +16,7 @@ def _settings() -> AIExecutionSettings:
             provider="meta",
             model="muse-spark-1.3",
             base_url="https://api.meta.ai/v1",
-            api_key_env="QUIVER_LLM_API_KEY",
+            api_key_env="RIFTAVYR_LLM_API_KEY",
         ),
     )
 
@@ -52,7 +52,7 @@ def test_qito_replaces_caller_routes_with_authoritative_settings() -> None:
 
 def test_qito_driver_uses_qito_credential_resolver_only() -> None:
     settings = _settings()
-    resolver = CredentialResolver(settings, {"QUIVER_LLM_API_KEY": "test-secret"})
+    resolver = CredentialResolver(settings, {"RIFTAVYR_LLM_API_KEY": "test-secret"})
     driver = OpenAICompatibleTransport(settings, resolver)
 
     assert driver._credentials is resolver

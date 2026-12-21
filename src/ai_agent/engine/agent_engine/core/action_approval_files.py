@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Read the sandbox files a command names, without executing shell input.
 
 The check is told what a command would run. Shell has no end of ways to start a

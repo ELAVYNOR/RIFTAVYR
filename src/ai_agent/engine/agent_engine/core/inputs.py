@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Pure input builders for Quiver Agent scan runs."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Pure input builders for RIFTAVYR Agent scan runs."""
 
 from __future__ import annotations
 

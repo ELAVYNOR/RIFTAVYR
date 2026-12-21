@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Quiver — open-source web and API security assessment pipeline" width="100%">
+  <img src="assets/banner.svg" alt="RIFTAVYR by ELAVYNOR — Web and API Security" width="100%">
 </p>
 
-<h1 align="center">Quiver</h1>
+<h1 align="center">RIFTAVYR by ELAVYNOR</h1>
 
 <p align="center">
   <b>Open-source, scope-enforced web application and API security scanner.</b><br>
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Quiver-Security/Quiver/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Quiver-Security/Quiver?style=flat&logo=github"></a>
+  <a href="https://github.com/ELAVYNOR/RIFTAVYR/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/ELAVYNOR/RIFTAVYR?style=flat&logo=github"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white">
   <img alt="Docker" src="https://img.shields.io/badge/docker-compose-2496ED?logo=docker&logoColor=white">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Linux%20%C2%B7%20Kali%20%C2%B7%20Ubuntu%20%C2%B7%20Debian-informational">
@@ -22,25 +22,25 @@
 </p>
 
 > [!WARNING]
-> **Authorised testing only.** Run Quiver only against systems you own or have **explicit written permission** to test. The authors accept no liability for misuse.
+> **Authorised testing only.** Run RIFTAVYR only against systems you own or have **explicit written permission** to test. The authors accept no liability for misuse.
 
 ---
 
 ## Table of contents
 
-[What is Quiver?](#what-is-quiver) · [Why Quiver](#why-quiver) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Pipeline stages](#pipeline-stages) · [Installation](#installation) · [Configuration](#configuration) · [Usage](#usage) · [Tools](#integrated-security-tools) · [Output](#output-and-reports) · [Safety model](#safety-model) · [Optional AI](#optional-ai-qito) · [CI/CD](#cicd-and-github-actions) · [Project layout](#project-layout) · [Development](#development) · [Troubleshooting](#troubleshooting) · [Documentation](#documentation) · [Contributing](#contributing) · [License](#license)
+[What is RIFTAVYR?](#what-is-riftavyr) · [Why RIFTAVYR](#why-riftavyr) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Pipeline stages](#pipeline-stages) · [Installation](#installation) · [Configuration](#configuration) · [Usage](#usage) · [Tools](#integrated-security-tools) · [Output](#output-and-reports) · [Safety model](#safety-model) · [Optional AI](#optional-ai-qito) · [CI/CD](#cicd-and-github-actions) · [Project layout](#project-layout) · [Development](#development) · [Troubleshooting](#troubleshooting) · [Documentation](#documentation) · [Contributing](#contributing) · [License](#license)
 
-## What is Quiver?
+## What is RIFTAVYR?
 
-**Quiver** (Python package `quiver-scanner`, import name `security_analyzer`) is an open-source **web application and API security assessment framework** for Linux. You give it a target URL and a scope file. It then runs a dependency-ordered pipeline of well-known security tools and its own checks: subdomain enumeration, DNS, port and service mapping, HTTP probing, browser/SPA crawling, directory discovery, API and JavaScript analysis, TLS review, threat modelling, SQL injection, ZAP, Nuclei, IDOR and business-logic tests. Every candidate finding is **replayed deterministically** before it is called confirmed, and a consolidated report is written.
+**RIFTAVYR** (Python package `riftavyr-scanner`, import name `security_analyzer`) is an open-source **web application and API security assessment framework** for Linux. You give it a target URL and a scope file. It then runs a dependency-ordered pipeline of well-known security tools and its own checks: subdomain enumeration, DNS, port and service mapping, HTTP probing, browser/SPA crawling, directory discovery, API and JavaScript analysis, TLS review, threat modelling, SQL injection, ZAP, Nuclei, IDOR and business-logic tests. Every candidate finding is **replayed deterministically** before it is called confirmed, and a consolidated report is written.
 
-Quiver is built around three ideas:
+RIFTAVYR is built around three ideas:
 
 1. **Scope is a hard boundary, not a hint.** Every URL, redirect, host, port and resolved IP is checked, and in Docker the scanner has no direct internet route at all.
 2. **Evidence beats noise.** A finding is only `confirmed` when deterministic replay proves it. Everything else is labelled *likely*, *needs human review* or *false positive*.
 3. **Honest coverage.** Each stage ends as `SUCCESS`, `PARTIAL`, `FAILED` or `SKIPPED`, and the report lists what was **not** tested and which tools were unavailable.
 
-## Why Quiver
+## Why RIFTAVYR
 
 | Capability | What it means for you |
 |---|---|
@@ -53,18 +53,18 @@ Quiver is built around three ideas:
 | **Source-aware (optional)** | `--source PATH` runs SAST, secret and dependency scanners and correlates routes with live endpoints. `--apk` adds mobile analysis. |
 | **Optional AI (QITO)** | Agent investigation, triage and final review through a token-optimising layer. AI can re-prioritise and request re-runs; it **cannot confirm** a finding. |
 | **CI/CD ready** | Severity gates, SARIF for GitHub code scanning, a composite GitHub Action and stable exit codes. |
-| **Resume, diff, history** | Checkpointed runs, `quiver resume`, baseline comparison, export/import with integrity manifest. |
+| **Resume, diff, history** | Checkpointed runs, `riftavyr resume`, baseline comparison, export/import with integrity manifest. |
 | **Self-improvement (opt-in)** | Q-AEE (Go + Python) studies verified results and writes *review-only proposals*; nothing is auto-applied in review mode. |
 
 ## Quick start
 
 ```bash
-git clone https://github.com/Quiver-Security/Quiver.git
-cd security
+git clone https://github.com/ELAVYNOR/RIFTAVYR.git
+cd RIFTAVYR
 sh scripts/bootstrap.sh docker          # builds the image, prepares storage, starts the stack
-sh scripts/quiver-docker.sh doctor      # verify tools and environment
-sh scripts/quiver-docker.sh init        # configure an authorised target
-quiver -u https://your-authorised-site.example/
+sh scripts/riftavyr-docker.sh doctor      # verify tools and environment
+sh scripts/riftavyr-docker.sh init        # configure an authorised target
+riftavyr -u https://your-authorised-site.example/
 ```
 
 Prefer a native install on Kali, Debian or Ubuntu?
@@ -72,8 +72,8 @@ Prefer a native install on Kali, Debian or Ubuntu?
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 python install.py                       # one command: Python deps, Chromium, scanner tools
-quiver doctor --native --profile full-scanner
-quiver -u https://your-authorised-site.example/ -s config/scope.yaml --mode standard
+riftavyr doctor --native --profile full-scanner
+riftavyr -u https://your-authorised-site.example/ -s config/scope.yaml --mode standard
 ```
 
 Want to try it on a deliberately vulnerable lab first? The compose file ships an optional OWASP Juice Shop service (`--profile lab`) on an isolated internal network. Details are in [docs/quickstart.md](docs/quickstart.md).
@@ -101,7 +101,7 @@ A `PipelineOrchestrator` reads the stage registry (`core/stage_registry.py`), bu
 
 ## Pipeline stages
 
-30 stages are registered and **25 run by default** (source, agent and AI-review stages are conditional). Run `quiver stages` to print the live list for your configuration.
+30 stages are registered and **25 run by default** (source, agent and AI-review stages are conditional). Run `riftavyr stages` to print the live list for your configuration.
 
 | # | Stage | Phase | Runs when |
 |--:|---|---|---|
@@ -140,7 +140,7 @@ Stage statuses: `SUCCESS`, `PARTIAL` (valid output, incomplete coverage), `FAILE
 
 ## Installation
 
-Quiver supports three paths. Docker is recommended because it also gives you network isolation.
+RIFTAVYR supports three paths. Docker is recommended because it also gives you network isolation.
 
 | | Docker (recommended) | Native, Debian family | Portable native Python |
 |---|---|---|---|
@@ -152,12 +152,12 @@ Quiver supports three paths. Docker is recommended because it also gives you net
 ### Docker
 
 ```bash
-git clone https://github.com/Quiver-Security/Quiver.git && cd security
+git clone https://github.com/ELAVYNOR/RIFTAVYR.git && cd RIFTAVYR
 sh scripts/bootstrap.sh docker
-sh scripts/quiver-docker.sh doctor
+sh scripts/riftavyr-docker.sh doctor
 ```
 
-Bootstrap prepares private bind-mounted storage, keeps existing config, creates `.env` without credentials, creates an empty deny-by-default scope on fresh checkouts, builds the image and waits for container health. It does **not** mount the Docker socket. Set `QUIVER_DOCKER_USE_PUBLISHED=1` to prefer the published image (`ghcr.io/quiver-security/quiver`) over a local build. Other bootstrap commands: `prepare-storage`, `native`, `verify`, `update`, `install-release`.
+Bootstrap prepares private bind-mounted storage, keeps existing config, creates `.env` without credentials, creates an empty deny-by-default scope on fresh checkouts, builds the image and waits for container health. It does **not** mount the Docker socket. Set `RIFTAVYR_DOCKER_USE_PUBLISHED=1` to prefer the published image (`ghcr.io/elavynor/riftavyr`) over a local build. Other bootstrap commands: `prepare-storage`, `native`, `verify`, `update`, `install-release`.
 
 When you scan a new host the launcher asks before adding that exact host to `config/scope.yaml` and restarting the proxy.
 
@@ -168,7 +168,7 @@ python3 -m venv .venv && source .venv/bin/activate
 python install.py                       # add --dry-run to preview
 ```
 
-`install.py` runs from the repository root inside an active virtual environment, and works before the `quiver` command exists. Pick a profile with `--profile`:
+`install.py` runs from the repository root inside an active virtual environment, and works before the `riftavyr` command exists. Pick a profile with `--profile`:
 
 | Profile | Installs |
 |---|---|
@@ -177,7 +177,7 @@ python install.py                       # add --dry-run to preview
 | `python-runtime` | All Python extras + Chromium. **No** external scanners. Default off Debian-family Linux |
 | `full-scanner` | Full Debian-family provisioning of scanner tools and readiness checks. Default on supported Linux |
 
-Verify with `quiver doctor --native --profile full-scanner`. A portable `python-runtime` pass is not full-scanner readiness. On macOS/Windows PDF export needs Pango (Homebrew or MSYS2 UCRT64; set `QUIVER_MSYS2_ROOT` for a custom path). Full details: [docs/installation.md](docs/installation.md).
+Verify with `riftavyr doctor --native --profile full-scanner`. A portable `python-runtime` pass is not full-scanner readiness. On macOS/Windows PDF export needs Pango (Homebrew or MSYS2 UCRT64; set `RIFTAVYR_MSYS2_ROOT` for a custom path). Full details: [docs/installation.md](docs/installation.md).
 
 ### pip extras
 
@@ -200,19 +200,19 @@ pip install -e ".[agent,agents,browser,dev]"   # what `make install` runs
 
 | File | Purpose |
 |---|---|
-| `.env` | **Secrets only**: `QUIVER_LLM_API_KEY`, `USER_A_*` / `USER_B_*`, tokens. Mode `600`; never commit. |
-| `quiver.yaml` | Project defaults: scan mode, scope shortcuts, Burp, wordlist, limits |
+| `.env` | **Secrets only**: `RIFTAVYR_LLM_API_KEY`, `USER_A_*` / `USER_B_*`, tokens. Mode `600`; never commit. |
+| `riftavyr.yaml` | Project defaults: scan mode, scope shortcuts, Burp, wordlist, limits |
 | `config/scope.yaml` | Authorised scope and egress allow-list |
 | `config/settings.yaml` | Timeouts, limits, scanner gateway, browser, ZAP, Nuclei, deep checks, sandbox, SAST, AI (QITO) block |
 | `config/permissions.yaml` | Tool risk classes, approvals, per-agent risk ceilings |
 | `config/auth_profiles.yaml` | Test identities (user A / user B) |
 | `config/intel-scope.yaml` | Passive-intel allow-list (crt.sh, CertSpotter, urlscan, OTX, VirusTotal, HackerTarget and similar) |
-| `config/example.yaml` | Copy-once template for `quiver.yaml` and `auth_profiles.yaml` |
+| `config/example.yaml` | Copy-once template for `riftavyr.yaml` and `auth_profiles.yaml` |
 | `config/mcp_servers.example.json` | Example allow-listed MCP servers |
 | `config/tool_knowledge.json` | Cached `--help` knowledge for 32 tools, refreshed on fingerprint change |
 | `config/scope.benchmark.yaml` | **Lab only** loopback scope (localhost:3000, :8081) |
 
-Create the two mutable files from the template without overwriting anything: `python scripts/ops.py split-example` or `quiver doctor --fix`.
+Create the two mutable files from the template without overwriting anything: `python scripts/ops.py split-example` or `riftavyr doctor --fix`.
 
 ```yaml
 # config/scope.yaml — list only what you are authorised to test
@@ -229,34 +229,34 @@ Authenticated testing: give each identity its own `owned_resource_ids`, keep pas
 ## Usage
 
 ```bash
-quiver -u https://example.com/                          # scan with quiver.yaml defaults
-quiver /u https://example.com/                          # scan + post-run verification
-quiver -u https://example.com/ -s config/scope.yaml --mode standard
-quiver -u https://example.com/ --source ./app --agents on --auth-profiles config/auth_profiles.yaml
-quiver -u https://example.com/ --apk app.apk --pcap capture.pcap --fix
+riftavyr -u https://example.com/                          # scan with riftavyr.yaml defaults
+riftavyr /u https://example.com/                          # scan + post-run verification
+riftavyr -u https://example.com/ -s config/scope.yaml --mode standard
+riftavyr -u https://example.com/ --source ./app --agents on --auth-profiles config/auth_profiles.yaml
+riftavyr -u https://example.com/ --apk app.apk --pcap capture.pcap --fix
 
-quiver stages                       # list stages and dependencies
-quiver doctor --profile full-scanner
-quiver status  --scan-id ID         # progress and coverage
-quiver resume  --scan-id ID [--stage STAGE]
-quiver report  --scan-id ID         # regenerate reports
-quiver diff    --scan-id NEW --baseline OLD
-quiver history | compare | export | import
-quiver verify  --scan-id ID         # verify every stage and artifact
-quiver verify-project               # repository verification
-quiver fix --source ./app           # stage safe patches; `quiver apply ... --approve` applies one
-quiver cleanup --older-than-days 30 [--execute]
-quiver agent https://example.com --scope config/scope.yaml --mode deep
-quiver-frontend                     # loopback, read-only dashboard preview (synthetic data)
-quiver-audit run -u https://example.com/    # live strict watcher
+riftavyr stages                       # list stages and dependencies
+riftavyr doctor --profile full-scanner
+riftavyr status  --scan-id ID         # progress and coverage
+riftavyr resume  --scan-id ID [--stage STAGE]
+riftavyr report  --scan-id ID         # regenerate reports
+riftavyr diff    --scan-id NEW --baseline OLD
+riftavyr history | compare | export | import
+riftavyr verify  --scan-id ID         # verify every stage and artifact
+riftavyr verify-project               # repository verification
+riftavyr fix --source ./app           # stage safe patches; `riftavyr apply ... --approve` applies one
+riftavyr cleanup --older-than-days 30 [--execute]
+riftavyr agent https://example.com --scope config/scope.yaml --mode deep
+riftavyr-frontend                     # loopback, read-only dashboard preview (synthetic data)
+riftavyr-audit run -u https://example.com/    # live strict watcher
 ```
 
-`quiver`, `attack` and `security-analyzer` are the same command. Scan modes: `quick`, `standard`, `deep`, `diff`.
+`riftavyr`, `attack` and `security-analyzer` are the same command. Scan modes: `quick`, `standard`, `deep`, `diff`.
 
 | Option | Meaning |
 |---|---|
 | `-u, --target` | Target URL |
-| `-s, --scope` | Scope file (default: generated from `quiver.yaml` + target) |
+| `-s, --scope` | Scope file (default: generated from `riftavyr.yaml` + target) |
 | `--mode` | `quick`, `standard`, `deep`, `diff` |
 | `--source`, `--apk`, `--pcap`, `--hash-inventory` | Optional source, mobile, packet and offline-hash inputs |
 | `--agents on\|off\|auto` | AI investigation |
@@ -310,7 +310,7 @@ Reports separate **confirmed vulnerabilities**, **confirmed configuration issues
 - **Risk classes** with `deny_destructive: true` and a `max_risk` ceiling per agent role.
 - **AI is advisory.** Only deterministic verification confirms a finding. HTTP 429 and 5xx responses are inconclusive.
 - **Secrets stay in `.env`.** Logs, reports and history are redacted.
-- **Hardened containers:** non-root, read-only filesystem, `cap_drop: ALL`; agent tools run in a separate `quiver-sandbox:py312` container with no network by default. Mounting the Docker socket for `--agents on` is host-administrator-equivalent, so use a rootless daemon or keep agents off.
+- **Hardened containers:** non-root, read-only filesystem, `cap_drop: ALL`; agent tools run in a separate `riftavyr-sandbox:py312` container with no network by default. Mounting the Docker socket for `--agents on` is host-administrator-equivalent, so use a rootless daemon or keep agents off.
 - The Burp bridge is unauthenticated and loopback-only; never expose port 1338.
 
 More: [docs/safety.md](docs/safety.md) and [SECURITY.md](SECURITY.md).
@@ -322,7 +322,7 @@ AI is **off unless configured**. The `ai:` block in `config/settings.yaml` is th
 ## CI/CD and GitHub Actions
 
 ```yaml
-- uses: Quiver-Security/Quiver@main
+- uses: ELAVYNOR/RIFTAVYR@main
   with:
     target: https://staging.example.com
     mode: quick          # quick | standard | deep
@@ -341,12 +341,12 @@ Inputs also include `llm-api-key`, `llm-provider` and `llm-model` (all optional)
 │   │                        #   governance, runtime, tools, intelligence, reporting, ci, ui, integrations
 │   ├── ai_agent/            # AI agent engine (API, prompts, skills, sandbox tools)
 │   ├── qito/                # AI transport + token optimisation layer
-│   ├── browser/             # standalone authenticated-browser worker (quiver-browser-worker)
-│   ├── frontend/            # loopback dashboard + recorded-run inspector (quiver-frontend)
-│   ├── quiver_evolution/    # Q-AEE: Go + Python self-improvement engine (review-only)
-│   └── quiver_local/        # local helpers
-├── quiver_audit/            # live and project verifiers (quiver-audit)
-├── quiver-burp-extension/   # Burp Suite (Montoya API) bridge: [README](quiver-burp-extension/README.md)
+│   ├── browser/             # standalone authenticated-browser worker (riftavyr-browser-worker)
+│   ├── frontend/            # loopback dashboard + recorded-run inspector (riftavyr-frontend)
+│   ├── riftavyr_evolution/    # Q-AEE: Go + Python self-improvement engine (review-only)
+│   └── riftavyr_local/        # local helpers
+├── riftavyr_audit/            # live and project verifiers (riftavyr-audit)
+├── riftavyr-burp-extension/   # Burp Suite (Montoya API) bridge: [README](riftavyr-burp-extension/README.md)
 ├── deploy/                  # Dockerfile, compose overrides, sandbox image, systemd egress units
 ├── scripts/                 # bootstrap, installers, docker launcher, ops, benchmarks, checks
 ├── config/                  # settings, permissions, scope, auth, wordlists, nuclei templates, SAST rules
@@ -373,11 +373,11 @@ Tests never need an AI key; `integration` and `live_network` markers are exclude
 | Problem | Fix |
 |---|---|
 | `Destination denied` | If authorised, add the host to `config/scope.yaml`, then `docker compose restart egress-proxy` |
-| Stage is `PARTIAL` / `SKIPPED` | A tool is missing. Run `quiver doctor --profile full-scanner` |
-| `quiver: command not found` | Docker: `export PATH="$HOME/.local/bin:$PATH"`. Native: activate `.venv` |
+| Stage is `PARTIAL` / `SKIPPED` | A tool is missing. Run `riftavyr doctor --profile full-scanner` |
+| `riftavyr: command not found` | Docker: `export PATH="$HOME/.local/bin:$PATH"`. Native: activate `.venv` |
 | Permission errors on `output/`, `secrets/`, `QR upgradation/` | `sudo sh scripts/bootstrap.sh prepare-storage` (container UID 1000) |
 | Browser capture disabled | Needs `SECURITY_ANALYZER_PROXY` and `SECURITY_ANALYZER_EGRESS_ENFORCED=1` (Compose sets both) |
-| AI is off | Set `QUIVER_LLM_API_KEY` in `.env`; set provider/model in `config/settings.yaml`; `--agents on` also needs the `agent` extra and Docker |
+| AI is off | Set `RIFTAVYR_LLM_API_KEY` in `.env`; set provider/model in `config/settings.yaml`; `--agents on` also needs the `agent` extra and Docker |
 | Local lab target blocked | `allow_private_ips: true` in scope and `browser.lab_mode: true`. Lab only |
 
 ## Documentation

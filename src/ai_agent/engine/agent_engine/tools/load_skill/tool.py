@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """``load_skill`` — fetch skill reference material into the conversation."""
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ async def load_skill(ctx: RunContextWrapper, skills: list[str]) -> str:
     Args:
         skills: List of skill names (e.g. ``["xss", "sql_injection"]``).
             Max 5. Names match the bare files under
-            ``quiver_agent/skills/<category>/<name>.md``.
+            ``riftavyr_agent/skills/<category>/<name>.md``.
     """
     requested = list(skills or [])
     err = validate_requested_skills(requested)

@@ -18,19 +18,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -987,7 +987,7 @@ def test_orphaned_same_process_running_claim_is_recoverable(tmp_path):
     # A genuinely active duplicate must still be rejected.
     assert ledger.claim(**KEY).reason == "already running"
 
-    # Simulate a cancelled coroutine: the Quiver PID remains alive, but this
+    # Simulate a cancelled coroutine: the RIFTAVYR PID remains alive, but this
     # interpreter no longer has an active execution owning the claim.
     active_key = (str(ws.scan_dir), str(ws.scan_id), first.key)
     with InvestigationLedger__36_execution_ledger_commit._active_claims_lock:
@@ -1240,7 +1240,7 @@ def test_stage_commit_preserves_existing_provenance_and_commits_all_artifacts(tm
     assert receipt["status"] == "COMMITTED"
     assert set(receipt["artifact_hashes"]) == {"analysis/one.json", "analysis/two.json"}
     assert ws.read_json("analysis/one.json")["provenance"]["tool_runs"] == ["r1"]
-    assert ws.read_json("analysis/one.json")["provenance"]["quiver_commit"]["stage_id"] == "unit_stage"
+    assert ws.read_json("analysis/one.json")["provenance"]["riftavyr_commit"]["stage_id"] == "unit_stage"
     assert verify_stage_commit(ws, "unit_stage", expected_input_fingerprint="input-1") is not None
     assert verify_stage_commit(ws, "unit_stage", expected_input_fingerprint="wrong") is None
 

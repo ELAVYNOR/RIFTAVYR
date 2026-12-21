@@ -17,19 +17,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -441,7 +441,7 @@ def test_enforced_host_proxy_must_pass_scope_proxy_healthcheck(monkeypatch):
     result = src2_resolve_browser_egress(src2_validate_settings({}), policy)
 
     assert result.mode == 'blocked'
-    assert 'not a verified Quiver scope-aware proxy' in result.reason
+    assert 'not a verified RIFTAVYR scope-aware proxy' in result.reason
 
 
 def test_proxy_mode_accepts_docker_compose_scope_proxy(monkeypatch):
@@ -479,7 +479,7 @@ def test_browser_manager_accepts_only_trusted_scope_proxy():
         engine, scope_proxy_server="http://127.0.0.1:3128"
     )
     assert manager.scope_proxy_server == "http://127.0.0.1:3128"
-    with pytest.raises(ValueError, match="trusted local Quiver proxy"):
+    with pytest.raises(ValueError, match="trusted local RIFTAVYR proxy"):
         src3_ScopedBrowserManager(
             engine, scope_proxy_server="http://proxy.example:3128"
         )
@@ -695,17 +695,17 @@ def test_burp_backend_local_fake_bridge_auth_and_operations():
         server.server_close()
 
 
-def test_proxy_config_separates_burp_rest_api_from_quiver_bridge(monkeypatch):
+def test_proxy_config_separates_burp_rest_api_from_riftavyr_bridge(monkeypatch):
     from security_analyzer.integrations.proxy.config import ProxyConfig
 
-    monkeypatch.delenv("QUIVER_BURP_URL", raising=False)
-    monkeypatch.delenv("QUIVER_PROXY_PROVIDER", raising=False)
+    monkeypatch.delenv("RIFTAVYR_BURP_URL", raising=False)
+    monkeypatch.delenv("RIFTAVYR_PROXY_PROVIDER", raising=False)
     config = ProxyConfig.from_env()
     assert config.burp_url == "http://127.0.0.1:1338"
     assert config.provider == "auto"
 
 
-def test_native_backend_reads_only_quiver_metadata(tmp_path):
+def test_native_backend_reads_only_riftavyr_metadata(tmp_path):
     from security_analyzer.integrations.proxy.native_backend import NativeBrowserBackend
 
     class Workspace:
@@ -742,10 +742,10 @@ def test_proxy_factory_auto_selects_burp_without_token_when_enabled(monkeypatch,
     from security_analyzer.integrations.factory import build_proxy_service
     from security_analyzer.integrations.proxy.burp_client import BurpBackend
 
-    monkeypatch.setenv("QUIVER_PROXY_PROVIDER", "auto")
-    monkeypatch.setenv("QUIVER_BURP_ENABLED", "true")
-    monkeypatch.delenv("QUIVER_BURP_TOKEN", raising=False)
-    monkeypatch.setenv("QUIVER_BURP_URL", "http://127.0.0.1:1338")
+    monkeypatch.setenv("RIFTAVYR_PROXY_PROVIDER", "auto")
+    monkeypatch.setenv("RIFTAVYR_BURP_ENABLED", "true")
+    monkeypatch.delenv("RIFTAVYR_BURP_TOKEN", raising=False)
+    monkeypatch.setenv("RIFTAVYR_BURP_URL", "http://127.0.0.1:1338")
 
     class Workspace:
         pass
@@ -1198,7 +1198,7 @@ def test_http_probe_streams_full_body_to_private_durable_evidence(tmp_path):
         Client(), endpoint, "GET", "http_probing", float("inf"), threading.Event(), workspace
     )
     assert kind == "ok"
-    evidence_ref = response._quiver_body_evidence_ref
+    evidence_ref = response._riftavyr_body_evidence_ref
     evidence_path = workspace.resolve_path(evidence_ref)
     assert evidence_path.read_bytes() == b"large-response-body"
     assert os.stat(evidence_path).st_mode & 0o777 == 0o600

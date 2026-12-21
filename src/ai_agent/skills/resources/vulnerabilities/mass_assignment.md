@@ -152,7 +152,7 @@ Mass assignment binds client-supplied fields directly into models/DTOs without f
 
 Mass assignment is eliminated by explicit mapping and per-field authorization. Treat every client-supplied attribute—especially nested or batch inputs—as untrusted until validated against an allowlist and caller scope.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Writable field authorization
 

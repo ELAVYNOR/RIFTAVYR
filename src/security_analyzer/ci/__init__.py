@@ -1,1 +1,1 @@
-"""Continuous integration helpers for Quiver."""
+"""Continuous integration helpers for RIFTAVYR."""

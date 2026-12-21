@@ -1,4 +1,4 @@
-"""Canonical evidence envelope shared by QUIVER evidence producers."""
+"""Canonical evidence envelope shared by RIFTAVYR evidence producers."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field

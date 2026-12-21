@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Keep tool-call ids present and unique within a conversation.
 
 Some providers return per-turn tool-call ids (``exec_command:0``,

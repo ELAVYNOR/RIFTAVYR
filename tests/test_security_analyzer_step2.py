@@ -17,19 +17,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -72,26 +72,26 @@ from security_analyzer.core.env_loader import resolve_flag
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / "config"
 SKIP_DIRS = {".venv", "build", "dist", "output", "node_modules", ".git", "__pycache__", "nuclei-templates"}
-SKIP_FILES = {"quiver.yaml", "scope.yaml", "cloud_scope.yaml", "auth_profiles.yaml", "mcp_servers.json"}
+SKIP_FILES = {"riftavyr.yaml", "scope.yaml", "cloud_scope.yaml", "auth_profiles.yaml", "mcp_servers.json"}
 SECRET_RE = re.compile(r"(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
 
 
 @pytest.mark.parametrize("value", ["1", "true", "yes", "on", "auto", " TRUE "])
 def test_resolve_flag_accepts_true_spellings_from_environment(value: str, monkeypatch) -> None:
-    monkeypatch.setenv("QUIVER_TEST_FLAG", value)
-    assert resolve_flag(False, "QUIVER_TEST_FLAG") is True
+    monkeypatch.setenv("RIFTAVYR_TEST_FLAG", value)
+    assert resolve_flag(False, "RIFTAVYR_TEST_FLAG") is True
 
 
 @pytest.mark.parametrize("value", ["0", "false", "no", "off", " FALSE "])
 def test_resolve_flag_accepts_false_spellings_from_environment(value: str, monkeypatch) -> None:
-    monkeypatch.setenv("QUIVER_TEST_FLAG", value)
-    assert resolve_flag(True, "QUIVER_TEST_FLAG") is False
+    monkeypatch.setenv("RIFTAVYR_TEST_FLAG", value)
+    assert resolve_flag(True, "RIFTAVYR_TEST_FLAG") is False
 
 
 def test_resolve_flag_uses_yaml_when_environment_is_unset(monkeypatch) -> None:
-    monkeypatch.delenv("QUIVER_TEST_FLAG", raising=False)
-    assert resolve_flag("auto", "QUIVER_TEST_FLAG") is True
-    assert resolve_flag("off", "QUIVER_TEST_FLAG") is False
+    monkeypatch.delenv("RIFTAVYR_TEST_FLAG", raising=False)
+    assert resolve_flag("auto", "RIFTAVYR_TEST_FLAG") is True
+    assert resolve_flag("off", "RIFTAVYR_TEST_FLAG") is False
 
 
 class _ConfigLoader(yaml.SafeLoader):
@@ -138,7 +138,7 @@ def test_no_literal_secrets(path: Path) -> None:
 
 def test_example_has_no_scope_yaml_dependency() -> None:
     example = yaml.safe_load((LOCAL / "example.yaml").read_text(encoding="utf-8"))
-    assert set(example) == {"quiver", "auth_profiles"}
+    assert set(example) == {"riftavyr", "auth_profiles"}
     assert not (LOCAL / "scope.yaml").exists()
     assert "${USER_A_PASSWORD}" in str(example["auth_profiles"])
 
@@ -165,16 +165,16 @@ def test_settings_reject_spend_pause_policy() -> None:
 from security_analyzer.core import easy_config as ec
 
 AI_ENV = [
-    "QUIVER_LLM_API_KEY", "LLM_API_KEY", "LLM_API_BASE", "QUIVER_AGENT_LLM",
-    "QUIVER_CONFIG_MANAGED", "QUIVER_AGENT_DEDUPE_MODEL", "DEDUPE_LLM_API_KEY",
-    "DEDUPE_LLM_API_BASE", "QUIVER_AGENT_ACTION_APPROVAL_MODEL",
+    "RIFTAVYR_LLM_API_KEY", "LLM_API_KEY", "LLM_API_BASE", "RIFTAVYR_AGENT_LLM",
+    "RIFTAVYR_CONFIG_MANAGED", "RIFTAVYR_AGENT_DEDUPE_MODEL", "DEDUPE_LLM_API_KEY",
+    "DEDUPE_LLM_API_BASE", "RIFTAVYR_AGENT_ACTION_APPROVAL_MODEL",
     "ACTION_APPROVAL_API_KEY", "ACTION_APPROVAL_API_BASE", "OPENAI_API_KEY",
-    "QUIVER_AGENT_ACTION_APPROVALS", "QUIVER_AGENT_ACTION_APPROVAL_MODE",
+    "RIFTAVYR_AGENT_ACTION_APPROVALS", "RIFTAVYR_AGENT_ACTION_APPROVAL_MODE",
     "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "META_API_KEY",
     "ANTHROPIC_API_KEY", "DEEPSEEK_API_KEY", "MISTRAL_API_KEY",
     "TOGETHERAI_API_KEY", "TOGETHER_API_KEY", "XAI_API_KEY",
-    "QUIVER_BURP_TOKEN", "QUIVER_PROXY_PROVIDER",
-    "QUIVER_BURP_ENABLED", "QUIVER_BURP_REQUIRED",
+    "RIFTAVYR_BURP_TOKEN", "RIFTAVYR_PROXY_PROVIDER",
+    "RIFTAVYR_BURP_ENABLED", "RIFTAVYR_BURP_REQUIRED",
 ]
 
 
@@ -205,7 +205,7 @@ def test_off_without_model():
 
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_disabled_flag():
-    assert ec.ai_enabled(cfg(enabled=False)) == (False, "disabled in quiver.yaml")
+    assert ec.ai_enabled(cfg(enabled=False)) == (False, "disabled in riftavyr.yaml")
 
 
 @_merge_pytest.mark.usefixtures('clean_env')
@@ -220,7 +220,7 @@ def test_unknown_provider():
 
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_env_var_key_fallback(monkeypatch):
-    monkeypatch.setenv("QUIVER_LLM_API_KEY", "from-env")
+    monkeypatch.setenv("RIFTAVYR_LLM_API_KEY", "from-env")
     assert ec.ai_enabled(cfg(api_key=""))[0] is True
 
 
@@ -260,47 +260,47 @@ def test_custom_requires_base_url_and_prefixes_openai():
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_apply_env_fans_out_one_key():
     ec.apply_env(cfg())
-    assert os.environ["LLM_API_KEY"] == os.environ["QUIVER_LLM_API_KEY"] == "sk-test"
+    assert os.environ["LLM_API_KEY"] == os.environ["RIFTAVYR_LLM_API_KEY"] == "sk-test"
     assert os.environ["OPENAI_API_KEY"] == "sk-test"
-    assert os.environ["QUIVER_CONFIG_MANAGED"] == "1"
-    assert os.environ["QUIVER_AGENT_ACTION_APPROVALS"] == "1"
-    assert os.environ["QUIVER_AGENT_ACTION_APPROVAL_MODE"] == "auto"
+    assert os.environ["RIFTAVYR_CONFIG_MANAGED"] == "1"
+    assert os.environ["RIFTAVYR_AGENT_ACTION_APPROVALS"] == "1"
+    assert os.environ["RIFTAVYR_AGENT_ACTION_APPROVAL_MODE"] == "auto"
 
 
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_apply_env_preserves_explicit_action_approval_settings(monkeypatch):
-    monkeypatch.setenv("QUIVER_AGENT_ACTION_APPROVALS", "0")
-    monkeypatch.setenv("QUIVER_AGENT_ACTION_APPROVAL_MODE", "ask")
+    monkeypatch.setenv("RIFTAVYR_AGENT_ACTION_APPROVALS", "0")
+    monkeypatch.setenv("RIFTAVYR_AGENT_ACTION_APPROVAL_MODE", "ask")
     ec.apply_env(cfg())
-    assert os.environ["QUIVER_AGENT_ACTION_APPROVALS"] == "0"
-    assert os.environ["QUIVER_AGENT_ACTION_APPROVAL_MODE"] == "ask"
+    assert os.environ["RIFTAVYR_AGENT_ACTION_APPROVALS"] == "0"
+    assert os.environ["RIFTAVYR_AGENT_ACTION_APPROVAL_MODE"] == "ask"
 
 
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_apply_env_does_not_set_openai_key_for_other_providers():
     ec.apply_env(cfg(provider="anthropic", model="claude-x"))
     assert "OPENAI_API_KEY" not in os.environ
-    assert os.environ["QUIVER_AGENT_LLM"] == "anthropic/claude-x"
+    assert os.environ["RIFTAVYR_AGENT_LLM"] == "anthropic/claude-x"
 
 
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_apply_env_off_sets_nothing():
     ec.apply_env(cfg(api_key=""))
     assert "LLM_API_KEY" not in os.environ
-    assert os.environ["QUIVER_PROXY_PROVIDER"] == "native"
+    assert os.environ["RIFTAVYR_PROXY_PROVIDER"] == "native"
 
 
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_side_models_reuse_main_connection_by_default():
     ec.apply_env(cfg())
-    assert "QUIVER_AGENT_DEDUPE_MODEL" not in os.environ
+    assert "RIFTAVYR_AGENT_DEDUPE_MODEL" not in os.environ
     assert "ACTION_APPROVAL_API_KEY" not in os.environ
 
 
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_side_models_set_connection_when_configured():
     ec.apply_env(cfg(dedupe_model="gpt-4.1-mini", approval_model="gpt-4.1-mini"))
-    assert os.environ["QUIVER_AGENT_DEDUPE_MODEL"] == "gpt-4.1-mini"
+    assert os.environ["RIFTAVYR_AGENT_DEDUPE_MODEL"] == "gpt-4.1-mini"
     assert os.environ["DEDUPE_LLM_API_KEY"] == "sk-test"
     assert os.environ["ACTION_APPROVAL_API_KEY"] == "sk-test"
 
@@ -390,7 +390,7 @@ def test_legacy_budget_ignored(bad):
 
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_scrub_secret_env():
-    env = {"PATH": "/bin", "LLM_API_KEY": "x", "QUIVER_BURP_TOKEN": "t", "HOME": "/h"}
+    env = {"PATH": "/bin", "LLM_API_KEY": "x", "RIFTAVYR_BURP_TOKEN": "t", "HOME": "/h"}
     assert ec.scrub_secret_env(env) == {"PATH": "/bin", "HOME": "/h"}
 
 
@@ -402,23 +402,23 @@ def test_resource_governor_child_does_not_receive_ai_keys(monkeypatch):
     from security_analyzer.core.resource_governor import ResourceGovernor
 
     monkeypatch.setenv("LLM_API_KEY", "private-llm-key")
-    monkeypatch.setenv("QUIVER_BURP_TOKEN", "private-burp-token")
+    monkeypatch.setenv("RIFTAVYR_BURP_TOKEN", "private-burp-token")
     result = ResourceGovernor({}).run_process(
-        [sys.executable, "-c", "import json,os; print(json.dumps({k: os.getenv(k) for k in ('LLM_API_KEY','QUIVER_BURP_TOKEN')}))"],
+        [sys.executable, "-c", "import json,os; print(json.dumps({k: os.getenv(k) for k in ('LLM_API_KEY','RIFTAVYR_BURP_TOKEN')}))"],
         timeout_sec=5,
     )
-    assert json.loads(result.stdout) == {"LLM_API_KEY": None, "QUIVER_BURP_TOKEN": None}
+    assert json.loads(result.stdout) == {"LLM_API_KEY": None, "RIFTAVYR_BURP_TOKEN": None}
 
 
 @_merge_pytest.mark.usefixtures('clean_env')
 def test_key_file_permission_warning(tmp_path):
-    path = tmp_path / "quiver.yaml"
+    path = tmp_path / "riftavyr.yaml"
     path.write_text("ai:\n  api_key: sk-live-123\n", encoding="utf-8")
     os.chmod(path, 0o644)
     assert "chmod 600" in ec.warn_if_key_file_open(path)
     os.chmod(path, 0o600)
     assert ec.warn_if_key_file_open(path) is None
-    path.write_text("ai:\n  api_key: ${QUIVER_LLM_API_KEY}\n", encoding="utf-8")
+    path.write_text("ai:\n  api_key: ${RIFTAVYR_LLM_API_KEY}\n", encoding="utf-8")
     os.chmod(path, 0o644)
     assert ec.warn_if_key_file_open(path) is None
 
@@ -537,9 +537,9 @@ import pytest
 
 
 def _load_init_module():
-    from scripts.ops import quiver_init
+    from scripts.ops import riftavyr_init
 
-    return quiver_init
+    return riftavyr_init
 
 
 def test_init_backup_preserves_existing_file(tmp_path):
@@ -558,7 +558,7 @@ def test_init_backup_preserves_existing_file(tmp_path):
 
 def test_atomic_write_sets_private_permissions(tmp_path):
     module = _load_init_module()
-    target = tmp_path / "config" / "quiver.yaml"
+    target = tmp_path / "config" / "riftavyr.yaml"
 
     module._atomic_write(target, "scan:\\n  mode: standard\\n")
 
@@ -588,11 +588,11 @@ def test_release_tag_injection(tmp_path):
 
     from scripts.ops import inject_release_tag as module
     installer = tmp_path / "install.sh"
-    installer.write_text("QUIVER_VERSION=${QUIVER_VERSION:-DEFAULT_RELEASE_TAG}\\n", encoding="utf-8")
+    installer.write_text("RIFTAVYR_VERSION=${RIFTAVYR_VERSION:-DEFAULT_RELEASE_TAG}\\n", encoding="utf-8")
 
     module.inject_release_tag(installer, "0.2.1")
 
-    assert "QUIVER_VERSION=${QUIVER_VERSION:-v0.2.1}" in installer.read_text(encoding="utf-8")
+    assert "RIFTAVYR_VERSION=${RIFTAVYR_VERSION:-v0.2.1}" in installer.read_text(encoding="utf-8")
 
 
 def test_cli_target_does_not_read_or_create_scope_file(tmp_path):

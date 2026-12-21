@@ -5,7 +5,7 @@ QITO configuration chooses this transport; browser settings cannot switch to HTT
 """
 from __future__ import annotations
 
-from quiver_local import browser_dir
+from riftavyr_local import browser_dir
 import asyncio
 import hashlib
 from pathlib import Path

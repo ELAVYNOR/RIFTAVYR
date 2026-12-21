@@ -34,7 +34,7 @@ def _tiny_pcap(path: str) -> None:
 def selftest_tools() -> dict[str, dict[str, Any]]:
     """Run bounded, offline smoke checks for installed scanner binaries."""
     checks: dict[str, dict[str, Any]] = {}
-    with tempfile.TemporaryDirectory(prefix="quiver-selftest-") as directory:
+    with tempfile.TemporaryDirectory(prefix="riftavyr-selftest-") as directory:
         os.chmod(directory, 0o755)
         pcap_path = os.path.join(directory, "tiny.pcap")
         _tiny_pcap(pcap_path)
@@ -90,7 +90,7 @@ def check_environment(*, agents: str, config: dict[str, Any] | None = None) -> l
         if not _module_available("agents"):
             problems.append(Problem(
                 "OpenAI Agents SDK is not installed",
-                "Install Quiver with the [agent] extra (pip install -e '.[agent]').",
+                "Install RIFTAVYR with the [agent] extra (pip install -e '.[agent]').",
             ))
         # Docker is optional: with the default "auto" backend the AI stage falls back
         # to the local host sandbox. Only a forced `docker` backend needs it.
@@ -104,20 +104,20 @@ def check_environment(*, agents: str, config: dict[str, Any] | None = None) -> l
             if not choice.usable:
                 problems.append(Problem(
                     f"No sandbox backend is usable ({choice.reason})",
-                    "Set QUIVER_AGENT_RUNTIME_BACKEND=local to run without Docker, or build the "
-                    "image: docker build -t quiver-sandbox:py312 deploy/sandbox",
+                    "Set RIFTAVYR_AGENT_RUNTIME_BACKEND=local to run without Docker, or build the "
+                    "image: docker build -t riftavyr-sandbox:py312 deploy/sandbox",
                 ))
         ai = config.get("ai", {}) if isinstance(config, dict) else {}
         configured_key = ai.get("api_key") if isinstance(ai, dict) else None
         key_available = bool(configured_key or any(
             os.environ.get(name)
             for name in (
-                "QUIVER_LLM_API_KEY", "LLM_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY",
+                "RIFTAVYR_LLM_API_KEY", "LLM_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY",
                 "OPENROUTER_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "META_API_KEY",
             )
         ))
         if not key_available:
-            problems.append(Problem("No LLM API key found", "Set the configured provider key in quiver.yaml or its environment variable."))
+            problems.append(Problem("No LLM API key found", "Set the configured provider key in riftavyr.yaml or its environment variable."))
 
     try:
         free_gb = shutil.disk_usage(Path.cwd()).free / 1_000_000_000

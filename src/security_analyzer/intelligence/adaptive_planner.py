@@ -1,4 +1,4 @@
-"""Evidence-triggered adaptive investigation planning for QUIVER.
+"""Evidence-triggered adaptive investigation planning for RIFTAVYR.
 
 This planner creates explainable, scan-scoped follow-up tasks. It never grants
 network permissions and never promotes an observation to a verified finding.
@@ -348,7 +348,7 @@ class AdaptiveInvestigationPlanner:
                     "trigger_id": "initial_threat_model",
                     "reason": _clean(row.get("reason") or "Initial deterministic threat-model task.", 1000),
                     "evidence_ids": list(row.get("evidence_ids") or [])[:100],
-                    "specialist": _clean(row.get("assigned_agent_id") or "Quiver investigation agent", 100),
+                    "specialist": _clean(row.get("assigned_agent_id") or "RIFTAVYR investigation agent", 100),
                     "skills": [],
                     "priority": row.get("priority") or "normal",
                     "required_permissions": self._required_permissions(),

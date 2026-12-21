@@ -14,7 +14,7 @@ import { isPageReady, loadPage, pageRenderer } from "./pages.js";
 
 const NARROW = window.matchMedia("(max-width: 900px)");
 // The serving process decides the source. A page served by the embedded monitor can never fall back to demo data.
-const servedMode = document.querySelector('meta[name="quiver-mode"]')?.getAttribute("content");
+const servedMode = document.querySelector('meta[name="riftavyr-mode"]')?.getAttribute("content");
 const source = servedMode === "live" ? createLiveSource(createHttpTransport()) : selectSource(window.location.search);
 setActiveMode(source.mode);
 const PRES = presentation(source.mode);
@@ -149,7 +149,7 @@ function buildShell() {
   }
   const sidebar = h("aside", { class: "sidebar", id: "sidebar" },
     h("div", { class: "brand" }, h("img", { class: "brand__mark", src: "/static/img/mark.svg", alt: "", width: "32", height: "32" }),
-      h("div", { class: "brand__text" }, h("p", { class: "brand__name" }, "Quiver"), h("p", { class: "brand__sub" }, "Monitor"))),
+      h("div", { class: "brand__text" }, h("p", { class: "brand__name" }, "RIFTAVYR"), h("p", { class: "brand__sub" }, "Monitor"))),
     nav, h("div", { class: "sidebar__foot" }, h("span", { class: "mode-chip" }, h("span", { class: "mode-chip__dot", "aria-hidden": "true" }), h("span", { class: "nav__label" }, `${MODE_NAME} data`))));
 
   const menuBtn = iconButton({ iconName: "menu", label: "Toggle navigation", expanded: true, controls: "sidebar", onClick: toggleNav });
@@ -198,7 +198,7 @@ function syncChrome() {
   }
   const detail = route?.params?.id ? ` / ${route.params.id}` : "";
   ui.crumb.textContent = route ? `${route.group} / ${route.label}${detail}` : "Not found";
-  document.title = `${route ? (route.params?.id ? `${route.label} ${route.params.id}` : route.label) : "Not found"} \u00b7 Quiver Monitor (${MODE_NAME})`;
+  document.title = `${route ? (route.params?.id ? `${route.label} ${route.params.id}` : route.label) : "Not found"} \u00b7 RIFTAVYR Monitor (${MODE_NAME})`;
 }
 
 const labelOf = (el) => el.getAttribute("aria-label") || el.getAttribute("name") || (el.textContent || "").trim().slice(0, 80);

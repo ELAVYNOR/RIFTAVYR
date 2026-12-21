@@ -189,7 +189,7 @@ SQLi remains one of the most durable and impactful vulnerability classes. Modern
 
 Modern SQLi succeeds where authorization and query construction drift from assumptions. Bind parameters everywhere, avoid dynamic identifiers, and validate at the exact boundary where user input meets SQL.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # SQL injection indicators
 

@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
-    "_quiver_native_lock_test", ROOT / "src/security_analyzer/core/installer/native_lock.py"
+    "_riftavyr_native_lock_test", ROOT / "src/security_analyzer/core/installer/native_lock.py"
 )
 assert spec is not None and spec.loader is not None
 native_lock = importlib.util.module_from_spec(spec)
@@ -39,7 +39,7 @@ class NativeRuntimeTests(unittest.TestCase):
 
     def test_portable_doctor_does_not_probe_external_cli_tools(self):
         dep_spec = importlib.util.spec_from_file_location(
-            "_quiver_dep_test", ROOT / "src/security_analyzer/core/dependency_manager.py"
+            "_riftavyr_dep_test", ROOT / "src/security_analyzer/core/dependency_manager.py"
         )
         assert dep_spec is not None and dep_spec.loader is not None
         dep = importlib.util.module_from_spec(dep_spec)

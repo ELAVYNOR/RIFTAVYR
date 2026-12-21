@@ -333,7 +333,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/cli_args.py",
@@ -343,7 +343,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/completions.py",
@@ -364,7 +364,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/interactive.py",
@@ -385,7 +385,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/resume_picker.py",
@@ -395,7 +395,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/scan_setup.py",
@@ -405,7 +405,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/terminal_text.py",
@@ -457,7 +457,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/tui/backend/live_view.py",
@@ -467,7 +467,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/tui/backend/messages.py",
@@ -510,7 +510,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/tui/history.py",
@@ -531,7 +531,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/tui/runtime.py",
@@ -541,7 +541,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/tui/sidecar.py",
@@ -551,7 +551,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/url_safety.py",
@@ -572,7 +572,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/viewer/__init__.py",
@@ -612,7 +612,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/viewer/report_pdf.py",
@@ -622,7 +622,7 @@
       "ownership": "security_analyzer",
       "integration": "resolved through host.load project fallback",
       "verification": "test_step1_migration::test_host_targets_resolve",
-      "retention_reason": "quiver-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
+      "retention_reason": "riftavyr-agent CLI/TUI/viewer bound to scan lifecycle and scan reports"
     },
     {
       "source": "src/security_analyzer/agent_engine/interface/viewer/server.py",
@@ -2797,10 +2797,10 @@
     }
   ],
   "migration_updates": {
-    "src/quiver_evolution/python/ai/prompts.py": {
+    "src/riftavyr_evolution/python/ai/prompts.py": {
       "status": "COMPATIBILITY_ALIAS",
       "owner": "ai_agent",
-      "destination": "src/ai_agent/prompts/projects/quiver_evolution.py",
+      "destination": "src/ai_agent/prompts/projects/riftavyr_evolution.py",
       "integration": "legacy import facade re-exports centrally registered prompts, schemas, and ModelRequest builder"
     },
     "src/ai_agent/prompts/registry.py": {
@@ -2819,10 +2819,10 @@
       "owner": "ai_agent",
       "destination": "src/ai_agent/memory/agent_memory.py"
     },
-    "src/ai_agent/prompts/projects/quiver_evolution.py": {
+    "src/ai_agent/prompts/projects/riftavyr_evolution.py": {
       "status": "CENTRALIZED",
       "owner": "ai_agent",
-      "destination": "src/ai_agent/prompts/projects/quiver_evolution.py"
+      "destination": "src/ai_agent/prompts/projects/riftavyr_evolution.py"
     },
     "src/ai_agent/prompts/projects/security_analyzer.py": {
       "status": "CENTRALIZED",

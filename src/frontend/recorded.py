@@ -78,7 +78,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     import argparse
     import time
 
-    parser = argparse.ArgumentParser(description="Inspect a finished Quiver run (read-only, recorded data, not live).")
+    parser = argparse.ArgumentParser(description="Inspect a finished RIFTAVYR run (read-only, recorded data, not live).")
     parser.add_argument("run_dir", help="directory of a finished run that contains its recorded state")
     parser.add_argument("--host", default=config.DEFAULT_HOST)
     parser.add_argument("--port", type=int, default=config.DEFAULT_PORT)
@@ -89,7 +89,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (RecordedRunError, ValueError, OSError) as exc:
         print(f"Cannot inspect run: {exc}", file=sys.stderr)
         return 2
-    print(f"Quiver recorded-run inspection (read-only, not live) at {service.url}  -  Ctrl+C to stop")
+    print(f"RIFTAVYR recorded-run inspection (read-only, not live) at {service.url}  -  Ctrl+C to stop")
     try:
         while True:
             time.sleep(1)

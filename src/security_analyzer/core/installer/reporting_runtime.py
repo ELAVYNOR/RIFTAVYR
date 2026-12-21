@@ -13,10 +13,10 @@ from .models import InstallResult, InstallStatus
 
 def msys2_root(environment: MutableMapping[str, str] | None = None) -> Path:
     environment = os.environ if environment is None else environment
-    override = environment.get("QUIVER_MSYS2_ROOT")
+    override = environment.get("RIFTAVYR_MSYS2_ROOT")
     path = Path(override) if override else Path(environment.get("SystemDrive", "C:") + "\\") / "msys64"
     if not path.is_absolute():
-        raise ValueError("QUIVER_MSYS2_ROOT must be an absolute path")
+        raise ValueError("RIFTAVYR_MSYS2_ROOT must be an absolute path")
     return path
 
 
@@ -44,7 +44,7 @@ def render_probe() -> None:
     prepare_pdf_import()
     from weasyprint import HTML
 
-    pdf = HTML(string="<p>Quiver local PDF check</p>").write_pdf()
+    pdf = HTML(string="<p>RIFTAVYR local PDF check</p>").write_pdf()
     if not isinstance(pdf, bytes) or not pdf.startswith(b"%PDF-"):
         raise RuntimeError("WeasyPrint did not produce a valid PDF")
 
@@ -89,14 +89,14 @@ class ReportingProvisioner:
                 return InstallResult("pdf-renderer", InstallStatus.FAILED, str(exc))
             if bash.is_file():
                 # Use only the existing package database. Never partially update
-                # MSYS2 or force a system upgrade from the Quiver installer.
+                # MSYS2 or force a system upgrade from the RIFTAVYR installer.
                 command = [
                     str(bash), "--noprofile", "--norc", "-c",
                     "/usr/bin/pacman -S --needed --noconfirm mingw-w64-ucrt-x86_64-pango",
                 ]
             else:
                 detail = "\n".join((
-                    "Install and update MSYS2 UCRT64 first (or set QUIVER_MSYS2_ROOT).",
+                    "Install and update MSYS2 UCRT64 first (or set RIFTAVYR_MSYS2_ROOT).",
                     detail,
                 ))
         if command is None:

@@ -517,7 +517,7 @@ def build_packet_quality(payload: dict[str, Any]) -> dict[str, Any]:
         raw_capture = capture.get("mode") not in (None, "supplied_pcap")
         block = {
             "analysis_mode": "pcap_tshark" if tshark else mode,
-            "capture_source": "quiver_raw_capture" if raw_capture else "supplied_pcap",
+            "capture_source": "riftavyr_raw_capture" if raw_capture else "supplied_pcap",
             "tool_succeeded": ok,
             "output_reference_count": len(refs),
         }

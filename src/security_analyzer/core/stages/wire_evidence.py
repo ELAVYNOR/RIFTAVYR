@@ -2,7 +2,7 @@
 
 Used when a raw packet capture is impossible (tshark/dumpcap lacks OS privileges, tshark is not
 installed, ...). It does NOT sniff anything and does NOT pretend to be a PCAP. For every in-scope
-host that the scope engine approves, Quiver itself performs a small, bounded set of requests and
+host that the scope engine approves, RIFTAVYR itself performs a small, bounded set of requests and
 records what is visible on the wire:
 
 * resolved IPs and TCP connect time to the scope-validated IP (the socket is opened to the IP the
@@ -242,7 +242,7 @@ def collect_wire_metadata(ctx, stage_def, cfg: dict[str, Any], *, reason: str = 
         "status": "PARTIAL", "mode": "wire_metadata",
         "tools": {"wire_metadata": {"status": "SUCCESS", "hosts": len(hosts),
                                     "tls_endpoints": sum(1 for h in hosts for ep in h["endpoints"] if ep.get("tls_version"))}},
-        "note": ("Not a raw packet capture. Quiver performed scope-checked connections itself and recorded "
+        "note": ("Not a raw packet capture. RIFTAVYR performed scope-checked connections itself and recorded "
                  "TCP/TLS/HTTP wire metadata. Enable raw capture for packet-level data."),
         "capture_unavailable_reason": reason,
         "generated_at": datetime.now(UTC).isoformat(),

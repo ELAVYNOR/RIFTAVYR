@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Run-scoped threat models — mirrored to ``{state_dir}/threat_models.json``.
 
 A threat model is the scan's shared answer to who the attacker is, where the

@@ -34,7 +34,7 @@ def ollama_embed(base_url: str, model: str, text: str, *, timeout: float) -> lis
         return await asyncio.to_thread(post)
 
     body = dispatch_native_sync(
-        NativeCall(application="quiver_evolution", provider="ollama", model=model,
+        NativeCall(application="riftavyr_evolution", provider="ollama", model=model,
                    task_type="embedding", local=True),
         call,
         lambda data: NativeUsage(data.get("prompt_eval_count"), None, 0.0),

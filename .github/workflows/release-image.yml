@@ -20,7 +20,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/mohit7705/quiver
+          images: ghcr.io/elavynor/riftavyr
           tags: |
             type=semver,pattern={{version}}
             type=raw,value=latest
@@ -33,22 +33,22 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: INSTALL_BROWSER=true
-          cache-from: type=gha,scope=quiver-full
-          cache-to: type=gha,mode=max,scope=quiver-full
+          cache-from: type=gha,scope=riftavyr-full
+          cache-to: type=gha,mode=max,scope=riftavyr-full
       - uses: docker/build-push-action@v6
         with:
           context: .
           file: deploy/Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/mohit7705/quiver:slim
+          tags: ghcr.io/elavynor/riftavyr:slim
           build-args: INSTALL_BROWSER=false
-          cache-from: type=gha,scope=quiver-slim
-          cache-to: type=gha,mode=max,scope=quiver-slim
+          cache-from: type=gha,scope=riftavyr-slim
+          cache-to: type=gha,mode=max,scope=riftavyr-slim
       - name: Scan release image for critical vulnerabilities
         uses: aquasecurity/trivy-action@0.28.0
         with:
-          image-ref: ghcr.io/mohit7705/quiver:${{ steps.meta.outputs.version }}
+          image-ref: ghcr.io/elavynor/riftavyr:${{ steps.meta.outputs.version }}
           format: table
           exit-code: "1"
           ignore-unfixed: true
@@ -57,7 +57,7 @@ jobs:
       - name: Scan slim release image for critical vulnerabilities
         uses: aquasecurity/trivy-action@0.28.0
         with:
-          image-ref: ghcr.io/mohit7705/quiver:slim
+          image-ref: ghcr.io/elavynor/riftavyr:slim
           format: table
           exit-code: "1"
           ignore-unfixed: true

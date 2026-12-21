@@ -1,6 +1,6 @@
 """Validated proxy-provider configuration for Burp and native capture.
 
-QUIVER owns scope enforcement. This module only selects an observation provider.
+RIFTAVYR owns scope enforcement. This module only selects an observation provider.
 """
 from __future__ import annotations
 
@@ -35,13 +35,13 @@ class ProxyConfig:
 
     @classmethod
     def from_env(cls) -> ProxyConfig:
-        provider = os.environ.get("QUIVER_PROXY_PROVIDER", "auto").strip().lower()
+        provider = os.environ.get("RIFTAVYR_PROXY_PROVIDER", "auto").strip().lower()
         if provider not in {"auto", "burp", "native"}:
-            raise ValueError("QUIVER_PROXY_PROVIDER must be auto, burp, or native")
-        enabled = _bool_env("QUIVER_BURP_ENABLED", True)
-        api_url = os.environ.get("QUIVER_BURP_URL", "http://127.0.0.1:1338").strip().rstrip("/")
-        listener = os.environ.get("QUIVER_BURP_PROXY", "http://127.0.0.1:8080").strip()
-        for name, value in (("QUIVER_BURP_URL", api_url), ("QUIVER_BURP_PROXY", listener)):
+            raise ValueError("RIFTAVYR_PROXY_PROVIDER must be auto, burp, or native")
+        enabled = _bool_env("RIFTAVYR_BURP_ENABLED", True)
+        api_url = os.environ.get("RIFTAVYR_BURP_URL", "http://127.0.0.1:1338").strip().rstrip("/")
+        listener = os.environ.get("RIFTAVYR_BURP_PROXY", "http://127.0.0.1:8080").strip()
+        for name, value in (("RIFTAVYR_BURP_URL", api_url), ("RIFTAVYR_BURP_PROXY", listener)):
             parsed = urlsplit(value)
             if (parsed.scheme not in {"http", "https"} or not parsed.hostname
                     or parsed.username or parsed.password or parsed.query or parsed.fragment):
@@ -53,8 +53,8 @@ class ProxyConfig:
         return cls(
             provider=provider, burp_enabled=enabled, burp_url=api_url,
             burp_listener=listener,
-            required=_bool_env("QUIVER_BURP_REQUIRED", False),
-            reconnect_enabled=_bool_env("QUIVER_BURP_RECONNECT_ENABLED", True),
+            required=_bool_env("RIFTAVYR_BURP_REQUIRED", False),
+            reconnect_enabled=_bool_env("RIFTAVYR_BURP_RECONNECT_ENABLED", True),
         )
 
     def use_burp(self) -> bool:

@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 import ipaddress
 import json
 import logging
@@ -979,7 +979,7 @@ def _resolve_repo_diff_scope(
 
     if _is_repo_shallow(repo_path):
         raise ValueError(
-            "Quiver Agent requires full git history for diff-scope. Please set fetch-depth: 0 "
+            "RIFTAVYR Agent requires full git history for diff-scope. Please set fetch-depth: 0 "
             "in your CI config."
         )
 
@@ -1507,7 +1507,7 @@ def write_fetched_collection(collection: dict[str, Any], collection_uid: str) ->
     Returns the file path, so a ``postman://`` target continues as an ordinary
     spec file from here on and the API key never leaves the host.
     """
-    staging = Path(tempfile.gettempdir()) / "quiver_agent_api_specs" / "fetched"
+    staging = Path(tempfile.gettempdir()) / "riftavyr_agent_api_specs" / "fetched"
     staging.mkdir(parents=True, exist_ok=True)
     path = staging / f"{sanitize_name(collection_uid)}.postman_collection.json"
     path.write_text(json.dumps(collection, indent=2), encoding="utf-8")
@@ -1526,7 +1526,7 @@ def stage_api_specs(targets_info: list[dict[str, Any]], run_name: str) -> list[d
     if not specs:
         return []
 
-    staging = Path(tempfile.gettempdir()) / "quiver_agent_api_specs" / run_name
+    staging = Path(tempfile.gettempdir()) / "riftavyr_agent_api_specs" / run_name
     staging.mkdir(parents=True, exist_ok=True)
 
     used: set[str] = set()
@@ -1559,7 +1559,7 @@ def clone_repository(repo_url: str, run_name: str, dest_name: str | None = None)
     if git_executable is None:
         raise FileNotFoundError("Git executable not found in PATH")
 
-    temp_dir = Path(tempfile.gettempdir()) / "quiver_agent_repos" / run_name
+    temp_dir = Path(tempfile.gettempdir()) / "riftavyr_agent_repos" / run_name
     temp_dir.mkdir(parents=True, exist_ok=True)
 
     if dest_name:
@@ -1612,14 +1612,14 @@ def check_docker_connection() -> Any:
         error_text.append(f"Cannot connect to Docker at {exc.endpoint.label}.\n", style="white")
         error_text.append(f"{exc.detail}\n\n", style="dim red")
         error_text.append(
-            "Make sure Docker is running. If `docker info` works in this shell, quiver_agent uses "
+            "Make sure Docker is running. If `docker info` works in this shell, riftavyr_agent uses "
             "the same daemon. Otherwise set DOCKER_HOST.\n",
             style="white",
         )
 
         panel = Panel(
             error_text,
-            title="[bold white]QUIVER AGENT",
+            title="[bold white]RIFTAVYR AGENT",
             title_align="left",
             border_style="red",
             padding=(1, 2),

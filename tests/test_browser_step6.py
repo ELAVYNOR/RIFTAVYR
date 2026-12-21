@@ -163,11 +163,11 @@ async def test_disconnect_revokes_and_only_affects_provider() -> None:
 
     manager, backend = make(handler)
     await connect(manager)
-    backend.set("quiver-browser", "other:oauth_tokens", "keep")
+    backend.set("riftavyr-browser", "other:oauth_tokens", "keep")
     await manager.disconnect("app")
     assert any(u.endswith("/revoke") for u in seen)
     assert manager.status("app").state is AuthState.NOT_CONNECTED
-    assert backend.get("quiver-browser", "other:oauth_tokens") == "keep"
+    assert backend.get("riftavyr-browser", "other:oauth_tokens") == "keep"
 
 
 def test_unknown_provider() -> None:
@@ -329,7 +329,7 @@ def test_malformed_stored_tokens_do_not_leak_content() -> None:
     from test_browser_step3 import MemoryBackend
 
     backend = MemoryBackend()
-    backend.set("quiver-browser", "app:oauth_tokens", "garbage-secret-value")
+    backend.set("riftavyr-browser", "app:oauth_tokens", "garbage-secret-value")
     with pytest.raises(SecretStoreError) as info:
         SecretManager(backend).load_tokens("app")
     assert "garbage-secret-value" not in str(info.value)

@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Per-agent action checks and human approvals, independent of any interface.
 
 The check guards against an agent that is careless, not one that is working
@@ -28,7 +28,7 @@ from agents.tool import FunctionTool, invoke_function_tool
 from openai.types.responses import ResponseOutputMessage
 
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
-from ai_agent.engine.agent_engine.config.models import QuiverAgentProvider, configure_sdk_model_defaults
+from ai_agent.engine.agent_engine.config.models import RiftavyrAgentProvider, configure_sdk_model_defaults
 command_files = _engine_host.load("agent_engine.core.action_approval_files", "command_files")
 action_requires_approval = _engine_host.load("agent_engine.core.command_policy", "action_requires_approval")
 policy_gate = _engine_host.load("agent_engine.core.command_policy", "policy_gate")
@@ -96,9 +96,9 @@ class LlmJudge:
         api_base = (self.settings.api_base or "").strip()
         dedicated = bool(approval_model or api_key or api_base)
         provider = (
-            QuiverAgentProvider(api_key=api_key or None, base_url=api_base or None)
+            RiftavyrAgentProvider(api_key=api_key or None, base_url=api_base or None)
             if api_key or api_base
-            else QuiverAgentProvider()
+            else RiftavyrAgentProvider()
         )
 
         async def ask(prompt_text: str, payload: dict[str, Any], effort: Any) -> str:
@@ -311,7 +311,7 @@ class ActionApprovalGuard:
         if must_approve and not self.settings.enabled:
             return self._blocked(
                 "permissions.yaml or action risk requires human approval; "
-                "enable QUIVER_AGENT_ACTION_APPROVALS"
+                "enable RIFTAVYR_AGENT_ACTION_APPROVALS"
             )
         if not self.settings.enabled:
             return None
@@ -399,8 +399,8 @@ class ActionApprovalGuard:
         reason = explanation or category.replace("_", " ")
         if self.settings.mode == "auto":
             event["approval_id"] = str(uuid.uuid4())
-            self._emit(event, "checked", decision="blocked", decided_by="quiver_agent")
-            self._emit(event, "blocked", decision="blocked", decided_by="quiver_agent")
+            self._emit(event, "checked", decision="blocked", decided_by="riftavyr_agent")
+            self._emit(event, "blocked", decision="blocked", decided_by="riftavyr_agent")
             return self._blocked(reason)
         return await self._ask(event, reason)
 

@@ -17,19 +17,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -80,7 +80,7 @@ from security_analyzer.runtime.tool_knowledge import (
 # merged from test_step7_quality_gate.py
 # ============================================================================
 import pytest as pytest__32_sandbox_governance_qual
-from quiver_audit.project_verifier import ProjectVerifier
+from riftavyr_audit.project_verifier import ProjectVerifier
 from security_analyzer.intelligence.skill_loader import SkillLoader
 from security_analyzer.reporting.run_history import RunHistory
 from security_analyzer.reporting.sarif_renderer import SarifRenderer
@@ -987,7 +987,7 @@ def test_sarif_does_not_invent_source_locations_for_network_findings():
     assert "locations" not in result
     assert result["kind"] == "fail"
     assert result["properties"]["verdict"] == "CONFIRMED"
-    assert result["partialFingerprints"]["quiverFindingId/v1"] == "f-1"
+    assert result["partialFingerprints"]["riftavyrFindingId/v1"] == "f-1"
 
 
 def test_run_history_redacts_target_credentials_and_query(tmp_path: Path):
@@ -1049,8 +1049,8 @@ def _release_fixture(root: Path, *, include_lock: bool) -> None:
     (root / "secrets").mkdir()
     (root / "src/security_analyzer/__init__.py").write_text("__version__ = '1.2.3'\n")
     (root / "pyproject.toml").write_text(
-        '[project]\nname="quiver"\nversion="1.2.3"\nrequires-python=">=3.11"\n'
-        '[project.scripts]\nquiver="security_analyzer.cli:main"\n'
+        '[project]\nname="riftavyr"\nversion="1.2.3"\nrequires-python=">=3.11"\n'
+        '[project.scripts]\nriftavyr="security_analyzer.cli:main"\n'
         'attack="security_analyzer.cli:main"\n'
         'security-analyzer="security_analyzer.cli:main"\n'
         '[tool.setuptools.package-data]\nsecurity_analyzer=["**/*.md"]\n'
@@ -1066,7 +1066,7 @@ def _release_fixture(root: Path, *, include_lock: bool) -> None:
     (root / ".gitignore").write_text(ignore_text, encoding="utf-8")
     (root / ".dockerignore").write_text(ignore_text, encoding="utf-8")
     (root / ".env.example").write_text(
-        "\n".join(("USER_A_PASSWORD=", "USER_B_TOKEN=", "QUIVER_PROXY_PROVIDER=native")) + "\n",
+        "\n".join(("USER_A_PASSWORD=", "USER_B_TOKEN=", "RIFTAVYR_PROXY_PROVIDER=native")) + "\n",
         encoding="utf-8",
     )
     if include_lock:

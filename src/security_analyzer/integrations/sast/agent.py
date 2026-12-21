@@ -22,7 +22,7 @@ def build_source_analysis_task(scan_id: str, target: str, *,
         scan_id=scan_id,
         agent_id="sast-agent",
         role=AgentRole.SAST,
-        objective="Run QUIVER local SAST, secret-detection and IaC analysis",
+        objective="Run RIFTAVYR local SAST, secret-detection and IaC analysis",
         target=target,
         required_capabilities=capabilities,
     )

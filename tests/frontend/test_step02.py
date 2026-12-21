@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 import _support  # noqa: F401
+
 from frontend import config, fileservice, server
 
 JS_DIR = Path(__file__).resolve().parent / "js"

@@ -70,7 +70,7 @@ GRAPHQL_BOUNDED_INTROSPECTION_QUERY = {
 
 
 def is_readonly_graphql_introspection(url: str, method: str, json_body: object) -> bool:
-    """Recognize only Quiver's exact, fixed GraphQL introspection POST bodies."""
+    """Recognize only RIFTAVYR's exact, fixed GraphQL introspection POST bodies."""
     if str(method or "").strip().upper() != "POST" or not isinstance(json_body, dict):
         return False
     try:

@@ -1,4 +1,4 @@
-"""SARIF 2.1.0 export from QUIVER's canonical report payload."""
+"""SARIF 2.1.0 export from RIFTAVYR's canonical report payload."""
 from __future__ import annotations
 
 from pathlib import PurePosixPath
@@ -6,7 +6,7 @@ from typing import Any
 
 from security_analyzer.utils.redaction import scrub_text
 
-_RULES = "https://quiver.local/rules/"
+_RULES = "https://riftavyr.local/rules/"
 
 class SarifRenderer:
     VERSION = "2.1.0"
@@ -51,8 +51,8 @@ class SarifRenderer:
                 if signature in seen:
                     continue
                 seen.add(signature)
-                rule_id = str(finding.get("category") or "quiver.unknown").strip().lower().replace(" ", "_")
-                rule_id = "".join(c if c.isalnum() or c in "._-" else "_" for c in rule_id)[:128] or "quiver.unknown"
+                rule_id = str(finding.get("category") or "riftavyr.unknown").strip().lower().replace(" ", "_")
+                rule_id = "".join(c if c.isalnum() or c in "._-" else "_" for c in rule_id)[:128] or "riftavyr.unknown"
                 severity = str(finding.get("severity") or "INFO").upper()
                 rules.setdefault(rule_id, {
                     "id": rule_id,
@@ -75,11 +75,11 @@ class SarifRenderer:
                         "assetId": finding.get("asset_id"),
                         "endpointId": finding.get("endpoint_id"),
                         "evidenceIds": list(finding.get("evidence_ids") or []),
-                        "quiverVerificationBadge": finding.get("verification_badge"),
-                        "quiverAiFinalVerdict": finding.get("ai_final_verdict"),
-                        "quiverAiFinalConfidence": finding.get("ai_final_confidence"),
-                        "quiverRootCauseId": finding.get("root_cause_id"),
-                        "quiverProvenance": finding.get("provenance", {}),
+                        "riftavyrVerificationBadge": finding.get("verification_badge"),
+                        "riftavyrAiFinalVerdict": finding.get("ai_final_verdict"),
+                        "riftavyrAiFinalConfidence": finding.get("ai_final_confidence"),
+                        "riftavyrRootCauseId": finding.get("root_cause_id"),
+                        "riftavyrProvenance": finding.get("provenance", {}),
                     },
                 }
                 location = self._location(finding)
@@ -122,7 +122,7 @@ class SarifRenderer:
                 # network-only finding because that creates a false source-code
                 # attribution in IDEs and CI review systems.
                 result["partialFingerprints"] = {
-                    "quiverFindingId/v1": fid or (
+                    "riftavyrFindingId/v1": fid or (
                         str(finding.get("category") or "") + "|" +
                         str(finding.get("asset_id") or "") + "|" +
                         str(finding.get("title") or "")
@@ -135,8 +135,8 @@ class SarifRenderer:
             "version": self.VERSION,
             "runs": [{
                 "tool": {"driver": {
-                    "name": "QUIVER",
-                    "informationUri": "https://quiver.local/",
+                    "name": "RIFTAVYR",
+                    "informationUri": "https://riftavyr.local/",
                     "rules": list(rules.values()),
                 }},
                 "automationDetails": {"id": str(report.get("scan_id") or "unknown") + "/"},

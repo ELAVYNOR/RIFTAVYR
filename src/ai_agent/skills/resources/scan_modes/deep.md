@@ -163,7 +163,7 @@ Relentless. Creative. Patient. Thorough. Persistent.
 
 This is about finding what others miss. Test every parameter, every endpoint, every edge case. If one approach fails, try ten more. Understand how components interact to find systemic issues.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Deep scan mode
 

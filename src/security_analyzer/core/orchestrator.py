@@ -336,7 +336,7 @@ class PipelineOrchestrator:
             "overall_status": StageStatus.PENDING.value,
             "stages": {stage_id: self._default_stage_state(now) for stage_id in self.ordered_ids},
         }
-        scope_authorization = os.environ.get("QUIVER_SCOPE_AUTHORIZATION", "").strip()
+        scope_authorization = os.environ.get("RIFTAVYR_SCOPE_AUTHORIZATION", "").strip()
         if scope_authorization:
             state["scope_authorization"] = scope_authorization[:300]
         if configured_baseline:

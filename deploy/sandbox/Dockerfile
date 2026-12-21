@@ -14,15 +14,15 @@ COPY --chmod=0755 deploy/build-support/qv-fetch /usr/local/bin/qv-fetch
 
 COPY --chmod=0755 deploy/build-support/qv-clone /usr/local/bin/qv-clone
 
-COPY --chmod=0644 deploy/build-support/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --chmod=0644 deploy/build-support/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 
 #
-# Minimal, non-root Python execution image for QUIVER disposable agent
+# Minimal, non-root Python execution image for RIFTAVYR disposable agent
 # sessions — now carrying the same scanner binaries the scanner gateway
 # (src/security_analyzer/runtime/tool_schemas.py) already knows how to
 # call, so `list_scanner_tools` does not report every tool as unavailable.
 #
-# Build: docker build -f deploy/sandbox/Dockerfile -t quiver-sandbox:py312 .
+# Build: docker build -f deploy/sandbox/Dockerfile -t riftavyr-sandbox:py312 .
 
 # ------------------------------------------------------------
 # Re-download a pinned subset of the scanner binaries (versions
@@ -32,7 +32,7 @@ COPY --chmod=0644 deploy/build-support/80-quiver-network /etc/apt/apt.conf.d/80-
 # ------------------------------------------------------------
 FROM python:3.12-slim-bookworm AS tool-source
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
@@ -85,7 +85,7 @@ RUN qv-clone https://github.com/testssl/testssl.sh.git /opt/testssl "${TESTSSL_V
 # naabu needs CGO for raw sockets.
 FROM python:3.12-slim-bookworm AS tool-source-extra
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 ARG TARGETARCH
@@ -120,7 +120,7 @@ RUN set -eux; \
 
 FROM golang:1.24-bookworm AS tool-source-go
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-install-recommends \
@@ -139,7 +139,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
 # Python so agent code cannot collide with tool dependencies.
 FROM python:3.12-slim-bookworm AS tool-source-venv
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-install-recommends \
@@ -147,8 +147,8 @@ RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-instal
     && rm -rf /var/lib/apt/lists/* \
     && qv-retry 4 20 pip install --no-cache-dir uv
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv venv --clear /opt/quiver-tools-venv --python 3.12 && \
-    qv-retry 5 20 uv pip install --python /opt/quiver-tools-venv/bin/python \
+    uv venv --clear /opt/riftavyr-tools-venv --python 3.12 && \
+    qv-retry 5 20 uv pip install --python /opt/riftavyr-tools-venv/bin/python \
       arjun dirsearch "setuptools<81" wafw00f bandit sqlmap bbot \
       requests httpx beautifulsoup4 lxml
 
@@ -170,14 +170,14 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # ------------------------------------------------------------
 FROM python:3.12-slim-bookworm
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    PATH="/opt/quiver-tools-venv/bin:$PATH"
+    PATH="/opt/riftavyr-tools-venv/bin:$PATH"
 
 # Runtime-only OS packages the gateway tools need (nmap for host
 # scanning, dnsutils/whois for recon, openssl for TLS checks).
@@ -204,19 +204,19 @@ RUN printf '#!/bin/sh\nexec perl /opt/nikto/program/nikto.pl "$@"\n' > /usr/loca
     chmod +x /usr/local/bin/nikto
 
 COPY --from=tool-source-venv /opt/uv-python /opt/uv-python
-COPY --from=tool-source-venv /opt/quiver-tools-venv /opt/quiver-tools-venv
+COPY --from=tool-source-venv /opt/riftavyr-tools-venv /opt/riftavyr-tools-venv
 COPY --from=tool-source-venv /opt/theharvester-venv /opt/theharvester-venv
 RUN for t in arjun dirsearch wafw00f bandit sqlmap bbot; do \
-      ln -sf "/opt/quiver-tools-venv/bin/${t}" "/usr/local/bin/${t}"; \
+      ln -sf "/opt/riftavyr-tools-venv/bin/${t}" "/usr/local/bin/${t}"; \
     done && \
     ln -sf /opt/theharvester-venv/bin/theHarvester /usr/local/bin/theHarvester
 
-RUN groupadd --gid 10001 quiver-sandbox \
-    && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin quiver-sandbox
+RUN groupadd --gid 10001 riftavyr-sandbox \
+    && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin riftavyr-sandbox
 
 # Network helpers are build-time only.
 RUN rm -f /usr/local/bin/qv-retry /usr/local/bin/qv-fetch /usr/local/bin/qv-clone \
-          /etc/apt/apt.conf.d/80-quiver-network
+          /etc/apt/apt.conf.d/80-riftavyr-network
 
 USER 10001:10001
 WORKDIR /tmp

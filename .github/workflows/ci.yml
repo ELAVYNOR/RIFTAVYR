@@ -1,4 +1,4 @@
-name: QUIVER CI
+name: RIFTAVYR CI
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: quiver-ci-${{ github.workflow }}-${{ github.ref }}
+  group: riftavyr-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

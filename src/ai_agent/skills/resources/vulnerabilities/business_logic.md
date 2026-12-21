@@ -177,7 +177,7 @@ Business logic flaws exploit intended functionality to violate domain invariants
 
 Business logic security is the enforcement of domain invariants under adversarial sequencing, timing, and inputs. If any step trusts the client or prior steps, expect abuse.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Business workflow integrity
 

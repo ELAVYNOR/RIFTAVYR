@@ -63,7 +63,7 @@ class ContextBudget:
                 continue
             # Find a prefix that remains inside the token budget even for
             # multibyte text; character-count heuristics are unsafe for Unicode.
-            marker = "\\n[section truncated by QUIVER context budget]"
+            marker = "\\n[section truncated by RIFTAVYR context budget]"
             low, high, best = 0, len(value), ""
             while low <= high:
                 middle = (low + high) // 2

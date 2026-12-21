@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """``coverage.json`` — the negative space of a scan, with provenance.
 
 A findings list answers "what is wrong". It cannot answer "what did you

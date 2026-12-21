@@ -45,7 +45,7 @@ def resolve_api_key(ai: Mapping[str, Any], provider: str, env: Mapping[str, str]
     env = _environ(env)
     configured_env = str(ai.get("api_key_env") or "").strip()
     names = [configured_env] if configured_env else []
-    names.append("QUIVER_LLM_API_KEY")
+    names.append("RIFTAVYR_LLM_API_KEY")
     spec = PROVIDERS.get(provider)
     if spec and spec.key_env:
         names.append(spec.key_env)
@@ -70,7 +70,7 @@ def resolve_triage_api_key(provider: str, env: Mapping[str, str] | None = None) 
     if not key and provider == "together":
         key = _get(env, "TOGETHER_API_KEY")
     if not key and provider == "local":
-        key = _get(env, "QUIVER_LLM_API_KEY")
+        key = _get(env, "RIFTAVYR_LLM_API_KEY")
     return key
 
 
@@ -85,7 +85,7 @@ def resolve_connection(ai: Any, env: Mapping[str, str] | None = None) -> tuple[d
         return None, "ai.transport must be api or browser"
     flag = ai.get("enabled", "auto")
     if flag in (False, "false", "off"):
-        return None, "disabled in quiver.yaml"
+        return None, "disabled in riftavyr.yaml"
     if flag not in (True, "true", "on", "auto"):
         return None, "invalid ai.enabled setting"
     provider = str(ai.get("provider") or "").strip().lower()
@@ -125,10 +125,10 @@ def validate_ai_options(ai: Mapping[str, Any]) -> dict:
     """Validate non-budget AI options; legacy budget keys are ignored."""
     unknown = sorted(set(ai) - AI_OPTION_KEYS)
     if unknown:
-        logger.warning("quiver.yaml ai: ignoring unknown keys: %s", ", ".join(unknown))
+        logger.warning("riftavyr.yaml ai: ignoring unknown keys: %s", ", ".join(unknown))
     legacy = sorted(set(ai) & {"max_budget_usd", "budget_policy", "pause_timeout_sec"})
     if legacy:
-        logger.warning("quiver.yaml ai: ignoring legacy budget keys: %s; usage is measured by QITO and never limited",
+        logger.warning("riftavyr.yaml ai: ignoring legacy budget keys: %s; usage is measured by QITO and never limited",
                        ", ".join(legacy))
     compact = ai.get("auto_compact", True)
     if not isinstance(compact, bool):

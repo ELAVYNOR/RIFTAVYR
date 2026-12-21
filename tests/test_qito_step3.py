@@ -18,19 +18,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -71,8 +71,8 @@ from qito.contracts import QitoMode
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 KEY = "k" * 32
-ENV = {**os.environ, "QUIVER_QITO_RECEIPT_KEY": KEY,
-       "QUIVER_QITO_RECEIPT_REQUIRE_SHARED": "1", "PYTHONPATH": str(SRC)}
+ENV = {**os.environ, "RIFTAVYR_QITO_RECEIPT_KEY": KEY,
+       "RIFTAVYR_QITO_RECEIPT_REQUIRE_SHARED": "1", "PYTHONPATH": str(SRC)}
 
 _MAKE = r'''
 import json
@@ -134,24 +134,24 @@ def test_cross_process_rejects_tampered_token():
 
 @pytest.mark.xfail(strict=False, reason='needs the tiktoken vocabulary download; the offline test sandbox cannot fetch it, so QITO cannot measure savings')
 def test_cross_process_rejects_wrong_key():
-    result = _verify(_made(), env={**ENV, "QUIVER_QITO_RECEIPT_KEY": "z" * 32})
+    result = _verify(_made(), env={**ENV, "RIFTAVYR_QITO_RECEIPT_KEY": "z" * 32})
     assert result["ok"] is False and result["status"] != "already_optimized"
 
 
 @pytest.mark.xfail(strict=False, reason='needs the tiktoken vocabulary download; the offline test sandbox cannot fetch it, so QITO cannot measure savings')
 def test_cross_process_rejects_other_application():
-    result = _verify(_made(), app="quiver_evolution")
+    result = _verify(_made(), app="riftavyr_evolution")
     assert result["ok"] is False and result["status"] != "already_optimized"
 
 
 def test_required_shared_mode_fails_without_key():
-    env = {key: value for key, value in ENV.items() if key != "QUIVER_QITO_RECEIPT_KEY"}
+    env = {key: value for key, value in ENV.items() if key != "RIFTAVYR_QITO_RECEIPT_KEY"}
     result = _run(_MAKE, env)
     assert result.returncode != 0 and KEY not in result.stderr
 
 
 def test_key_never_in_errors():
-    result = _run(_MAKE, {**ENV, "QUIVER_QITO_RECEIPT_KEY": "short"})
+    result = _run(_MAKE, {**ENV, "RIFTAVYR_QITO_RECEIPT_KEY": "short"})
     assert result.returncode != 0 and "short" not in result.stdout + result.stderr
 
 
@@ -166,7 +166,7 @@ def test_cross_application_isolation_in_process():
         {"role": "user", "content": f"q{i}"} for i in range(10)
     ]
     qito = QITO()
-    evolution = qito.optimize(QitoRequest(application="quiver_evolution", messages=messages,
+    evolution = qito.optimize(QitoRequest(application="riftavyr_evolution", messages=messages,
                                           model="gpt-4o", provider="openai", task_type="root_cause"))
     assert evolution.status == "optimized"
     security = qito.optimize(QitoRequest(application="security_analyzer", messages=evolution.messages,
@@ -174,7 +174,7 @@ def test_cross_application_isolation_in_process():
                                          receipt=evolution.receipt_token))
     assert security.status != "already_optimized"
     assert not qito.verify_receipt(evolution.receipt_token, application="security_analyzer")
-    assert qito.verify_receipt(evolution.receipt_token, application="quiver_evolution")
+    assert qito.verify_receipt(evolution.receipt_token, application="riftavyr_evolution")
 
 
 def test_receipt_payload_validation():
@@ -191,19 +191,19 @@ ORDERS = [
     "import qito",
     "import security_analyzer; import qito",
     "import qito; import security_analyzer",
-    "import quiver_evolution_stub; import qito",
-    "import security_analyzer; import qito.adapters.quiver_evolution",
-    "import qito.adapters.quiver_evolution; import security_analyzer",
+    "import riftavyr_evolution_stub; import qito",
+    "import security_analyzer; import qito.adapters.riftavyr_evolution",
+    "import qito.adapters.riftavyr_evolution; import security_analyzer",
     "import security_analyzer; import security_analyzer; import qito",
 ]
 
 
 @pytest.mark.parametrize("order", ORDERS)
 def test_import_order_independent(order):
-    prelude = "import sys, types; sys.modules['quiver_evolution_stub']=types.ModuleType('s'); "
+    prelude = "import sys, types; sys.modules['riftavyr_evolution_stub']=types.ModuleType('s'); "
     code = (prelude + order + "; from qito.adapters import hooks, get_adapter; "
-            "import qito.adapters.quiver_evolution; assert '*' not in hooks._H; "
-            "assert get_adapter('quiver_evolution') is not None; "
+            "import qito.adapters.riftavyr_evolution; assert '*' not in hooks._H; "
+            "assert get_adapter('riftavyr_evolution') is not None; "
             "print(sorted(hooks._H), get_adapter('security_analyzer') is not None)")
     out = _run(code)
     assert out.returncode == 0, out.stderr
@@ -235,7 +235,7 @@ def test_controller_engine_per_app_and_concurrency():
     STORE.clear()
     controller = QITO()
     security_engine = controller.engine_for("security_analyzer")
-    evolution_engine = controller.engine_for("quiver_evolution")
+    evolution_engine = controller.engine_for("riftavyr_evolution")
     assert security_engine is not evolution_engine
     assert security_engine is controller.engine_for("security_analyzer")
     assert security_engine.vault is not evolution_engine.vault
@@ -243,7 +243,7 @@ def test_controller_engine_per_app_and_concurrency():
     big = "\n".join(f"GET /api/items/{i % 3} 200 OK 12ms" for i in range(600))
 
     def optimize(index):
-        app = ("security_analyzer", "quiver_evolution")[index % 2]
+        app = ("security_analyzer", "riftavyr_evolution")[index % 2]
         messages = [{"role": "user", "content": big + f"\nN{index}"},
                     {"role": "user", "content": "q"}]
         result = controller.optimize(QitoRequest(application=app, messages=messages,
@@ -255,7 +255,7 @@ def test_controller_engine_per_app_and_concurrency():
     with cf.ThreadPoolExecutor(8) as executor:
         list(executor.map(optimize, range(64)))
     assert controller.telemetry("security_analyzer")["requests"] == 32
-    assert controller.telemetry("quiver_evolution")["requests"] == 32
+    assert controller.telemetry("riftavyr_evolution")["requests"] == 32
 
 
 def test_facade_uses_single_controller_and_engine():
@@ -263,7 +263,7 @@ def test_facade_uses_single_controller_and_engine():
 
     assert client.client() is client.client()
     assert client.engine() is client.client().engine_for("security_analyzer")
-    assert client.engine() is not client.client().engine_for("quiver_evolution")
+    assert client.engine() is not client.client().engine_for("riftavyr_evolution")
 
 
 INTERNAL = re.compile(
@@ -274,7 +274,7 @@ INTERNAL = re.compile(
 
 
 def test_applications_use_only_public_qito_api():
-    roots = (SRC / "security_analyzer", SRC / "quiver_evolution")
+    roots = (SRC / "security_analyzer", SRC / "riftavyr_evolution")
     offenders = [str(path.relative_to(SRC)) for root in roots for path in root.rglob("*.py")
                  if INTERNAL.search(path.read_text(encoding="utf-8", errors="ignore"))]
     assert not offenders, offenders
@@ -283,7 +283,7 @@ def test_applications_use_only_public_qito_api():
 def test_qito_independent_of_applications():
     for path in (SRC / "qito").rglob("*.py"):
         text = path.read_text(errors="ignore")
-        assert not re.search(r"^\s*(?:from|import)\s+(security_analyzer|quiver_evolution)\b", text, re.M), path
+        assert not re.search(r"^\s*(?:from|import)\s+(security_analyzer|riftavyr_evolution)\b", text, re.M), path
 
 
 def test_context_budget_wrapper_single_implementation():
@@ -303,7 +303,7 @@ def _messages() -> list[dict[str, str]]:
 
 
 def test_untrusted_receipt_object_is_not_a_valid_token(monkeypatch):
-    monkeypatch.setenv("QUIVER_QITO_RECEIPT_KEY", "receipt-security-test-key-32-bytes")
+    monkeypatch.setenv("RIFTAVYR_QITO_RECEIPT_KEY", "receipt-security-test-key-32-bytes")
     messages = _messages()
     forged = OptimizationReceipt(
         request_id="attacker-controlled", application="security_analyzer", qito_version="0.0.0",
@@ -316,7 +316,7 @@ def test_untrusted_receipt_object_is_not_a_valid_token(monkeypatch):
 
 
 def test_controller_rejects_receipt_object_before_optimization(monkeypatch):
-    monkeypatch.setenv("QUIVER_QITO_RECEIPT_KEY", "receipt-security-test-key-32-bytes")
+    monkeypatch.setenv("RIFTAVYR_QITO_RECEIPT_KEY", "receipt-security-test-key-32-bytes")
     STORE.clear()
     messages = _messages()
     forged = OptimizationReceipt(
@@ -331,7 +331,7 @@ def test_controller_rejects_receipt_object_before_optimization(monkeypatch):
 
 
 def test_valid_signed_receipt_verifies_and_remains_application_bound(monkeypatch):
-    monkeypatch.setenv("QUIVER_QITO_RECEIPT_KEY", "receipt-security-test-key-32-bytes")
+    monkeypatch.setenv("RIFTAVYR_QITO_RECEIPT_KEY", "receipt-security-test-key-32-bytes")
     messages = _messages()
     receipt = OptimizationReceipt(
         request_id="legitimate-request", application="security_analyzer", qito_version="1.0.0",
@@ -342,11 +342,11 @@ def test_valid_signed_receipt_verifies_and_remains_application_bound(monkeypatch
 
     assert OptimizationReceipt.from_token(token) == receipt
     assert verify_receipt(token, application="security_analyzer", messages=messages) == receipt
-    assert verify_receipt(token, application="quiver_evolution", messages=messages) is None
+    assert verify_receipt(token, application="riftavyr_evolution", messages=messages) is None
 
 
 def test_receipt_rejects_malformed_oversized_and_tampered_tokens(monkeypatch):
-    monkeypatch.setenv("QUIVER_QITO_RECEIPT_KEY", "receipt-security-test-key-32-bytes")
+    monkeypatch.setenv("RIFTAVYR_QITO_RECEIPT_KEY", "receipt-security-test-key-32-bytes")
     receipt = OptimizationReceipt(
         request_id="request", application="security_analyzer", qito_version="1.0.0",
         status="optimized", policy_id="policy", input_fingerprint="1" * 64,
@@ -432,8 +432,8 @@ def structured_transport(monkeypatch, offline_qito):
 def test_structured_intelligence_client_optimizes_messages_before_litellm(
     monkeypatch, tmp_path, structured_transport
 ):
-    monkeypatch.setenv("QUIVER_SCAN_ID", "structured-client-test")
-    monkeypatch.setenv("QUIVER_AI_BUDGET_DB", str(tmp_path / "budget.sqlite3"))
+    monkeypatch.setenv("RIFTAVYR_SCAN_ID", "structured-client-test")
+    monkeypatch.setenv("RIFTAVYR_AI_BUDGET_DB", str(tmp_path / "budget.sqlite3"))
     _, events = structured_transport
 
     workspace = object()
@@ -466,8 +466,8 @@ def test_structured_completion_result_reports_provider_usage_and_cost(
 ):
     from qito import TransportReply
 
-    monkeypatch.setenv("QUIVER_SCAN_ID", "structured-cost-test")
-    monkeypatch.setenv("QUIVER_AI_BUDGET_DB", str(tmp_path / "budget.sqlite3"))
+    monkeypatch.setenv("RIFTAVYR_SCAN_ID", "structured-cost-test")
+    monkeypatch.setenv("RIFTAVYR_AI_BUDGET_DB", str(tmp_path / "budget.sqlite3"))
     transport, events = structured_transport
     transport.reply = TransportReply('{"summary":"ok"}', 37, 9, 0.0025)
 
@@ -548,7 +548,7 @@ def test_cost_target_compresses_even_when_window_is_huge(monkeypatch):
     from qito.gateway import optimize_messages
     assert callable(optimize_messages)
     from qito.policies import QitoConfig
-    assert QitoConfig.from_env({"QUIVER_QITO_COST_TARGET_TOKENS": "9000"}).cost_target_tokens == 9000
+    assert QitoConfig.from_env({"RIFTAVYR_QITO_COST_TARGET_TOKENS": "9000"}).cost_target_tokens == 9000
     assert QitoConfig.from_env({}).cost_target_tokens == 16000
 
 

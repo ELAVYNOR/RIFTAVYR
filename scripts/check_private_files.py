@@ -1,15 +1,15 @@
 """Inspect names and staged blobs without printing secret values."""
-from pathlib import Path
-import re
 import hashlib
+import re
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE = re.compile(
     r"(?i)(^|/)(?:\.env(?:\..+)?|secrets(?:\.enc[^/]*)?|output|QR upgradation|runtime_data|"
     r"Cookies(?:-journal)?|Login Data(?:-journal)?|Local State|src/browser/env|"
-    r"config/auth_profiles\.yaml|src/quiver_evolution/(?:state|logs|workspaces|proposals|approvals|"
+    r"config/auth_profiles\.yaml|src/riftavyr_evolution/(?:state|logs|workspaces|proposals|approvals|"
     r"candidates|artifacts|releases|rollback|queue|bin|reports))(?:/|$)|"
     r"(?:\.key|\.pem|\.p12|\.state|\.har|\.sqlite\d*|\.db|\.zip|(?:cookies|storage_state|session_storage)\.json)$"
 )

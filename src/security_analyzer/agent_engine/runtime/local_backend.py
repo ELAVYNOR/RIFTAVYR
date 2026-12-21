@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Local-host sandbox backend: the agent session without Docker.
 
 Wraps the SDK's ``UnixLocalSandboxClient``. The agent's prompts, tools and
@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 LOGICAL_ROOT = "/workspace"
-ENV_LOCAL_WORKSPACE = "QUIVER_AGENT_LOCAL_WORKSPACE_DIR"
+ENV_LOCAL_WORKSPACE = "RIFTAVYR_AGENT_LOCAL_WORKSPACE_DIR"
 
 # "/workspace" as a whole path token: not part of "/opt/workspace", "/workspaces", "./workspace".
 _LOGICAL_TOKEN = re.compile(r"(?<![\w.\-/])/workspace(?![\w.\-])")
@@ -42,7 +42,7 @@ from agents.sandbox.sandboxes.unix_local import (  # noqa: E402
 from agents.sandbox.types import ExecResult  # noqa: E402
 
 
-class QuiverLocalSandboxSession(UnixLocalSandboxSession):
+class RiftavyrLocalSandboxSession(UnixLocalSandboxSession):
     """UnixLocal session that understands the logical ``/workspace`` root."""
 
     def _manifest_base_dir(self) -> Path:
@@ -92,12 +92,12 @@ class QuiverLocalSandboxSession(UnixLocalSandboxSession):
 
 def _adopt(session: Any) -> Any:
     inner = getattr(session, "_inner", None)
-    if isinstance(inner, UnixLocalSandboxSession) and not isinstance(inner, QuiverLocalSandboxSession):
-        inner.__class__ = QuiverLocalSandboxSession
+    if isinstance(inner, UnixLocalSandboxSession) and not isinstance(inner, RiftavyrLocalSandboxSession):
+        inner.__class__ = RiftavyrLocalSandboxSession
     return session
 
 
-class QuiverLocalSandboxClient(UnixLocalSandboxClient):
+class RiftavyrLocalSandboxClient(UnixLocalSandboxClient):
     async def create(self, **kwargs: Any) -> Any:
         return _adopt(await super().create(**kwargs))
 
@@ -106,7 +106,7 @@ class QuiverLocalSandboxClient(UnixLocalSandboxClient):
 
 
 def _prepare_manifest(manifest: Manifest) -> Manifest:
-    """Honour QUIVER_AGENT_LOCAL_WORKSPACE_DIR; otherwise the SDK makes a private temp dir."""
+    """Honour RIFTAVYR_AGENT_LOCAL_WORKSPACE_DIR; otherwise the SDK makes a private temp dir."""
     chosen = os.environ.get(ENV_LOCAL_WORKSPACE, "").strip()
     if not chosen:
         return manifest
@@ -128,12 +128,12 @@ async def local_backend(
     without bind-mount support), so they are copied into the workspace.
     """
     del image, bind_mounts
-    client = QuiverLocalSandboxClient()
+    client = RiftavyrLocalSandboxClient()
     options = UnixLocalSandboxClientOptions(exposed_ports=exposed_ports)
     session = await client.create(options=options, manifest=_prepare_manifest(manifest))
     await session.start()
     logger.warning(
         "Agent sandbox is running on the LOCAL HOST (no container isolation). "
-        "Set QUIVER_AGENT_RUNTIME_BACKEND=docker for isolated execution."
+        "Set RIFTAVYR_AGENT_RUNTIME_BACKEND=docker for isolated execution."
     )
     return client, session

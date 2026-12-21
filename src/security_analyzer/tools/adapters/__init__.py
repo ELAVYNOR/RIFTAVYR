@@ -1,4 +1,4 @@
-"""Adapters connecting QUIVER tools to validated scanner outputs and pipeline execution."""
+"""Adapters connecting RIFTAVYR tools to validated scanner outputs and pipeline execution."""
 
 from security_analyzer.tools.adapters.api import ApiJsAdapter
 from security_analyzer.tools.adapters.authentication import AuthSessionAdapter

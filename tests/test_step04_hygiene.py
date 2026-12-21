@@ -173,7 +173,7 @@ class PackagingTests(unittest.TestCase):
                     shutil.copy2(ROOT / name, source / name)
             (source / "scripts").mkdir()
             shutil.copy2(ROOT / "scripts" / "ops.py", source / "scripts" / "ops.py")
-            for dirname in ("src", "quiver_audit", "config"):
+            for dirname in ("src", "riftavyr_audit", "config"):
                 if (ROOT / dirname).is_dir():
                     shutil.copytree(ROOT / dirname, source / dirname, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.egg-info", ".env", ".env.*", "runtime_data"))
             data = tomllib.loads((source / "pyproject.toml").read_text(encoding="utf-8"))

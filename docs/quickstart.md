@@ -5,9 +5,9 @@ Goal: your first authorised scan in a few minutes. For all install options see [
 ## 1. Install
 
 ```bash
-git clone https://github.com/Quiver-Security/Quiver.git && cd security
+git clone https://github.com/ELAVYNOR/RIFTAVYR.git && cd RIFTAVYR
 sh scripts/bootstrap.sh docker
-sh scripts/quiver-docker.sh doctor
+sh scripts/riftavyr-docker.sh doctor
 ```
 
 Native alternative (Kali, Debian, Ubuntu):
@@ -15,12 +15,12 @@ Native alternative (Kali, Debian, Ubuntu):
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 python install.py
-quiver doctor --native --profile full-scanner
+riftavyr doctor --native --profile full-scanner
 ```
 
 ## 2. Define scope
 
-Create `config/scope.yaml` (or let `quiver-docker.sh init` do it) and list only hosts you may test:
+Create `config/scope.yaml` (or let `riftavyr-docker.sh init` do it) and list only hosts you may test:
 
 ```yaml
 allowed_domains: ["example.com"]
@@ -34,7 +34,7 @@ allow_private_ips: false
 ## 3. Scan
 
 ```bash
-quiver -u https://example.com/ -s config/scope.yaml --mode quick
+riftavyr -u https://example.com/ -s config/scope.yaml --mode quick
 ```
 
 Modes: `quick`, `standard`, `deep`, `diff`. Add `--source ./app` for static analysis, `--auth-profiles config/auth_profiles.yaml` for multi-user IDOR checks, `--agents on` for AI investigation.
@@ -42,7 +42,7 @@ Modes: `quick`, `standard`, `deep`, `diff`. Add `--source ./app` for static anal
 ## 4. Read the result
 
 ```bash
-quiver status --scan-id <ID>
+riftavyr status --scan-id <ID>
 ls output/<ID>/reports/        # security_report.html / .json / .md / .pdf / .sarif.json
 ```
 
@@ -54,4 +54,4 @@ The compose file contains an OWASP Juice Shop service behind the `lab` profile o
 
 ## 6. Preview the dashboard
 
-`quiver-frontend` serves a read-only demo on `127.0.0.1:8765`. See [Dashboard](dashboard.md).
+`riftavyr-frontend` serves a read-only demo on `127.0.0.1:8765`. See [Dashboard](dashboard.md).

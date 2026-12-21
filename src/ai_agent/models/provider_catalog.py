@@ -103,7 +103,7 @@ def resolve_custom_host(provider: str, extra_allowed_hosts: tuple[str, ...]) -> 
     """Custom hosts must be an explicit, documented opt-in (Step 1.1 safety rule).
 
     `extra_allowed_hosts` only ever widens trust for the literal hosts the
-    operator wrote into quiver.yaml; it can never implicitly trust an
+    operator wrote into riftavyr.yaml; it can never implicitly trust an
     arbitrary internet host, and every one of them must already resolve to a
     provider or be marked custom explicitly.
     """

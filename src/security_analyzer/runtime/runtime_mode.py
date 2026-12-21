@@ -1,17 +1,17 @@
 """Choose how sandboxed work runs: Docker, the local host, or whichever works.
 
-``QUIVER_AGENT_RUNTIME_BACKEND`` accepts:
+``RIFTAVYR_AGENT_RUNTIME_BACKEND`` accepts:
 
 * ``auto``   (default) - Docker when the daemon, the sandbox image and the
   isolated network are all ready; otherwise the local host sandbox.
 * ``docker`` - strict. Never falls back; an unusable Docker is reported.
 * ``local``  - run on this machine, no Docker needed (Linux/macOS/WSL).
 
-``QUIVER_AGENT_ALLOW_LOCAL_FALLBACK=0`` stops ``auto`` from ever choosing the
+``RIFTAVYR_AGENT_ALLOW_LOCAL_FALLBACK=0`` stops ``auto`` from ever choosing the
 local host sandbox, for people who want container isolation or nothing.
 
 The local sandbox is NOT a security boundary: agent commands run as the
-current user. Scope is still enforced by Quiver's tool guard and proxy, but
+current user. Scope is still enforced by RIFTAVYR's tool guard and proxy, but
 use Docker when you cannot trust the model's output.
 """
 from __future__ import annotations
@@ -27,8 +27,8 @@ from dataclasses import dataclass
 
 logger = logging.getLogger(__name__)
 
-ENV_BACKEND = "QUIVER_AGENT_RUNTIME_BACKEND"
-ENV_ALLOW_FALLBACK = "QUIVER_AGENT_ALLOW_LOCAL_FALLBACK"
+ENV_BACKEND = "RIFTAVYR_AGENT_RUNTIME_BACKEND"
+ENV_ALLOW_FALLBACK = "RIFTAVYR_AGENT_ALLOW_LOCAL_FALLBACK"
 VALID_BACKENDS = ("auto", "docker", "local")
 _CACHE_TTL_SEC = 60.0
 
@@ -121,7 +121,7 @@ def docker_status(image: str, *, require_network: bool = True) -> tuple[bool, st
             except Exception:  # noqa: BLE001 - ImageNotFound / APIError
                 return False, (
                     f"Docker image '{image}' is not built "
-                    "(build it: docker build -t quiver-sandbox:py312 deploy/sandbox)"
+                    "(build it: docker build -t riftavyr-sandbox:py312 deploy/sandbox)"
                 )
         finally:
             try:
@@ -129,10 +129,10 @@ def docker_status(image: str, *, require_network: bool = True) -> tuple[bool, st
             except Exception:  # noqa: BLE001
                 logger.debug("docker client close failed", exc_info=True)
     if (require_network
-            and not os.environ.get("QUIVER_AGENT_DOCKER_SANDBOX_NETWORK")
-            and os.environ.get("QUIVER_ALLOW_OPEN_SANDBOX") != "1"):
+            and not os.environ.get("RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK")
+            and os.environ.get("RIFTAVYR_ALLOW_OPEN_SANDBOX") != "1"):
         return False, ("the isolated sandbox network is not set "
-                       "(QUIVER_AGENT_DOCKER_SANDBOX_NETWORK)")
+                       "(RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK)")
     return True, "ok"
 
 
@@ -162,7 +162,7 @@ def _decide(requested: str, image: str, require_network: bool) -> RuntimeChoice:
                          requested)
 
 
-def resolve_runtime_mode(image: str = "quiver-sandbox:py312", *, requested: str | None = None,
+def resolve_runtime_mode(image: str = "riftavyr-sandbox:py312", *, requested: str | None = None,
                          require_network: bool = True, use_cache: bool = True) -> RuntimeChoice:
     """Resolve the backend once and reuse it so every stage agrees."""
     want = requested_backend(requested)

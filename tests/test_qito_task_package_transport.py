@@ -65,10 +65,10 @@ def test_executor_builds_package_after_optimization_using_qito_route():
     request = SimpleNamespace(
         request=SimpleNamespace(
             metadata={"conversation_id": "stable-conversation", "stage": "analysis"},
-            application="quiver",
+            application="riftavyr",
             task_type="general",
         ),
-        project="quiver",
+        project="riftavyr",
         correlation_id="corr-1",
         max_tokens=512,
         temperature=0.1,
@@ -95,7 +95,7 @@ def test_executor_builds_package_after_optimization_using_qito_route():
     assert package.conversation_id == "stable-conversation"
     assert package.instruction == "Optimized instruction"
     assert package.messages[0]["content"] == "System"
-    assert package.metadata["application"] == "quiver"
+    assert package.metadata["application"] == "riftavyr"
 
 
 
@@ -107,10 +107,10 @@ def test_api_transport_builds_provider_body_from_validated_package(monkeypatch):
             provider="meta",
             model="muse-spark-1.3",
             base_url="https://api.meta.ai/v1",
-            api_key_env="QUIVER_LLM_API_KEY",
+            api_key_env="RIFTAVYR_LLM_API_KEY",
         ),
     )
-    credentials = CredentialResolver(settings, {"QUIVER_LLM_API_KEY": "unit-test-secret"})
+    credentials = CredentialResolver(settings, {"RIFTAVYR_LLM_API_KEY": "unit-test-secret"})
     driver = OpenAICompatibleTransport(settings, credentials)
     package = _package()
     request = TransportRequest(

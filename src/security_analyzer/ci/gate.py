@@ -1,4 +1,4 @@
-"""Severity gate for completed Quiver report payloads."""
+"""Severity gate for completed RIFTAVYR report payloads."""
 from __future__ import annotations
 
 from typing import Any

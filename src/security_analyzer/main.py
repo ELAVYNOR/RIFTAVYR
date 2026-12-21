@@ -33,7 +33,7 @@ from security_analyzer.integrations.cloud import (
     run_dns_intelligence_validation,
     run_network_service_mapping,
 )
-from security_analyzer.integrations.quiver_evolution import EvolutionLink
+from security_analyzer.integrations.riftavyr_evolution import EvolutionLink
 from security_analyzer.integrations.sast.stage import (
     run_source_intake_analysis,
     run_source_runtime_correlation,
@@ -89,7 +89,7 @@ def load_settings(
     config_root = Path(project_root).expanduser().resolve() if project_root is not None else Path.cwd()
     effective = validate_settings(easy_config.apply_settings(loaded, easy_config.load(config_root)))
     # Preserve the exact file used to build this runtime configuration so
-    # preflight hashes the same source even with --settings or QUIVER_CONFIG_DIR.
+    # preflight hashes the same source even with --settings or RIFTAVYR_CONFIG_DIR.
     effective["_settings_source_path"] = str(settings_path.expanduser().resolve())
     return effective
 
@@ -267,7 +267,7 @@ def _refresh_tool_knowledge(workspace: Any) -> None:
     """Step 3: learn tools from --help once; later runs only compare fingerprints.
 
     Advisory in Step 3: a failure is logged and never blocks the scan. Set
-    QUIVER_REFRESH_TOOL_KNOWLEDGE=1 to force a full re-extraction.
+    RIFTAVYR_REFRESH_TOOL_KNOWLEDGE=1 to force a full re-extraction.
     """
     import logging
 
@@ -275,7 +275,7 @@ def _refresh_tool_knowledge(workspace: Any) -> None:
     try:
         from security_analyzer.runtime.tool_knowledge import ensure_tool_knowledge, knowledge_path
 
-        force = os.environ.get("QUIVER_REFRESH_TOOL_KNOWLEDGE") == "1"
+        force = os.environ.get("RIFTAVYR_REFRESH_TOOL_KNOWLEDGE") == "1"
         report = ensure_tool_knowledge(knowledge_path(workspace.project_root), force=force)
         workspace.write_json_atomic("meta/tool_knowledge_status.json", report.to_dict())
         log.info(report.message())
@@ -327,7 +327,7 @@ def _step5_runner(stage_id: str, runner):
                     )
                     if proxy_url:
                         # _start_native_scope_proxy returns only a healthy,
-                        # Quiver-owned scope proxy. Publish both halves of the
+                        # RIFTAVYR-owned scope proxy. Publish both halves of the
                         # enforcement contract for the duration of this stage.
                         os.environ["SECURITY_ANALYZER_PROXY"] = proxy_url
                         os.environ["SECURITY_ANALYZER_EGRESS_ENFORCED"] = "1"
@@ -405,7 +405,7 @@ def _check_preflight_assets(settings: dict[str, Any], profile: str, *,
     wordlist_path = Path(wordlist_raw).expanduser() if wordlist_raw else None
     if wordlist_path and not wordlist_path.is_absolute():
         wordlist_path = (Path.cwd() / wordlist_path).resolve()
-    configured_wordlist = config_file("wordlists/quiver-directories.txt")
+    configured_wordlist = config_file("wordlists/riftavyr-directories.txt")
     if wordlist_path and not wordlist_path.is_file() and configured_wordlist.is_file():
         wordlist_path = configured_wordlist
     wordlist_words = 0
@@ -554,7 +554,7 @@ def run_doctor(profile: str = "core-only", settings_path: Path | None = None, *,
     ai = settings.get("ai", {}) if isinstance(settings, dict) else {}
     configured_key = ai.get("api_key") if isinstance(ai, dict) else None
     llm_key_available = bool(configured_key or any(os.environ.get(key) for key in (
-        "QUIVER_LLM_API_KEY", "LLM_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY",
+        "RIFTAVYR_LLM_API_KEY", "LLM_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY",
         "OPENROUTER_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY",
     )))
     host_checks = {
@@ -594,7 +594,7 @@ def run_doctor(profile: str = "core-only", settings_path: Path | None = None, *,
         report["ready"] = False
         report["missing_preflight_assets"] = preflight["missing"]
     # Docker is only a blocker when the required scanner CLIs are NOT installed locally.
-    # If subfinder/nuclei/ffuf/dig etc. are present (native or inside the Quiver image),
+    # If subfinder/nuclei/ffuf/dig etc. are present (native or inside the RIFTAVYR image),
     # a missing Docker daemon must not fail the preflight.
     local_toolchain_ready = not report.get("missing_required")
     for key in ("docker", "docker_compose", "docker_daemon"):
@@ -658,7 +658,7 @@ def execute_scan(
                 return 1, {
                     "error": (
                         f"Preflight check failed for profile {preflight_profile!r}; "
-                        "run 'quiver doctor --profile full-scanner' to inspect missing dependencies."
+                        "run 'riftavyr doctor --profile full-scanner' to inspect missing dependencies."
                     ),
                     "doctor": doctor_report,
                 }
@@ -682,7 +682,7 @@ def execute_scan(
         if on_ready is not None:
             on_ready(orchestrator)
         evolution.attach(orchestrator)
-        from quiver_local import run_directory
+        from riftavyr_local import run_directory
         with run_directory(orchestrator.workspace.scan_dir):
             overall = orchestrator.run(resume=False)
         try:
@@ -758,7 +758,7 @@ def resume_scan(
         if on_ready is not None:
             on_ready(orchestrator)
         evolution.attach(orchestrator)
-        from quiver_local import run_directory
+        from riftavyr_local import run_directory
         with run_directory(orchestrator.workspace.scan_dir):
             overall = orchestrator.run(resume=True, only_stages=only_stages)
         try:

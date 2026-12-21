@@ -1,4 +1,4 @@
-const KEY = "quiver.frontend.prefs";
+const KEY = "riftavyr.frontend.prefs";
 
 export const DEFAULT_PREFS = Object.freeze({
   theme: "system",

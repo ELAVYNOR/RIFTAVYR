@@ -290,7 +290,7 @@ def _run_httpx_tech(hosts: list[str], *, timeout_sec: int, governor,
     if not binary or not hosts:
         return {}, "httpx technology detector is unavailable"
     expected_hosts = {(urlsplit(host).hostname or host).lower().rstrip(".") for host in hosts}
-    with tempfile.TemporaryDirectory(prefix="quiver-httpx-tech-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="riftavyr-httpx-tech-") as tmp:
         hosts_file = Path(tmp) / "hosts.txt"
         hosts_file.write_text("\n".join(hosts) + "\n", encoding="utf-8")
         command = [binary, "-l", str(hosts_file), "-td", "-json", "-silent", "-nc", "-timeout", "15"]
@@ -408,9 +408,9 @@ def _probe_one(client, ep, method: str, stage_id: str, deadline: float, stop: th
                                 pass
                     else:
                         os.unlink(body_temp_path)
-                    resp._quiver_body_evidence_ref = body_rel
-                    resp._quiver_body_sha256 = digest
-                    resp._quiver_body_bytes_streamed = body_bytes
+                    resp._riftavyr_body_evidence_ref = body_rel
+                    resp._riftavyr_body_sha256 = digest
+                    resp._riftavyr_body_bytes_streamed = body_bytes
                     body_temp_path = ""
                 break
             except requests.exceptions.SSLError:
@@ -699,7 +699,7 @@ def run_http_probing(ctx: ExecutionContext, stage_def: StageDefinition) -> Stage
         reachable_probe_ids.add(ep.endpoint_id)
         ctx.coverage.record_target_tested(stage_def.stage_id, ep.url, status_code=resp.status_code)
         ctype = resp.headers.get("Content-Type", "")
-        body_was_truncated = bool(getattr(resp, "_quiver_body_truncated", False))
+        body_was_truncated = bool(getattr(resp, "_riftavyr_body_truncated", False))
         if body_was_truncated:
             response_body_truncated += 1
         text_preview = (
@@ -733,8 +733,8 @@ def run_http_probing(ctx: ExecutionContext, stage_def: StageDefinition) -> Stage
             updated.tested = True
             inventory.upsert_endpoint(updated)
 
-        body_evidence_ref = str(getattr(resp, "_quiver_body_evidence_ref", "") or "")
-        body_digest = str(getattr(resp, "_quiver_body_sha256", "") or "")
+        body_evidence_ref = str(getattr(resp, "_riftavyr_body_evidence_ref", "") or "")
+        body_digest = str(getattr(resp, "_riftavyr_body_sha256", "") or "")
         if body_evidence_ref:
             response_body_evidence_saved += 1
         probe_records.append(
@@ -748,9 +748,9 @@ def run_http_probing(ctx: ExecutionContext, stage_def: StageDefinition) -> Stage
                 "server": str(resp.headers.get("Server", ""))[:120],
                 "content_type": ctype,
                 "content_length": len(resp.content or b""),
-                "response_body_bytes_read": int(getattr(resp, "_quiver_body_bytes_streamed", getattr(resp, "_quiver_body_bytes_read", len(resp.content or b"")))),
+                "response_body_bytes_read": int(getattr(resp, "_riftavyr_body_bytes_streamed", getattr(resp, "_riftavyr_body_bytes_read", len(resp.content or b"")))),
                 "response_body_preview_truncated": body_was_truncated,
-                "response_body_evidence_complete": bool(body_evidence_ref) or not bool(getattr(resp, "_quiver_body_bytes_streamed", 0)),
+                "response_body_evidence_complete": bool(body_evidence_ref) or not bool(getattr(resp, "_riftavyr_body_bytes_streamed", 0)),
                 "response_body_evidence_ref": body_evidence_ref,
                 "response_body_sha256": body_digest if resp.content else "",
                 "title": title,

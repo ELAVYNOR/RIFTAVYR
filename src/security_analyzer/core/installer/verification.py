@@ -16,10 +16,10 @@ class NativeVerification:
     def verify(self, profile: str, project_root: Path | None, *,
                interpreter: Path | None = None) -> dict[str, Any]:
         if project_root is None:
-            raise VerificationError("Quiver project root was not found.")
+            raise VerificationError("RIFTAVYR project root was not found.")
         settings_path = project_root / "config" / "settings.yaml"
         if not settings_path.is_file():
-            raise VerificationError(f"Quiver settings file is missing: {settings_path}")
+            raise VerificationError(f"RIFTAVYR settings file is missing: {settings_path}")
         probe = (
             "import json, sys; from pathlib import Path; "
             "from security_analyzer.main import run_doctor; "

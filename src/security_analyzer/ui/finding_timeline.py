@@ -1,4 +1,4 @@
-"""Read-only finding lifecycle timeline sourced from QUIVER EvidenceStore."""
+"""Read-only finding lifecycle timeline sourced from RIFTAVYR EvidenceStore."""
 from __future__ import annotations
 
 from typing import Any

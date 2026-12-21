@@ -27,8 +27,8 @@ def _package():
         transport="browser",
         provider="chatgpt",
         model=None,
-        context=[{"kind": "project", "value": "quiver"}],
-        metadata={"application": "quiver"},
+        context=[{"kind": "project", "value": "riftavyr"}],
+        metadata={"application": "riftavyr"},
     )
 
 
@@ -45,7 +45,7 @@ def test_json_round_trip_and_content_hash():
 
 def test_txt_serializer_emits_task_envelope():
     payload = serialize_txt(_package()).decode()
-    assert payload.startswith("QUIVER-QITO-TASK/1\n")
+    assert payload.startswith("RIFTAVYR-QITO-TASK/1\n")
     assert "[INSTRUCTION]" in payload
     assert "[MESSAGES]" in payload
     assert "Inspect this project." in payload

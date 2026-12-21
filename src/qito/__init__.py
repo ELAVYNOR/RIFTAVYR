@@ -1,4 +1,4 @@
-"""QUIVER Intelligent Token Optimization Engine (QITO)."""
+"""RIFTAVYR Intelligent Token Optimization Engine (QITO)."""
 from .api import QITO
 from .compression.evidence import REF_PREFIX, EvidenceVault
 from .compression.integrity import redact_secrets
@@ -6,7 +6,7 @@ from .context.tokens import ContextBudget, estimate_tokens
 from .contracts import (OptimizedRequest, OptimizeRequest, ProviderCapabilities, QitoMode,
                         QitoRequest, QitoResult, TaskType)
 from .adapters import ApplicationAdapter, get_adapter, register_adapter
-from .adapters.quiver_evolution import EVOLUTION_ADAPTER, EVOLUTION_TASKS
+from .adapters.riftavyr_evolution import EVOLUTION_ADAPTER, EVOLUTION_TASKS
 from .config import QitoSettings
 from .configured_transport import OpenAICompatibleTransport
 from .runtime_config import (AIExecutionSettings, APITransportSettings, BrowserTransportSettings,

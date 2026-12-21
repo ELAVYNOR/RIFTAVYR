@@ -121,7 +121,7 @@ def _stamp_payload(
             "producer_status": execution_status,
             "input_fingerprint": input_fingerprint,
         })
-    provenance["quiver_commit"] = {
+    provenance["riftavyr_commit"] = {
         "stage_id": stage_id,
         "scan_id": scan_id,
         "execution_status": execution_status,

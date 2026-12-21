@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Scope-locked browser automation tool for Quiver root and specialist agents."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Scope-locked browser automation tool for RIFTAVYR root and specialist agents."""
 from __future__ import annotations
 
 import asyncio
@@ -21,10 +21,10 @@ _ALLOWED = {"start", "navigate", "inspect", "interact", "dom_canary", "storage",
 def _controller(ctx: RunContextWrapper) -> AgentBrowserController:
     context = _context(ctx)
     engine = context.get("scope_engine") or current_scope_engine()
-    controller = context.get("_quiver_agent_browser_controller")
+    controller = context.get("_riftavyr_agent_browser_controller")
     if controller is None:
         controller = AgentBrowserController(context, engine)
-        context["_quiver_agent_browser_controller"] = controller
+        context["_riftavyr_agent_browser_controller"] = controller
     return controller
 
 @function_tool(timeout=90)
@@ -74,7 +74,7 @@ async def browser_control(
             session = await asyncio.to_thread(controller.get_or_start, agent_id, target, identity_id)
             result = await asyncio.to_thread(session.navigate, target)
             return json.dumps(result, ensure_ascii=False, sort_keys=True)
-        sessions = context.get("_quiver_browser_sessions", {})
+        sessions = context.get("_riftavyr_browser_sessions", {})
         session = sessions.get(controller._key(agent_id, identity_id))
         if session is None or session.closed:
             raise RuntimeError("No browser session; call browser_control(operation='start') first")

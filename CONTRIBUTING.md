@@ -1,6 +1,6 @@
-# Contributing to Quiver
+# Contributing to RIFTAVYR
 
-Thanks for helping. Quiver is a security tool, so changes are reviewed with extra care.
+Thanks for helping. RIFTAVYR is a security tool, so changes are reviewed with extra care.
 
 ## Ground rules
 - Test only against systems you own or may lawfully test. Never include real targets, credentials or customer data in issues, tests or fixtures.

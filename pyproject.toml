@@ -3,13 +3,13 @@ requires = ["setuptools>=77.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quiver-scanner"
+name = "riftavyr-scanner"
 version = "0.2.0"
-description = "Quiver — Scope-enforced, evidence-driven web application security assessment pipeline"
+description = "RIFTAVYR — Scope-enforced, evidence-driven web application security assessment pipeline"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-authors = [{ name = "Quiver maintainers" }]
+authors = [{ name = "RIFTAVYR maintainers" }]
 keywords = ["security", "web-application-security", "api-security", "vulnerability-scanner", "vulnerability-assessment", "penetration-testing", "bug-bounty", "dast", "owasp", "sarif", "devsecops", "scope-enforcement"]
 requires-python = ">=3.11"
 classifiers = [
@@ -32,11 +32,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Quiver-Security/Quiver"
-Documentation = "https://github.com/Quiver-Security/Quiver/tree/main/docs"
-Source = "https://github.com/Quiver-Security/Quiver.git"
-Issues = "https://github.com/Quiver-Security/Quiver/issues"
-Changelog = "https://github.com/Quiver-Security/Quiver/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/ELAVYNOR/RIFTAVYR"
+Documentation = "https://github.com/ELAVYNOR/RIFTAVYR/tree/main/docs"
+Source = "https://github.com/ELAVYNOR/RIFTAVYR.git"
+Issues = "https://github.com/ELAVYNOR/RIFTAVYR/issues"
+Changelog = "https://github.com/ELAVYNOR/RIFTAVYR/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 agents = [
@@ -104,19 +104,19 @@ dev = [
 ]
 
 [project.scripts]
-quiver = "security_analyzer.cli:main"
+riftavyr = "security_analyzer.cli:main"
 attack = "security_analyzer.cli:main"
 security-analyzer = "security_analyzer.cli:main"
-quiver-audit = "quiver_audit.cli:main"
-quiver-agent = "security_analyzer.agent_engine.interface.main:main"
-quiver-browser-worker = "browser.worker:main"
-quiver-frontend = "frontend.server:main"
+riftavyr-audit = "riftavyr_audit.cli:main"
+riftavyr-agent = "security_analyzer.agent_engine.interface.main:main"
+riftavyr-browser-worker = "browser.worker:main"
+riftavyr-frontend = "frontend.server:main"
 
 [tool.setuptools]
-package-dir = {"" = "src", "quiver_audit" = "quiver_audit"}
+package-dir = {"" = "src", "riftavyr_audit" = "riftavyr_audit"}
 
 [tool.setuptools.package-data]
-quiver_evolution = ["**/*.json", "**/*.yml", "**/*.md", "**/*.txt"]
+riftavyr_evolution = ["**/*.json", "**/*.yml", "**/*.md", "**/*.txt"]
 security_analyzer = ["**/*.md", "**/*.jinja", "**/*.yaml", "**/*.json", "**/*.txt"]
 browser = ["py.typed"]
 frontend = ["static/*", "static/**/*"]
@@ -134,16 +134,16 @@ ai_agent = [
 
 # The synthetic demo fixtures and the mock event simulator are source-checkout test support, not production assets.
 [tool.setuptools.exclude-package-data]
-quiver_evolution = ["state/*", "state/**/*", "logs/*", "logs/**/*", "workspaces/*", "workspaces/**/*", "reports/*", "reports/**/*", "proposals/*", "proposals/**/*", "artifacts/*", "artifacts/**/*", "approvals/*", "approvals/**/*", "candidates/*", "candidates/**/*", "releases/*", "releases/**/*", "queue/*", "queue/**/*", "rollback/*", "rollback/**/*", "bin/*", "bin/**/*"]
+riftavyr_evolution = ["state/*", "state/**/*", "logs/*", "logs/**/*", "workspaces/*", "workspaces/**/*", "reports/*", "reports/**/*", "proposals/*", "proposals/**/*", "artifacts/*", "artifacts/**/*", "approvals/*", "approvals/**/*", "candidates/*", "candidates/**/*", "releases/*", "releases/**/*", "queue/*", "queue/**/*", "rollback/*", "rollback/**/*", "bin/*", "bin/**/*"]
 frontend = ["fixtures/*", "static/js/mock-stream.js"]
 
 [tool.setuptools.packages.find]
 where = ["src", "."]
 include = [
-    "quiver_local*", "security_analyzer*", "quiver_audit*", "qito*", "ai_agent*", "browser*", "frontend*",
+    "riftavyr_local*", "security_analyzer*", "riftavyr_audit*", "qito*", "ai_agent*", "browser*", "frontend*",
     # Evolution code and read-only resources; its runtime state directories are not shipped.
-    "quiver_evolution", "quiver_evolution.python*", "quiver_evolution.config*", "quiver_evolution.knowledge*",
-    "quiver_evolution.contracts*", "quiver_evolution.benchmarks*",
+    "riftavyr_evolution", "riftavyr_evolution.python*", "riftavyr_evolution.config*", "riftavyr_evolution.knowledge*",
+    "riftavyr_evolution.contracts*", "riftavyr_evolution.benchmarks*",
 ]
 
 [tool.pytest.ini_options]
@@ -211,4 +211,4 @@ no_implicit_optional = true
 
 [tool.setuptools.data-files]
 "config" = ["config/permissions.yaml", "config/settings.yaml", "config/example.yaml"]
-"config/sast/rules" = ["config/sast/rules/quiver-rules.yaml"]
+"config/sast/rules" = ["config/sast/rules/riftavyr-rules.yaml"]

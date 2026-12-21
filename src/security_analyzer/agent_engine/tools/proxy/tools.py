@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Governed agent tools for Burp proxy history, sitemap, and replay."""
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ async def existing_request_ids(ctx: RunContextWrapper, request_ids: list[str]) -
 
 @function_tool(strict_mode=False)
 async def list_requests(ctx: RunContextWrapper, filter_query: str | None = None, limit: int = 50) -> str:
-    """List recent scoped HTTP requests captured by Burp or Quiver's local history."""
+    """List recent scoped HTTP requests captured by Burp or RIFTAVYR's local history."""
     try:
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("limit must be between 1 and 100")
@@ -229,11 +229,11 @@ async def repeat_request(
         # Shared per-run duplicate suppression and host throttling. The request
         # fingerprint contains hashes of query/body values, never their plaintext.
         context = ctx.context if isinstance(ctx.context, dict) else {}
-        request_engine = context.get("_quiver_proxy_request_engine")
+        request_engine = context.get("_riftavyr_proxy_request_engine")
         if not isinstance(request_engine, RequestEngine):
             request_engine = RequestEngine()
             if isinstance(ctx.context, dict):
-                context["_quiver_proxy_request_engine"] = request_engine
+                context["_riftavyr_proxy_request_engine"] = request_engine
         request_model = HTTPRequest(
             method=method, url=final_url, headers=headers, body=body.encode("utf-8"),
             source="agent_burp_replay", request_id=request_id,
@@ -255,7 +255,7 @@ async def repeat_request(
 
         # Replay must never use the bridge's direct-send endpoint. The bridge
         # is a traffic-history provider, not a scope authority or egress path.
-        # Send through QUIVER's trusted scope-enforcing proxy only.
+        # Send through RIFTAVYR's trusted scope-enforcing proxy only.
         from security_analyzer.integrations.proxy.replay import ScopeProxyReplayTransport
         request_engine.validate_scope(request_model, scope_engine, scope_fingerprint)
         require_in_scope(final_url)
@@ -394,7 +394,7 @@ async def view_sitemap_entry(ctx: RunContextWrapper, entry_id: str) -> str:
 
 @function_tool(strict_mode=False)
 async def scope_rules(ctx: RunContextWrapper, action: Literal["list"] = "list") -> str:
-    """Read the authoritative Quiver scope policy. Burp scope cannot override it."""
+    """Read the authoritative RIFTAVYR scope policy. Burp scope cannot override it."""
     if action != "list":
         return json.dumps({"error": "Only read-only listing is supported"})
     try:

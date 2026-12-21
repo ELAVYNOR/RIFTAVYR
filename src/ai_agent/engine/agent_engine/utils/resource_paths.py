@@ -16,7 +16,7 @@ def _root() -> Path:
     return AI_AGENT_ROOT
 
 
-def get_quiver_agent_resource_path(*parts: str) -> Path:
+def get_riftavyr_agent_resource_path(*parts: str) -> Path:
     root = _root()
     if parts and parts[0] == "skills":
         return root.joinpath("skills", "resources", *parts[1:])

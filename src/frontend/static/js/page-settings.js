@@ -27,7 +27,7 @@ export function settingsPage({ data, prefs, setPrefs, resetPrefs, live, stream, 
   onCleanup?.(() => unsubs.forEach((fn) => fn()));
 
   return h("div", { class: "page" },
-    pageHeader({ title: "Settings", description: "Display preferences only. They never change how Quiver runs, and nothing sensitive is stored." }), demoBanner(data.meta),
+    pageHeader({ title: "Settings", description: "Display preferences only. They never change how RIFTAVYR runs, and nothing sensitive is stored." }), demoBanner(data.meta),
     card({ title: "Appearance", body: h("div", { class: "form" },
       h("fieldset", { class: "fieldset" }, h("legend", {}, "Theme"), h("div", { class: "choices" }, radio("system", "System"), radio("light", "Light"), radio("dark", "Dark"))),
       select("density", "pref-density", "Density", [["comfortable", "Comfortable"], ["compact", "Compact"]]),

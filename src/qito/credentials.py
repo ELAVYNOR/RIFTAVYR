@@ -5,7 +5,7 @@ resolved at runtime and are never logged or included in configuration objects.
 """
 from __future__ import annotations
 
-from quiver_local import environment
+from riftavyr_local import environment
 from dataclasses import dataclass, field
 from typing import Mapping
 

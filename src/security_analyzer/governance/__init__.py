@@ -1,4 +1,4 @@
-"""Human approval and security governance for QUIVER agent actions."""
+"""Human approval and security governance for RIFTAVYR agent actions."""
 
 from security_analyzer.governance.action_policy import ActionPolicy, AgentPermission
 from security_analyzer.governance.approval_manager import ApprovalManager

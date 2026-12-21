@@ -1,4 +1,4 @@
-"""QUIVER terminal progress and optional live agent monitoring interfaces."""
+"""RIFTAVYR terminal progress and optional live agent monitoring interfaces."""
 
 __all__ = [
     "AgentDashboardService",

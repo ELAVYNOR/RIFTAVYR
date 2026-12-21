@@ -1,6 +1,6 @@
 # Evolution (Q-AEE)
 
-Q-AEE, the Quiver Autonomous Evolution Engine in `src/quiver_evolution/`, studies verified scan results and proposes improvements. It is **optional**, uses no AI at runtime and writes only under the artifact directory (`QR upgradation`).
+Q-AEE, the RIFTAVYR Autonomous Evolution Engine in `src/riftavyr_evolution/`, studies verified scan results and proposes improvements. It is **optional**, uses no AI at runtime and writes only under the artifact directory (`QR upgradation`).
 
 ## Components
 
@@ -15,7 +15,7 @@ Q-AEE, the Quiver Autonomous Evolution Engine in `src/quiver_evolution/`, studie
 ## Settings in `config/settings.yaml`
 
 ```yaml
-quiver_evolution:
+riftavyr_evolution:
   enabled: true
   required: false            # true refuses to scan if Evolution cannot start
   autonomy_mode: review      # off | review (proposals only, never auto-applied)

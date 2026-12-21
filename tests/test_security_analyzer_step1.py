@@ -18,19 +18,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -59,7 +59,7 @@ from security_analyzer.core.installer.registry import (
 )
 from security_analyzer.core.installer.release_tools import safe_extract, ReleaseInstallError
 # ==========================================================================
-# Source section 1/2: test_quickstart_commands__quiver_audit_watcher.py
+# Source section 1/2: test_quickstart_commands__riftavyr_audit_watcher.py
 # ==========================================================================
 # ============================================================================
 # merged from test_quickstart_commands.py
@@ -201,7 +201,7 @@ def test_nuclei_templates_require_yaml_files(tmp_path: Path) -> None:
 
 
 def test_asset_provisioner_skips_valid_existing_wordlist(tmp_path: Path) -> None:
-    target = tmp_path / "config" / "wordlists" / "quiver-directories.txt"
+    target = tmp_path / "config" / "wordlists" / "riftavyr-directories.txt"
     target.parent.mkdir(parents=True)
     target.write_text("admin\napi\n", encoding="utf-8")
     result = AssetProvisioner().install_wordlist(tmp_path)
@@ -233,7 +233,7 @@ def test_configured_custom_wordlist_is_populated_from_project_generator(tmp_path
     settings = root / "config" / "settings.yaml"
     settings.parent.mkdir(parents=True)
     settings.write_text("wordlists:\n  directories: custom/paths.txt\n", encoding="utf-8")
-    default = root / "config" / "wordlists" / "quiver-directories.txt"
+    default = root / "config" / "wordlists" / "riftavyr-directories.txt"
     default.parent.mkdir(parents=True)
     default.write_text("admin\napi\n", encoding="utf-8")
     result = AssetProvisioner().install_wordlist(root)
@@ -332,7 +332,7 @@ def test_installed_go_binary_must_match_requested_pin(monkeypatch) -> None:
     )
 
     assert GoToolInstaller._verify(
-        "/tmp/quiver/subfinder", _go_spec(), require_version=True
+        "/tmp/riftavyr/subfinder", _go_spec(), require_version=True
     ) is True
 
 
@@ -357,26 +357,26 @@ SUBCOMMANDS = {
 HOST_COMMANDS = {"init", "up", "down", "update", "logs", "/u"}
 
 
-def _quiver_commands() -> list[str]:
+def _riftavyr_commands() -> list[str]:
     commands = []
     for block in re.findall(r"```(?:bash|sh|shell)?\n(.*?)```", QUICKSTART, flags=re.S):
         for line in block.splitlines():
             line = line.strip().removeprefix("$").strip()
-            if line.startswith("quiver "):
+            if line.startswith("riftavyr "):
                 commands.append(line)
     return commands
 
 
 def test_quickstart_commands_use_known_entry_points() -> None:
-    commands = _quiver_commands()
-    assert commands, "quickstart/README contains no quiver command"
+    commands = _riftavyr_commands()
+    assert commands, "quickstart/README contains no riftavyr command"
     for command in commands:
         parts = command.split()
         if len(parts) > 1 and not parts[1].startswith("-"):
             assert parts[1] in SUBCOMMANDS | HOST_COMMANDS, f"unknown quickstart command: {command}"
 
 
-def test_quiver_cli_help_runs_offline() -> None:
+def test_riftavyr_cli_help_runs_offline() -> None:
     env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
     result = subprocess.run(
         [sys.executable, "-m", "security_analyzer", "--help"],
@@ -390,7 +390,7 @@ def test_quiver_cli_help_runs_offline() -> None:
 
 
 # ============================================================================
-# merged from test_quiver_audit_watcher.py
+# merged from test_riftavyr_audit_watcher.py
 # ============================================================================
 """Strict stage watcher: a step must be 100% verified before the next step starts."""
 
@@ -398,7 +398,7 @@ import io
 
 import pytest
 
-from quiver_audit.stage_watcher import EXIT_STRICT_BLOCKED, StageWatcher
+from riftavyr_audit.stage_watcher import EXIT_STRICT_BLOCKED, StageWatcher
 from security_analyzer.core.coverage_tracker import CoverageTracker
 from security_analyzer.core.orchestrator import PipelineOrchestrator
 from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
@@ -566,7 +566,7 @@ def test_accept_is_recorded_and_not_100(tmp_path):
 
 
 def test_reusable_partial_continues_downstream_but_is_not_100(tmp_path, monkeypatch):
-    import quiver_audit.stage_watcher as watcher_module
+    import riftavyr_audit.stage_watcher as watcher_module
 
     # The eligibility predicate is independently covered by the browser-capture
     # recovery check; this isolates the watcher's continue-with-risk orchestration.
@@ -581,7 +581,7 @@ def test_reusable_partial_continues_downstream_but_is_not_100(tmp_path, monkeypa
 
 def test_real_browser_partial_eligibility_accepts_playwright_timeout(tmp_path):
     from types import SimpleNamespace
-    from quiver_audit.stage_watcher import _is_reusable_browser_partial
+    from riftavyr_audit.stage_watcher import _is_reusable_browser_partial
 
     class Workspace:
         def read_json(self, path):
@@ -600,7 +600,7 @@ def test_real_browser_partial_eligibility_accepts_playwright_timeout(tmp_path):
 
 def test_real_browser_partial_eligibility_rejects_tls_failure(tmp_path):
     from types import SimpleNamespace
-    from quiver_audit.stage_watcher import _is_reusable_browser_partial
+    from riftavyr_audit.stage_watcher import _is_reusable_browser_partial
 
     class Workspace:
         def read_json(self, path):
@@ -617,12 +617,12 @@ def test_real_browser_partial_eligibility_rejects_tls_failure(tmp_path):
 
 
 # ==========================================================================
-# Source section 2/2: test_quiver_audit_watcher_auth_optional.py
+# Source section 2/2: test_riftavyr_audit_watcher_auth_optional.py
 # ==========================================================================
 import time
 from pathlib import Path
 
-from quiver_audit.stage_watcher import BLOCKER, NOTE, WARNING, evaluate_stage
+from riftavyr_audit.stage_watcher import BLOCKER, NOTE, WARNING, evaluate_stage
 
 
 def _auth_stage_case(tmp_path: Path, *, authenticated: bool = False):
@@ -720,7 +720,7 @@ def test_skipped_auth_lifecycle_without_identities_is_non_blocking(tmp_path: Pat
 
 def test_real_browser_partial_eligibility_accepts_multiple_timeouts_and_empty_errors():
     from types import SimpleNamespace
-    from quiver_audit.stage_watcher import _is_reusable_browser_partial
+    from riftavyr_audit.stage_watcher import _is_reusable_browser_partial
 
     class Workspace:
         def __init__(self, errors):

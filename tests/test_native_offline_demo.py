@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # A tiny PEP 660 fixture backend. It builds a valid editable wheel without
-# pulling in a third-party build backend or any Quiver scanner dependencies.
+# pulling in a third-party build backend or any RIFTAVYR scanner dependencies.
 BACKEND = r'''
 import base64
 import csv
@@ -26,12 +26,12 @@ from pathlib import Path
 def build_editable(wheel_directory, config_settings=None, metadata_directory=None):
     root = Path(__file__).resolve().parent
     version = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
-    dist_info = f"quiver_native_demo-{version}.dist-info"
-    filename = f"quiver_native_demo-{version}-py3-none-any.whl"
+    dist_info = f"riftavyr_native_demo-{version}.dist-info"
+    filename = f"riftavyr_native_demo-{version}-py3-none-any.whl"
     files = {
-        "quiver_native_demo.pth": (str(root / "src") + "\n").encode(),
+        "riftavyr_native_demo.pth": (str(root / "src") + "\n").encode(),
         f"{dist_info}/METADATA": (
-            f"Metadata-Version: 2.1\nName: quiver-native-demo\nVersion: {version}\n"
+            f"Metadata-Version: 2.1\nName: riftavyr-native-demo\nVersion: {version}\n"
         ).encode(),
         f"{dist_info}/WHEEL": (
             "Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
@@ -55,7 +55,7 @@ def build_editable(wheel_directory, config_settings=None, metadata_directory=Non
 @unittest.skipUnless(sys.platform.startswith("linux"), "Linux offline installation demonstration")
 class NativeOfflineDemo(unittest.TestCase):
     def test_install_reinstall_and_upgrade_in_fresh_venv(self):
-        with tempfile.TemporaryDirectory(prefix="quiver-native-demo-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="riftavyr-native-demo-") as temporary:
             scratch = Path(temporary)
             checkout = scratch / "fixture project"
             checkout.mkdir()
@@ -66,12 +66,12 @@ class NativeOfflineDemo(unittest.TestCase):
                 ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
             )
             (checkout / "backend.py").write_text(BACKEND, encoding="utf-8")
-            demo = checkout / "src/quiver_native_demo.py"
+            demo = checkout / "src/riftavyr_native_demo.py"
 
             def fixture(version: str) -> None:
                 (checkout / "pyproject.toml").write_text(
                     '[build-system]\nrequires = []\nbuild-backend = "backend"\n'
-                    'backend-path = ["."]\n[project]\nname = "quiver-native-demo"\n'
+                    'backend-path = ["."]\n[project]\nname = "riftavyr-native-demo"\n'
                     f'version = "{version}"\nrequires-python = ">=3.11"\n',
                     encoding="utf-8",
                 )
@@ -106,9 +106,9 @@ class NativeOfflineDemo(unittest.TestCase):
                 self.assertIn("PYTHON PACKAGES ONLY", output)
                 installed = run(
                     "-I", "-c",
-                    "import quiver_native_demo as demo; "
+                    "import riftavyr_native_demo as demo; "
                     "from importlib.metadata import version; "
-                    "print(demo.VERSION, version('quiver-native-demo'))",
+                    "print(demo.VERSION, version('riftavyr-native-demo'))",
                 ).strip()
                 self.assertEqual(installed, f"{version} {version}")
                 self.assertIn("No broken requirements", run("-m", "pip", "check"))

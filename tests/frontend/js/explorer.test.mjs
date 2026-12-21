@@ -342,7 +342,7 @@ test("file entries normalise unknown status and directory, and drop unsafe IDs",
 
 test("folder navigation: breadcrumbs, children, counts and safe fallbacks", () => {
   const entries = files.fileEntries(buildModel(raw()));
-  assert.deepEqual(files.childFolders(entries, "").map((f) => f.name), ["ai-agent", "browser", "qito", "quiver-evolution", "security-analyzer"]);
+  assert.deepEqual(files.childFolders(entries, "").map((f) => f.name), ["ai-agent", "browser", "qito", "riftavyr-evolution", "security-analyzer"]);
   assert.deepEqual(files.childFolders(entries, "browser"), [{ name: "captures", path: "browser/captures", count: 4 }]);
   assert.equal(files.entriesUnder(entries, "browser/captures").length, 4);
   assert.equal(files.entriesUnder(entries, "browser/captu").length, 0, "prefix match must respect folder boundaries");

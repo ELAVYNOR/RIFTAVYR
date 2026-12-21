@@ -50,7 +50,7 @@ class BrowserSessionManager:
         self.config["allow_state_changing_requests"] = not self.safe_mode
         self.config["allow_websocket"] = not self.safe_mode
         self.config["block_destructive_get"] = self.safe_mode
-        self.executor = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="quiver-browser")
+        self.executor = concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="riftavyr-browser")
         self.lock = threading.RLock()
         self.manager = None
         self.page = None
@@ -218,7 +218,7 @@ class BrowserSessionManager:
         return result
 
     def _record_proxy_metadata(self, exchanges: list[dict[str, Any]]) -> dict[str, Any]:
-        """Publish privacy-minimized browser exchange metadata to Quiver proxy history."""
+        """Publish privacy-minimized browser exchange metadata to RIFTAVYR proxy history."""
         from security_analyzer.integrations.factory import build_proxy_service
         from urllib.parse import urlsplit
         service = build_proxy_service(self.workspace)

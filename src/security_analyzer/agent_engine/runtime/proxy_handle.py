@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Lazy, health-aware handle to the configured Burp bridge backend.
 
 Only idempotent history/sitemap reads are retried after a transient bridge

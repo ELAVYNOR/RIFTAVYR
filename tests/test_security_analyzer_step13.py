@@ -15,19 +15,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -253,7 +253,7 @@ from pathlib import Path as src3_Path
 import pytest as src2_pytest
 import pytest as src3_pytest
 
-from quiver_audit.project_verifier import ProjectVerifier
+from riftavyr_audit.project_verifier import ProjectVerifier
 from scripts.benchmarks import benchmark_lab
 src3_benchmark_score = benchmark_lab.score
 from security_analyzer.cli import main as src2_main
@@ -396,7 +396,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 ALLOWED_TEXTUAL_HANDLERS = {"on_mount", "on_tree_node_selected"}
 
-SCAN = ["src", "config", "docs", "scripts", "quiver_audit", "Dockerfile",
+SCAN = ["src", "config", "docs", "scripts", "riftavyr_audit", "Dockerfile",
         "docker-compose.yml", "Makefile", "README.md", "pyproject.toml"]
 
 SKIP = {"__pycache__", ".git", ".venv"}
@@ -408,8 +408,8 @@ ALLOWED_ATTRIBUTION_REFERENCES = {
 FORBIDDEN = [
     re.compile("st" + "rix", re.I),
     re.compile("use" + "st" + "rix", re.I),
-    re.compile(r"quiver\.invalid"),
-    re.compile(r"quiver_ai|QUIVER_AI_"),
+    re.compile(r"riftavyr\.invalid"),
+    re.compile(r"riftavyr_ai|RIFTAVYR_AI_"),
     re.compile("post" + "hog|scar" + r"f\.sh", re.I),
 ]
 
@@ -930,7 +930,7 @@ def test_cli_version_is_available(capsys):
     with src2_pytest.raises(SystemExit) as exc:
         src2_main(['--version'])
     assert exc.value.code == 0
-    assert capsys.readouterr().out.strip().startswith('quiver 0.2.0')
+    assert capsys.readouterr().out.strip().startswith('riftavyr 0.2.0')
 
 
 def test_benchmark_handles_empty_ground_truth_without_inventing_precision_or_recall():
@@ -1000,9 +1000,9 @@ def test_step5_repository_hygiene_and_ci_contracts():
     assert "YOUR_REAL" not in env_example
     assert "workflow_dispatch:" in workflow
     assert "run_juice_shop_scan" in workflow
-    assert "quiver -u" in workflow
+    assert "riftavyr -u" in workflow
     assert "contents: read" in workflow
-    assert 'ENTRYPOINT ["quiver"]' in dockerfile
+    assert 'ENTRYPOINT ["riftavyr"]' in dockerfile
     assert 'profiles: ["lab"]' in compose
     assert "scanner_internal" in compose
 
@@ -1074,7 +1074,7 @@ def test_tui_has_no_method_that_textual_would_call_as_an_event_handler():
     """Textual calls any method named on_<event> or _on_<event>. A name like _on_ready is
     triggered by Textual's own Ready event and receives the wrong argument."""
     tree = ast.parse((ROOT / "src/security_analyzer/ui/tui.py").read_text(encoding="utf-8"))
-    app = next(n for n in ast.walk(tree) if isinstance(n, ast.ClassDef) and n.name == "QuiverApp")
+    app = next(n for n in ast.walk(tree) if isinstance(n, ast.ClassDef) and n.name == "RiftavyrApp")
     names = {n.name for n in app.body if isinstance(n, ast.FunctionDef)}
     handlers = {n for n in names if n.startswith("on_") or n.startswith("_on_")}
     assert handlers <= ALLOWED_TEXTUAL_HANDLERS, handlers - ALLOWED_TEXTUAL_HANDLERS

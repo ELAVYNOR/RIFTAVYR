@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 # Provider SDKs do not expose one common exception type. Match known provider
-# codes/messages in addition to Quiver's canonical detector.
+# codes/messages in addition to RIFTAVYR's canonical detector.
 _OVERFLOW_PATTERNS = (
     re.compile(r"\bcontext_length_exceeded\b", re.IGNORECASE),
     re.compile(r"\bmax(?:imum)?_?context_?(?:length|window)\b", re.IGNORECASE),

@@ -200,7 +200,7 @@ Cross-site request forgery abuses ambient authority (cookies, HTTP auth) across 
 
 CSRF is eliminated only when state changes require a secret the attacker cannot supply and the server verifies the caller's origin. Tokens and Origin checks must hold across methods, content-types, and transports.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Cross-site request protections
 

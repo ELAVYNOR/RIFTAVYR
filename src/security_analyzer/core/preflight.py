@@ -13,11 +13,11 @@ Added in this version (all additive, all optional for consumers):
 * ``readiness``         - one deterministic verdict plus the checks behind it
 * ``environment``       - python/platform/disk/writability facts
 * ``egress_policy``     - egress enforcement flags taken from the environment
-* ``config_hashes``     - now also covers settings.yaml and quiver.yaml
+* ``config_hashes``     - now also covers settings.yaml and riftavyr.yaml
 * ``preflight_fingerprint`` / ``artifact_digest`` - tamper-evident hashes
 * credentials embedded in the target URL are redacted before being written
 
-Optional strict gate (off by default): set ``QUIVER_PREFLIGHT_STRICT=1`` and the
+Optional strict gate (off by default): set ``RIFTAVYR_PREFLIGHT_STRICT=1`` and the
 stage returns FAILED when a required tool is missing or the configured egress
 proxy is unreachable, instead of only recording it.
 """
@@ -54,7 +54,7 @@ from security_analyzer.core.stage_registry import (
 logger = logging.getLogger(__name__)
 
 SCHEMA_VERSION = "1.0"
-STRICT_ENV = "QUIVER_PREFLIGHT_STRICT"
+STRICT_ENV = "RIFTAVYR_PREFLIGHT_STRICT"
 MIN_FREE_DISK_GB = 2.0
 
 # Existing keys: names and meaning must not change.
@@ -64,7 +64,7 @@ _CONFIG_FILES = {
 # New keys: additive only.
 _EXTRA_CONFIG_FILES = {
     "settings_yaml": "config/settings.yaml",
-    "quiver_yaml": "quiver.yaml",
+    "riftavyr_yaml": "riftavyr.yaml",
 }
 # Multi-part public suffixes that must never be a whole scope entry.
 _BROAD_SUFFIXES = frozenset({

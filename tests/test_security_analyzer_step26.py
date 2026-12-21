@@ -19,19 +19,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -1133,9 +1133,9 @@ def test_only_the_writer_and_workspace_reference_the_report_directory() -> None:
         ).as_posix() not in allowed:
             offenders.append(path.relative_to(SRC).as_posix())
     assert offenders == []
-    # QUIVER Evolution is standalone and never learns the directory name either.
+    # RIFTAVYR Evolution is standalone and never learns the directory name either.
     evolution = [
-        p.relative_to(SRC).as_posix() for p in (SRC / "quiver_evolution").rglob("*")
+        p.relative_to(SRC).as_posix() for p in (SRC / "riftavyr_evolution").rglob("*")
         if p.is_file() and p.suffix in {".py", ".go"} and "final_outputtxt" in p.read_text(encoding="utf-8", errors="ignore")
     ]
     assert evolution == []

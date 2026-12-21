@@ -1,4 +1,4 @@
-"""Run with Quiver stopped. Default to a preview. Never overwrite existing results."""
+"""Run with RIFTAVYR stopped. Default to a preview. Never overwrite existing results."""
 from pathlib import Path
 import argparse
 import tempfile
@@ -19,13 +19,13 @@ def check(path):
 
 def migrate(root, apply=False):
     root = Path(root).absolute()
-    source = root / "src/quiver_evolution"
+    source = root / "src/riftavyr_evolution"
     dest = root / "QR upgradation"
     check(root)
     check(source)
     check(dest)
     if not (source / "go.mod").is_file() or not (root / "pyproject.toml").is_file():
-        raise ValueError("Expected a Quiver checkout")
+        raise ValueError("Expected a RIFTAVYR checkout")
     if dest.exists() and not dest.is_dir():
         raise ValueError("Invalid Evolution destination")
     moves = []

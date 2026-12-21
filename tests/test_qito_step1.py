@@ -20,19 +20,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -50,9 +50,9 @@ def _hermetic_environment() -> Iterator[None]:
 
 @pytest.fixture
 def project(tmp_path, monkeypatch):
-    for name in ("QUIVER_SCAN_ID", "QUIVER_AI_BUDGET_DB"):
+    for name in ("RIFTAVYR_SCAN_ID", "RIFTAVYR_AI_BUDGET_DB"):
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
     monkeypatch.chdir(tmp_path)
 
     def write() -> Path:
@@ -86,7 +86,7 @@ import subprocess
 import threading
 from qito import governance
 from qito import QITO, QitoRequest, QitoSettings
-from qito.adapters.quiver_evolution import EVOLUTION_ADAPTER
+from qito.adapters.riftavyr_evolution import EVOLUTION_ADAPTER
 from qito.contracts import TaskType
 from qito.policies import QitoConfig
 from qito.receipt import OptimizationReceipt, STORE, fingerprint
@@ -219,7 +219,7 @@ def test_no_model_transport_or_budget_authority_outside_qito():
 def test_qito_imports_without_applications():
     code = ("import sys, qito, qito.gateway, qito.engine, qito.context.budgeting, qito.recovery.overflow, "
             "qito.benchmark, qito.adapters\n"
-            "bad=[m for m in sys.modules if m.split('.')[0] in ('security_analyzer','quiver_evolution')]\n"
+            "bad=[m for m in sys.modules if m.split('.')[0] in ('security_analyzer','riftavyr_evolution')]\n"
             "assert not bad, bad\n"
             "from qito import QITO; QITO()\n"
             "from qito.provider_adapter import ProviderAdapter\n"
@@ -232,7 +232,7 @@ def test_qito_imports_without_applications():
 # Merged from legacy tests/test_qito_final.py
 # ============================================================================
 KEY = "x" * 32
-ENV = {**os.environ, "QUIVER_QITO_RECEIPT_KEY": KEY, "PYTHONPATH": "src"}
+ENV = {**os.environ, "RIFTAVYR_QITO_RECEIPT_KEY": KEY, "PYTHONPATH": "src"}
 
 _MAKE = (
     "from qito import receipt as rc;"
@@ -264,7 +264,7 @@ def test_restart_is_deterministic():
 
 def test_wrong_key_rejected():
     token = _run(_MAKE)
-    assert _run(_VERIFY, {**ENV, "QUIVER_QITO_RECEIPT_KEY": "y" * 32}, token) == "BAD"
+    assert _run(_VERIFY, {**ENV, "RIFTAVYR_QITO_RECEIPT_KEY": "y" * 32}, token) == "BAD"
 
 
 def test_tampered_rejected():
@@ -274,8 +274,8 @@ def test_tampered_rejected():
 
 
 def test_missing_key_in_required_mode():
-    env = {key: value for key, value in ENV.items() if key != "QUIVER_QITO_RECEIPT_KEY"}
-    env["QUIVER_QITO_RECEIPT_REQUIRE_SHARED"] = "1"
+    env = {key: value for key, value in ENV.items() if key != "RIFTAVYR_QITO_RECEIPT_KEY"}
+    env["RIFTAVYR_QITO_RECEIPT_REQUIRE_SHARED"] = "1"
     result = subprocess.run(
         [sys.executable, "-c", _MAKE], env=env, capture_output=True, text=True,
     )
@@ -283,8 +283,8 @@ def test_missing_key_in_required_mode():
 
 
 def test_same_process_without_key_still_verifies(monkeypatch):
-    monkeypatch.delenv("QUIVER_QITO_RECEIPT_KEY", raising=False)
-    monkeypatch.delenv("QUIVER_QITO_RECEIPT_REQUIRE_SHARED", raising=False)
+    monkeypatch.delenv("RIFTAVYR_QITO_RECEIPT_KEY", raising=False)
+    monkeypatch.delenv("RIFTAVYR_QITO_RECEIPT_REQUIRE_SHARED", raising=False)
     from qito import receipt as rc
 
     receipt = rc.record([{"content": "a"}], [{"content": "b"}], config="c", request_id="r")
@@ -312,7 +312,7 @@ def test_unscoped_request_ignores_sa_hooks():
 def test_apps_use_own_engines():
     code = (
         "from qito.api import QITO;q=QITO();"
-        "print(q.engine_for('security_analyzer') is not q.engine_for('quiver_evolution'))"
+        "print(q.engine_for('security_analyzer') is not q.engine_for('riftavyr_evolution'))"
     )
     assert _run(code) == "True"
 
@@ -333,7 +333,7 @@ def test_concurrent_apps_isolated_telemetry():
 
     threads = [
         threading.Thread(target=optimize_for, args=(app, count))
-        for app, count in (("security_analyzer", 3), ("quiver_evolution", 5))
+        for app, count in (("security_analyzer", 3), ("riftavyr_evolution", 5))
     ]
     for thread in threads:
         thread.start()
@@ -341,7 +341,7 @@ def test_concurrent_apps_isolated_telemetry():
         thread.join()
     assert not errors
     security_usage, evolution_usage = (
-        qito.telemetry(app) for app in ("security_analyzer", "quiver_evolution")
+        qito.telemetry(app) for app in ("security_analyzer", "riftavyr_evolution")
     )
     assert security_usage != evolution_usage or security_usage == evolution_usage == {}
 
@@ -423,7 +423,7 @@ def msgs():
     return [{"role": "user", "content": BIG}] + [{"role": "user", "content": f"q{i}"} for i in range(10)]
 
 
-def req(app="quiver_evolution", **kw):
+def req(app="riftavyr_evolution", **kw):
     return QitoRequest(application=app, messages=msgs(), model="gpt-4o", provider="openai", **kw)
 
 
@@ -455,14 +455,14 @@ def test_optimize_and_single_optimization():
     q = make()
     r1 = q.optimize(req(task_type="root_cause"))
     assert r1.status == "optimized" and r1.saved_tokens > 0 and r1.integrity_ok
-    assert STORE.find_output(r1.receipt.output_fingerprint, application="quiver_evolution") == r1.receipt
+    assert STORE.find_output(r1.receipt.output_fingerprint, application="riftavyr_evolution") == r1.receipt
     # Provider boundary rebuilds messages: private flags are gone; same-app receipt is reused.
     rebuilt = [{"role": m["role"], "content": m["content"]} for m in r1.messages]
-    r2 = q.optimize(QitoRequest(application="quiver_evolution", messages=rebuilt, model="gpt-4o",
+    r2 = q.optimize(QitoRequest(application="riftavyr_evolution", messages=rebuilt, model="gpt-4o",
                                 provider="openai"))
     assert r2.status == "already_optimized" and r2.messages == rebuilt
     assert r2.receipt.output_fingerprint == fingerprint(rebuilt)
-    assert q.telemetry("quiver_evolution")["requests"] == 1
+    assert q.telemetry("riftavyr_evolution")["requests"] == 1
     r3 = q.optimize(QitoRequest(application="security_analyzer", messages=rebuilt, model="gpt-4o",
                                 provider="openai"))
     assert r3.status != "already_optimized"
@@ -474,7 +474,7 @@ def test_receipt_token_same_app_and_tamper():
     q = make()
     r1 = q.optimize(req())
     STORE.clear()  # in-memory reset only; real cross-process coverage is in test_qito_receipt_isolation.py
-    r2 = q.optimize(QitoRequest(application="quiver_evolution", messages=r1.messages, model="gpt-4o",
+    r2 = q.optimize(QitoRequest(application="riftavyr_evolution", messages=r1.messages, model="gpt-4o",
                                 provider="openai", receipt=r1.receipt_token))
     assert r2.status == "already_optimized"
     assert OptimizationReceipt.from_token(r1.receipt_token[:-2] + "00") is None
@@ -509,7 +509,7 @@ def test_limit_override_and_independent():
     r = make().optimize(req(context_window=8000, output_budget=1000))
     assert r.context_window == 8000
     code = ("import sys, qito, qito.api; "
-            "assert not [m for m in sys.modules if m.split('.')[0] in ('security_analyzer','quiver_evolution')]")
+            "assert not [m for m in sys.modules if m.split('.')[0] in ('security_analyzer','riftavyr_evolution')]")
     assert subprocess.run([sys.executable, "-I", "-c", code]).returncode == 0
 
 

@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Settings loader, override switch, and disk persistence."""
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger("ai_agent.engine.agent_engine.config.loader")
 
 
-_DEFAULT_PATH: Path = Path.home() / ".quiver_agent" / "cli-config.json"
+_DEFAULT_PATH: Path = Path.home() / ".riftavyr_agent" / "cli-config.json"
 _override: Path | None = None
 _cached: Settings | None = None
 
@@ -69,8 +69,8 @@ def persist_current() -> None:
     var set to the empty string clears the field from the file. A change to
     any linked LLM connection var drops the whole stored connection first.
     """
-    if os.environ.get("QUIVER_CONFIG_MANAGED") == "1":
-        return  # quiver.yaml is the single source of truth; never persist its secrets.
+    if os.environ.get("RIFTAVYR_CONFIG_MANAGED") == "1":
+        return  # riftavyr.yaml is the single source of truth; never persist its secrets.
     s = load_settings()
     target = _override or _DEFAULT_PATH
     target.parent.mkdir(parents=True, exist_ok=True)

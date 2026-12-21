@@ -17,7 +17,7 @@ from security_analyzer.runtime.sandbox import SandboxRuntime
 def _load_settings(project_root: Path) -> dict[str, Any]:
     path = config_file("settings.yaml", project_root)
     if not path.is_file():
-        raise FileNotFoundError("Quiver config/settings.yaml is required for sandbox startup")
+        raise FileNotFoundError("RIFTAVYR config/settings.yaml is required for sandbox startup")
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     if not isinstance(data, dict):
         raise ValueError("settings.yaml must contain a YAML mapping")
@@ -54,7 +54,7 @@ class SandboxManager:
             workspace,
             require_proxy=bool(sandbox.get("require_egress_proxy", True)),
         )
-        image = str(sandbox.get("image", "quiver-sandbox:py312"))
+        image = str(sandbox.get("image", "riftavyr-sandbox:py312"))
         if backend is not None:
             self.backend = backend
         else:

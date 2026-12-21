@@ -68,10 +68,10 @@ def is_trusted_scope_proxy(proxy_url: str) -> bool:
 
 
 def externally_managed_proxy() -> bool:
-    """Return true only for a usable externally managed Quiver scope proxy.
+    """Return true only for a usable externally managed RIFTAVYR scope proxy.
 
     Compose owns its fixed internal proxy endpoint. A host-supplied loopback
-    endpoint is external only after its Quiver health identity is verified;
+    endpoint is external only after its RIFTAVYR health identity is verified;
     merely setting a loopback URL must not suppress native proxy startup.
     """
     if os.environ.get("SECURITY_ANALYZER_EGRESS_ENFORCED") != "1":
@@ -95,7 +95,7 @@ def pick_free_loopback_port(host: str = "127.0.0.1") -> int:
 
 
 def _scope_proxy_healthcheck(proxy_url: str, *, timeout: float = 1.5) -> bool:
-    """Confirm a loopback endpoint is Quiver's scope-aware egress proxy.
+    """Confirm a loopback endpoint is RIFTAVYR's scope-aware egress proxy.
 
     A listening port alone is not sufficient: the endpoint must return the
     exact local health identity emitted by ScopedProxyHandler.
@@ -112,14 +112,14 @@ def _scope_proxy_healthcheck(proxy_url: str, *, timeout: float = 1.5) -> bool:
         return False
     connection = http.client.HTTPConnection(host, port, timeout=timeout)
     try:
-        connection.request("GET", "/__quiver_health__")
+        connection.request("GET", "/__riftavyr_health__")
         response = connection.getresponse()
         body = response.read(256)
         return (
             response.status == 200
             and json.loads(body.decode("utf-8")) == {
                 "ok": True,
-                "service": "quiver-scope-aware-egress-proxy",
+                "service": "riftavyr-scope-aware-egress-proxy",
             }
         )
     except (OSError, ValueError, UnicodeDecodeError, http.client.HTTPException):
@@ -186,14 +186,14 @@ def resolve_browser_egress(config: dict[str, Any], policy: TargetPolicy) -> Brow
     enforced = os.environ.get("SECURITY_ANALYZER_EGRESS_ENFORCED") == "1"
     if enforced and is_trusted_scope_proxy(proxy_url):
         # Compose's fixed service endpoint is trusted by deployment identity;
-        # native host endpoints must prove they are Quiver's scope proxy.
+        # native host endpoints must prove they are RIFTAVYR's scope proxy.
         if os.environ.get("SECURITY_ANALYZER_PROXY_TRANSPORT") == "docker":
             return BrowserEgress("proxy", proxy_url)
         if _scope_proxy_healthcheck(proxy_url):
             return BrowserEgress("proxy", proxy_url)
         return BrowserEgress(
             "blocked", "",
-            "SECURITY_ANALYZER_PROXY is not a verified Quiver scope-aware proxy",
+            "SECURITY_ANALYZER_PROXY is not a verified RIFTAVYR scope-aware proxy",
         )
     # Host run with ENFORCED=1 but no proxy URL: fall through to the verified
     # native proxy (browser.proxy.upstream) rather than blocking outright.
@@ -214,7 +214,7 @@ def resolve_browser_egress(config: dict[str, Any], policy: TargetPolicy) -> Brow
             return BrowserEgress(
                 "proxy",
                 configured_upstream,
-                "using the verified Quiver scope-aware proxy configured in browser.proxy.upstream",
+                "using the verified RIFTAVYR scope-aware proxy configured in browser.proxy.upstream",
             )
     if isinstance(browser_settings, dict) and browser_settings.get("lab_mode", False) is True:
         if policy_is_lab_only(policy):

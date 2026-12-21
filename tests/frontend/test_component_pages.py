@@ -3,9 +3,9 @@ import re
 import shutil
 import subprocess
 import unittest
-from pathlib import Path
 
 import _support  # noqa: F401
+
 from frontend import config, contracts
 from frontend.server import load_demo_state, start_in_thread
 
@@ -76,7 +76,7 @@ class ComponentContractTests(unittest.TestCase):
         section = component(state, "security-analyzer")["sections"][0]
         section["metrics"] = {}
         section["items"] = {}
-        ref = component(state, "quiver-evolution")["sections"][2]["items"][1]["ref"]
+        ref = component(state, "riftavyr-evolution")["sections"][2]["items"][1]["ref"]
         ref["type"] = []
 
         errors = contracts.validate_demo_state(state)
@@ -117,7 +117,7 @@ class ComponentSourceBoundaryTests(unittest.TestCase):
     def test_no_import_of_project_packages(self):
         for path in config.PACKAGE_DIR.rglob("*.py"):
             text = path.read_text(encoding="utf-8")
-            self.assertNotRegex(text, r"^\s*(from|import)\s+(security_analyzer|quiver_evolution|qito|ai_agent|browser)\b", path.name)
+            self.assertNotRegex(text, r"^\s*(from|import)\s+(security_analyzer|riftavyr_evolution|qito|ai_agent|browser)\b", path.name)
 
     def test_pages_module_routes_every_component_to_the_shared_page(self):
         pages = (JS / "pages.js").read_text(encoding="utf-8")
@@ -166,7 +166,7 @@ CHROME = next((shutil.which(n) for n in ("google-chrome", "chromium", "chromium-
 class ComponentBrowserTests(unittest.TestCase):
     EXPECT = {
         "security-analyzer": ("Scope classifications", "Header baseline check"),
-        "quiver-evolution": ("Integration status", "Connected (demo)"),
+        "riftavyr-evolution": ("Integration status", "Connected (demo)"),
         "qito": ("This component is degraded.", "Demo local transport (configured)"),
         "ai-agent": ("This component is idle.", "demo-model-1"),
         "browser": ("This component is unavailable.", "Data may be stale."),

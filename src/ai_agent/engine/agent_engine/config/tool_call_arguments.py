@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Keep replayed tool-call arguments valid JSON.
 
 A model occasionally emits a tool call whose ``arguments`` string is not a

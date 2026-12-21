@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 import json
 import logging
 import re
@@ -54,10 +54,10 @@ class ReportRollbackError(RuntimeError):
         )
 
 
-def _quiver_agent_version() -> str | None:
+def _riftavyr_agent_version() -> str | None:
     """Best-effort package version for the SARIF tool.driver.version field."""
     try:
-        return version("security-analyzer")
+        return version("riftavyr-scanner")
     except PackageNotFoundError:
         return None
 
@@ -197,7 +197,7 @@ class ReportState:
     """Per-scan product artifact state plus artifact writer.
 
     The Agents SDK owns model/tool execution, tracing, and conversation
-    persistence. This store keeps only Quiver Agent-owned scan artifacts and
+    persistence. This store keeps only RIFTAVYR Agent-owned scan artifacts and
     report metadata. Live UI projections belong to the interface layer.
 
     It does not consume SDK tracing processors.
@@ -884,7 +884,7 @@ class ReportState:
             write_sarif(
                 run_dir,
                 self.vulnerability_reports,
-                tool_version=_quiver_agent_version(),
+                tool_version=_riftavyr_agent_version(),
                 repository_context=self._sarif_repository_context(),
                 coverage=coverage,
             )

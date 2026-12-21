@@ -1,15 +1,15 @@
-# Copy-once example. `python scripts/ops.py split-example` or `quiver doctor --fix` creates:
-#   quiver.yaml        <- "quiver:" section
+# Copy-once example. `python scripts/ops.py split-example` or `riftavyr doctor --fix` creates:
+#   riftavyr.yaml        <- "riftavyr:" section
 #   config/auth_profiles.yaml <- "auth_profiles:" section
 # Replace placeholders only with authorized values. Never commit secrets.
 
-quiver:
+riftavyr:
   target: "https://authorized.example"
   ai:
     enabled: false
     provider: openai
     model: ""
-    api_key: "${QUIVER_LLM_API_KEY}"
+    api_key: "${RIFTAVYR_LLM_API_KEY}"
 
 auth_profiles:
   # Never commit real passwords, cookies, or tokens. Provide secrets through environment variables.

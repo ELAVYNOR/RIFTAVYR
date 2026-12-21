@@ -9,7 +9,7 @@ owns exactly one file even when several stages share a numbered stage directory.
 
 Isolation contract (enforced by ``WorkspaceManager.read_json`` and by tests):
 nothing in the pipeline ever reads these files. They are not a stage input, are
-not listed in any stage artifact contract, and are never consumed by QUIVER
+not listed in any stage artifact contract, and are never consumed by RIFTAVYR
 Evolution or the Security Analyzer. Failures here can never change a stage
 outcome: callers wrap every call and only log a diagnostic.
 """
@@ -262,7 +262,7 @@ class FinalTxtReporter:
         label = self.stage_label(definition)
         number = label.split("_", 1)[1]
         lines = [
-            _RULE, "QUIVER - STAGE FINAL OUTPUT (human-readable report)", _RULE,
+            _RULE, "RIFTAVYR - STAGE FINAL OUTPUT (human-readable report)", _RULE,
             f"Scan ID      : {self.workspace.scan_id}",
             f"Stage        : {number} - {definition.stage_id}",
             f"Stage name   : {definition.title}",

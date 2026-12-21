@@ -1,4 +1,4 @@
-"""Non-clickable Nuclei/httpx-style terminal progress view for Quiver."""
+"""Non-clickable Nuclei/httpx-style terminal progress view for RIFTAVYR."""
 from __future__ import annotations
 
 import importlib.metadata
@@ -32,9 +32,10 @@ from security_analyzer.utils.redaction import scrub_text
 
 def _package_version() -> str:
     try:
-        return importlib.metadata.version("security-analyzer")
+        return importlib.metadata.version("riftavyr-scanner")
     except importlib.metadata.PackageNotFoundError:
-        return "0.1.0"
+        from security_analyzer import __version__
+        return __version__
 
 
 class PlainProgress:

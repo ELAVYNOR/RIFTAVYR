@@ -17,19 +17,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -164,7 +164,7 @@ def test_dns_scope_combines_target_and_intelligence_allowlists(tmp_path: Path):
     assert not engine._is_host_allowed("localhost")
 
 
-def test_scope_proxy_health_endpoint_identifies_quiver_proxy():
+def test_scope_proxy_health_endpoint_identifies_riftavyr_proxy():
     import http.client
     import json
     import threading
@@ -183,14 +183,14 @@ def test_scope_proxy_health_endpoint_identifies_quiver_proxy():
     thread.start()
     try:
         connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=2)
-        connection.request("GET", "/__quiver_health__")
+        connection.request("GET", "/__riftavyr_health__")
         response = connection.getresponse()
         payload = json.loads(response.read())
         connection.close()
         assert response.status == 200
         assert payload == {
             "ok": True,
-            "service": "quiver-scope-aware-egress-proxy",
+            "service": "riftavyr-scope-aware-egress-proxy",
         }
         assert _scope_proxy_healthcheck(
             f"http://127.0.0.1:{server.server_port}"
@@ -308,7 +308,7 @@ def test_plain_http_to_out_of_scope_host_is_denied(proxy: int) -> None:
 # ============================================================================
 # merged from test_intelligence.py
 # ============================================================================
-"""Tests for Quiver intelligence helpers."""
+"""Tests for RIFTAVYR intelligence helpers."""
 
 import asyncio
 from pathlib import Path as Path__09_preflight_checks
@@ -645,7 +645,7 @@ def test_missing_scope_file_is_reported_with_a_fix(tmp_path: Path__09_preflight_
 def test_agents_on_reports_docker_and_key_prerequisites(tmp_path: Path__09_preflight_checks, monkeypatch) -> None:
     scope = tmp_path / "scope.yaml"
     scope.write_text("allowed_domains: [example.com]\n", encoding="utf-8")
-    monkeypatch.delenv("QUIVER_LLM_API_KEY", raising=False)
+    monkeypatch.delenv("RIFTAVYR_LLM_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
@@ -657,7 +657,7 @@ def test_agents_on_reports_docker_and_key_prerequisites(tmp_path: Path__09_prefl
     # Forcing the docker backend must still demand a working Docker.
     from security_analyzer.runtime import runtime_mode
     runtime_mode.clear_cache()
-    monkeypatch.setenv("QUIVER_AGENT_RUNTIME_BACKEND", "docker")
+    monkeypatch.setenv("RIFTAVYR_AGENT_RUNTIME_BACKEND", "docker")
     monkeypatch.setattr(runtime_mode, "docker_status", lambda *a, **k: (False, "daemon unreachable"))
     problems = check_environment(scope_path=scope, agents="on")
     runtime_mode.clear_cache()
@@ -668,9 +668,9 @@ def test_agents_on_reports_docker_and_key_prerequisites(tmp_path: Path__09_prefl
 def test_agents_on_without_docker_falls_back_to_local_sandbox(tmp_path: Path__09_preflight_checks, monkeypatch) -> None:
     scope = tmp_path / "scope.yaml"
     scope.write_text("allowed_domains: [example.com]\n", encoding="utf-8")
-    monkeypatch.setenv("QUIVER_LLM_API_KEY", "k")
-    monkeypatch.delenv("QUIVER_AGENT_RUNTIME_BACKEND", raising=False)
-    monkeypatch.delenv("QUIVER_AGENT_ALLOW_LOCAL_FALLBACK", raising=False)
+    monkeypatch.setenv("RIFTAVYR_LLM_API_KEY", "k")
+    monkeypatch.delenv("RIFTAVYR_AGENT_RUNTIME_BACKEND", raising=False)
+    monkeypatch.delenv("RIFTAVYR_AGENT_ALLOW_LOCAL_FALLBACK", raising=False)
     from security_analyzer.runtime import runtime_mode
     runtime_mode.clear_cache()
     monkeypatch.setattr(runtime_mode, "docker_status", lambda *a, **k: (False, "daemon unreachable"))
@@ -698,20 +698,20 @@ def test_execute_scan_stops_before_doctor_when_scope_is_missing(tmp_path: Path__
 def test_agents_on_requires_isolated_sandbox_network(tmp_path: Path__09_preflight_checks, monkeypatch) -> None:
     scope = tmp_path / "scope.yaml"
     scope.write_text("allowed_domains: [example.com]\n", encoding="utf-8")
-    monkeypatch.setenv("QUIVER_LLM_API_KEY", "test-key")
-    monkeypatch.setenv("QUIVER_AGENT_DOCKER_SANDBOX_NETWORK", "quiver-agent-internal")
+    monkeypatch.setenv("RIFTAVYR_LLM_API_KEY", "test-key")
+    monkeypatch.setenv("RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK", "riftavyr-agent-internal")
     monkeypatch.setattr("security_analyzer.core.preflight_checks._module_available", lambda _name: True)
     from security_analyzer.runtime import runtime_mode
-    monkeypatch.setenv("QUIVER_AGENT_RUNTIME_BACKEND", "docker")
+    monkeypatch.setenv("RIFTAVYR_AGENT_RUNTIME_BACKEND", "docker")
     def fake_status(image, *, require_network=True):
-        if require_network and not os.environ.get("QUIVER_AGENT_DOCKER_SANDBOX_NETWORK"):
+        if require_network and not os.environ.get("RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK"):
             return False, "the isolated sandbox network is not set"
         return True, "ok"
     monkeypatch.setattr(runtime_mode, "docker_status", fake_status)
     runtime_mode.clear_cache()
     assert not any("sandbox network" in item.what.lower()
                    for item in check_environment(scope_path=scope, agents="on"))
-    monkeypatch.delenv("QUIVER_AGENT_DOCKER_SANDBOX_NETWORK")
+    monkeypatch.delenv("RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK")
     runtime_mode.clear_cache()
     problems = check_environment(scope_path=scope, agents="on")
     runtime_mode.clear_cache()

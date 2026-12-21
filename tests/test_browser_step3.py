@@ -155,7 +155,7 @@ async def test_connect_generate_and_disconnect() -> None:
     fake = FakeOpenAI()
     adapter, auth = make(fake)
     assert await adapter.connect() is ConnectionStatus.CONNECTED
-    assert fake.query["agent_name_hint"] == "Quiver"
+    assert fake.query["agent_name_hint"] == "RIFTAVYR"
     assert fake.query["resource"] == "https://api.openai.com/v1"
     assert fake.query["ext_agent_host_id"].startswith("urn:uuid:")
     assert adapter.integration_status()["registered"] is True

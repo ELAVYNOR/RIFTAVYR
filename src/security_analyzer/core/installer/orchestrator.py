@@ -6,7 +6,7 @@ from typing import Any
 
 from .assets import AssetInstallError, AssetProvisioner
 from .browser import BrowserInstallError, BrowserProvisioner
-from .environment import activate_current_process_path, ensure_path_configuration, quiver_data_dir
+from .environment import activate_current_process_path, ensure_path_configuration, riftavyr_data_dir
 from .go_tools import GoToolInstaller
 from .install_lock import installation_lock
 from .models import InstallPlan, InstallResult, InstallStatus
@@ -62,7 +62,7 @@ class NativeInstaller:
     ) -> tuple[int, InstallPlan]:
         if dry_run:
             return self._install_locked(profile, assume_yes=assume_yes, dry_run=True, packages_only=packages_only)
-        with installation_lock(quiver_data_dir() / "install.lock"):
+        with installation_lock(riftavyr_data_dir() / "install.lock"):
             return self._install_locked(profile, assume_yes=assume_yes, dry_run=False, packages_only=packages_only)
 
     def _record(self, plan: InstallPlan, result: InstallResult) -> None:
@@ -81,7 +81,7 @@ class NativeInstaller:
         if plan.project_root is None:
             plan.results.append(InstallResult(
                 "project-root", InstallStatus.FAILED,
-                "Run native installation from inside the Quiver source checkout; "
+                "Run native installation from inside the RIFTAVYR source checkout; "
                 "project settings and scanner assets are required for complete provisioning.",
             ))
             self.reporter.result(plan.results[-1])
@@ -136,7 +136,7 @@ class NativeInstaller:
                 ))
                 return 2, plan
 
-        # Phase 1: OS packages required by Quiver's declared Python runtime and tools.
+        # Phase 1: OS packages required by RIFTAVYR's declared Python runtime and tools.
         self.reporter.section("SYSTEM DEPENDENCIES")
         if packages_only:
             pass  # The shared Python installation phase still runs below.
@@ -213,7 +213,7 @@ class NativeInstaller:
                     result.message = f"Optional integration unavailable: {result.message}"
                 self._record(plan, result)
 
-        # Make Quiver-managed binaries visible to subsequent subprocesses in this process.
+        # Make RIFTAVYR-managed binaries visible to subsequent subprocesses in this process.
         activate_current_process_path()
 
         # Phase 4: specialist tools registered in the scanner catalog.
@@ -239,7 +239,7 @@ class NativeInstaller:
             except (BrowserInstallError, OSError) as exc:
                 self._record(plan, InstallResult("chromium", InstallStatus.FAILED, str(exc)))
 
-        # Phase 6: assets required by Quiver's preflight contract.
+        # Phase 6: assets required by RIFTAVYR's preflight contract.
         self.reporter.section("SCANNER ASSETS")
         try:
             for result in self.assets.install(
@@ -256,14 +256,14 @@ class NativeInstaller:
         try:
             configured = ensure_path_configuration()
             self._record(plan, InstallResult(
-                "quiver-tool-path", InstallStatus.SUCCESS,
-                "Quiver binary PATH configuration is present.",
+                "riftavyr-tool-path", InstallStatus.SUCCESS,
+                "RIFTAVYR binary PATH configuration is present.",
                 str(configured["directory"]),
                 details={"updated_profiles": configured["updated_profiles"]},
             ))
         except Exception as exc:
             self._record(plan, InstallResult(
-                "quiver-tool-path", InstallStatus.FAILED,
+                "riftavyr-tool-path", InstallStatus.FAILED,
                 f"{type(exc).__name__}: {exc}",
             ))
 
@@ -279,7 +279,7 @@ class NativeInstaller:
                      and not (profile == "full-scanner" and missing_optional))
             status = InstallStatus.SUCCESS if ready else InstallStatus.FAILED
             message = (
-                "Existing Quiver Doctor confirms the selected profile is ready."
+                "Existing RIFTAVYR Doctor confirms the selected profile is ready."
                 if ready else
                 "Doctor reports incomplete readiness; inspect the details below."
             )

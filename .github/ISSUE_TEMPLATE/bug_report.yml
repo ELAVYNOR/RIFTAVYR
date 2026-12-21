@@ -12,8 +12,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Quiver version
-      description: Output of quiver --version
+      label: RIFTAVYR version
+      description: Output of riftavyr --version
     validations:
       required: true
   - type: dropdown
@@ -34,5 +34,5 @@ body:
     attributes:
       label: Authorization
       options:
-        - label: I only ran Quiver against systems I own or have written permission to test
+        - label: I only ran RIFTAVYR against systems I own or have written permission to test
           required: true

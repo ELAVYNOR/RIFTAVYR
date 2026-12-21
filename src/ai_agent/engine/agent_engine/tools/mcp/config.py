@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """The connection-config contract for the MCP client.
 
 Describes one MCP server the client can connect to: its transport, endpoint or

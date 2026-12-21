@@ -2,7 +2,7 @@
 # Shared installation/startup helpers. Source from the repository root.
 
 docker_install_error() {
-    printf '[quiver] ERROR: %s\n' "$*" >&2
+    printf '[riftavyr] ERROR: %s\n' "$*" >&2
     return 1
 }
 
@@ -23,7 +23,7 @@ docker_prerequisites() {
 
 docker_prepare_config() (
     umask 077
-    for path in .env quiver.yaml config config/intel-scope.yaml; do
+    for path in .env riftavyr.yaml config config/intel-scope.yaml; do
         if [ -L "$path" ]; then
             docker_install_error "Refusing symlinked configuration: $path"
             exit 1
@@ -41,10 +41,10 @@ docker_prepare_config() (
     fi
     [ -f .env ] || exit 1
     chmod 600 .env
-    if [ ! -e quiver.yaml ]; then
-        (umask 022; set -C; printf '%s\n' '{}' > quiver.yaml) || exit 1
+    if [ ! -e riftavyr.yaml ]; then
+        (umask 022; set -C; printf '%s\n' '{}' > riftavyr.yaml) || exit 1
     fi
-    [ -f quiver.yaml ] && [ -f config/intel-scope.yaml ] || {
+    [ -f riftavyr.yaml ] && [ -f config/intel-scope.yaml ] || {
         docker_install_error "Required Docker configuration is missing or not a regular file."
         exit 1
     }
@@ -57,7 +57,7 @@ docker_prepare_config() (
 
 docker_prepare_image() {
     docker compose config --quiet || return 1
-    if [ "${QUIVER_DOCKER_USE_PUBLISHED:-0}" = 1 ] || [ ! -f pyproject.toml ]; then
+    if [ "${RIFTAVYR_DOCKER_USE_PUBLISHED:-0}" = 1 ] || [ ! -f pyproject.toml ]; then
         docker compose pull security-analyzer || {
             [ -f pyproject.toml ] || {
                 docker_install_error "Published image unavailable; use a source checkout to build."
@@ -71,9 +71,9 @@ docker_prepare_image() {
 }
 
 docker_start() {
-    wait_seconds=${QUIVER_DOCKER_WAIT_TIMEOUT:-600}
+    wait_seconds=${RIFTAVYR_DOCKER_WAIT_TIMEOUT:-600}
     case "$wait_seconds" in
-        ''|0|*[!0-9]*) docker_install_error "Invalid QUIVER_DOCKER_WAIT_TIMEOUT."; return 1 ;;
+        ''|0|*[!0-9]*) docker_install_error "Invalid RIFTAVYR_DOCKER_WAIT_TIMEOUT."; return 1 ;;
     esac
     docker compose config --quiet || return 1
     docker compose up -d --no-build --pull never --wait --wait-timeout "$wait_seconds" || {

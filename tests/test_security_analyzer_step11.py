@@ -16,19 +16,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -397,7 +397,7 @@ def test_workflow_models_are_hypotheses_and_never_execute_transitions():
 
 
 def test_authorization_idor_skips_cleanly_when_identity_credentials_are_missing(tmp_path: Path, monkeypatch) -> None:
-    from quiver_audit.stage_watcher import evaluate_stage
+    from riftavyr_audit.stage_watcher import evaluate_stage
     from security_analyzer.core.stage_registry import STAGE_DEFINITIONS
 
     workspace = src3_WorkspaceManager(project_root=tmp_path)
@@ -467,7 +467,7 @@ def test_authorization_idor_skips_cleanly_when_identity_credentials_are_missing(
 
 
 def test_authorization_idor_endpoint_cap_is_reusable_but_not_reported_as_complete(tmp_path: Path) -> None:
-    from quiver_audit.stage_watcher import evaluate_stage
+    from riftavyr_audit.stage_watcher import evaluate_stage
     from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageResult
 
     workspace = src3_WorkspaceManager(project_root=tmp_path)
@@ -815,7 +815,7 @@ def test_stage17_writes_all_declared_artifacts(tmp_path):
 # ============================================================================
 # merged from test_stage_17_engine.py
 # ============================================================================
-"""Tests for Quiver sandboxed engine pipeline bridge."""
+"""Tests for RIFTAVYR sandboxed engine pipeline bridge."""
 
 import asyncio
 import base64
@@ -1048,18 +1048,18 @@ class Scope:
             raise ValueError("out of scope")
 
 def test_agent_engine_is_inside_main_package_and_resources_resolve():
-    from security_analyzer.agent_engine.utils.resource_paths import get_quiver_agent_resource_path
+    from security_analyzer.agent_engine.utils.resource_paths import get_riftavyr_agent_resource_path
 
     assert importlib.util.find_spec("security_analyzer.agent_engine") is not None
     assert (ROOT / "src/security_analyzer/agent_engine/__init__.py").is_file()
-    assert get_quiver_agent_resource_path("skills", "analysis", "counterevidence.md").is_file()
+    assert get_riftavyr_agent_resource_path("skills", "analysis", "counterevidence.md").is_file()
     assert not (ROOT / "ai").exists()
 
 def test_standalone_agent_extra_and_entrypoint_are_declared():
     with (ROOT / "pyproject.toml").open("rb") as stream:
         project = tomllib.load(stream)["project"]
     assert "openai-agents[litellm]>=0.19.0,<0.20" in project["optional-dependencies"]["agent"]
-    assert project["scripts"]["quiver-agent"] == "security_analyzer.agent_engine.interface.main:main"
+    assert project["scripts"]["riftavyr-agent"] == "security_analyzer.agent_engine.interface.main:main"
     assert project["requires-python"] == ">=3.11"
 
 def test_deleted_reference_files_have_plain_text_copies():
@@ -1142,7 +1142,7 @@ class _StageWorkspace:
     def __init__(self, files=None):
         self.files = files or {}
         self.writes = {}
-        self.root = Path(tempfile.mkdtemp(prefix="quiver-stage17-test-"))
+        self.root = Path(tempfile.mkdtemp(prefix="riftavyr-stage17-test-"))
         self.state_file = self.root / "scan_state.json"
 
     def resolve_path(self, relative):
@@ -1186,7 +1186,7 @@ def test_skipped_when_ai_off():
 def _force_docker(monkeypatch, ok, reason):
     from security_analyzer.runtime import runtime_mode
     runtime_mode.clear_cache()
-    monkeypatch.setenv("QUIVER_AGENT_RUNTIME_BACKEND", "docker")
+    monkeypatch.setenv("RIFTAVYR_AGENT_RUNTIME_BACKEND", "docker")
     monkeypatch.setenv(runtime_mode.ENV_ALLOW_FALLBACK, "0")  # explicit: no silent local-host fallback
     monkeypatch.setattr(runtime_mode, "docker_status", lambda *a, **k: (ok, reason))
 
@@ -1212,17 +1212,17 @@ def test_skipped_when_sandbox_network_is_unset(monkeypatch):
 def test_auto_backend_falls_back_to_local_when_docker_missing(monkeypatch):
     from security_analyzer.runtime import runtime_mode
     runtime_mode.clear_cache()
-    monkeypatch.delenv("QUIVER_AGENT_RUNTIME_BACKEND", raising=False)
+    monkeypatch.delenv("RIFTAVYR_AGENT_RUNTIME_BACKEND", raising=False)
     monkeypatch.setattr(runtime_mode, "docker_status", lambda *a, **k: (False, "no daemon"))
     choice = runtime_mode.resolve_runtime_mode("img", use_cache=False)
     assert choice.is_local
-    monkeypatch.setenv("QUIVER_AGENT_ALLOW_LOCAL_FALLBACK", "0")
+    monkeypatch.setenv("RIFTAVYR_AGENT_ALLOW_LOCAL_FALLBACK", "0")
     assert not runtime_mode.resolve_runtime_mode("img", use_cache=False).usable
     runtime_mode.clear_cache()
 
 
 def test_skipped_when_agent_extra_is_missing(monkeypatch):
-    monkeypatch.setenv("QUIVER_AGENT_DOCKER_SANDBOX_NETWORK", "test_internal")
+    monkeypatch.setenv("RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK", "test_internal")
     docker_connection = types.ModuleType(
         "security_analyzer.agent_engine.runtime.docker_connection"
     )

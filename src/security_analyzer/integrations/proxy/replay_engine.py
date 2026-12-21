@@ -1,4 +1,4 @@
-"""Governed replay orchestration over Quiver's trusted egress proxy."""
+"""Governed replay orchestration over RIFTAVYR's trusted egress proxy."""
 from __future__ import annotations
 
 import hashlib

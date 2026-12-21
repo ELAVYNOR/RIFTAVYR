@@ -1,7 +1,7 @@
 """Configuration loading and validation. Unknown keys are rejected, never silently ignored."""
 from __future__ import annotations
 
-from quiver_local import environment
+from riftavyr_local import environment
 import json
 import os
 from pathlib import Path
@@ -17,7 +17,7 @@ from ai_agent.core.errors import AIAgentError, ConfigurationError
 
 __all__ = ["CONFIG_ENV", "load_config", "parse_config", "resolve_secret"]
 
-CONFIG_ENV = "QUIVER_AI_AGENT_CONFIG"
+CONFIG_ENV = "RIFTAVYR_AI_AGENT_CONFIG"
 _TOP = {"schema_version", "providers", "models", "routing", "budget", "runtime", "qito", "memory", "monitoring", "agents"}
 
 
@@ -169,7 +169,7 @@ def _validate(cfg: AIAgentConfig) -> None:
 
 
 def load_config(source: Mapping[str, Any] | str | Path | None = None, *, env: Mapping[str, str] | None = None) -> AIAgentConfig:
-    """Load from a mapping, a YAML/JSON file, or QUIVER_AI_AGENT_CONFIG; empty defaults otherwise."""
+    """Load from a mapping, a YAML/JSON file, or RIFTAVYR_AI_AGENT_CONFIG; empty defaults otherwise."""
     environ = environment() if env is None else env
     if source is None:
         configured = environ.get(CONFIG_ENV, "").strip()

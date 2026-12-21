@@ -1,8 +1,8 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Read the open-source user's MCP servers from ``~/.quiver_agent/mcp-servers.json``.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Read the open-source user's MCP servers from ``~/.riftavyr_agent/mcp-servers.json``.
 
 An open-source user lists the MCP servers they want the agent to reach in a
-small JSON file. Quiver Agent reads it at the start of a run and connects to each
+small JSON file. RIFTAVYR Agent reads it at the start of a run and connects to each
 server, holding the live sessions in the run's registry for the agent to reach
 on demand. The file is optional; without it the run simply gets no MCP
 connections.
@@ -27,12 +27,12 @@ from ai_agent.engine.agent_engine.tools.mcp.config import McpConnectionConfig
 logger = logging.getLogger("ai_agent.engine.agent_engine.tools.mcp.loader")
 
 
-_DEFAULT_PATH: Path = Path.home() / ".quiver_agent" / "mcp-servers.json"
-_PATH_ENV_VAR = "QUIVER_AGENT_MCP_CONFIG"
+_DEFAULT_PATH: Path = Path.home() / ".riftavyr_agent" / "mcp-servers.json"
+_PATH_ENV_VAR = "RIFTAVYR_AGENT_MCP_CONFIG"
 # Per-run selection, set by the --mcp-server / --mcp-exclude CLI flags. Each is a
 # comma-separated list of connection names.
-_ONLY_ENV_VAR = "QUIVER_AGENT_MCP_ONLY"
-_EXCLUDE_ENV_VAR = "QUIVER_AGENT_MCP_EXCLUDE"
+_ONLY_ENV_VAR = "RIFTAVYR_AGENT_MCP_ONLY"
+_EXCLUDE_ENV_VAR = "RIFTAVYR_AGENT_MCP_EXCLUDE"
 
 
 def _resolve_path(path: Path | None) -> Path:
@@ -73,8 +73,8 @@ def _parse_names(env_var: str) -> set[str]:
 def _apply_run_selection(configs: list[McpConnectionConfig]) -> list[McpConnectionConfig]:
     """Restrict this run's connections to an optional include/exclude selection.
 
-    ``QUIVER_AGENT_MCP_ONLY`` (if set) keeps only the named connections; then
-    ``QUIVER_AGENT_MCP_EXCLUDE`` drops any named connection. With neither set, every
+    ``RIFTAVYR_AGENT_MCP_ONLY`` (if set) keeps only the named connections; then
+    ``RIFTAVYR_AGENT_MCP_EXCLUDE`` drops any named connection. With neither set, every
     connection is kept.
     """
     only = _parse_names(_ONLY_ENV_VAR)
@@ -101,8 +101,8 @@ def _apply_run_selection(configs: list[McpConnectionConfig]) -> list[McpConnecti
 def load_user_mcp_configs(path: Path | None = None) -> list[McpConnectionConfig]:
     """Load MCP connection configs from the user's JSON file.
 
-    The path is ``path`` if given, else ``$QUIVER_AGENT_MCP_CONFIG``, else
-    ``~/.quiver_agent/mcp-servers.json``. The file is a JSON list of server entries.
+    The path is ``path`` if given, else ``$RIFTAVYR_AGENT_MCP_CONFIG``, else
+    ``~/.riftavyr_agent/mcp-servers.json``. The file is a JSON list of server entries.
     A missing file returns ``[]``; an unreadable or non-list file is logged and
     returns ``[]``; individual entries that fail validation are logged and
     skipped. Connections sharing a name are de-duplicated (first wins), and an

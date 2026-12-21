@@ -1,4 +1,4 @@
-"""Read-only cloud and infrastructure assessment integrations for QUIVER."""
+"""Read-only cloud and infrastructure assessment integrations for RIFTAVYR."""
 
 
 def run_server_dns_checks_with_cloud(ctx, stage_def):

@@ -1,6 +1,6 @@
 # Pipeline stages
 
-Generated from `src/security_analyzer/core/stage_registry.py`. 30 stages are registered. `quiver stages` prints the set selected for your configuration.
+Generated from `src/security_analyzer/core/stage_registry.py`. 30 stages are registered. `riftavyr stages` prints the set selected for your configuration.
 
 **Selection rules** (`definitions_for_config`):
 

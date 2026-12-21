@@ -94,7 +94,7 @@ def run_final_audit(scan_id: str, *, project_root: Path | None = None, output_ro
         "audit_elapsed_sec": {k: v["elapsed_sec"] for k, v in sections.items()},
         "not_measured": ["memory", "cpu", "ai_tokens", "concurrent specialists under load"]})
     ws.write_json_atomic(f"{base}/end_to_end_results.json", {
-        "status": "NOT_TESTED", "reason": "requires an explicitly authorized live target; run `quiver scan`"})
+        "status": "NOT_TESTED", "reason": "requires an explicitly authorized live target; run `riftavyr scan`"})
     ws.write_json_atomic(f"{base}/implementation_matrix.json", {
         "steps": {f"step{i}": {"integration": "see stage_integration_audit.json"} for i in range(1, 7)},
         "verdict": report["verdict"]})

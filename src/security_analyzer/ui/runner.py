@@ -1,4 +1,4 @@
-"""Select the Quiver progress display: streaming plain view (default), the
+"""Select the RIFTAVYR progress display: streaming plain view (default), the
 optional Textual dashboard, or silent mode."""
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def _textual_available() -> bool:
 
 
 def resolve_ui_mode(requested: str | None) -> str:
-    mode = (requested or os.environ.get("QUIVER_UI") or "auto").strip().lower()
+    mode = (requested or os.environ.get("RIFTAVYR_UI") or "auto").strip().lower()
     if mode not in VALID_MODES:
         mode = "auto"
     if mode == "off":

@@ -1,4 +1,4 @@
-"""Single-source assessment-mode parsing for Quiver runtime boundaries."""
+"""Single-source assessment-mode parsing for RIFTAVYR runtime boundaries."""
 from __future__ import annotations
 
 from collections.abc import Mapping

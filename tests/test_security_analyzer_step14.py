@@ -16,19 +16,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -702,7 +702,7 @@ async def test_executor_preserves_partial_output_for_bbot_timeout(tmp_path):
 async def test_executor_streams_live_stdout_and_stderr_when_enabled(
     tmp_path, monkeypatch, capsys,
 ):
-    monkeypatch.setenv("QUIVER_TERMINAL_STREAM", "1")
+    monkeypatch.setenv("RIFTAVYR_TERMINAL_STREAM", "1")
     executor = ScannerToolExecutor(
         monitor=ScannerToolMonitor(max_concurrency=1)
     )
@@ -731,7 +731,7 @@ async def test_executor_streams_live_stdout_and_stderr_when_enabled(
 async def test_executor_redacts_secrets_before_terminal_streaming(
     tmp_path, monkeypatch, capsys,
 ):
-    monkeypatch.setenv("QUIVER_TERMINAL_STREAM", "1")
+    monkeypatch.setenv("RIFTAVYR_TERMINAL_STREAM", "1")
     executor = ScannerToolExecutor(
         monitor=ScannerToolMonitor(max_concurrency=1)
     )
@@ -1277,7 +1277,7 @@ def test_unknown_options_are_rejected(tmp_path):
 
 def test_wordlist_must_remain_inside_project(tmp_path):
     policy = _policy(tmp_path)
-    with pytest__28_scanner_tool_executor_g.raises(ScannerToolInputError, match="inside the Quiver project"):
+    with pytest__28_scanner_tool_executor_g.raises(ScannerToolInputError, match="inside the RIFTAVYR project"):
         policy.validate(
             _spec("ffuf"), target="https://example.test/",
             options={"wordlist": str(tmp_path.parent / "outside.txt")},

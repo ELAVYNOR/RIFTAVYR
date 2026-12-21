@@ -16,19 +16,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -316,7 +316,7 @@ def test_context_budget_never_truncates_required_scope(workspace):
     )
     assert fitted["scope"].startswith("LOCKED SCOPE")
     assert "history" in fitted
-    assert "section truncated by QUIVER context budget" in fitted["history"]
+    assert "section truncated by RIFTAVYR context budget" in fitted["history"]
     with pytest.raises(ValueError, match="required context"):
         budget.fit_sections(
             {"scope": "x" * 2000, "objective": "Assess app"},
@@ -737,7 +737,7 @@ def test_observation_budget_and_noop_stop_condition(workspace__40_adaptive_plann
 def test_policy_keeps_machine_and_loop_safeguards_validated():
     with pytest__40_adaptive_planner_agent_.raises(ValueError):
         AdaptiveInvestigationPlanner(
-            Workspace(Path("/tmp/quiver-step4-policy")),
+            Workspace(Path("/tmp/riftavyr-step4-policy")),
             policy={"max_depth": 100},
         )
 

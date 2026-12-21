@@ -54,7 +54,7 @@ def serialize_txt(package: TaskPackage) -> bytes:
         "created_at": package.created_at,
         "content_hash": package.content_hash,
     }
-    lines = ["QUIVER-QITO-TASK/1", "[METADATA]", json.dumps(header, ensure_ascii=False, sort_keys=True),
+    lines = ["RIFTAVYR-QITO-TASK/1", "[METADATA]", json.dumps(header, ensure_ascii=False, sort_keys=True),
              "[INSTRUCTION]", package.instruction, "[MESSAGES]"]
     for message in package.messages:
         lines.extend((f"<{message['role']}>", str(message["content"])))

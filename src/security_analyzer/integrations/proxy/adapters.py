@@ -1,4 +1,4 @@
-"""Adapters from existing Quiver browser, Burp and scanner records to HTTPExchange."""
+"""Adapters from existing RIFTAVYR browser, Burp and scanner records to HTTPExchange."""
 from __future__ import annotations
 
 import base64
@@ -102,7 +102,7 @@ def from_scanner_observation(row: dict[str, Any]) -> HTTPExchange:
 
 
 def from_requests_response(response: Any, *, source: str = "scoped_http") -> HTTPExchange:
-    """Adapt a requests.Response returned by Quiver's ScopedHttpClient."""
+    """Adapt a requests.Response returned by RIFTAVYR's ScopedHttpClient."""
     prepared = getattr(response, "request", None)
     if prepared is None:
         raise ValueError("requests response does not contain its prepared request")

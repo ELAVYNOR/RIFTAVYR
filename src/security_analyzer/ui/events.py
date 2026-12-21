@@ -20,25 +20,15 @@ MAX_JSON_BYTES = 5 * 1024 * 1024
 PREVIEW_READ_BYTES = 64 * 1024
 COUNT_KEYS = ("endpoints", "findings", "records", "hosts", "tests", "operations", "routes", "observations", "entries", "items")
 
-QUIVER_BANNER_ART = r"""
-   ____        _                
-  / __ \__  __(_)   _____  _____
- / / / / / / / / | / / _ \/ ___/
-/ /_/ / /_/ / /| |/ /  __/ /    
-\___\_\__,_/_/ |___/\___/_/     
-""".strip("\n")
-
-
-QUIVER_BANNER_LARGE = """
-  ██████████    ████      ████  ██████████████  ████      ████  ██████████████  ████████████
-████      ████  ████      ████      ██████      ████      ████  ████            ████      ████
-████      ████  ████      ████      ██████      ████      ████  ████            ████      ████
-████      ████  ████      ████      ██████      ████      ████  ████████████    ████████████
-████  ██  ████  ████      ████      ██████        ████  ████    ████            ████  ████
-████    ████    ████      ████      ██████          ██████      ████            ████    ████
-  ████████  ██    ██████████    ██████████████        ██        ██████████████  ████      ████
-""".strip("\n")
-LARGE_BANNER_WIDTH = max(len(row) for row in QUIVER_BANNER_LARGE.splitlines())
+RIFTAVYR_BANNER_ART = "RIFTAVYR  //  ELAVYNOR"
+RIFTAVYR_BANNER_LARGE = """\
+██████╗ ██╗███████╗████████╗ █████╗ ██╗   ██╗██╗   ██╗██████╗
+██╔══██╗██║██╔════╝╚══██╔══╝██╔══██╗██║   ██║╚██╗ ██╔╝██╔══██╗
+██████╔╝██║█████╗     ██║   ███████║██║   ██║ ╚████╔╝ ██████╔╝
+██╔══██╗██║██╔══╝     ██║   ██╔══██║╚██╗ ██╔╝  ╚██╔╝  ██╔══██╗
+██║  ██║██║██║        ██║   ██║  ██║ ╚████╔╝    ██║   ██║  ██║
+╚═╝  ╚═╝╚═╝╚═╝        ╚═╝   ╚═╝  ╚═╝  ╚═══╝     ╚═╝   ╚═╝  ╚═╝"""
+LARGE_BANNER_WIDTH = max(len(row) for row in RIFTAVYR_BANNER_LARGE.splitlines())
 
 # Startup rows queued as (section, label, value) and drawn inside the banner.
 STARTUP_INFO: list[tuple[str, str, str]] = []
@@ -63,11 +53,11 @@ def format_info_row(label: str, value: str, *, width: int, color_ok: bool) -> st
 
 def supports_unicode(stream: TextIO | None = None) -> bool:
     target = stream or sys.stderr
-    return os.environ.get("QUIVER_ASCII") != "1" and "utf" in (getattr(target, "encoding", None) or "").lower()
+    return os.environ.get("RIFTAVYR_ASCII") != "1" and "utf" in (getattr(target, "encoding", None) or "").lower()
 
 
 def supports_color(stream: TextIO | None = None) -> bool:
-    if os.environ.get("NO_COLOR") or os.environ.get("QUIVER_NO_COLOR") == "1":
+    if os.environ.get("NO_COLOR") or os.environ.get("RIFTAVYR_NO_COLOR") == "1":
         return False
     target = stream or sys.stderr
     try:
@@ -85,7 +75,7 @@ def style_text(text: str, code: str, *, color_ok: bool) -> str:
 
 def render_banner(
     *,
-    version: str = "0.1.0",
+    version: str = "0.2.0",
     target: str = "",
     scan_id: str = "",
     output_dir: str = "",
@@ -96,15 +86,16 @@ def render_banner(
     width: int | None = None,
 ) -> str:
     columns = width or shutil.get_terminal_size((100, 24)).columns
-    if columns >= LARGE_BANNER_WIDTH:
-        logo = QUIVER_BANNER_LARGE if unicode_ok else QUIVER_BANNER_LARGE.replace("█", "#")
-        rule_width = LARGE_BANNER_WIDTH
+    rule_width = min(columns, LARGE_BANNER_WIDTH)
+    if unicode_ok and columns >= LARGE_BANNER_WIDTH:
+        art = "\n".join(
+            style_text(line, f"38;5;{shade}", color_ok=color_ok)
+            for line, shade in zip(RIFTAVYR_BANNER_LARGE.splitlines(), (255, 189, 147, 141, 135, 99), strict=True)
+        )
     else:
-        logo = QUIVER_BANNER_ART
-        rule_width = max(40, min(62, columns))
-    rule = style_text(("─" if unicode_ok else "-") * rule_width, "2", color_ok=color_ok)
-    art = style_text(logo, "1;36", color_ok=color_ok)
-    tagline_text = "Scope-Enforced Security Assessment Pipeline"
+        art = style_text(RIFTAVYR_BANNER_ART[:columns], "1;35", color_ok=color_ok)
+    rule = style_text(("─" if unicode_ok else "-") * rule_width, "38;5;99", color_ok=color_ok)
+    tagline_text = "Web & API Security  //  by ELAVYNOR"
     tagline_prefix = f"  {tagline_text}"
     version_label = f"v{version}"
     tagline_lines = []
@@ -118,7 +109,7 @@ def render_banner(
     else:
         tagline_lines.extend(
             style_text(f"  {part}", "2", color_ok=color_ok)
-            for part in textwrap.wrap(tagline_text, width=max(20, rule_width - 2))
+            for part in textwrap.wrap(tagline_text, width=max(1, rule_width - 2))
         )
         tagline_lines.append(style_text(f"  {version_label}", "1;37", color_ok=color_ok))
 

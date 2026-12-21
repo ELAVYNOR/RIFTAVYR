@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Per-scan sandbox session lifecycle."""
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-_DISABLE_PROXY_ENV = "QUIVER_AGENT_DISABLE_PROXY"
+_DISABLE_PROXY_ENV = "RIFTAVYR_AGENT_DISABLE_PROXY"
 
 
 _SESSION_CACHE: dict[str, dict[str, Any]] = {}
@@ -48,7 +48,7 @@ _PROTECTED_METADATA_NAMES = (".git", ".agents", ".codex")
 
 # Extra files travel as one tar archive: a single upload plus one extraction
 # inside the sandbox, instead of several round trips per file.
-_EXTRA_FILE_ARCHIVE_REL = ".quiver-ai-extra-files.tar"
+_EXTRA_FILE_ARCHIVE_REL = ".riftavyr-ai-extra-files.tar"
 _EXTRA_FILE_ARCHIVE = f"{_WORKSPACE_ROOT}/{_EXTRA_FILE_ARCHIVE_REL}"
 _EXTRA_FILE_EXTRACT_TIMEOUT_S = 120
 _EXTRA_FILE_MODE = 0o644
@@ -63,7 +63,7 @@ def _host_identity_env() -> dict[str, str]:
         return {}
     # Bind-mount ownership only needs mapping on Linux, where the container uid
     # must match the host's.
-    return {"QUIVER_AGENT_HOST_UID": str(os.getuid()), "QUIVER_AGENT_HOST_GID": str(os.getgid())}
+    return {"RIFTAVYR_AGENT_HOST_UID": str(os.getuid()), "RIFTAVYR_AGENT_HOST_GID": str(os.getgid())}
 
 
 def _proxy_env(proxy_url: str, *, enabled: bool) -> dict[str, str]:
@@ -334,7 +334,7 @@ async def create_or_reuse(
     the files are awaited only when the sandbox is ready to receive them.
 
     ``proxy=False`` brings the sandbox up without network proxy variables and
-    leaves its proxy backend unavailable. Burp is externally managed; Quiver
+    leaves its proxy backend unavailable. Burp is externally managed; RIFTAVYR
     never starts a sidecar or creates a pass-through network route.
     """
 
@@ -360,10 +360,10 @@ async def create_or_reuse(
         backend_name, is_local, reason = configured, False, "custom registered backend"
     backend = get_backend(backend_name)
     if proxy and backend_name == "docker":
-        sandbox_network = os.environ.get("QUIVER_AGENT_DOCKER_SANDBOX_NETWORK", "").strip()
+        sandbox_network = os.environ.get("RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK", "").strip()
         if not sandbox_network:
             raise RuntimeError(
-                "Agent sandbox proxy mode requires QUIVER_AGENT_DOCKER_SANDBOX_NETWORK "
+                "Agent sandbox proxy mode requires RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK "
                 "to name a Docker-internal network with the approved egress proxy attached"
             )
 
@@ -375,14 +375,14 @@ async def create_or_reuse(
         entries = build_manifest_entries(local_sources)
 
     # Burp is host-managed; every network client in the sandbox uses the
-    # host-gateway listener. The host Burp listener must upstream to Quiver's
+    # host-gateway listener. The host Burp listener must upstream to RIFTAVYR's
     # scope-enforcing egress proxy.
     # Docker reaches the host through the host-gateway name; a local sandbox is on the host.
     default_proxy = (
         os.environ.get("SECURITY_ANALYZER_PROXY") or "http://127.0.0.1:8080"
         if is_local else "http://host.docker.internal:8080"
     )
-    container_proxy_url = os.environ.get("QUIVER_BURP_PROXY", default_proxy) if proxy else ""
+    container_proxy_url = os.environ.get("RIFTAVYR_BURP_PROXY", default_proxy) if proxy else ""
     manifest = Manifest(
         entries=entries,
         environment=Environment(

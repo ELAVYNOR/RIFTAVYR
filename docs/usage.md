@@ -3,33 +3,33 @@
 ## Scanning
 
 ```bash
-quiver -u https://example.com/
-quiver /u https://example.com/                      # scan + post-run verification
-quiver -u https://example.com/ -s config/scope.yaml --mode standard
-quiver -u https://example.com/ --source ./app --agents on --auth-profiles config/auth_profiles.yaml
-quiver -u https://example.com/ --apk app.apk --pcap capture.pcap --fix
+riftavyr -u https://example.com/
+riftavyr /u https://example.com/                      # scan + post-run verification
+riftavyr -u https://example.com/ -s config/scope.yaml --mode standard
+riftavyr -u https://example.com/ --source ./app --agents on --auth-profiles config/auth_profiles.yaml
+riftavyr -u https://example.com/ --apk app.apk --pcap capture.pcap --fix
 ```
 
 ## Subcommands
 
 | Command | Purpose |
 |---|---|
-| `quiver stages` | List stages and dependencies |
-| `quiver doctor` | Check tools and environment (`--native`, `--profile`, `--fix`, `--dry-run`) |
-| `quiver status --scan-id ID` | Progress and coverage |
-| `quiver resume --scan-id ID [--stage S]` | Continue an interrupted scan |
-| `quiver report --scan-id ID` | Regenerate reports |
-| `quiver diff --scan-id NEW --baseline OLD` | Compare two scans |
-| `quiver history`, `compare`, `export`, `import` | Run history; portable archives with integrity manifest |
-| `quiver verify --scan-id ID` | Verify every stage and its artifacts |
-| `quiver verify-project` | Deep repository verification (`--run-tests`) |
-| `quiver fix` / `quiver apply ... --approve` | Stage safe patches / apply one after explicit approval |
-| `quiver cleanup --older-than-days N [--execute]` | Remove old runs (dry run unless `--execute`) |
-| `quiver agent URL --scope FILE --mode deep` | Standalone scoped agent engine |
-| `quiver-audit project \| scan ID \| run ...` | Static repo audit, finished-run audit, strict live watcher |
-| `quiver-frontend [inspect DIR]` | Dashboard preview or recorded-run inspector |
+| `riftavyr stages` | List stages and dependencies |
+| `riftavyr doctor` | Check tools and environment (`--native`, `--profile`, `--fix`, `--dry-run`) |
+| `riftavyr status --scan-id ID` | Progress and coverage |
+| `riftavyr resume --scan-id ID [--stage S]` | Continue an interrupted scan |
+| `riftavyr report --scan-id ID` | Regenerate reports |
+| `riftavyr diff --scan-id NEW --baseline OLD` | Compare two scans |
+| `riftavyr history`, `compare`, `export`, `import` | Run history; portable archives with integrity manifest |
+| `riftavyr verify --scan-id ID` | Verify every stage and its artifacts |
+| `riftavyr verify-project` | Deep repository verification (`--run-tests`) |
+| `riftavyr fix` / `riftavyr apply ... --approve` | Stage safe patches / apply one after explicit approval |
+| `riftavyr cleanup --older-than-days N [--execute]` | Remove old runs (dry run unless `--execute`) |
+| `riftavyr agent URL --scope FILE --mode deep` | Standalone scoped agent engine |
+| `riftavyr-audit project \| scan ID \| run ...` | Static repo audit, finished-run audit, strict live watcher |
+| `riftavyr-frontend [inspect DIR]` | Dashboard preview or recorded-run inspector |
 
-`quiver`, `attack` and `security-analyzer` are the same command.
+`riftavyr`, `attack` and `security-analyzer` are the same command.
 
 ## Options
 
@@ -53,7 +53,7 @@ Tools with `always_approve: true` in `config/permissions.yaml` (hydra, john, has
 ## Reviewing a saved run
 
 ```bash
-PYTHONPATH=src python3 -m frontend inspect output/RUN_ID     # or: quiver-frontend inspect output/RUN_ID
+PYTHONPATH=src python3 -m frontend inspect output/RUN_ID     # or: riftavyr-frontend inspect output/RUN_ID
 ```
 
 The inspector loads state once, never resumes work, and rejects symlinked run directories or state files, invalid JSON and state files over 8 MiB. Key files:
@@ -73,7 +73,7 @@ HTML can exist when PDF fails; check the manifest before concluding a run failed
 ## CI
 
 ```yaml
-- uses: Quiver-Security/Quiver@main
+- uses: ELAVYNOR/RIFTAVYR@main
   with:
     target: https://staging.example.com
     mode: quick            # quick | standard | deep
@@ -84,4 +84,4 @@ HTML can exist when PDF fails; check the manifest before concluding a run failed
     # llm-api-key / llm-provider / llm-model are optional
 ```
 
-Output `scan-exit-code` carries the exit code. Locally: `quiver -n -u URL --fail-on high [--allow-partial]`. Upload `output/<id>/reports/security_report.sarif.json` to GitHub code scanning. Use `--scope-mode diff --diff-base origin/main` to limit source analysis to changed code.
+Output `scan-exit-code` carries the exit code. Locally: `riftavyr -n -u URL --fail-on high [--allow-partial]`. Upload `output/<id>/reports/security_report.sarif.json` to GitHub code scanning. Use `--scope-mode diff --diff-base origin/main` to limit source analysis to changed code.

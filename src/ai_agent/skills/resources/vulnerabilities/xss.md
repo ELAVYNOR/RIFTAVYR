@@ -69,7 +69,7 @@ Test base or form target changes, external requests, deceptive content, DOM clob
 
 Test normalization only when the target performs it. NFKC can fold fullwidth delimiters such as `＜` and `＞` into HTML syntax.
 
-Map validation, normalization, sanitization, encoding, and parsing in order. Start with the harmless canary `＜h1 id="quiver-ai-nfkc"＞marker＜/h1＞`.
+Map validation, normalization, sanitization, encoding, and parsing in order. Start with the harmless canary `＜h1 id="riftavyr-ai-nfkc"＞marker＜/h1＞`.
 
 Report a bypass only when normalization creates dangerous syntax that reaches an unprotected sink. Load `semantic_confusion` when components interpret the value differently.
 
@@ -233,7 +233,7 @@ Keep a compact set tuned per context:
 
 Context, transformation order, and sink decide whether input becomes text, markup, or executable code. Prove HTML injection separately from XSS, and validate every render path. Encode for the exact context and verify at runtime with CSP/Trusted Types. Small payloads with strong evidence beat payload catalogs.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Cross-site scripting
 

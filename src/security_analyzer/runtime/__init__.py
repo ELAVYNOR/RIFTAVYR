@@ -1,5 +1,5 @@
 
-"""QUIVER isolated execution runtime."""
+"""RIFTAVYR isolated execution runtime."""
 from security_analyzer.runtime.docker_runtime import DockerRuntimeBackend
 from security_analyzer.runtime.recovery import recover_runtime_sessions
 from security_analyzer.runtime.runtime_status import runtime_status

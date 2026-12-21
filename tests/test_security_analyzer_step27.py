@@ -20,19 +20,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -147,7 +147,7 @@ def test_missing_tool_stays_success_by_default(tmp_path, monkeypatch):
 
 def test_strict_gate_is_opt_in(tmp_path, monkeypatch):
     report = {"tools": [], "missing_required": ["nmap"], "missing_optional": []}
-    monkeypatch.setenv("QUIVER_PREFLIGHT_STRICT", "1")
+    monkeypatch.setenv("RIFTAVYR_PREFLIGHT_STRICT", "1")
     workspace, result = _run(tmp_path, monkeypatch, report=report)
     assert result.status.value == "FAILED" and result.error == "preflight_strict_gate"
     assert workspace.read_json("analysis/preflight.json")["stage_id"] == "assessment_preflight"
@@ -208,7 +208,7 @@ class _Gateway:
         }
 
 
-@pytest.mark.skipif(not (Path(__file__).resolve().parents[1] / "config" / "wordlists" / "quiver-arjun-params.txt").exists(), reason="Arjun wordlist is not part of this checkout")
+@pytest.mark.skipif(not (Path(__file__).resolve().parents[1] / "config" / "wordlists" / "riftavyr-arjun-params.txt").exists(), reason="Arjun wordlist is not part of this checkout")
 def test_arjun_builder_uses_observed_cli_flags_and_json_stdout():
     spec = next(item for item in default_tool_specs() if item.name == "arjun")
     argv = spec.command_builder(

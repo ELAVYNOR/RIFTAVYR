@@ -1,6 +1,6 @@
 # Versioning and release records
 
-The version is declared in `pyproject.toml` (`quiver-scanner`) and `src/security_analyzer/__init__.py` (`__version__`); both are `0.2.0` in this snapshot. Docker images use `QUIVER_VERSION` (default `latest`) on `ghcr.io/quiver-security/quiver`.
+The version is declared in `pyproject.toml` (`riftavyr-scanner`) and `src/security_analyzer/__init__.py` (`__version__`); both are `0.2.0` in this snapshot. Docker images use `RIFTAVYR_VERSION` (default `latest`) on `ghcr.io/elavynor/riftavyr`.
 
 ## Before identifying a build
 
@@ -12,4 +12,4 @@ The version is declared in `pyproject.toml` (`quiver-scanner`) and `src/security
 
 ## Releasing
 
-Run `make check-all` and `python scripts/release_validation.py`, build clean artefacts (`make wheel`; do not ship local `build/` or `dist/`), update [CHANGELOG.md](../CHANGELOG.md) with user-visible changes, migrations, limitations and test selection, then tag. Link a release only after its tag and artefacts exist.
+Run `make check-all` and `python scripts/release_validation.py`, build clean artefacts (`make wheel`; do not ship local `build/` or `dist/`), update [CHANGELOG.md](https://github.com/ELAVYNOR/RIFTAVYR/blob/main/CHANGELOG.md) with user-visible changes, migrations, limitations and test selection, then tag. Link a release only after its tag and artefacts exist.

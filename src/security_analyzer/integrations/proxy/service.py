@@ -190,7 +190,7 @@ class ProxyService:
             from security_analyzer.integrations.proxy.backend import ProxyUnavailable
             if not isinstance(exc, ProxyUnavailable):
                 raise
-            # Fallback mode: list QUIVER browser history recorded locally.
+            # Fallback mode: list RIFTAVYR browser history recorded locally.
             self._provider_state = "DEGRADED"
             self._provider_error = type(exc).__name__
             local = self._local_browser_requests(limit=limit, filter_query=filter_query)

@@ -3,7 +3,7 @@ name: dependency-cve-scanning
 description: Supply-chain / SCA playbook — scan repository lockfiles for known dependency CVEs and report them with create_dependency_report (no dynamic PoC required)
 ---
 
-> **Quiver execution rule.** Any command that touches a target or the network must run
+> **RIFTAVYR execution rule.** Any command that touches a target or the network must run
 > through the `scanner_run_tool` gateway (see `list_scanner_tools`), never raw shell.
 > Shell examples below are only for local, offline source analysis inside the sandbox
 > and remain subject to action approvals.

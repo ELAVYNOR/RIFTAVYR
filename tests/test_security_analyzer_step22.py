@@ -15,19 +15,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -240,7 +240,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_plugins_disabled_by_default(monkeypatch):
-    monkeypatch.delenv("QUIVER_LOAD_PLUGIN_TOOLS", raising=False)
+    monkeypatch.delenv("RIFTAVYR_LOAD_PLUGIN_TOOLS", raising=False)
     assert plugins.load_plugin_tools(ToolRegistry()) == []
 
 
@@ -251,7 +251,7 @@ def test_plugin_loader_skips_bad_entry_points(monkeypatch):
         def load(self):
             raise ImportError("boom")
 
-    monkeypatch.setenv("QUIVER_LOAD_PLUGIN_TOOLS", "1")
+    monkeypatch.setenv("RIFTAVYR_LOAD_PLUGIN_TOOLS", "1")
     monkeypatch.setattr(plugins, "entry_points", lambda group: [Bad()])
     assert plugins.load_plugin_tools(ToolRegistry()) == []
 
@@ -301,7 +301,7 @@ def test_explicit_config_path_is_authoritative(tmp_path: Path, monkeypatch: pyte
     config = tmp_path / "private.yaml"
     config.write_text("scan:\n  mode: quick\n", encoding="utf-8")
     monkeypatch.chdir(ROOT__2)
-    monkeypatch.setenv("QUIVER_CONFIG_FILE", str(config))
+    monkeypatch.setenv("RIFTAVYR_CONFIG_FILE", str(config))
     assert easy_config.find_config() == config.resolve()
     assert easy_config.load()["scan"]["mode"] == "quick"
 
@@ -312,21 +312,21 @@ def test_relative_explicit_config_path_resolves_from_project_root(
     config = tmp_path / "config" / "custom.yaml"
     config.parent.mkdir()
     config.write_text("scan:\n  mode: standard\n", encoding="utf-8")
-    monkeypatch.setenv("QUIVER_CONFIG_FILE", "config/custom.yaml")
+    monkeypatch.setenv("RIFTAVYR_CONFIG_FILE", "config/custom.yaml")
     assert easy_config.find_config(tmp_path) == config.resolve()
 
 
 def test_missing_explicit_config_fails_closed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_CONFIG_FILE", str(tmp_path / "missing.yaml"))
-    with pytest.raises(FileNotFoundError, match="QUIVER_CONFIG_FILE"):
+    monkeypatch.setenv("RIFTAVYR_CONFIG_FILE", str(tmp_path / "missing.yaml"))
+    with pytest.raises(FileNotFoundError, match="RIFTAVYR_CONFIG_FILE"):
         easy_config.load(tmp_path)
 
 
 def test_compose_mounts_the_same_root_config_used_by_native_cli() -> None:
     compose = yaml.safe_load((ROOT__2 / "docker-compose.yml").read_text(encoding="utf-8"))
     service = compose["services"]["security-analyzer"]
-    assert service["environment"]["QUIVER_CONFIG_FILE"] == "/app/quiver.yaml"
-    assert "./quiver.yaml:/app/quiver.yaml:ro" in service["volumes"]
+    assert service["environment"]["RIFTAVYR_CONFIG_FILE"] == "/app/riftavyr.yaml"
+    assert "./riftavyr.yaml:/app/riftavyr.yaml:ro" in service["volumes"]
 
 
 def test_docker_build_installs_agent_sdk_and_has_no_missing_cert_copy() -> None:
@@ -335,8 +335,8 @@ def test_docker_build_installs_agent_sdk_and_has_no_missing_cert_copy() -> None:
     dockerfile = (ROOT__2 / "Dockerfile").read_text(encoding="utf-8")
     assert '".[agent,agents,reporting,ui,integrations,browser]"' in dockerfile
     assert '".[agent,agents,reporting,ui,integrations]"' in dockerfile
-    assert "COPY --from=tools-builder --chown=scanner:scanner /opt/quiver-certs" not in dockerfile
-    assert "RUN mkdir -p /opt/quiver-certs" in dockerfile
+    assert "COPY --from=tools-builder --chown=scanner:scanner /opt/riftavyr-certs" not in dockerfile
+    assert "RUN mkdir -p /opt/riftavyr-certs" in dockerfile
 
 
 def test_runtime_uses_authoritative_local_configs() -> None:
@@ -408,8 +408,8 @@ def test_compose_agent_image_is_built_separately_and_not_started_by_default() ->
     compose = yaml.safe_load((ROOT__2 / "docker-compose.yml").read_text(encoding="utf-8"))
     scanner = compose["services"]["security-analyzer"]
     sandbox = compose["services"]["agent-sandbox-image"]
-    assert scanner["environment"]["QUIVER_AGENT_IMAGE"] == "${QUIVER_AGENT_IMAGE:-quiver-sandbox:py312}"
-    assert sandbox["image"] == "quiver-sandbox:py312"
+    assert scanner["environment"]["RIFTAVYR_AGENT_IMAGE"] == "${RIFTAVYR_AGENT_IMAGE:-riftavyr-sandbox:py312}"
+    assert sandbox["image"] == "riftavyr-sandbox:py312"
     assert "sandbox-build" in sandbox["profiles"]
     assert not any("docker.sock" in str(volume) for volume in scanner.get("volumes", []))
 
@@ -419,10 +419,10 @@ def test_docker_api_access_is_an_explicit_compose_override() -> None:
         (ROOT__2 / "deploy/docker-compose.agent-runtime.yml").read_text(encoding="utf-8")
     )
     volumes = override["services"]["security-analyzer"]["volumes"]
-    assert volumes[0]["source"] == "${QUIVER_DOCKER_SOCKET_PATH:?Set QUIVER_DOCKER_SOCKET_PATH to an authorized Docker socket}"
+    assert volumes[0]["source"] == "${RIFTAVYR_DOCKER_SOCKET_PATH:?Set RIFTAVYR_DOCKER_SOCKET_PATH to an authorized Docker socket}"
     assert volumes[0]["target"] == "/var/run/docker.sock"
     assert volumes[0]["bind"]["create_host_path"] is False
-    assert override["services"]["security-analyzer"]["group_add"] == ["${QUIVER_DOCKER_SOCKET_GID:-1000}"]
+    assert override["services"]["security-analyzer"]["group_add"] == ["${RIFTAVYR_DOCKER_SOCKET_GID:-1000}"]
 
 
 def test_preflight_reports_daemon_not_cli_as_agent_requirement(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -430,11 +430,11 @@ def test_preflight_reports_daemon_not_cli_as_agent_requirement(monkeypatch: pyte
 
     scope = tmp_path / "scope.yaml"
     scope.write_text("allowed_domains: [example.com]\n", encoding="utf-8")
-    monkeypatch.setenv("QUIVER_LLM_API_KEY", "test-key")
+    monkeypatch.setenv("RIFTAVYR_LLM_API_KEY", "test-key")
     from security_analyzer.runtime import runtime_mode
 
     runtime_mode.clear_cache()
-    monkeypatch.setenv("QUIVER_AGENT_RUNTIME_BACKEND", "docker")  # forced: no local fallback
+    monkeypatch.setenv("RIFTAVYR_AGENT_RUNTIME_BACKEND", "docker")  # forced: no local fallback
     monkeypatch.setattr(runtime_mode, "docker_status",
                         lambda *a, **k: (False, "Docker daemon is not reachable"))
     problems = check_environment(scope_path=scope, agents="on", config={"ai": {"api_key": "test-key"}})
@@ -446,18 +446,18 @@ def test_preflight_reports_daemon_not_cli_as_agent_requirement(monkeypatch: pyte
 def test_agent_sdk_image_uses_pipeline_sandbox_config(monkeypatch: pytest.MonkeyPatch) -> None:
     from security_analyzer.agents.stage import _resolve_agent_sandbox_image
 
-    monkeypatch.delenv("QUIVER_AGENT_IMAGE", raising=False)
+    monkeypatch.delenv("RIFTAVYR_AGENT_IMAGE", raising=False)
     assert _resolve_agent_sandbox_image(
-        {"agent_sandbox": {"image": "quiver-sandbox:py312"}}, {}, "sdk-default:latest"
-    ) == "quiver-sandbox:py312"
+        {"agent_sandbox": {"image": "riftavyr-sandbox:py312"}}, {}, "sdk-default:latest"
+    ) == "riftavyr-sandbox:py312"
 
 
 def test_explicit_agent_image_environment_override_wins(monkeypatch: pytest.MonkeyPatch) -> None:
     from security_analyzer.agents.stage import _resolve_agent_sandbox_image
 
-    monkeypatch.setenv("QUIVER_AGENT_IMAGE", "custom-rootless-sandbox:stable")
+    monkeypatch.setenv("RIFTAVYR_AGENT_IMAGE", "custom-rootless-sandbox:stable")
     assert _resolve_agent_sandbox_image(
-        {"agent_sandbox": {"image": "quiver-sandbox:py312"}}, {}, "sdk-default:latest"
+        {"agent_sandbox": {"image": "riftavyr-sandbox:py312"}}, {}, "sdk-default:latest"
     ) == "custom-rootless-sandbox:stable"
 
 
@@ -495,17 +495,17 @@ def test_repository_security_dotfiles_and_authorized_lab_workflow_exist() -> Non
     assert "real-" not in env_example.lower()
     assert "workflow_dispatch:" in workflow
     assert "run_juice_shop_scan" in workflow
-    assert "quiver -u" in workflow
+    assert "riftavyr -u" in workflow
     assert "contents: read" in workflow
 
 
-def test_native_config_loads_dotenv_before_expanding_quiver_yaml(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_native_config_loads_dotenv_before_expanding_riftavyr_yaml(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     env_file = tmp_path / ".env"
-    env_file.write_text('QUIVER_LLM_API_KEY="native-test-key"\n', encoding="utf-8")
-    (tmp_path / "quiver.yaml").write_text(
-        'ai:\n  enabled: auto\n  api_key: "${QUIVER_LLM_API_KEY}"\n', encoding="utf-8"
+    env_file.write_text('RIFTAVYR_LLM_API_KEY="native-test-key"\n', encoding="utf-8")
+    (tmp_path / "riftavyr.yaml").write_text(
+        'ai:\n  enabled: auto\n  api_key: "${RIFTAVYR_LLM_API_KEY}"\n', encoding="utf-8"
     )
-    monkeypatch.delenv("QUIVER_LLM_API_KEY", raising=False)
+    monkeypatch.delenv("RIFTAVYR_LLM_API_KEY", raising=False)
     loaded = easy_config.load(tmp_path)
     assert loaded["ai"]["api_key"] == "native-test-key"
     if os.name == "posix":
@@ -513,10 +513,10 @@ def test_native_config_loads_dotenv_before_expanding_quiver_yaml(tmp_path: Path,
 
 
 def test_dotenv_never_overrides_existing_process_environment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    (tmp_path / ".env").write_text("QUIVER_LLM_API_KEY=file-key\n", encoding="utf-8")
-    monkeypatch.setenv("QUIVER_LLM_API_KEY", "process-key")
+    (tmp_path / ".env").write_text("RIFTAVYR_LLM_API_KEY=file-key\n", encoding="utf-8")
+    monkeypatch.setenv("RIFTAVYR_LLM_API_KEY", "process-key")
     load_env_file(tmp_path)
-    assert os.environ["QUIVER_LLM_API_KEY"] == "process-key"
+    assert os.environ["RIFTAVYR_LLM_API_KEY"] == "process-key"
 
 
 def test_dotenv_does_not_execute_shell_expansion(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -532,26 +532,26 @@ def test_dotenv_does_not_execute_shell_expansion(tmp_path: Path, monkeypatch: py
 
 def test_dotenv_rejects_symlinked_secret_file(tmp_path: Path) -> None:
     secret = tmp_path / "outside.env"
-    secret.write_text("QUIVER_LLM_API_KEY=secret\n", encoding="utf-8")
+    secret.write_text("RIFTAVYR_LLM_API_KEY=secret\n", encoding="utf-8")
     link = tmp_path / ".env"
     link.symlink_to(secret)
     with pytest.raises(ValueError, match="non-symlink"):
         load_env_file(tmp_path)
 
 
-def test_dotenv_can_select_the_authoritative_quiver_config_file(tmp_path: Path) -> None:
-    (tmp_path / ".env").write_text("QUIVER_CONFIG_FILE=profiles/production.yaml\n", encoding="utf-8")
+def test_dotenv_can_select_the_authoritative_riftavyr_config_file(tmp_path: Path) -> None:
+    (tmp_path / ".env").write_text("RIFTAVYR_CONFIG_FILE=profiles/production.yaml\n", encoding="utf-8")
     selected = tmp_path / "profiles" / "production.yaml"
     selected.parent.mkdir()
     selected.write_text("scan:\n  mode: quick\n", encoding="utf-8")
-    (tmp_path / "quiver.yaml").write_text("scan:\n  mode: deep\n", encoding="utf-8")
+    (tmp_path / "riftavyr.yaml").write_text("scan:\n  mode: deep\n", encoding="utf-8")
     # The loader intentionally persists .env values for the process lifetime;
     # keep this test hermetic for subsequent tests in the same interpreter.
-    os.environ.pop("QUIVER_CONFIG_FILE", None)
+    os.environ.pop("RIFTAVYR_CONFIG_FILE", None)
     try:
         assert easy_config.load(tmp_path)["scan"]["mode"] == "quick"
     finally:
-        os.environ.pop("QUIVER_CONFIG_FILE", None)
+        os.environ.pop("RIFTAVYR_CONFIG_FILE", None)
 
 
 # ============================================================================
@@ -818,7 +818,7 @@ from types import SimpleNamespace
 
 import requests
 
-from quiver_audit.stage_watcher import BLOCKER, NOTE, WARNING, evaluate_stage
+from riftavyr_audit.stage_watcher import BLOCKER, NOTE, WARNING, evaluate_stage
 from security_analyzer.core.stage_registry import StageStatus
 from security_analyzer.core.stages import packet_analysis, packet_capture, wire_evidence
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory

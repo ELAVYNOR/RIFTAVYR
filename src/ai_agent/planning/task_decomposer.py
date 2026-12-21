@@ -1,4 +1,4 @@
-"""Deterministic, duplicate-aware decomposition for Quiver root investigations."""
+"""Deterministic, duplicate-aware decomposition for RIFTAVYR root investigations."""
 from __future__ import annotations
 
 from dataclasses import dataclass

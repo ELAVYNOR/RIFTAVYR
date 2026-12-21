@@ -1,4 +1,4 @@
-"""Persistent, cross-process-safe execution ledger for Quiver scanner tasks.
+"""Persistent, cross-process-safe execution ledger for RIFTAVYR scanner tasks.
 
 Every mutation is serialized with a Linux advisory file lock and an atomic workspace
 write. A damaged ledger fails closed; a live process's RUNNING claim is never
@@ -68,7 +68,7 @@ class InvestigationLedger:
     _instances: dict[tuple[str, str], InvestigationLedger] = {}
     _registry_lock = threading.Lock()
     # A PID alone cannot distinguish a live execution from an abandoned RUNNING
-    # claim left behind by a cancelled coroutine in the still-live Quiver process.
+    # claim left behind by a cancelled coroutine in the still-live RIFTAVYR process.
     # Track claims actively owned by this interpreter; the on-disk PID/start-tick
     # fields continue to protect executions owned by other processes.
     _active_claims: set[tuple[str, str, str]] = set()
@@ -249,7 +249,7 @@ class InvestigationLedger:
                         return Claim(key, False, "already running", dict(row))
                     # The current process owns the old claim, but no execution in this
                     # interpreter is active for it. This is an orphan from a cancelled
-                    # stage/coroutine and must be retryable without restarting Quiver.
+                    # stage/coroutine and must be retryable without restarting RIFTAVYR.
                     row.update(status=FAILED, category="interrupted",
                                error="orphaned execution claim recovered in owner process",
                                finished_at=_now())

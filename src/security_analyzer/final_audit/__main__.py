@@ -10,7 +10,7 @@ from security_analyzer.final_audit.runner import run_final_audit
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="quiver-final-audit")
+    parser = argparse.ArgumentParser(prog="riftavyr-final-audit")
     parser.add_argument("scan_id")
     parser.add_argument("--output-root", default="output")
     parser.add_argument("--test-summary", help="JSON file {passed, failed, skipped, errors} from the test run")

@@ -1,4 +1,4 @@
-"""HTTP replay transport that can only send through QUIVER's trusted scope proxy."""
+"""HTTP replay transport that can only send through RIFTAVYR's trusted scope proxy."""
 from __future__ import annotations
 
 import os
@@ -20,10 +20,10 @@ class ScopeProxyReplayTransport:
 
     def send(self, *, method: str, url: str, headers: dict[str, str], body: bytes):
         if os.environ.get("SECURITY_ANALYZER_EGRESS_ENFORCED") != "1":
-            raise PermissionError("QUIVER egress enforcement is not enabled")
+            raise PermissionError("RIFTAVYR egress enforcement is not enabled")
         proxy = os.environ.get("SECURITY_ANALYZER_PROXY", "").strip()
         if not is_trusted_scope_proxy(proxy):
-            raise PermissionError("No trusted QUIVER scope-aware egress proxy is configured")
+            raise PermissionError("No trusted RIFTAVYR scope-aware egress proxy is configured")
         parsed = urlsplit(url)
         if parsed.scheme not in {"http", "https"} or not parsed.hostname:
             raise ValueError("Replay destination must be an absolute HTTP(S) URL")

@@ -2,7 +2,7 @@
 
 Without a provider it is the standalone preview: packaged static assets and a synthetic
 demo fixture. With a provider (the embedded monitor) it serves only read-only live
-summaries and never any demo data. It never starts or controls Quiver.
+summaries and never any demo data. It never starts or controls RIFTAVYR.
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ class PreviewServer(ThreadingHTTPServer):
 
 
 class PreviewHandler(BaseHTTPRequestHandler):
-    server_version = "QuiverFrontendPreview"
+    server_version = "RiftavyrFrontendPreview"
     sys_version = ""
     protocol_version = "HTTP/1.1"
 
@@ -257,7 +257,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
             self._error(HTTPStatus.NOT_FOUND, head_only)
             return
         if live and path == config.INDEX_FILE:  # the page learns its true source from the server that serves it
-            body = body.replace(b'<meta name="quiver-mode" content="demo">', b'<meta name="quiver-mode" content="live">').replace(b"Quiver Monitor (Demo)", b"Quiver Monitor")
+            body = body.replace(b'<meta name="riftavyr-mode" content="demo">', b'<meta name="riftavyr-mode" content="live">').replace(b"RIFTAVYR Monitor (Demo)", b"RIFTAVYR Monitor")
         self._send(HTTPStatus.OK, body, content_type, head_only)
 
     # -- verbs ------------------------------------------------------------
@@ -276,7 +276,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
 def start_in_thread(host: str = config.DEFAULT_HOST, port: int = 0, quiet: bool = True, provider=None) -> tuple[PreviewServer, threading.Thread]:
     """Start the server in a daemon thread (used by tests)."""
     server = PreviewServer(host, port, quiet=quiet, provider=provider)
-    thread = threading.Thread(target=server.serve_forever, name="quiver-frontend-preview", daemon=True)
+    thread = threading.Thread(target=server.serve_forever, name="riftavyr-frontend-preview", daemon=True)
     thread.start()
     return server, thread
 
@@ -286,20 +286,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args_list and args_list[0] == "inspect":
         from .recorded import main as inspect_main
         return inspect_main(args_list[1:])
-    parser = argparse.ArgumentParser(description="Standalone Quiver frontend preview (demo data only).")
+    parser = argparse.ArgumentParser(description="Standalone RIFTAVYR frontend preview (demo data only).")
     parser.add_argument("--host", default=config.DEFAULT_HOST, help="loopback host (default: %(default)s)")
     parser.add_argument("--port", type=int, default=config.DEFAULT_PORT, help="port (default: %(default)s)")
     args = parser.parse_args(argv)
     if not config.DEMO_FIXTURE.is_file() or not config.DEMO_FILES.is_file():
-        print("The demo preview needs synthetic fixtures that are not part of an installed Quiver package. "
-              "Run `python -m frontend` from a source checkout. The monitor itself starts automatically with `quiver`.", file=sys.stderr)
+        print("The demo preview needs synthetic fixtures that are not part of an installed RIFTAVYR package. "
+              "Run `python -m frontend` from a source checkout. The monitor itself starts automatically with `riftavyr`.", file=sys.stderr)
         return 2
     try:
         server = PreviewServer(args.host, args.port)
     except (ValueError, OSError) as exc:
         print(f"Cannot start preview: {exc}", file=sys.stderr)
         return 2
-    print(f"Quiver frontend preview (demo data) at {server.url}  -  Ctrl+C to stop")
+    print(f"RIFTAVYR frontend preview (demo data) at {server.url}  -  Ctrl+C to stop")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -1,4 +1,4 @@
-"""Provision Quiver's configured wordlist and Nuclei template assets."""
+"""Provision RIFTAVYR's configured wordlist and Nuclei template assets."""
 from __future__ import annotations
 
 import os
@@ -29,7 +29,7 @@ def _load_settings(project_root: Path) -> dict[str, Any]:
     try:
         loaded = yaml.safe_load(path.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError) as exc:
-        raise AssetInstallError(f"Cannot read Quiver settings at {path}: {exc}") from exc
+        raise AssetInstallError(f"Cannot read RIFTAVYR settings at {path}: {exc}") from exc
     return loaded if isinstance(loaded, dict) else {}
 
 
@@ -94,9 +94,9 @@ class AssetProvisioner:
         target = _configured_path(
             configured,
             project_root=project_root,
-            fallback="config/wordlists/quiver-directories.txt",
+            fallback="config/wordlists/riftavyr-directories.txt",
         )
-        default_target = project_root / "config" / "wordlists" / "quiver-directories.txt"
+        default_target = project_root / "config" / "wordlists" / "riftavyr-directories.txt"
 
         if _has_symlink_component(target):
             return InstallResult("wordlist", InstallStatus.FAILED, f"Refusing to write through symlink: {target}")
@@ -137,7 +137,7 @@ class AssetProvisioner:
         if target.resolve() != default_target.resolve():
             target.parent.mkdir(parents=True, exist_ok=True)
             descriptor, temporary_name = tempfile.mkstemp(
-                prefix=f".{target.name}.quiver-", dir=str(target.parent)
+                prefix=f".{target.name}.riftavyr-", dir=str(target.parent)
             )
             os.close(descriptor)
             temporary = Path(temporary_name)
@@ -194,7 +194,7 @@ class AssetProvisioner:
         if not git:
             return InstallResult("nuclei-templates", InstallStatus.FAILED, "Git is required to clone Nuclei templates.")
         target.parent.mkdir(parents=True, exist_ok=True)
-        temporary = Path(tempfile.mkdtemp(prefix=".quiver-nuclei-templates-", dir=str(target.parent)))
+        temporary = Path(tempfile.mkdtemp(prefix=".riftavyr-nuclei-templates-", dir=str(target.parent)))
         clone_target = temporary / "templates"
         try:
             result = self._run(

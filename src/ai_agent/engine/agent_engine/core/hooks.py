@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""SDK run hooks used by Quiver Agent orchestration."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""SDK run hooks used by RIFTAVYR Agent orchestration."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ logger = logging.getLogger("ai_agent.engine.agent_engine.core.hooks")
 
 
 LLM_TURN_KEY = "llm_turn"
-# ``run_quiver_agent_scan(subagent_turn_limits=...)``, and the limit it gives one sub-agent.
+# ``run_riftavyr_agent_scan(subagent_turn_limits=...)``, and the limit it gives one sub-agent.
 SUBAGENT_TURN_LIMITS_KEY = "subagent_turn_limits"
 TURN_LIMIT_KEY = "turn_limit"
 # A sub-agent's finish tool when it is not agent_finish, set on the context it is spawned with.

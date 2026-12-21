@@ -1,5 +1,5 @@
 # ==============================================================================
-# QUIVER settings.yaml  (one list, read top to bottom)
+# RIFTAVYR settings.yaml  (one list, read top to bottom)
 # ==============================================================================
 # * Use stage IDs from core/stage_registry.py in comments and audit output.
 #   Execution order comes from STAGE_DEFINITIONS after optional stages are selected;
@@ -41,7 +41,7 @@ ai:
     provider: meta
     model: muse-spark-1.3
     base_url: "https://api.meta.ai/v1"
-    api_key_env: QUIVER_LLM_API_KEY
+    api_key_env: RIFTAVYR_LLM_API_KEY
   browser:
     provider: chatgpt
     profile: default
@@ -55,10 +55,10 @@ durability:
 
 
 # ------------------------------------------------------------------------------
-# Quiver Evolution -- background learning from verified scan results.
+# RIFTAVYR Evolution -- background learning from verified scan results.
 # Runs after http_probing; writes only under "QR upgradation/". No secrets here.
 # ------------------------------------------------------------------------------
-quiver_evolution:
+riftavyr_evolution:
   enabled: true
   required: false                 # true: refuse to scan if Evolution cannot start
   autonomy_mode: review           # off | review (proposals only, never auto-applied)
@@ -126,7 +126,7 @@ limits:
   max_concurrent_processes: 3
   max_process_output_bytes: 2097152
   max_scan_duration_sec: 14400              # retained for Nuclei/sandbox policies; not a core ResourceGovernor deadline
-  user_agent: "Quiver/0.2.0"
+  user_agent: "RIFTAVYR/0.2.0"
   max_urls_per_stage: 5000                    # retained for later-stage consumers; Stages 01–15 do not use it as an inventory cap
   # Per stage
   http_method_discovery_enabled: true         # http_probing
@@ -161,11 +161,11 @@ scanner_tools:
   require_egress_proxy: true
   allow_direct_network_tools: auto
   allow_fallbacks: true
-  wordlist_path: "config/wordlists/quiver-directories.txt"   # directory_discovery
+  wordlist_path: "config/wordlists/riftavyr-directories.txt"   # directory_discovery
   templates_dir: "config/nuclei-templates"                   # nuclei_assessment
   max_subfinder_time_sec: 86400   # domain_enumeration; per-operation hang ceiling
   max_amass_time_min: 1440        # domain_enumeration; per-operation hang ceiling
-  arjun_wordlist_path: "config/wordlists/quiver-arjun-params.txt"  # api_js_intelligence
+  arjun_wordlist_path: "config/wordlists/riftavyr-arjun-params.txt"  # api_js_intelligence
   allow_time_based_sqlmap: true   # sqlmap_assessment
   tool_settings:
     naabu:                # network_service_mapping
@@ -202,7 +202,7 @@ scanner_tools:
 agent_sandbox:
   enabled: true
   backend: docker
-  image: "quiver-sandbox:py312"
+  image: "riftavyr-sandbox:py312"
   proxy_container: "security-analyzer-egress-proxy"
   proxy_url: "http://security-analyzer-egress-proxy:3128"
   require_egress_proxy: true
@@ -333,7 +333,7 @@ browser:
 # ------------------------------------------------------------------------------
 wordlists:
   # Point this to your larger wordlist (e.g. fetched via scripts/ops.py fetch-wordlists)
-  directories: "config/wordlists/quiver-directories.txt"
+  directories: "config/wordlists/riftavyr-directories.txt"
 
 
 # ------------------------------------------------------------------------------
@@ -425,7 +425,7 @@ john_hash_format: null
 
 # ------------------------------------------------------------------------------
 # evidence_verification evidence_verification -- exploitation adapter gates + shared HTTP/proxy intelligence
-# (replay stays gated by the approval system and the trusted Quiver egress proxy)
+# (replay stays gated by the approval system and the trusted RIFTAVYR egress proxy)
 # ------------------------------------------------------------------------------
 metasploit_enabled: true
 metasploit_non_destructive_only: true

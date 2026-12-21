@@ -1,4 +1,4 @@
-"""Quiver native dependency installer (Step 1 foundation)."""
+"""RIFTAVYR native dependency installer (Step 1 foundation)."""
 
 from .models import InstallPlan, InstallResult, InstallStatus
 from .orchestrator import NativeInstaller

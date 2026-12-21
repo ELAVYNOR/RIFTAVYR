@@ -1,4 +1,4 @@
-"""Typed models for QUIVER's agent orchestration layer."""
+"""Typed models for RIFTAVYR's agent orchestration layer."""
 
 from __future__ import annotations
 

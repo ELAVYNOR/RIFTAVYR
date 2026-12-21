@@ -138,10 +138,10 @@ class McpManager:
         if self.session_factory is not None:
             return await self.session_factory(config)
         if os.environ.get("SECURITY_ANALYZER_EGRESS_ENFORCED") != "1":
-            raise McpPolicyError("MCP network access requires QUIVER egress enforcement")
+            raise McpPolicyError("MCP network access requires RIFTAVYR egress enforcement")
         proxy = os.environ.get("SECURITY_ANALYZER_PROXY", "").strip()
         if not is_trusted_scope_proxy(proxy):
-            raise McpPolicyError("MCP network access requires the trusted QUIVER scope proxy")
+            raise McpPolicyError("MCP network access requires the trusted RIFTAVYR scope proxy")
         parsed_endpoint = urlsplit(config.url)
         configured_proxy = (
             os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
@@ -149,7 +149,7 @@ class McpManager:
             else os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy")
         )
         if configured_proxy != proxy:
-            raise McpPolicyError("The MCP transport proxy must point to QUIVER's trusted scope proxy")
+            raise McpPolicyError("The MCP transport proxy must point to RIFTAVYR's trusted scope proxy")
         try:
             from mcp import ClientSession
             from mcp.client.streamable_http import streamablehttp_client

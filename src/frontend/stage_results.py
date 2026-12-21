@@ -5,8 +5,8 @@ import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import re
+from pathlib import Path
 
 from .contracts import ID_PATTERN
 from .projection import _text

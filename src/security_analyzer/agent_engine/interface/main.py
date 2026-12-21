@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """
-Quiver Agent Interface
+RIFTAVYR Agent Interface
 """
 
 import argparse
@@ -53,8 +53,8 @@ logger = logging.getLogger(__name__)
 
 _ROOT_SUBCOMMAND_HELP = """
 Additional commands:
-  quiver_agent view [RUN]         View a completed or running scan
-  quiver_agent completions SHELL  Generate zsh, bash, or fish tab completion
+  riftavyr-agent view [RUN]         View a completed or running scan
+  riftavyr-agent completions SHELL  Generate zsh, bash, or fish tab completion
 """
 
 
@@ -83,7 +83,7 @@ def _subscription_error_hint(exc: BaseException) -> str | None:
     if "not supported when using codex with a chatgpt account" in joined:
         return (
             "This model isn't available on your ChatGPT subscription. "
-            "Set QUIVER_AGENT_LLM to a model your plan includes (e.g. chatgpt/gpt-5.4)."
+            "Set RIFTAVYR_AGENT_LLM to a model your plan includes (e.g. chatgpt/gpt-5.4)."
         )
     if (
         "error code: 401" in joined
@@ -136,7 +136,7 @@ async def warm_up_llm() -> None:
             console.print(
                 Panel(
                     warn_text,
-                    title="[bold white]QUIVER AGENT",
+                    title="[bold white]RIFTAVYR AGENT",
                     title_align="left",
                     border_style="yellow",
                     padding=(1, 2),
@@ -219,7 +219,7 @@ def display_completion_message(args: argparse.Namespace, results_path: Path) -> 
     view_text.append("\n")
     view_text.append("View", style="dim")
     view_text.append("    ")
-    view_text.append(f"quiver_agent view {args.run_name}", style="#22c55e")
+    view_text.append(f"riftavyr-agent view {args.run_name}", style="#22c55e")
     panel_parts.extend(["\n", view_text])
 
     if not scan_completed:
@@ -227,7 +227,7 @@ def display_completion_message(args: argparse.Namespace, results_path: Path) -> 
         resume_text.append("\n")
         resume_text.append("Resume", style="dim")
         resume_text.append("  ")
-        resume_text.append(f"quiver_agent --resume {args.run_name}", style="#22c55e")
+        resume_text.append(f"riftavyr-agent --resume {args.run_name}", style="#22c55e")
         panel_parts.extend(["\n", resume_text])
 
     panel_content = Text.assemble(*panel_parts)
@@ -236,7 +236,7 @@ def display_completion_message(args: argparse.Namespace, results_path: Path) -> 
 
     panel = Panel(
         panel_content,
-        title="[bold white]QUIVER AGENT",
+        title="[bold white]RIFTAVYR AGENT",
         title_align="left",
         border_style=border_style,
         padding=(1, 2),
@@ -246,7 +246,7 @@ def display_completion_message(args: argparse.Namespace, results_path: Path) -> 
     console.print(panel)
     console.print()
     console.print(
-        "[#60a5fa]github.com/Quiver-Security/Quiver[/]"
+        "[#60a5fa]github.com/ELAVYNOR/RIFTAVYR[/]"
     )
     console.print()
 
@@ -283,7 +283,7 @@ def _print_error_panel(title: str, message: str) -> None:
     error_text.append(message, style="white")
     panel = Panel(
         error_text,
-        title="[bold white]QUIVER AGENT",
+        title="[bold white]RIFTAVYR AGENT",
         title_align="left",
         border_style="red",
         padding=(1, 2),
@@ -313,7 +313,7 @@ def _print_model_connection_error(exc: BaseException) -> None:
 
     panel = Panel(
         error_text,
-        title="[bold white]QUIVER AGENT",
+        title="[bold white]RIFTAVYR AGENT",
         title_align="left",
         border_style=border_style,
         padding=(1, 2),
@@ -325,11 +325,11 @@ def _print_model_connection_error(exc: BaseException) -> None:
 
 def _print_cli_error(message: str) -> None:
     Console(stderr=True, soft_wrap=True).print(
-        f"quiver_agent: error: {message}", markup=False, highlight=False
+        f"riftavyr_agent: error: {message}", markup=False, highlight=False
     )
 
 
-HEADLESS_HINT = "If Quiver Agent runs without a terminal (CI, nohup, pipes), pass -n to run headless."
+HEADLESS_HINT = "If RIFTAVYR Agent runs without a terminal (CI, nohup, pipes), pass -n to run headless."
 
 
 def _fall_back_to_headless(args: argparse.Namespace) -> None:
@@ -421,7 +421,7 @@ def main() -> None:
             Console().print(_ROOT_SUBCOMMAND_HELP.strip(), markup=False)
             raise SystemExit(exc.code) from None
 
-    # `quiver_agent view [<run>]` is a viewer-only subcommand, dispatched before the
+    # `riftavyr-agent view [<run>]` is a viewer-only subcommand, dispatched before the
     # scan argument parser (which requires a target) and before any scan setup.
     if len(sys.argv) > 1 and sys.argv[1] == "view":
         from security_analyzer.agent_engine.interface.viewer.cli import run_view

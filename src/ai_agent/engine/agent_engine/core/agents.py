@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""SDK-native state for Quiver Agent's addressable agent graph."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""SDK-native state for RIFTAVYR Agent's addressable agent graph."""
 
 from __future__ import annotations
 

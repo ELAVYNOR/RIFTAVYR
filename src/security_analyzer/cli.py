@@ -26,7 +26,7 @@ from security_analyzer.utils.redaction import scrub_text
 
 
 def _version() -> str:
-    for distribution in ("quiver-scanner", "security-analyzer"):
+    for distribution in ("riftavyr-scanner", "security-analyzer"):
         try:
             return importlib.metadata.version(distribution)
         except importlib.metadata.PackageNotFoundError:
@@ -36,15 +36,15 @@ def _version() -> str:
 
 def _prog_name() -> str:
     invoked = Path(sys.argv[0]).name if sys.argv and sys.argv[0] else ""
-    if invoked in {"quiver", "attack", "security-analyzer"}:
+    if invoked in {"riftavyr", "attack", "security-analyzer"}:
         return invoked
-    return "quiver"
+    return "riftavyr"
 
 
 def _add_strict_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--strict", action=argparse.BooleanOptionalAction, default=None,
                         help="Live audit watcher: stop at the first step that is not 100%% verified and explain why "
-                             "(default: on in an interactive terminal; env QUIVER_STRICT=0/1)")
+                             "(default: on in an interactive terminal; env RIFTAVYR_STRICT=0/1)")
     parser.add_argument("--audit-level", choices=("strict", "standard"), default="strict",
                         help="strict: warnings also block a step; standard: only blockers block")
 
@@ -52,7 +52,7 @@ def _add_strict_arguments(parser: argparse.ArgumentParser) -> None:
 def _strict_enabled(args: argparse.Namespace) -> bool:
     if getattr(args, "strict", None) is not None:
         return bool(args.strict)
-    env = os.environ.get("QUIVER_STRICT", "").strip().lower()
+    env = os.environ.get("RIFTAVYR_STRICT", "").strip().lower()
     if env in {"1", "true", "yes", "on"}:
         return True
     if env in {"0", "false", "no", "off"}:
@@ -65,7 +65,7 @@ def _with_watcher(inner, holder: dict, args: argparse.Namespace):
     def on_ready(orchestrator) -> None:
         if inner is not None:
             inner(orchestrator)
-        from quiver_audit.stage_watcher import StageWatcher
+        from riftavyr_audit.stage_watcher import StageWatcher
         from security_analyzer.ui.events import queue_startup_info
         holder["watcher"] = StageWatcher(
             orchestrator,
@@ -78,7 +78,7 @@ def _with_watcher(inner, holder: dict, args: argparse.Namespace):
 
 
 def _finish_strict(holder: dict, state, code: int) -> int:
-    from quiver_audit.stage_watcher import EXIT_STRICT_BLOCKED, print_startup_failure
+    from riftavyr_audit.stage_watcher import EXIT_STRICT_BLOCKED, print_startup_failure
     watcher = holder.get("watcher")
     if watcher is None:
         print_startup_failure(state)
@@ -144,7 +144,7 @@ def _add_scan_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--diff-base", default=None, metavar="REF",
                         help="Git base ref for --scope-mode diff (defaults to CI base or main)")
     parser.add_argument("--mode", choices=("quick", "standard", "deep", "diff"),
-                        default=None, help="Scan depth; defaults to quiver.yaml (deep)")
+                        default=None, help="Scan depth; defaults to riftavyr.yaml (deep)")
     parser.add_argument("--agents", choices=("on", "off", "auto"), default="auto",
                         help="Model-driven agent investigation: auto (default) turns on when the "
                              "API key and model are configured")
@@ -158,7 +158,7 @@ def _add_scan_arguments(parser: argparse.ArgumentParser) -> None:
         "--ui",
         choices=["auto", "tui", "plain", "off"],
         default=None,
-        help="Progress display: auto, plain, or off. Env: QUIVER_UI",
+        help="Progress display: auto, plain, or off. Env: RIFTAVYR_UI",
     )
     parser.add_argument("--post-verify", action="store_true",
                         help="After scan, verify every registered stage and required artifact")
@@ -167,8 +167,8 @@ def _add_scan_arguments(parser: argparse.ArgumentParser) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     description = (
-        "Quiver — Scope-enforced, evidence-driven web application security pipeline.\n\n"
-        "What Quiver can do:\n"
+        "RIFTAVYR — Scope-enforced, evidence-driven web application security pipeline.\n\n"
+        "What RIFTAVYR can do:\n"
         "  1. Asset & Subdomain Recon   : Passive/active domain discovery & dangling CNAME takeover checks\n"
         "  2. Endpoint & JS Discovery   : Deduplicated path probing, headless browser crawl, OpenAPI/JS secret mining\n"
         "  3. Auth & Session Auditing   : Multi-role IDOR/BOLA matrix, token refresh, and JWT security checks\n"
@@ -177,9 +177,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     epilog = (
         "How to run:\n"
-        "  quiver -u https://example.com/                         Scan with quiver.yaml defaults (deep mode)\n"
-        "  quiver https://example.com/                            Bare URL shorthand\n"
-        "  Docker: alias quiver='docker compose exec security-analyzer quiver'  then use the same commands\n"
+        "  riftavyr -u https://example.com/                         Scan with riftavyr.yaml defaults (deep mode)\n"
+        "  riftavyr https://example.com/                            Bare URL shorthand\n"
+        "  Docker: alias riftavyr='docker compose exec security-analyzer riftavyr'  then use the same commands\n"
         "\n"
         "Options for a scan:\n"
         "  -u, --target URL        Assessment entry URL; discovered subdomains are evaluated under this assessment\n"
@@ -190,16 +190,16 @@ def build_parser() -> argparse.ArgumentParser:
         "      --preflight MODE    Preflight profile before scanning (default: full-scanner)\n"
         "\n"
         "Other commands:\n"
-        "  quiver -h | --help | -help                             Show this help message\n"
-        "  quiver -v | --version                                  Show the version\n"
-        "  quiver resume --scan-id <SCAN_ID> --stage consolidated_reporting\n"
-        "  quiver status --scan-id <SCAN_ID>                      Progress and coverage\n"
-        "  quiver report --scan-id <SCAN_ID>                      Regenerate JSON/MD/HTML reports\n"
-        "  quiver diff --scan-id <NEW_SCAN_ID> --baseline <OLD_SCAN_ID>\n"
-        "  quiver stages                                          List all pipeline stages & dependencies\n"
-        "  quiver doctor --profile full-scanner                   Verify installed tools & environment\n"
-        "  quiver install --profile full-scanner --native          Install native dependencies\n"
-        "  quiver cleanup --older-than-days 30 [--execute]        Delete old scans (dry run by default)\n"
+        "  riftavyr -h | --help | -help                             Show this help message\n"
+        "  riftavyr -v | --version                                  Show the version\n"
+        "  riftavyr resume --scan-id <SCAN_ID> --stage consolidated_reporting\n"
+        "  riftavyr status --scan-id <SCAN_ID>                      Progress and coverage\n"
+        "  riftavyr report --scan-id <SCAN_ID>                      Regenerate JSON/MD/HTML reports\n"
+        "  riftavyr diff --scan-id <NEW_SCAN_ID> --baseline <OLD_SCAN_ID>\n"
+        "  riftavyr stages                                          List all pipeline stages & dependencies\n"
+        "  riftavyr doctor --profile full-scanner                   Verify installed tools & environment\n"
+        "  riftavyr install --profile full-scanner --native          Install native dependencies\n"
+        "  riftavyr cleanup --older-than-days 30 [--execute]        Delete old scans (dry run by default)\n"
         "\n"
         "Reports are written to output/<scan_id>/reports/ (security_report.html / .md / .json).\n"
         "Only scan systems you are explicitly authorized to test."
@@ -215,8 +215,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--version",
         action="version",
         version=(
-            f"quiver {_version()} (image tag: "
-            f"{os.environ.get('QUIVER_VERSION', 'not running in Docker')})"
+            f"riftavyr {_version()} (image tag: "
+            f"{os.environ.get('RIFTAVYR_VERSION', 'not running in Docker')})"
         ),
     )
     sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
@@ -304,7 +304,7 @@ def build_parser() -> argparse.ArgumentParser:
         "view",
         help="Open the live/persisted agent dashboard for an existing scan",
     )
-    view_p.add_argument("scan_id", help="Existing Quiver scan ID")
+    view_p.add_argument("scan_id", help="Existing RIFTAVYR scan ID")
     view_p.add_argument("--settings", type=Path, default=Path("config/settings.yaml"))
     view_p.add_argument("--output-root", default=None)
 
@@ -435,11 +435,11 @@ def _build_report_payload(
 
 
 def _run_verify(args: argparse.Namespace) -> int:
-    from quiver_audit.runtime_verifier import RuntimeVerifier
+    from riftavyr_audit.runtime_verifier import RuntimeVerifier
     workspace = _workspace_for_scan(args.scan_id, args.settings, args.output_root)
     result = RuntimeVerifier(workspace).verify()
     workspace.write_json_atomic("verification/deep_run_verification.json", result)
-    print(f"QUIVER RUN VERIFICATION: {result['status']}")
+    print(f"RIFTAVYR RUN VERIFICATION: {result['status']}")
     for row in result["stages"]:
         print(f"[{row['verification']}] {row['stage_id']} ({row['status']}): {row['detail']}")
     for row in result["checks"]:
@@ -449,10 +449,10 @@ def _run_verify(args: argparse.Namespace) -> int:
 
 
 def _run_verify_project(args: argparse.Namespace) -> int:
-    from quiver_audit.project_verifier import ProjectVerifier
+    from riftavyr_audit.project_verifier import ProjectVerifier
     if not 1 <= args.test_timeout <= 86400: raise ValueError("--test-timeout must be 1..86400")
     result = ProjectVerifier(args.root).verify(run_tests=args.run_tests, test_timeout=args.test_timeout)
-    print(f"QUIVER PROJECT VERIFICATION: {result['status']}")
+    print(f"RIFTAVYR PROJECT VERIFICATION: {result['status']}")
     for row in result["checks"]: print(f"[{row['status']}] {row['id']}: {row['detail']}")
     return 0 if result["status"] == "PASSED" else 1
 
@@ -695,7 +695,7 @@ def _pin_resume_settings(args: argparse.Namespace, scan_id: str) -> None:
         agents_cfg = config.get("agents")
         if isinstance(agents_cfg, dict) and "enabled" in agents_cfg:
             args.agents = "on" if agents_cfg.get("enabled") else "off"
-    print(f"[quiver] resuming {scan_id} with saved mode={getattr(args, 'mode', None)} agents={getattr(args, 'agents', None)}")
+    print(f"[riftavyr] resuming {scan_id} with saved mode={getattr(args, 'mode', None)} agents={getattr(args, 'agents', None)}")
 
 
 def _choose_resume_or_restart(args: argparse.Namespace) -> str | None:
@@ -751,7 +751,7 @@ def _normalize_argv(argv: list[str] | None) -> list[str]:
     if len(raw) >= 2 and raw[0] == "/u":
         raw = ["scan", "--target", raw[1], "--post-verify", *raw[2:]]
 
-    # Accept the single-dash spelling `quiver -help` as an alias for --help.
+    # Accept the single-dash spelling `riftavyr -help` as an alias for --help.
     raw = ["--help" if item == "-help" else item for item in raw]
 
     # Support direct `attack --target ...` or `attack -h` invocation without repeating `attack`.
@@ -775,7 +775,7 @@ def _normalize_argv(argv: list[str] | None) -> list[str]:
     ):
         return ["attack", *raw]
 
-    # Support bare URL shorthand: `quiver https://example.com`.
+    # Support bare URL shorthand: `riftavyr https://example.com`.
     if raw and not raw[0].startswith("-") and raw[0] not in {
         "doctor",
         "install",
@@ -804,7 +804,7 @@ def _print_startup_info() -> None:
     from security_analyzer.ui.events import STARTUP_INFO
 
     for _section, label, value in STARTUP_INFO:
-        print(f"[quiver] {label:<10} : {value}")
+        print(f"[riftavyr] {label:<10} : {value}")
     STARTUP_INFO.clear()
 
 
@@ -818,14 +818,14 @@ def _apply_easy_config(args: argparse.Namespace) -> None:
     config = easy_config.load(root)
     if getattr(args, "non_interactive", False):
         args.ui = "plain"
-        os.environ["QUIVER_UI"] = "plain"
+        os.environ["RIFTAVYR_UI"] = "plain"
     warning = easy_config.warn_if_key_file_open(easy_config.find_config(root))
     if warning:
-        print(f"[quiver] WARNING: {warning}")
+        print(f"[riftavyr] WARNING: {warning}")
     easy_config.apply_env(config)
     burp_note = easy_config.fallback_if_burp_unreachable()
     if burp_note:
-        print(f"[quiver] {burp_note}; using native browser capture instead")
+        print(f"[riftavyr] {burp_note}; using native browser capture instead")
     scan_config = config.get("scan") or {}
     args.mode = args.mode or scan_config.get("mode", "deep")
     if args.mode not in {"quick", "standard", "deep", "diff"}:
@@ -870,9 +870,9 @@ def _apply_easy_config(args: argparse.Namespace) -> None:
     if args.agents == "auto":
         args.agents = "on" if agents_ready else "off"
     elif args.agents == "on" and not agents_ready:
-        print(f"[quiver] AI requested but unavailable ({readiness_reason}); continuing with AI off")
+        print(f"[riftavyr] AI requested but unavailable ({readiness_reason}); continuing with AI off")
         args.agents = "off"
-    provider = os.environ.get("QUIVER_PROXY_PROVIDER", "native")
+    provider = os.environ.get("RIFTAVYR_PROXY_PROVIDER", "native")
     if args.agents == "on" and agents_ready:
         ai_label = f"ON ({ai_reason}; Docker, agent SDK, LLM key and sandbox network ready)"
     elif args.agents == "off" and agents_ready:
@@ -912,7 +912,7 @@ def _apply_ci_exit_policy(
     if fail_on:
         scan_id = str(state.get("scan_id") or "").strip()
         if not scan_id:
-            print("[quiver] CI gate failed: scan result has no scan_id", file=sys.stderr)
+            print("[riftavyr] CI gate failed: scan result has no scan_id", file=sys.stderr)
             return 1
         report_root = Path(output_root or "output").expanduser()
         if not report_root.is_absolute():
@@ -927,7 +927,7 @@ def _apply_ci_exit_policy(
             groups = DEFAULT_GROUPS + tuple(OPTIONAL_GROUPS[name] for name in (include or []))
             verdict = evaluate_gate(report, fail_on, groups)
         except (OSError, json.JSONDecodeError, ValueError, KeyError) as exc:
-            print(f"[quiver] CI gate failed to read report: {type(exc).__name__}: {exc}", file=sys.stderr)
+            print(f"[riftavyr] CI gate failed to read report: {type(exc).__name__}: {exc}", file=sys.stderr)
             return 1
         print(json.dumps({"ci_gate": verdict}, indent=2, sort_keys=True), file=sys.stderr)
         if verdict["failed"]:
@@ -964,9 +964,9 @@ def _doctor_fixes(*, dry_run: bool) -> list[dict[str, str]]:
             path.mkdir(mode=0o700, parents=True, exist_ok=True)
             path.chmod(0o700)
 
-    config_file = root / "quiver.yaml"
+    config_file = root / "riftavyr.yaml"
     if config_file.is_file() and stat.S_IMODE(config_file.stat().st_mode) & 0o077:
-        record("quiver.yaml", "skipped" if dry_run else "fixed", "would restrict permissions to 0600")
+        record("riftavyr.yaml", "skipped" if dry_run else "fixed", "would restrict permissions to 0600")
         if not dry_run:
             config_file.chmod(0o600)
 
@@ -1002,7 +1002,7 @@ def _doctor_fixes(*, dry_run: bool) -> list[dict[str, str]]:
     else:
         example_error = "example file is missing: config/example.yaml"
     for destination, key in (
-        ("quiver.yaml", "quiver"),
+        ("riftavyr.yaml", "riftavyr"),
         ("config/auth_profiles.yaml", "auth_profiles"),
     ):
         dest_path = root / destination
@@ -1018,7 +1018,7 @@ def _doctor_fixes(*, dry_run: bool) -> list[dict[str, str]]:
             record(destination, "skipped" if dry_run else "fixed", f"would create from config/example.yaml [{key}]")
             if not dry_run:
                 dest_path.parent.mkdir(parents=True, exist_ok=True)
-                mode = 0o600 if destination in {"quiver.yaml", "config/auth_profiles.yaml"} else 0o644
+                mode = 0o600 if destination in {"riftavyr.yaml", "config/auth_profiles.yaml"} else 0o644
                 try:
                     fd = os.open(dest_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, mode)
                 except FileExistsError:
@@ -1028,7 +1028,7 @@ def _doctor_fixes(*, dry_run: bool) -> list[dict[str, str]]:
                     output.write(_yaml.safe_dump(example_data[key], sort_keys=False))
                 dest_path.chmod(mode)
 
-    wordlist = root / "config/wordlists/quiver-directories.txt"
+    wordlist = root / "config/wordlists/riftavyr-directories.txt"
     if wordlist.is_file():
         record("wordlist", "skipped", "already present")
     elif dry_run:
@@ -1092,7 +1092,7 @@ def _run_fix(args: argparse.Namespace) -> int:
 
 def _run_apply(args: argparse.Namespace) -> int:
     if not args.approve:
-        raise ValueError("quiver apply requires --approve; no source files were changed")
+        raise ValueError("riftavyr apply requires --approve; no source files were changed")
     workspace = _workspace_for_scan(args.scan_id, args.settings, args.output_root)
     from security_analyzer.agents.remediation_stage import apply_approved_replacement
     result = apply_approved_replacement(
@@ -1107,8 +1107,8 @@ def main(argv: list[str] | None = None) -> int:
     from security_analyzer.core.installer.environment import activate_current_process_path
     activate_current_process_path()
     _raw = list(sys.argv[1:] if argv is None else argv)
-    if _raw and _raw[0] == "audit":  # `quiver audit project|scan|run ...` -> quiver_audit
-        from quiver_audit.cli import main as audit_main
+    if _raw and _raw[0] == "audit":  # `riftavyr audit project|scan|run ...` -> riftavyr_audit
+        from riftavyr_audit.cli import main as audit_main
         return audit_main(_raw[1:])
     parser = build_parser()
     normalized_argv = _normalize_argv(argv)
@@ -1127,12 +1127,12 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 from security_analyzer.agent_engine.interface import main as agent_main
             except ImportError as exc:
-                print(json.dumps({"error": f"Agent engine unavailable ({exc.name}); install with: pip install 'quiver-scanner[agent]'", "error_type": "MissingDependency"}, sort_keys=True), file=sys.stderr)
+                print(json.dumps({"error": f"Agent engine unavailable ({exc.name}); install with: pip install 'riftavyr-scanner[agent]'", "error_type": "MissingDependency"}, sort_keys=True), file=sys.stderr)
                 return 2
 
             original_argv = sys.argv
             try:
-                sys.argv = ["quiver-agent", "--target", args.target, "--non-interactive",
+                sys.argv = ["riftavyr-agent", "--target", args.target, "--non-interactive",
                             "--scan-mode", args.mode]
                 if args.instruction:
                     sys.argv.extend(["--instruction", args.instruction])
@@ -1294,7 +1294,7 @@ def main(argv: list[str] | None = None) -> int:
             from security_analyzer.ui.tui import run_agent_dashboard
 
             service = AgentDashboardService(workspace=workspace)
-            run_agent_dashboard(service, title=f"QUIVER Scan Dashboard · {args.scan_id}")
+            run_agent_dashboard(service, title=f"RIFTAVYR Scan Dashboard · {args.scan_id}")
             return 0
 
         if args.command == "status":

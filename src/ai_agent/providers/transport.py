@@ -1,4 +1,4 @@
-"""The only place in QUIVER that puts model traffic on the wire."""
+"""The only place in RIFTAVYR that puts model traffic on the wire."""
 from __future__ import annotations
 
 import urllib.request

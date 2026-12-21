@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Security-focused web research tools (Exa or Perplexity)."""
 
 from __future__ import annotations
@@ -321,7 +321,7 @@ def _do_get_contents(urls: list[str]) -> dict[str, Any]:
             "success": False,
             "error": (
                 "Page fetching needs the Exa provider "
-                "(operator pinned QUIVER_AGENT_WEB_SEARCH_PROVIDER to perplexity). "
+                "(operator pinned RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER to perplexity). "
                 "Use web_search instead"
             ),
         }

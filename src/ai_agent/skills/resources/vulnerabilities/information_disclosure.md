@@ -186,7 +186,7 @@ Do not assign Confidentiality Low merely because information helps reconnaissanc
 
 Information disclosure is an amplifier. Convert leaks into precise, minimal exploits or clear architectural risks.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Information exposure
 

@@ -3,7 +3,7 @@ name: npx-confusion
 description: Test package and executable identity confusion in npx, npm exec, and bunx fallback, plus explicit auto-fetch runners such as pnpm/yarn dlx and deno run npm:, with runner-specific resolution analysis, registry-state controls, reporting gates, and false-positive elimination
 ---
 
-> **Quiver execution rule.** Any command that touches a target or the network must run
+> **RIFTAVYR execution rule.** Any command that touches a target or the network must run
 > through the `scanner_run_tool` gateway (see `list_scanner_tools`), never raw shell.
 > Shell examples below are only for local, offline source analysis inside the sandbox
 > and remain subject to action approvals.

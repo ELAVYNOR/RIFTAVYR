@@ -1,4 +1,4 @@
-"""Stable data contracts for the future QUIVER agent runtime.
+"""Stable data contracts for the future RIFTAVYR agent runtime.
 
 This module deliberately contains data models only. It does not execute tools,
 grant permissions, bypass scope checks, or alter the existing 17-stage pipeline.

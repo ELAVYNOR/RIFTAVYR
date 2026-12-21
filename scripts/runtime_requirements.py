@@ -18,7 +18,7 @@ def render(project: Path = ROOT) -> str:
         if group != "dev":
             raw.extend(groups[group])
 
-    entries: dict[tuple[str, str, str], tuple[str, set[str]]] = {}
+    entries: dict[tuple[str, str, str], tuple[str, dict[str, None]]] = {}
     for requirement in raw:
         spec, _, marker = requirement.partition(";")
         match = REQUIREMENT.fullmatch(spec.strip())
@@ -32,8 +32,11 @@ def render(project: Path = ROOT) -> str:
             raise ValueError(f"Unsupported project requirement: {requirement}")
         canonical_name = re.sub(r"[-_.]+", "-", name).lower()
         key = (canonical_name, extras, marker.strip())
-        _, versions = entries.setdefault(key, (name, set()))
-        versions.update(part.strip() for part in constraints.split(",") if part.strip())
+        _, versions = entries.setdefault(key, (name, {}))
+        # Keep the order used by pyproject.toml and dependency update tools.
+        for part in constraints.split(","):
+            if part.strip():
+                versions.setdefault(part.strip(), None)
 
     lines = [
         "# Generated from pyproject.toml; runtime dependency reference.",
@@ -42,7 +45,7 @@ def render(project: Path = ROOT) -> str:
         "",
     ]
     for (_, extras, marker), (name, versions) in sorted(entries.items()):
-        line = name + extras + ",".join(sorted(versions))
+        line = name + extras + ",".join(versions)
         if marker:
             line += "; " + marker
         lines.append(line)

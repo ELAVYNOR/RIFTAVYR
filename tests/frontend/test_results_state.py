@@ -1,6 +1,7 @@
 import unittest
 
 import _support  # noqa: F401
+
 from frontend.projection import build_snapshot
 
 DEFS = [{"id": "s1", "title": "S1", "phase": "p", "dependencies": ()}]

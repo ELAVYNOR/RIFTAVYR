@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Let an agent request bounded, scope-checked candidate and PoC replays.
 
 State-changing PoCs are enabled only by assessment.mode=inactive and still
@@ -16,9 +16,9 @@ from agents import RunContextWrapper, function_tool
 
 from ai_agent.engine.agent_engine.core.action_approvals import check_action
 
-_replayer: ContextVar[Any] = ContextVar("quiver_agent_replayer", default=None)
-_budget: ContextVar[dict[str, int] | None] = ContextVar("quiver_agent_verify_budget", default=None)
-_poc_policy: ContextVar[dict[str, str] | None] = ContextVar("quiver_agent_poc_policy", default=None)
+_replayer: ContextVar[Any] = ContextVar("riftavyr_agent_replayer", default=None)
+_budget: ContextVar[dict[str, int] | None] = ContextVar("riftavyr_agent_verify_budget", default=None)
+_poc_policy: ContextVar[dict[str, str] | None] = ContextVar("riftavyr_agent_poc_policy", default=None)
 _stats_lock = threading.Lock()
 STATS: dict[str, int] = {
     "calls": 0, "rejected": 0, "partial": 0, "not_replayable": 0, "refused": 0,

@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Nullish argument values passed by models in place of omitting an argument.
 
 Models frequently send the literal string ``"null"`` / ``"none"`` for an

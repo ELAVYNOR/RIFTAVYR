@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Shell completions for the local Quiver Agent command."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Shell completions for the local RIFTAVYR Agent command."""
 
 from __future__ import annotations
 
@@ -17,11 +17,11 @@ def run_completions(argv: list[str]) -> int:
         return 0
     if not argv or argv[0] in ("-h", "--help", "help"):
         sys.stdout.write(
-            "Usage: quiver-agent completions <zsh|bash|fish>\n\n"
+            "Usage: riftavyr-agent completions <zsh|bash|fish>\n\n"
             "Enable tab completion for the current shell:\n"
-            "  zsh:  source <(quiver-agent completions zsh)\n"
-            "  bash: source <(quiver-agent completions bash)\n"
-            "  fish: quiver-agent completions fish | source\n"
+            "  zsh:  source <(riftavyr-agent completions zsh)\n"
+            "  bash: source <(riftavyr-agent completions bash)\n"
+            "  fish: riftavyr-agent completions fish | source\n"
         )
         return 0
     shell = argv[0].lower()
@@ -49,23 +49,23 @@ def completion_candidates(words: list[str]) -> list[str]:
 
 
 def _zsh_script() -> str:
-    return r"""#compdef quiver_agent
-_quiver_agent() {
+    return r"""#compdef riftavyr-agent
+_riftavyr_agent() {
   local -a candidates
   candidates=("${(@f)$($words[1] completions --candidates "${words[@]:2}")}")
-  _describe 'quiver_agent' candidates
+  _describe 'riftavyr-agent' candidates
 }
-compdef _quiver_agent quiver_agent
+compdef _riftavyr_agent riftavyr-agent
 """
 
 
 def _bash_script() -> str:
-    return r"""_quiver_agent_completion() {
+    return r"""_riftavyr_agent_completion() {
   local -a candidates
   local candidate
   while IFS= read -r candidate; do
     candidates+=("$candidate")
-  done < <(quiver_agent completions --candidates "${COMP_WORDS[@]:1:$COMP_CWORD}")
+  done < <(riftavyr-agent completions --candidates "${COMP_WORDS[@]:1:$COMP_CWORD}")
   COMPREPLY=("${candidates[@]}")
   for candidate in "${COMPREPLY[@]}"; do
     if [[ $candidate == */ ]]; then
@@ -76,15 +76,15 @@ def _bash_script() -> str:
     fi
   done
 }
-complete -F _quiver_agent_completion quiver_agent
+complete -F _riftavyr_agent_completion riftavyr-agent
 """
 
 
 def _fish_script() -> str:
-    return r"""function __quiver_agent_candidates
+    return r"""function __riftavyr_agent_candidates
   set -l words (commandline -opc)
   set -e words[1]
-  command quiver_agent completions --candidates $words (commandline -ct)
+  command riftavyr-agent completions --candidates $words (commandline -ct)
 end
-complete -c quiver_agent -f -a '(__quiver_agent_candidates)'
+complete -c riftavyr-agent -f -a '(__riftavyr_agent_candidates)'
 """

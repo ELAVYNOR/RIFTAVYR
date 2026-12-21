@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """SDK-native vulnerability-report deduplication."""
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from openai.types.responses import ResponseOutputMessage
 
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
 from ai_agent.engine.agent_engine.config.models import (
-    QuiverAgentProvider,
+    RiftavyrAgentProvider,
     configure_sdk_model_defaults,
 )
 from ai_agent.engine.agent_engine.core.inputs import make_model_settings
@@ -63,12 +63,12 @@ def resolve_dedupe_model(dedupe: DedupeSettings, model_name: str) -> Model:
     from ai_agent.engine.agent_engine.config.qito_model import qito_ai_enabled
 
     if qito_ai_enabled():
-        return QuiverAgentProvider().get_model(model_name)
+        return RiftavyrAgentProvider().get_model(model_name)
     api_key = (dedupe.api_key or "").strip() if dedupe.model else ""
     api_base = (dedupe.api_base or "").strip() if dedupe.model else ""
     if not (api_key or api_base):
-        return QuiverAgentProvider().get_model(model_name)
-    return QuiverAgentProvider(api_key=api_key or None, base_url=api_base or None).get_model(model_name)
+        return RiftavyrAgentProvider().get_model(model_name)
+    return RiftavyrAgentProvider(api_key=api_key or None, base_url=api_base or None).get_model(model_name)
 
 
 from ai_agent.prompts.texts import DEDUPE_SYSTEM as DEDUPE_SYSTEM_PROMPT

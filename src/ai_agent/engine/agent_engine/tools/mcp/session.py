@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Own each MCP connection's live session on its own supervising task.
 
 The bug this fixes: the streamable-HTTP transport (the ``mcp`` SDK) opens an
@@ -149,7 +149,7 @@ class SupervisedMcpSession:
       the server on itself and then serves calls handed to it over a queue. This is
       the path that contains a background session failure to one task.
     - :meth:`adopt` for an *adopted* session: the caller already holds a connected
-      server (quiver-ai-pro's cloud sessions, and the test fakes). There is no
+      server (riftavyr-ai-pro's cloud sessions, and the test fakes). There is no
       supervising task; calls run inline against the given server. Reconnect works
       only when a config was supplied.
 

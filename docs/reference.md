@@ -5,27 +5,27 @@ Different processes read different files. Find the owner of a setting first.
 | File | Owner and purpose |
 |---|---|
 | `.env` | Secrets only. Read by the CLI loader (`core/env_loader.py`) and optionally Compose |
-| `quiver.yaml` | Project defaults via `core/easy_config.py`: `scan`, `scope`, `burp`, `wordlist`, `limits` |
+| `riftavyr.yaml` | Project defaults via `core/easy_config.py`: `scan`, `scope`, `burp`, `wordlist`, `limits` |
 | `config/settings.yaml` | Pipeline settings and the authoritative `ai:` block |
 | `config/scope.yaml` | Authorised scope and egress allow-list |
 | `config/permissions.yaml` | Tool risk classes, approvals, per-agent ceilings |
 | `config/auth_profiles.yaml` | Test identities (created from `config/example.yaml`) |
 | `config/intel-scope.yaml` | Passive-intel domain allow-list for the intel proxy |
 | `config/mcp_servers.example.json` | MCP server allow-list template |
-| `config/tool_knowledge.json` | Generated `--help` cache for 32 tools; set `QUIVER_REFRESH_TOOL_KNOWLEDGE` to refresh |
+| `config/tool_knowledge.json` | Generated `--help` cache for 32 tools; set `RIFTAVYR_REFRESH_TOOL_KNOWLEDGE` to refresh |
 | `config/scope.benchmark.yaml` | Lab-only loopback scope |
 | `src/browser/.env.example` | Separate example for the standalone browser worker |
 
-Create the mutable files from the template without overwriting: `python scripts/ops.py split-example` or `quiver doctor --fix`.
+Create the mutable files from the template without overwriting: `python scripts/ops.py split-example` or `riftavyr doctor --fix`.
 
-## quiver.yaml
+## riftavyr.yaml
 
 ```yaml
 scan:  {mode: deep, output_root: output}      # quick | standard | deep | diff
 scope: {auto: true, include_subdomains: true, extra_domains: [],
         excluded_paths: [/logout, /signout, /admin/delete], allow_private_ips: false}
 burp:  {enabled: auto, required: false}       # auto: use Burp if the loopback bridge answers
-wordlist: {directories: config/wordlists/quiver-directories.txt}
+wordlist: {directories: config/wordlists/riftavyr-directories.txt}
 limits: {max_concurrent_requests: 10, requests_per_host_per_sec: 10,
          max_total_requests: 120000, max_scan_duration_sec: 14400}
 ```
@@ -52,7 +52,7 @@ AI transport, provider and model are **not** configured here; they live in `conf
 | `output_root`, `baseline_scan_id` | Output folder; scan to diff against |
 | `ai` | `enabled`, `transport: api\|browser`, `api.{provider,model,base_url,api_key_env}`, `browser.{provider,profile,headless}` |
 | `tls`, `durability` | Certificate verification; strict checkpointing |
-| `quiver_evolution` | Q-AEE: `enabled`, `required`, `autonomy_mode: off\|review`, artifact dir `QR upgradation`, resource caps |
+| `riftavyr_evolution` | Q-AEE: `enabled`, `required`, `autonomy_mode: off\|review`, artifact dir `QR upgradation`, resource caps |
 | `timeouts` | HTTP defaults and per-tool limits (subfinder, amass, nuclei, sqlmap, ZAP, ...) |
 | `limits` | Concurrency, per-host rate, response and process output caps, scan duration |
 | `scanner_tools` | Gateway: concurrency, rate/thread/aggression caps, egress proxy requirement, wordlists, per-tool settings (naabu, ffuf, dirsearch, arjun, sqlmap, wpscan, nikto) |
@@ -83,20 +83,20 @@ Per identity: `role`, `tenant_id`, `permissions` (policy context, not proof), `o
 
 | Variable | Use |
 |---|---|
-| `QUIVER_LLM_API_KEY` | Default model key (name referenced by `ai.api.api_key_env`) |
+| `RIFTAVYR_LLM_API_KEY` | Default model key (name referenced by `ai.api.api_key_env`) |
 | `USER_A_*`, `USER_B_*` | Test-user credentials referenced by auth profiles |
-| `QUIVER_UI`, `QUIVER_MONITOR` | Progress display; embedded monitor (default on) |
-| `QUIVER_ENV_FILE`, `QUIVER_ENV_DEBUG` | Pick the env file; report skipped names |
-| `QUIVER_PROJECT_ROOT`, `QUIVER_SETTINGS_FILE`, `QUIVER_CONFIG_FILE`, `QUIVER_CONFIG_DIR` | Locate project and settings |
-| `QUIVER_QITO_*` | QITO optimisation and accounting |
-| `QUIVER_REFRESH_TOOL_KNOWLEDGE` | Refresh learned tool help |
-| `QUIVER_DOCKER_USE_PUBLISHED`, `QUIVER_VERSION`, `QUIVER_CI_SOURCE_PATH` | Docker image and source mount |
+| `RIFTAVYR_UI`, `RIFTAVYR_MONITOR` | Progress display; embedded monitor (default on) |
+| `RIFTAVYR_ENV_FILE`, `RIFTAVYR_ENV_DEBUG` | Pick the env file; report skipped names |
+| `RIFTAVYR_PROJECT_ROOT`, `RIFTAVYR_SETTINGS_FILE`, `RIFTAVYR_CONFIG_FILE`, `RIFTAVYR_CONFIG_DIR` | Locate project and settings |
+| `RIFTAVYR_QITO_*` | QITO optimisation and accounting |
+| `RIFTAVYR_REFRESH_TOOL_KNOWLEDGE` | Refresh learned tool help |
+| `RIFTAVYR_DOCKER_USE_PUBLISHED`, `RIFTAVYR_VERSION`, `RIFTAVYR_CI_SOURCE_PATH` | Docker image and source mount |
 | `SECURITY_ANALYZER_PROXY`, `SECURITY_ANALYZER_EGRESS_ENFORCED` | Set by Compose; required for browser capture |
-| `QUIVER_MSYS2_ROOT`, `WEASYPRINT_DLL_DIRECTORIES` | Windows PDF libraries |
+| `RIFTAVYR_MSYS2_ROOT`, `WEASYPRINT_DLL_DIRECTORIES` | Windows PDF libraries |
 | `BROWSER_*`, `BROWSER_ENV_FILE` | Standalone browser worker |
 
 Process variables win over `.env`, including empty ones. `.env` parsing accepts comments, quotes and an optional `export`, executes nothing and is tightened to `0600` on POSIX. Create it exclusively: `(umask 077 && set -C && cat .env.example > .env)`.
 
 ## Why an edit seems to do nothing
 
-QITO looks for settings in this order: explicit path, `QUIVER_SETTINGS_FILE`, project root, then the working directory and its parents. A missing explicit path is an error. Compose can supply values both through `env_file` and explicit entries, so check the service definition if a key differs in a container.
+QITO looks for settings in this order: explicit path, `RIFTAVYR_SETTINGS_FILE`, project root, then the working directory and its parents. A missing explicit path is an error. Compose can supply values both through `env_file` and explicit entries, so check the service definition if a key differs in a container.

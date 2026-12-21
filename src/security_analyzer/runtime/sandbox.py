@@ -136,7 +136,7 @@ class SandboxRuntime:
             raise ValueError("Requested timeout exceeds sandbox policy")
         if network_mode == "scoped_proxy":
             if scope_engine is None:
-                raise PermissionError("Scoped proxy mode requires QUIVER ScopeEngine")
+                raise PermissionError("Scoped proxy mode requires RIFTAVYR ScopeEngine")
             current_fingerprint = scope_engine.policy.fingerprint()
             if scope_fingerprint and current_fingerprint != scope_fingerprint:
                 raise PermissionError("Scope policy changed since this scan was planned")
@@ -336,7 +336,7 @@ class SandboxRuntime:
             self._monitoring_sessions.add(session_id)
             task = asyncio.create_task(
                 self._monitor_recovered_session(session_id),
-                name=f"quiver-sandbox-recovery-{session_id[:8]}",
+                name=f"riftavyr-sandbox-recovery-{session_id[:8]}",
             )
             self._recovery_tasks.add(task)
             task.add_done_callback(self._recovery_tasks.discard)

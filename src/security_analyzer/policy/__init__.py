@@ -1,4 +1,4 @@
-"""Centralized QUIVER policy, authorization, tool-runtime and orchestration modules.
+"""Centralized RIFTAVYR policy, authorization, tool-runtime and orchestration modules.
 
 The 47 consolidated implementation modules are embedded in four source bundles
 and imported through their original qualified module names. This keeps existing

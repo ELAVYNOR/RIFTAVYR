@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Persist the terminal's settled approval messages for run replay."""
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ from typing import cast
 from ai_agent.engine.agent_engine.utils.secret_files import SECRET_FILE_MODE
 
 # A run directory can sit inside the workspace the agent writes to, so the record of what a
-# person decided is kept with the user's own Quiver Agent files, where the sandbox has no mount.
-HISTORY_DIR = Path.home() / ".quiver_agent" / "approval-history"
+# person decided is kept with the user's own RIFTAVYR Agent files, where the sandbox has no mount.
+HISTORY_DIR = Path.home() / ".riftavyr_agent" / "approval-history"
 
 
 def _history_path(run_dir: Path) -> Path:

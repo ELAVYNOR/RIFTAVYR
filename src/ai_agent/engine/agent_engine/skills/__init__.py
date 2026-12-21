@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 import logging
 import os
 import re
@@ -10,7 +10,7 @@ from typing import Any, TypeGuard
 import yaml
 from jinja2 import Environment, StrictUndefined
 
-from ai_agent.engine.agent_engine.utils.resource_paths import get_quiver_agent_resource_path
+from ai_agent.engine.agent_engine.utils.resource_paths import get_riftavyr_agent_resource_path
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +30,7 @@ _ROOT_SKILL_CATEGORY = "root"
 
 # ``os.pathsep``-separated list of extra skill roots, read on every lookup so the
 # CLI can set it before the first prompt renders.
-SKILLS_DIR_ENV = "QUIVER_AGENT_SKILLS_DIR"
+SKILLS_DIR_ENV = "RIFTAVYR_AGENT_SKILLS_DIR"
 
 _EXTRA_SKILL_DIRS: list[Path] = []
 _PRIORITY_SKILL_DIRS: set[Path] = set()
@@ -53,7 +53,7 @@ def register_skill_dir(path: str | Path, *, priority: bool = False) -> None:
 
     With ``priority`` set, the skills in the directory are listed to agents as
     the operator's own, ahead of the built-in set, the same as the skills from
-    ``QUIVER_AGENT_SKILLS_DIR``.
+    ``RIFTAVYR_AGENT_SKILLS_DIR``.
     """
     resolved = Path(path)
     if priority:
@@ -69,7 +69,7 @@ def registered_skill_dirs() -> tuple[Path, ...]:
 
 
 def env_skill_dirs() -> tuple[Path, ...]:
-    """Skill roots named by ``QUIVER_AGENT_SKILLS_DIR``, in the order given."""
+    """Skill roots named by ``RIFTAVYR_AGENT_SKILLS_DIR``, in the order given."""
     raw = os.environ.get(SKILLS_DIR_ENV, "")
     dirs: list[Path] = []
     for entry in raw.split(os.pathsep):
@@ -85,11 +85,11 @@ def skill_search_dirs() -> tuple[Path, ...]:
     """All existing skill roots, highest precedence first (built-in last).
 
     Order: directories from :func:`register_skill_dir`, then the entries of
-    ``QUIVER_AGENT_SKILLS_DIR``, then the packaged skills.
+    ``RIFTAVYR_AGENT_SKILLS_DIR``, then the packaged skills.
     """
     roots = [d for d in registered_skill_dirs() if d.is_dir()]
     roots.extend(d for d in env_skill_dirs() if d.is_dir() and d not in roots)
-    builtin = get_quiver_agent_resource_path("skills")
+    builtin = get_riftavyr_agent_resource_path("skills")
     if builtin.is_dir():
         roots.append(builtin)
     return tuple(roots)
@@ -236,7 +236,7 @@ def _read_skill_metadata(file_path: Path) -> dict[str, str]:
 
 
 def _is_priority_skill_file(file_path: Path) -> bool:
-    """Whether the skill comes from the operator: ``QUIVER_AGENT_SKILLS_DIR`` or a priority dir."""
+    """Whether the skill comes from the operator: ``RIFTAVYR_AGENT_SKILLS_DIR`` or a priority dir."""
     roots = {*env_skill_dirs(), *_PRIORITY_SKILL_DIRS}
     return any(file_path.is_relative_to(root) for root in roots)
 
@@ -296,7 +296,7 @@ _LOADED_SKILLS: set[str] = set()
 
 
 def _track_skill_loaded(skill_name: str, file_path: Path) -> None:
-    builtin = get_quiver_agent_resource_path("skills")
+    builtin = get_riftavyr_agent_resource_path("skills")
     if not file_path.is_relative_to(builtin):
         skill_name = "custom"
     _LOADED_SKILLS.add(skill_name)
@@ -332,7 +332,7 @@ def load_skills(
 ) -> dict[str, str]:
     """Load skill markdown bodies (frontmatter stripped) by name.
 
-    Skill files live at ``quiver_agent/skills/<category>/<name>.md`` (or any
+    Skill files live at ``riftavyr_agent/skills/<category>/<name>.md`` (or any
     directory added via :func:`register_skill_dir`, searched first).
     Names can be ``"name"`` (any category), ``"category/name"``, or a
     bare file at the skills root. Missing skills are logged and skipped.

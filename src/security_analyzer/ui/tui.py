@@ -1,4 +1,4 @@
-"""QUIVER terminal interfaces: legacy scan progress and optional agent dashboard."""
+"""RIFTAVYR terminal interfaces: legacy scan progress and optional agent dashboard."""
 from __future__ import annotations
 
 from typing import Any, Callable
@@ -18,7 +18,7 @@ def run_tui(
     return code, state
 
 
-def run_agent_dashboard(service, *, title: str = "QUIVER Agent Dashboard") -> None:
+def run_agent_dashboard(service, *, title: str = "RIFTAVYR Agent Dashboard") -> None:
     """Launch the optional Textual dashboard; never required for ordinary CLI scans."""
     try:
         from textual import on
@@ -29,12 +29,12 @@ def run_agent_dashboard(service, *, title: str = "QUIVER Agent Dashboard") -> No
 
         print(
             "The Textual dashboard needs the optional UI extra: pip install -e '.[ui]'\n"
-            "Falling back to `quiver_agent view <run>` (built-in web viewer).",
+            "Falling back to `riftavyr-agent view <run>` (built-in web viewer).",
             file=sys.stderr,
         )
         return
 
-    class QuiverApp(App):
+    class RiftavyrApp(App):
         TITLE = title
         CSS = """
         Screen { layout: vertical; }
@@ -49,7 +49,7 @@ def run_agent_dashboard(service, *, title: str = "QUIVER Agent Dashboard") -> No
 
         def compose(self) -> ComposeResult:
             yield Header()
-            yield Static("Loading QUIVER scan state…", id="summary", markup=False)
+            yield Static("Loading RIFTAVYR scan state…", id="summary", markup=False)
             yield Button("Refresh now (r)", id="refresh")
             with TabbedContent(initial="agents"):
                 with TabPane("Agents", id="agents"):
@@ -194,4 +194,4 @@ def run_agent_dashboard(service, *, title: str = "QUIVER Agent Dashboard") -> No
                 "\n".join(f"{key}: {value}" for key, value in data["resources"].items())
             )
 
-    QuiverApp().run()
+    RiftavyrApp().run()

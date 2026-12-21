@@ -11,7 +11,7 @@ from pathlib import Path
 from .go_tools import GoToolInstaller
 from .models import DependencySpec, InstallResult, InstallStatus
 from .package_manager import AptPackageManager, PackageManagerError
-from .environment import quiver_bin_dir
+from .environment import riftavyr_bin_dir
 
 
 # Package name -> executable candidates. Packages are installed only when APT has a
@@ -108,7 +108,7 @@ class SpecialistToolProvisioner:
                         for script_name in ("zap-baseline.py", "zap-full-scan.py"):
                             packaged_script = Path("/usr/share/zaproxy") / script_name
                             if packaged_script.is_file() and packaged_script.stat().st_mode & 0o111:
-                                link = quiver_bin_dir() / script_name
+                                link = riftavyr_bin_dir() / script_name
                                 if not link.exists() and not link.is_symlink():
                                     link.symlink_to(packaged_script)
                         binary = next((shutil.which(item) for item in binaries if shutil.which(item)), None)

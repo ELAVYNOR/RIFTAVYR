@@ -4,7 +4,7 @@
     "url": "https://mcp.example.test/mcp",
     "target": "https://app.example.test",
     "allowed_tools": ["read_openapi", "inspect_route"],
-    "token_env": "QUIVER_MCP_AUTHORIZED_LAB_TOKEN",
+    "token_env": "RIFTAVYR_MCP_AUTHORIZED_LAB_TOKEN",
     "timeout_sec": 30,
     "max_result_bytes": 65536
   }

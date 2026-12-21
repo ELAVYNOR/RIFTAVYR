@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Artifact writers for Quiver Agent scan reports."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Artifact writers for RIFTAVYR Agent scan reports."""
 
 from __future__ import annotations
 

@@ -66,7 +66,7 @@ def find_empty_secrets(root: Path) -> list[Path] | None:
 def clean(root: Path, apply: bool = False, retire_empty_secrets: bool = False, build_metadata: bool = True) -> dict:
     root = Path(root)
     if not _is_root(root):
-        raise ValueError(f"{root} is not a Quiver checkout (pyproject.toml and src/ expected)")
+        raise ValueError(f"{root} is not a RIFTAVYR checkout (pyproject.toml and src/ expected)")
     root = root.resolve()
     metadata, refused = find_metadata(root)
     if not build_metadata:

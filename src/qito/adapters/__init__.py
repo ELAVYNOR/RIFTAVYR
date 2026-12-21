@@ -12,7 +12,7 @@ __all__ = ["ApplicationAdapter", "get_adapter", "register_adapter", "application
            "set_overflow_detector", "set_price_resolver", "set_profile_resolver"]
 
 # Evolution gets its own adapter registration; it must not become the global default.
-from .quiver_evolution import EVOLUTION_ADAPTER as _EVO
+from .riftavyr_evolution import EVOLUTION_ADAPTER as _EVO
 
 if get_adapter(_EVO.name) is None:
     register_adapter(_EVO)

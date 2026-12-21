@@ -11,15 +11,15 @@ Three supported paths. Pick one.
 ## Docker
 
 ```bash
-git clone https://github.com/Quiver-Security/Quiver.git && cd security
+git clone https://github.com/ELAVYNOR/RIFTAVYR.git && cd RIFTAVYR
 sh scripts/bootstrap.sh docker
-sh scripts/quiver-docker.sh doctor
-sh scripts/quiver-docker.sh init      # configure an authorised target
+sh scripts/riftavyr-docker.sh doctor
+sh scripts/riftavyr-docker.sh init      # configure an authorised target
 ```
 
 `scripts/bootstrap.sh` subcommands: `docker`, `native`, `verify`, `update`, `prepare-storage`, `install-release`, `setup-dev`.
 
-Bootstrap prepares private bind-mounted storage, preserves existing config, initialises `.env` without credentials, creates an empty deny-by-default scope on fresh checkouts, builds the image and waits for health. It never grants Docker socket access. `QUIVER_DOCKER_USE_PUBLISHED=1` prefers the published image `ghcr.io/quiver-security/quiver` (tag from `QUIVER_VERSION`, default `latest`).
+Bootstrap prepares private bind-mounted storage, preserves existing config, initialises `.env` without credentials, creates an empty deny-by-default scope on fresh checkouts, builds the image and waits for health. It never grants Docker socket access. `RIFTAVYR_DOCKER_USE_PUBLISHED=1` prefers the published image `ghcr.io/elavynor/riftavyr` (tag from `RIFTAVYR_VERSION`, default `latest`).
 
 Services in `docker-compose.yml`:
 
@@ -28,16 +28,16 @@ Services in `docker-compose.yml`:
 | `security-analyzer` | The scanner. Non-root, read-only root filesystem, no direct internet route |
 | `egress-proxy` | Scope-aware proxy on `127.0.0.1:3128`; connects only to validated IPs |
 | `intel-egress-proxy` | Passive-intel proxy on `3129` limited to `config/intel-scope.yaml` domains |
-| `agent-sandbox-image` | Builds `quiver-sandbox:py312` (profile `sandbox-build`) |
+| `agent-sandbox-image` | Builds `riftavyr-sandbox:py312` (profile `sandbox-build`) |
 | `juice-shop` | OWASP Juice Shop lab target (profile `lab`) |
 
 Source analysis in Docker (source is mounted at `/source`):
 
 ```bash
-export QUIVER_CI_SOURCE_PATH=/absolute/path/to/app
+export RIFTAVYR_CI_SOURCE_PATH=/absolute/path/to/app
 export COMPOSE_FILE=docker-compose.yml:deploy/docker-compose.dev.yml:deploy/docker-compose.ci-source.yml
-quiver up
-quiver -u https://your-authorised-site.com/ --source /source
+riftavyr up
+riftavyr -u https://your-authorised-site.com/ --source /source
 ```
 
 Optional host egress hardening lives in `deploy/systemd/` (`security-analyzer-egress-guard.service`, `security-analyzer-proxy.service`) and `scripts/host_egress_guard.sh`.
@@ -49,7 +49,7 @@ python3 -m venv .venv && source .venv/bin/activate
 python install.py            # --dry-run to preview, --yes for non-interactive
 ```
 
-Requirements: Python 3.11 to 3.13, run from the repository root inside a virtual environment. `install.py` loads the installer package directly from `src/security_analyzer/core/installer/`, so it works before the `quiver` command exists. APT steps may ask for administrator approval; unavailable integrations are reported, never marked installed.
+Requirements: Python 3.11 to 3.13, run from the repository root inside a virtual environment. `install.py` loads the installer package directly from `src/security_analyzer/core/installer/`, so it works before the `riftavyr` command exists. APT steps may ask for administrator approval; unavailable integrations are reported, never marked installed.
 
 | Profile | Installs |
 |---|---|
@@ -61,14 +61,14 @@ Requirements: Python 3.11 to 3.13, run from the repository root inside a virtual
 ```bash
 python install.py --profile python-runtime --dry-run
 python install.py --profile python-runtime --packages-only --yes   # Python packages only
-quiver doctor --native --profile full-scanner
+riftavyr doctor --native --profile full-scanner
 ```
 
 `make bootstrap-native` does the same via `scripts/bootstrap.sh native`.
 
 ## macOS and Windows
 
-Only the `python-runtime` profile applies. PDF export needs Pango: Homebrew on macOS (installed for you if present), MSYS2 UCRT64 on x86-64 Windows (`C:\msys64`, or set `QUIVER_MSYS2_ROOT`; `WEASYPRINT_DLL_DIRECTORIES` takes precedence). Windows ARM64 needs preinstalled compatible libraries.
+Only the `python-runtime` profile applies. PDF export needs Pango: Homebrew on macOS (installed for you if present), MSYS2 UCRT64 on x86-64 Windows (`C:\msys64`, or set `RIFTAVYR_MSYS2_ROOT`; `WEASYPRINT_DLL_DIRECTORIES` takes precedence). Windows ARM64 needs preinstalled compatible libraries.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -90,16 +90,16 @@ Extras: `agents`, `browser`, `ui`, `integrations`, `reporting`, `agent`, `dev` (
 
 | Command | Module |
 |---|---|
-| `quiver`, `attack`, `security-analyzer` | `security_analyzer.cli:main` |
-| `quiver-audit` | `quiver_audit.cli:main` |
-| `quiver-agent` | `security_analyzer.agent_engine.interface.main:main` |
-| `quiver-browser-worker` | `browser.worker:main` |
-| `quiver-frontend` | `frontend.server:main` |
+| `riftavyr`, `attack`, `security-analyzer` | `security_analyzer.cli:main` |
+| `riftavyr-audit` | `riftavyr_audit.cli:main` |
+| `riftavyr-agent` | `security_analyzer.agent_engine.interface.main:main` |
+| `riftavyr-browser-worker` | `browser.worker:main` |
+| `riftavyr-frontend` | `frontend.server:main` |
 
 ## Verify and update
 
 ```bash
-quiver doctor [--native] [--profile PROFILE] [--fix] [--dry-run]
+riftavyr doctor [--native] [--profile PROFILE] [--fix] [--dry-run]
 make verify-install
 make update        # scripts/bootstrap.sh update
 ```

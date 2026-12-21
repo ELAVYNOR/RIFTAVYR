@@ -65,7 +65,7 @@ class QITO:
         self._configured_transport_ready = False
         self._browser_transport = None
         self._executor = QitoExecutor(self, self._transports)
-        if os.environ.get("QUIVER_QITO_RECEIPT_REQUIRE_SHARED") == "1":
+        if os.environ.get("RIFTAVYR_QITO_RECEIPT_REQUIRE_SHARED") == "1":
             rc.require_shared_key()
         for a in adapters:
             register_adapter(a)

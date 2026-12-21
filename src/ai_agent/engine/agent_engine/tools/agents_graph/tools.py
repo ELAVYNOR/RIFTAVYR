@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Multi-agent graph tools backed by AgentCoordinator."""
 
 from __future__ import annotations
@@ -553,7 +553,7 @@ async def create_agent(
             when starting a clean-slate task.
         skills: List of skill names (e.g. ``["vulnerabilities/xss"]``).
             Max 5; prefer 1-3.
-        specialist_profile: Optional canonical Quiver profile id. When set,
+        specialist_profile: Optional canonical RIFTAVYR profile id. When set,
             its existing packaged skills are added automatically.
         depends_on_profiles: Profile ids that must have completed on this same
             endpoint before this child is dispatched.
@@ -606,7 +606,7 @@ async def create_agent(
         parsed = urlsplit(raw_endpoint)
         if parsed.scheme in {"http", "https"} and parsed.hostname:
             endpoint_key = f"{parsed.scheme.lower()}://{parsed.netloc.lower()}{parsed.path or '/'}"
-    task_marker = f"[quiver-profile:{profile_id}][quiver-endpoint:{endpoint_key}]" if profile_id and endpoint_key else ""
+    task_marker = f"[riftavyr-profile:{profile_id}][riftavyr-endpoint:{endpoint_key}]" if profile_id and endpoint_key else ""
     dependency_ids = list(dict.fromkeys(depends_on_profiles or []))
     if dependency_ids and (not profile_id or not endpoint_key):
         return json.dumps(
@@ -632,7 +632,7 @@ async def create_agent(
             ), None)
             dependency_status = {}
             for dependency in dependency_ids:
-                dependency_marker = f"[quiver-profile:{dependency}][quiver-endpoint:{endpoint_key}]"
+                dependency_marker = f"[riftavyr-profile:{dependency}][riftavyr-endpoint:{endpoint_key}]"
                 matching = [
                     (aid, status) for aid, status in coordinator.statuses.items()
                     if dependency_marker in str((coordinator.metadata.get(aid) or {}).get("task") or "")

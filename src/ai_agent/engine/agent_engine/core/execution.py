@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Execution loop for addressable SDK-backed Quiver Agent agents."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Execution loop for addressable SDK-backed RIFTAVYR Agent agents."""
 
 from __future__ import annotations
 
@@ -1571,7 +1571,7 @@ async def _start_child_runner(
     try:
         await coordinator.wait_started(child_id, timeout=startup_timeout)
     except TimeoutError:
-        task_handle.cancel("quiver_agent_startup_timeout")
+        task_handle.cancel("riftavyr_agent_startup_timeout")
         await asyncio.gather(task_handle, return_exceptions=True)
         await coordinator.set_status(
             child_id, "crashed",

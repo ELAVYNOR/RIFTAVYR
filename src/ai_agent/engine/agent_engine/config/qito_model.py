@@ -20,7 +20,7 @@ from openai.types.responses import (
 
 from ai_agent.verification.response import verify_completion
 
-_PROJECT = "quiver-agent-engine"
+_PROJECT = "riftavyr-agent-engine"
 
 
 def _qito() -> Any:

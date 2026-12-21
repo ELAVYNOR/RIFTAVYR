@@ -3,7 +3,7 @@ name: source-aware-sast
 description: Practical source-aware SAST and AST playbook for opengrep, ast-grep, gitleaks, and trivy fs
 ---
 
-> **Quiver execution rule.** Any command that touches a target or the network must run
+> **RIFTAVYR execution rule.** Any command that touches a target or the network must run
 > through the `scanner_run_tool` gateway (see `list_scanner_tools`), never raw shell.
 > Shell examples below are only for local, offline source analysis inside the sandbox
 > and remain subject to action approvals.

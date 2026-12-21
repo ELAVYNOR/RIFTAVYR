@@ -1,4 +1,4 @@
-"""Deterministic specialist profile catalog for Quiver's agent orchestrator.
+"""Deterministic specialist profile catalog for RIFTAVYR's agent orchestrator.
 
 Profiles map investigation domains to existing packaged skills.  The catalog
 contains no execution permissions: scope, approvals and independent evidence verification

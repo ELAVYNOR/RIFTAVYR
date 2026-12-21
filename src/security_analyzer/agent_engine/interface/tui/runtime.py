@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Launch and supervise the Bubble Tea TUI."""
 
 from __future__ import annotations
@@ -214,7 +214,7 @@ class GoTuiRuntime:
             self.scan_task = asyncio.create_task(self._run_scan())
 
     async def _run_scan(self) -> None:
-        image = str(load_settings().runtime.image or "quiver-ai-sandbox:latest")
+        image = str(load_settings().runtime.image or "riftavyr-ai-sandbox:latest")
         try:
             await run_interactive(
                 "security_analyzer",
@@ -418,7 +418,7 @@ class GoTuiRuntime:
 
     @staticmethod
     def binary_command() -> list[str]:
-        raise RuntimeError("The Go TUI is disabled; run Quiver Agent in headless mode.")
+        raise RuntimeError("The Go TUI is disabled; run RIFTAVYR Agent in headless mode.")
 
     @staticmethod
     async def _cancel_tasks(*tasks: asyncio.Task[None] | None) -> None:
@@ -447,7 +447,7 @@ class GoTuiRuntime:
             if not self.controller.setup_mode:
                 self.init_run_state()
             env = child_environment()
-            env["QUIVER_AGENT_VERSION"] = package_version()
+            env["RIFTAVYR_AGENT_VERSION"] = package_version()
             command = self.binary_command()
             cwd = str(tui_source_dir()) if command[:2] == ["go", "run"] else None
             if cwd is not None:

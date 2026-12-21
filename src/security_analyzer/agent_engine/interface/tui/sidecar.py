@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Launch, authenticate, and supervise the Go TUI sidecar process."""
 
 from __future__ import annotations
@@ -26,14 +26,14 @@ _SENSITIVE_ENV_NAMES = {
     "AWS_ACCESS_KEY_ID",
     "GOOGLE_APPLICATION_CREDENTIALS",
     "LLM_API_KEY",
-    "QUIVER_AGENT_TUI_ADDR",
-    "QUIVER_AGENT_TUI_FD",
-    "QUIVER_AGENT_TUI_TOKEN",
+    "RIFTAVYR_AGENT_TUI_ADDR",
+    "RIFTAVYR_AGENT_TUI_FD",
+    "RIFTAVYR_AGENT_TUI_TOKEN",
 }
 
 
 def tui_executable() -> str:
-    return "quiver-ai-tui.exe" if os.name == "nt" else "quiver-ai-tui"
+    return "riftavyr-ai-tui.exe" if os.name == "nt" else "riftavyr-ai-tui"
 
 
 def go_tui_available() -> bool:
@@ -162,7 +162,7 @@ async def launch_tui_process(
 ) -> tuple[asyncio.subprocess.Process | subprocess.Popen[bytes], socket.socket]:
     raise RuntimeError(
         "The Go TUI sidecar is not part of this build. Use headless mode "
-        "(`quiver_agent --headless`), `quiver_agent view <run>`, or the Textual "
+        "(`riftavyr-agent --headless`), `riftavyr-agent view <run>`, or the Textual "
         "dashboard (`pip install -e '.[ui]'`)."
     )
 
@@ -174,7 +174,7 @@ async def _launch_posix_tui_process(
 ) -> tuple[asyncio.subprocess.Process, socket.socket]:
     backend_socket, child_socket = socket.socketpair()
     try:
-        env["QUIVER_AGENT_TUI_FD"] = str(child_socket.fileno())
+        env["RIFTAVYR_AGENT_TUI_FD"] = str(child_socket.fileno())
         process = await asyncio.create_subprocess_exec(
             *command, env=env, cwd=cwd, pass_fds=(child_socket.fileno(),)
         )
@@ -201,7 +201,7 @@ async def _launch_windows_tui_process(
         listener.listen(1)
         token = secrets.token_hex(32)
         host, port = listener.getsockname()[:2]
-        env.update({"QUIVER_AGENT_TUI_ADDR": f"{host}:{port}", "QUIVER_AGENT_TUI_TOKEN": token})
+        env.update({"RIFTAVYR_AGENT_TUI_ADDR": f"{host}:{port}", "RIFTAVYR_AGENT_TUI_TOKEN": token})
         windows_process = subprocess.Popen(command, env=env, cwd=cwd)  # noqa: S603
         connection = await asyncio.to_thread(
             _accept_authenticated_connection, listener, token, windows_process, connect_timeout
@@ -232,6 +232,6 @@ def package_version() -> str:
     """Report the installed package version for the Go splash/stats
     ("dev" when metadata is unavailable)."""
     try:
-        return version("security-analyzer")
+        return version("riftavyr-scanner")
     except PackageNotFoundError:
         return "dev"

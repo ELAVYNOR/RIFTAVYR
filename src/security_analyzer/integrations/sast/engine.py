@@ -42,7 +42,7 @@ class SourceAnalysisEngine:
         self.runner = runner or SafeCommandRunner()
         self.last_supply_chain_artifacts: list[str] = []
         # Source scanners are intentionally local and use their own strict
-        # executable allowlist; their executions still share Quiver's ledger.
+        # executable allowlist; their executions still share RIFTAVYR's ledger.
         resolver = getattr(workspace, "resolve_path", None)
         self.ledger = InvestigationLedger.for_workspace(workspace) if callable(resolver) else None
         self.stage_id = "source_intake_analysis"

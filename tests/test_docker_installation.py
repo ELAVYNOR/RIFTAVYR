@@ -43,7 +43,7 @@ class DeploymentTests(unittest.TestCase):
     def test_build_helpers_shared(self):
         for path in ("deploy/Dockerfile", "deploy/sandbox/Dockerfile"):
             recipe = read(path)
-            for name in ("qv-retry", "qv-fetch", "qv-clone", "80-quiver-network"):
+            for name in ("qv-retry", "qv-fetch", "qv-clone", "80-riftavyr-network"):
                 self.assertEqual(recipe.count(f"deploy/build-support/{name} "), 1)
                 self.assertTrue((ROOT / "deploy/build-support" / name).is_file())
             self.assertNotIn("COPY <<", recipe)
@@ -80,11 +80,11 @@ class DeploymentTests(unittest.TestCase):
             self.assertTrue((ROOT / name).is_file())
         for old in ("scripts/split_example.py", "scripts/prepare_docker_storage.sh"):
             self.assertNotIn(old, release)
-        self.assertNotIn("QUIVER_EMBEDDED_INSTALL_RELEASE", read("scripts/bootstrap.sh"))
+        self.assertNotIn("RIFTAVYR_EMBEDDED_INSTALL_RELEASE", read("scripts/bootstrap.sh"))
 
     def test_shell_syntax(self):
         for name in ("scripts/bootstrap.sh", "scripts/docker-common.sh", "scripts/install.sh",
-                     "scripts/quiver-docker.sh", "deploy/build-support/qv-retry",
+                     "scripts/riftavyr-docker.sh", "deploy/build-support/qv-retry",
                      "deploy/build-support/qv-fetch", "deploy/build-support/qv-clone"):
             subprocess.run(["sh", "-n", str(ROOT / name)], check=True)
 
@@ -108,10 +108,10 @@ class DeploymentTests(unittest.TestCase):
             subprocess.run(["sh", "-ec", command], cwd=root, check=True)
             self.assertFalse((root / "config/scope.yaml").exists())
             (root / ".env").write_text("# preserved\n")
-            (root / "quiver.yaml").write_text("# preserved config\n")
+            (root / "riftavyr.yaml").write_text("# preserved config\n")
             subprocess.run(["sh", "-ec", command], cwd=root, check=True)
             self.assertEqual((root / ".env").read_text(), "# preserved\n")
-            self.assertEqual((root / "quiver.yaml").read_text(), "# preserved config\n")
+            self.assertEqual((root / "riftavyr.yaml").read_text(), "# preserved config\n")
             self.assertEqual((root / ".env").stat().st_mode & 0o777, 0o600)
 
     def test_startup_failure_is_not_success(self):

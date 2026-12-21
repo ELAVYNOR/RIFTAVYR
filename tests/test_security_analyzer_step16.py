@@ -16,19 +16,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -623,7 +623,7 @@ def test_pdf_converts_the_exact_html_string(monkeypatch, tmp_path):
 def test_pdf_renderer_finds_existing_ucrt64_libraries(monkeypatch, tmp_path):
     dll_directory = tmp_path / "ucrt64" / "bin"
     dll_directory.mkdir(parents=True)
-    environment = {"QUIVER_MSYS2_ROOT": str(tmp_path)}
+    environment = {"RIFTAVYR_MSYS2_ROOT": str(tmp_path)}
     monkeypatch.setattr(pdf_renderer, "os", SimpleNamespace(name="nt", environ=environment))
     monkeypatch.setattr(pdf_renderer, "platform", SimpleNamespace(machine=lambda: "AMD64"))
 
@@ -639,7 +639,7 @@ def test_pdf_renderer_finds_existing_ucrt64_libraries(monkeypatch, tmp_path):
 
 
 def test_pdf_renderer_honors_explicit_weasyprint_dll_directories(monkeypatch):
-    environment = {"WEASYPRINT_DLL_DIRECTORIES": "configured", "QUIVER_MSYS2_ROOT": "relative"}
+    environment = {"WEASYPRINT_DLL_DIRECTORIES": "configured", "RIFTAVYR_MSYS2_ROOT": "relative"}
     monkeypatch.setattr(pdf_renderer, "os", SimpleNamespace(name="nt", environ=environment))
     monkeypatch.setattr(pdf_renderer, "platform", SimpleNamespace(machine=lambda: "AMD64"))
 
@@ -689,11 +689,11 @@ def test_sarif_has_safe_step6_metadata_and_excludes_filtered_records():
     result = SarifRenderer().render(report)["runs"][0]["results"]
     assert len(result) == 1
     props = result[0]["properties"]
-    assert props["quiverVerificationBadge"] == BADGES[0]
-    assert props["quiverAiFinalVerdict"] == "confirmed"
-    assert props["quiverAiFinalConfidence"] == 0.93
-    assert props["quiverRootCauseId"] == "rc_1"
-    assert props["quiverProvenance"]["digest"]["path"] == "d.json"
+    assert props["riftavyrVerificationBadge"] == BADGES[0]
+    assert props["riftavyrAiFinalVerdict"] == "confirmed"
+    assert props["riftavyrAiFinalConfidence"] == 0.93
+    assert props["riftavyrRootCauseId"] == "rc_1"
+    assert props["riftavyrProvenance"]["digest"]["path"] == "d.json"
 
 
 def test_markdown_exec_summary_badges_and_provenance_parity():
@@ -940,7 +940,7 @@ def test_authorized_url_is_accepted_without_dns_lookup(scope_engine: ScopeEngine
 def test_pipeline_ai_stage_skips_when_no_llm_key(
     monkeypatch: pytest__34_safety_invariants_outpu.MonkeyPatch, tmp_path: Path
 ) -> None:
-    monkeypatch.delenv("QUIVER_LLM_API_KEY", raising=False)
+    monkeypatch.delenv("RIFTAVYR_LLM_API_KEY", raising=False)
     assert resolve_ai({})[0] is None
     workspace = WorkspaceManager(project_root=tmp_path, output_root_name="output")
     workspace.init_scan("https://example.com", scan_id="no-llm")

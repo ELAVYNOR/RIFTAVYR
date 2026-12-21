@@ -1,4 +1,4 @@
-"""Read-only adapters exposing completed QUIVER stage outputs to agents.
+"""Read-only adapters exposing completed RIFTAVYR stage outputs to agents.
 
 These adapters never execute scanners. PipelineOrchestrator remains the only
 owner of the stage-count-independent default execution lifecycle.

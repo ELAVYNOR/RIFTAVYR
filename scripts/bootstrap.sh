@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
-# Quiver bootstrap: one entry point to install, verify and update Quiver.
+# RIFTAVYR bootstrap: one entry point to install, verify and update RIFTAVYR.
 #
 #   scripts/bootstrap.sh docker    Build/pull the Docker image, prepare storage, start the stack
-#   scripts/bootstrap.sh native    Create .venv, install Quiver, provision tools, run doctor
+#   scripts/bootstrap.sh native    Create .venv, install RIFTAVYR, provision tools, run doctor
 #   scripts/bootstrap.sh verify    Validate the installation (auto-detects native or Docker)
 #   scripts/bootstrap.sh update    Fast-forward the checkout and refresh the install
 #   scripts/bootstrap.sh install-release  Install a checksum-verified published bundle
@@ -10,22 +10,22 @@
 #   scripts/bootstrap.sh prepare-storage  Prepare UID 1000-owned bind-mount storage
 #
 # Environment:
-#   QUIVER_PROFILE      core-only | browser-enabled | python-runtime | full-scanner
-#   QUIVER_SKIP_TOOLS   set to 1 to skip system scanner-tool provisioning in native mode
-#   QUIVER_PYTHON       python interpreter to use for native mode (default: python3)
+#   RIFTAVYR_PROFILE      core-only | browser-enabled | python-runtime | full-scanner
+#   RIFTAVYR_SKIP_TOOLS   set to 1 to skip system scanner-tool provisioning in native mode
+#   RIFTAVYR_PYTHON       python interpreter to use for native mode (default: python3)
 set -eu
 
 ROOT_DIR=$(CDPATH= cd -- "${0%/*}/.." && pwd)
 cd "$ROOT_DIR"
 . "$ROOT_DIR/scripts/docker-common.sh"
 
-PROFILE=${QUIVER_PROFILE:-full-scanner}
-PYTHON=${QUIVER_PYTHON:-python3}
+PROFILE=${RIFTAVYR_PROFILE:-full-scanner}
+PYTHON=${RIFTAVYR_PYTHON:-python3}
 VENV="$ROOT_DIR/.venv"
 
-say()  { printf '[quiver] %s\n' "$*"; }
-warn() { printf '[quiver] WARNING: %s\n' "$*" >&2; }
-die()  { printf '[quiver] ERROR: %s\n' "$*" >&2; exit 1; }
+say()  { printf '[riftavyr] %s\n' "$*"; }
+warn() { printf '[riftavyr] WARNING: %s\n' "$*" >&2; }
+die()  { printf '[riftavyr] ERROR: %s\n' "$*" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
 usage() {
@@ -35,7 +35,7 @@ usage() {
 
 case "$PROFILE" in
     core-only|browser-enabled|python-runtime|full-scanner) ;;
-    *) die "QUIVER_PROFILE must be core-only, browser-enabled, python-runtime or full-scanner (got: $PROFILE)" ;;
+    *) die "RIFTAVYR_PROFILE must be core-only, browser-enabled, python-runtime or full-scanner (got: $PROFILE)" ;;
 esac
 
 prepare_docker_storage() {
@@ -52,17 +52,17 @@ prepare_docker_storage() {
 
 link_docker_launcher() {
     mkdir -p "$HOME/.local/bin"
-    launcher="$HOME/.local/bin/quiver"
+    launcher="$HOME/.local/bin/riftavyr"
     if [ -e "$launcher" ] || [ -L "$launcher" ]; then
-        if [ "$(readlink "$launcher" 2>/dev/null || :)" != "$ROOT_DIR/scripts/quiver-docker.sh" ]; then
-            warn "Existing quiver command preserved; use sh scripts/quiver-docker.sh for Docker."
+        if [ "$(readlink "$launcher" 2>/dev/null || :)" != "$ROOT_DIR/scripts/riftavyr-docker.sh" ]; then
+            warn "Existing riftavyr command preserved; use sh scripts/riftavyr-docker.sh for Docker."
         fi
     else
-        ln -s "$ROOT_DIR/scripts/quiver-docker.sh" "$launcher"
+        ln -s "$ROOT_DIR/scripts/riftavyr-docker.sh" "$launcher"
     fi
     case ":$PATH:" in
         *":$HOME/.local/bin:"*) ;;
-        *) warn "add \$HOME/.local/bin to PATH to use the 'quiver' launcher" ;;
+        *) warn "add \$HOME/.local/bin to PATH to use the 'riftavyr' launcher" ;;
     esac
 }
 
@@ -73,7 +73,7 @@ cmd_docker() {
     docker_prepare_image
     docker_start
     link_docker_launcher
-    say "Docker services healthy. Next: sh scripts/quiver-docker.sh doctor"
+    say "Docker services healthy. Next: sh scripts/riftavyr-docker.sh doctor"
 }
 
 python_ok() {
@@ -93,12 +93,12 @@ cmd_native() {
         fi
         native_python="$VENV/bin/python"
     fi
-    if [ "${QUIVER_SKIP_TOOLS:-0}" = "1" ]; then
-        warn "QUIVER_SKIP_TOOLS=1 requests Python dependencies only; full installation is not verified."
+    if [ "${RIFTAVYR_SKIP_TOOLS:-0}" = "1" ]; then
+        warn "RIFTAVYR_SKIP_TOOLS=1 requests Python dependencies only; full installation is not verified."
         "$native_python" "$ROOT_DIR/install.py" --profile python-runtime --packages-only --yes
         return
     fi
-    if [ -n "${QUIVER_PROFILE:-}" ]; then
+    if [ -n "${RIFTAVYR_PROFILE:-}" ]; then
         "$native_python" "$ROOT_DIR/install.py" --profile "$PROFILE" --yes
     else
         "$native_python" "$ROOT_DIR/install.py" --yes
@@ -106,9 +106,9 @@ cmd_native() {
 }
 
 native_installed_python() {
-    if have "$PYTHON" && "$PYTHON" -c 'import sys; from importlib.metadata import version; sys.exit(1) if sys.prefix == sys.base_prefix else version("quiver-scanner")' 2>/dev/null; then
+    if have "$PYTHON" && "$PYTHON" -c 'import sys; from importlib.metadata import version; sys.exit(1) if sys.prefix == sys.base_prefix else version("riftavyr-scanner")' 2>/dev/null; then
         printf '%s\n' "$PYTHON"
-    elif [ -x "$VENV/bin/quiver" ] && [ -x "$VENV/bin/python" ]; then
+    elif [ -x "$VENV/bin/riftavyr" ] && [ -x "$VENV/bin/python" ]; then
         printf '%s\n' "$VENV/bin/python"
     else
         return 1
@@ -126,11 +126,11 @@ cmd_verify() {
     case "$(detect_mode)" in
         native)
             native_python=$(native_installed_python)
-            native_profile=${QUIVER_PROFILE:-$("$native_python" -c 'from security_analyzer.core.installer.cli_install import default_profile; print(default_profile())')}
+            native_profile=${RIFTAVYR_PROFILE:-$("$native_python" -c 'from security_analyzer.core.installer.cli_install import default_profile; print(default_profile())')}
             "$native_python" -m security_analyzer.cli doctor --native --profile "$native_profile"
             ;;
-        docker) docker compose exec -T security-analyzer quiver doctor --profile "$PROFILE" ;;
-        *) die "no Quiver installation found. Run: scripts/bootstrap.sh native   or   scripts/bootstrap.sh docker" ;;
+        docker) docker compose exec -T security-analyzer riftavyr doctor --profile "$PROFILE" ;;
+        *) die "no RIFTAVYR installation found. Run: scripts/bootstrap.sh native   or   scripts/bootstrap.sh docker" ;;
     esac
 }
 
@@ -149,7 +149,7 @@ cmd_update() {
         docker)
             cmd_docker
             ;;
-        *) die "no Quiver installation found to update" ;;
+        *) die "no RIFTAVYR installation found to update" ;;
     esac
     say "update complete"
 }

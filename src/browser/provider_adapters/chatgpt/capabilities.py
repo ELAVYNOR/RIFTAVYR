@@ -52,7 +52,7 @@ BROWSER_CAPABILITIES = tuple(
         _BROWSER_DECLARED.get(name, CapabilitySupport.UNKNOWN),
         evidence=_BROWSER_EVIDENCE if name in _BROWSER_DECLARED else None,
         verified_at="2026-12-17" if name in _BROWSER_DECLARED else None,
-        verified_version="quiver-browser-ui",
+        verified_version="riftavyr-browser-ui",
     )
     for name in CAPABILITY_NAMES
 )

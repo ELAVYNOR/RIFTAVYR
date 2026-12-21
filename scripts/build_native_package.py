@@ -27,13 +27,13 @@ def _verify_wheel(wheel: Path) -> None:
         entries = set(archive.namelist())
         for required in (
             "browser/__init__.py", "qito/browser_transport.py", "ai_agent/__init__.py",
-            "security_analyzer/core/installer/registry.py", "quiver_evolution/__init__.py",
+            "security_analyzer/core/installer/registry.py", "riftavyr_evolution/__init__.py",
             "security_analyzer/core/installer/reporting_runtime.py",
             "security_analyzer/core/installer/native_lock.py",
             "security_analyzer/utils/native_lock.py",
             "frontend/monitor.py", "frontend/recorded.py", "frontend/server.py", "frontend/projection.py",
             "frontend/static/index.html", "frontend/static/js/main.js",
-            "quiver_local/__init__.py", "frontend/stage_results.py", "frontend/static/js/stage-results.js",
+            "riftavyr_local/__init__.py", "frontend/stage_results.py", "frontend/static/js/stage-results.js",
         ):
             if required not in entries:
                 raise RuntimeError(f"Wheel is missing {required}")
@@ -50,12 +50,12 @@ def _verify_wheel(wheel: Path) -> None:
 
 def prepare_source(source: Path) -> None:
     source.mkdir()
-    for filename in ("pyproject.toml", "README.md", "LICENSE", "MANIFEST.in",
+    for filename in ("pyproject.toml", "README.md", "NOTICE", "LICENSE", "MANIFEST.in",
                      "install.py", "requirements.txt", "setup.cfg", "setup.py"):
         shutil.copy2(ROOT / filename, source / filename)
     (source / "scripts").mkdir()
     shutil.copy2(ROOT / "scripts/ops.py", source / "scripts/ops.py")
-    for dirname in ("src", "quiver_audit", "config"):
+    for dirname in ("assets", "src", "riftavyr_audit", "config"):
         shutil.copytree(
             ROOT / dirname, source / dirname,
             ignore=shutil.ignore_patterns(
@@ -70,7 +70,7 @@ def _verify_sdist(archive: Path) -> None:
     with tarfile.open(archive, "r:gz") as bundle:
         names = {"/".join(member.name.split("/")[1:]) for member in bundle.getmembers() if member.isfile()}
     for path in ("install.py", "requirements.txt", "pyproject.toml", "scripts/ops.py",
-                 "config/settings.yaml", "config/wordlists/quiver-directories.txt"):
+                 "config/settings.yaml", "config/wordlists/riftavyr-directories.txt"):
         if path not in names:
             raise RuntimeError(f"Source distribution is missing {path}")
     for name in names:
@@ -88,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     destination = args.outdir.resolve()
     destination.mkdir(parents=True, exist_ok=True)
     # Scratch source excludes stale build/egg-info and private local state.
-    with tempfile.TemporaryDirectory(prefix="quiver-package-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="riftavyr-package-") as temporary:
         scratch = Path(temporary)
         source = scratch / "source"
         prepare_source(source)

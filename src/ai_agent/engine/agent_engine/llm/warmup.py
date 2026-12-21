@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Background pre-import of the heavy scan dependencies.
 
 The scan engine's import graph (the agents SDK, OpenAI client, LiteLLM, the
@@ -47,7 +47,7 @@ def start_import_warmup(modules: tuple[str, ...] = WARMUP_MODULES) -> threading.
     global _thread  # noqa: PLW0603
     if _thread is None:
         _thread = threading.Thread(
-            target=_warm, args=(modules,), name="quiver-ai-import-warmup", daemon=True
+            target=_warm, args=(modules,), name="riftavyr-ai-import-warmup", daemon=True
         )
         _thread.start()
     return _thread

@@ -1,14 +1,14 @@
-x-quiver-image: &quiver-image
+x-riftavyr-image: &riftavyr-image
   build:
     context: .
     dockerfile: deploy/Dockerfile
     args: {INSTALL_BROWSER: "${INSTALL_BROWSER:-true}"}
-  image: "ghcr.io/quiver-security/quiver:${QUIVER_VERSION:-latest}"
+  image: "ghcr.io/elavynor/riftavyr:${RIFTAVYR_VERSION:-latest}"
   pull_policy: missing
 
 services:
   security-analyzer:
-    <<: *quiver-image
+    <<: *riftavyr-image
     container_name: security-analyzer
 
     # Keep the scanner container alive for interactive CLI execution.
@@ -29,24 +29,24 @@ services:
         required: false
 
     environment:
-      QUIVER_VERSION: "${QUIVER_VERSION:-latest}"
-      QUIVER_CONFIG_FILE: "/app/quiver.yaml"
-      QUIVER_PROJECT_ROOT: "/app"
-      QUIVER_AGENT_IMAGE: "${QUIVER_AGENT_IMAGE:-quiver-sandbox:py312}"
-      QUIVER_PROXY_PROVIDER: "${QUIVER_PROXY_PROVIDER:-auto}"
-      QUIVER_BURP_ENABLED: "${QUIVER_BURP_ENABLED:-true}"
-      QUIVER_BURP_URL: "${QUIVER_BURP_URL:-http://host.docker.internal:1338}"
-      QUIVER_BURP_REQUIRED: "${QUIVER_BURP_REQUIRED:-false}"
-      QUIVER_BURP_RECONNECT_ENABLED: "${QUIVER_BURP_RECONNECT_ENABLED:-true}"
-      QUIVER_BURP_PROXY: "http://host.docker.internal:8080"
-      QUIVER_AGENT_DOCKER_SANDBOX_NETWORK: "quiver_scanner_internal"
-      QUIVER_AGENT_EGRESS_PROXY_CONTAINER: "security-analyzer-egress-proxy"
-      QUIVER_AGENT_SANDBOX_MEM_LIMIT: "${QUIVER_AGENT_SANDBOX_MEM_LIMIT:-1g}"
-      QUIVER_AGENT_SANDBOX_SHM_SIZE: "${QUIVER_AGENT_SANDBOX_SHM_SIZE:-256m}"
-      QUIVER_AGENT_SANDBOX_CPUS: "${QUIVER_AGENT_SANDBOX_CPUS:-1.0}"
-      QUIVER_AGENT_SANDBOX_PIDS_LIMIT: "${QUIVER_AGENT_SANDBOX_PIDS_LIMIT:-128}"
-      QUIVER_AGENT_SANDBOX_LOG_MAX_SIZE: "${QUIVER_AGENT_SANDBOX_LOG_MAX_SIZE:-10m}"
-      QUIVER_AGENT_SANDBOX_LOG_MAX_FILE: "${QUIVER_AGENT_SANDBOX_LOG_MAX_FILE:-2}"
+      RIFTAVYR_VERSION: "${RIFTAVYR_VERSION:-latest}"
+      RIFTAVYR_CONFIG_FILE: "/app/riftavyr.yaml"
+      RIFTAVYR_PROJECT_ROOT: "/app"
+      RIFTAVYR_AGENT_IMAGE: "${RIFTAVYR_AGENT_IMAGE:-riftavyr-sandbox:py312}"
+      RIFTAVYR_PROXY_PROVIDER: "${RIFTAVYR_PROXY_PROVIDER:-auto}"
+      RIFTAVYR_BURP_ENABLED: "${RIFTAVYR_BURP_ENABLED:-true}"
+      RIFTAVYR_BURP_URL: "${RIFTAVYR_BURP_URL:-http://host.docker.internal:1338}"
+      RIFTAVYR_BURP_REQUIRED: "${RIFTAVYR_BURP_REQUIRED:-false}"
+      RIFTAVYR_BURP_RECONNECT_ENABLED: "${RIFTAVYR_BURP_RECONNECT_ENABLED:-true}"
+      RIFTAVYR_BURP_PROXY: "http://host.docker.internal:8080"
+      RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK: "riftavyr_scanner_internal"
+      RIFTAVYR_AGENT_EGRESS_PROXY_CONTAINER: "security-analyzer-egress-proxy"
+      RIFTAVYR_AGENT_SANDBOX_MEM_LIMIT: "${RIFTAVYR_AGENT_SANDBOX_MEM_LIMIT:-1g}"
+      RIFTAVYR_AGENT_SANDBOX_SHM_SIZE: "${RIFTAVYR_AGENT_SANDBOX_SHM_SIZE:-256m}"
+      RIFTAVYR_AGENT_SANDBOX_CPUS: "${RIFTAVYR_AGENT_SANDBOX_CPUS:-1.0}"
+      RIFTAVYR_AGENT_SANDBOX_PIDS_LIMIT: "${RIFTAVYR_AGENT_SANDBOX_PIDS_LIMIT:-128}"
+      RIFTAVYR_AGENT_SANDBOX_LOG_MAX_SIZE: "${RIFTAVYR_AGENT_SANDBOX_LOG_MAX_SIZE:-10m}"
+      RIFTAVYR_AGENT_SANDBOX_LOG_MAX_FILE: "${RIFTAVYR_AGENT_SANDBOX_LOG_MAX_FILE:-2}"
       SECURITY_ANALYZER_INTEL_PROXY: "http://172.29.250.3:3129"
       SECURITY_ANALYZER_PROXY: "http://egress-proxy:3128"
       SECURITY_ANALYZER_PROXY_TRANSPORT: "docker"
@@ -72,10 +72,10 @@ services:
 
     volumes:
       - ./config:/app/config:ro
-      - ./quiver.yaml:/app/quiver.yaml:ro
+      - ./riftavyr.yaml:/app/riftavyr.yaml:ro
       - ./output:/app/output
-      - quiver_sessions:/home/scanner/.local/share/quiver
-      - ./src/quiver_evolution:/app/src/quiver_evolution:ro
+      - riftavyr_sessions:/home/scanner/.local/share/riftavyr
+      - ./src/riftavyr_evolution:/app/src/riftavyr_evolution:ro
       - "./QR upgradation:/app/QR upgradation"
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -107,7 +107,7 @@ services:
     healthcheck:
       test:
         - CMD
-        - quiver
+        - riftavyr
         - doctor
         - --profile
         - full-scanner
@@ -119,7 +119,7 @@ services:
   egress-proxy:
     # Build from the same local image instead of trying to pull
     # The release image is published to GHCR; local development uses deploy/docker-compose.dev.yml.
-    <<: *quiver-image
+    <<: *riftavyr-image
     container_name: security-analyzer-egress-proxy
 
     entrypoint:
@@ -129,7 +129,7 @@ services:
 
     command:
       - --target
-      - "${QUIVER_ASSESSMENT_TARGET:-https://localhost}"
+      - "${RIFTAVYR_ASSESSMENT_TARGET:-https://localhost}"
       - --dns-intel-scope
       - /app/config/intel-scope.yaml
       - --host
@@ -187,7 +187,7 @@ services:
       start_period: 5s
 
   intel-egress-proxy:
-    <<: *quiver-image
+    <<: *riftavyr-image
     container_name: security-analyzer-intel-egress-proxy
     entrypoint: [python, -m, security_analyzer.egress_proxy]
     command: [--scope, /app/config/intel-scope.yaml,
@@ -222,8 +222,8 @@ services:
     build:
       context: .
       dockerfile: deploy/sandbox/Dockerfile
-    image: quiver-sandbox:py312
-    command: ["python", "-c", "print('quiver-sandbox image ready')"]
+    image: riftavyr-sandbox:py312
+    command: ["python", "-c", "print('riftavyr-sandbox image ready')"]
     restart: "no"
 
   # Opt-in isolated benchmark target.
@@ -232,7 +232,7 @@ services:
     image: bkimminich/juice-shop:v17.1.1
     profiles: ["lab"]
 
-    container_name: quiver-juice-shop-lab
+    container_name: riftavyr-juice-shop-lab
 
     networks:
       - scanner_internal
@@ -260,11 +260,11 @@ services:
       start_period: 20s
 
 volumes:
-  quiver_sessions: {}
+  riftavyr_sessions: {}
 
 networks:
   scanner_internal:
-    name: quiver_scanner_internal
+    name: riftavyr_scanner_internal
     internal: true
     ipam:
       config:

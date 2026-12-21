@@ -1,4 +1,4 @@
-"""Load the optional single-file Quiver configuration."""
+"""Load the optional single-file RIFTAVYR configuration."""
 from __future__ import annotations
 
 import hashlib
@@ -30,9 +30,9 @@ PROVIDERS = {
     for name, spec in _PROVIDER_SPECS.items()
 }
 _SECRET_ENV = (
-    "QUIVER_LLM_API_KEY", "LLM_API_KEY", "DEDUPE_LLM_API_KEY", "ACTION_APPROVAL_API_KEY",
+    "RIFTAVYR_LLM_API_KEY", "LLM_API_KEY", "DEDUPE_LLM_API_KEY", "ACTION_APPROVAL_API_KEY",
     "OPENAI_API_KEY", "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY",
-    "META_API_KEY", "ANTHROPIC_API_KEY", "QUIVER_BURP_TOKEN",
+    "META_API_KEY", "ANTHROPIC_API_KEY", "RIFTAVYR_BURP_TOKEN",
     "DEEPSEEK_API_KEY", "MISTRAL_API_KEY", "TOGETHERAI_API_KEY", "TOGETHER_API_KEY",
     "XAI_API_KEY",
 )
@@ -74,7 +74,7 @@ def _expand(value):
 
 def find_config(root: Path | None = None) -> Path | None:
     root = Path(root or Path.cwd()).expanduser().resolve()
-    configured = os.environ.get("QUIVER_CONFIG_FILE", "").strip()
+    configured = os.environ.get("RIFTAVYR_CONFIG_FILE", "").strip()
     if configured:
         candidate = Path(configured).expanduser()
         if not candidate.is_absolute():
@@ -82,10 +82,10 @@ def find_config(root: Path | None = None) -> Path | None:
         candidate = candidate.resolve()
         if not candidate.is_file():
             raise FileNotFoundError(
-                f"QUIVER_CONFIG_FILE points to a missing configuration file: {candidate}"
+                f"RIFTAVYR_CONFIG_FILE points to a missing configuration file: {candidate}"
             )
         return candidate
-    for relative in ("quiver.yaml", "config/quiver.yaml"):
+    for relative in ("riftavyr.yaml", "config/riftavyr.yaml"):
         candidate = root / relative
         if candidate.is_file():
             return candidate
@@ -97,15 +97,15 @@ def _qito_ai_view(root: Path | None) -> dict | None:
 
     QITO is the single authority for transport selection. When ``config/settings.yaml``
     carries an ``ai`` block, that block wins over any legacy ``ai`` section in
-    ``quiver.yaml``; literal ``api_key`` values are always stripped.
+    ``riftavyr.yaml``; literal ``api_key`` values are always stripped.
     """
     if root is not None:
         effective_root = Path(root).expanduser().resolve()
     else:
-        env_root = os.environ.get("QUIVER_PROJECT_ROOT", "").strip()
+        env_root = os.environ.get("RIFTAVYR_PROJECT_ROOT", "").strip()
         effective_root = Path(env_root).expanduser().resolve() if env_root else Path.cwd().resolve()
     settings_path = effective_root / "config" / "settings.yaml"
-    if os.environ.get("QUIVER_SETTINGS_FILE", "").strip():
+    if os.environ.get("RIFTAVYR_SETTINGS_FILE", "").strip():
         # Explicit override: let the QITO loader resolve it.
         from qito.runtime_config import load_ai_execution_settings
         settings = load_ai_execution_settings()
@@ -122,7 +122,7 @@ def _qito_ai_view(root: Path | None) -> dict | None:
     if not settings_path.is_file():
         return None
     # Only override when the file actually carries an ai block; legacy projects
-    # with a minimal settings.yaml (e.g. ``assessment: {}``) keep quiver.yaml ai.
+    # with a minimal settings.yaml (e.g. ``assessment: {}``) keep riftavyr.yaml ai.
     try:
         document = yaml.safe_load(settings_path.read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
@@ -163,7 +163,7 @@ def load(root: Path | None = None) -> dict:
     except (OSError, yaml.YAMLError) as exc:
         raise ValueError(f"Could not read {path}: {type(exc).__name__}") from exc
     if not isinstance(config, dict):
-        raise ValueError("quiver.yaml must contain a YAML mapping")
+        raise ValueError("riftavyr.yaml must contain a YAML mapping")
     config = _expand(config)
     ai_view = _qito_ai_view(root)
     if ai_view is not None:
@@ -200,28 +200,28 @@ def apply_env(config: dict) -> None:
     if conn is not None:
         key, base_url = conn["key"], conn["base_url"]
         os.environ.update({
-            "QUIVER_LLM_API_KEY": key,
+            "RIFTAVYR_LLM_API_KEY": key,
             "LLM_API_KEY": key,
             "LLM_API_BASE": base_url,
-            "QUIVER_AGENT_LLM": conn["litellm_id"],
-            "QUIVER_CONFIG_MANAGED": "1",
+            "RIFTAVYR_AGENT_LLM": conn["litellm_id"],
+            "RIFTAVYR_CONFIG_MANAGED": "1",
         })
-        os.environ.setdefault("QUIVER_AGENT_ACTION_APPROVALS", "1")
-        os.environ["QUIVER_AGENT_CONTEXT_AUTO_COMPACT"] = (
+        os.environ.setdefault("RIFTAVYR_AGENT_ACTION_APPROVALS", "1")
+        os.environ["RIFTAVYR_AGENT_CONTEXT_AUTO_COMPACT"] = (
             "true" if ai.get("auto_compact", True) is not False else "false"
         )
-        os.environ.setdefault("QUIVER_AGENT_ACTION_APPROVAL_MODE", "auto")
+        os.environ.setdefault("RIFTAVYR_AGENT_ACTION_APPROVAL_MODE", "auto")
         dedupe_model = _side_model(ai, "dedupe_model")
         if dedupe_model:
             os.environ.update({
-                "QUIVER_AGENT_DEDUPE_MODEL": dedupe_model,
+                "RIFTAVYR_AGENT_DEDUPE_MODEL": dedupe_model,
                 "DEDUPE_LLM_API_KEY": key,
                 "DEDUPE_LLM_API_BASE": base_url,
             })
         approval_model = _side_model(ai, "approval_model")
         if approval_model:
             os.environ.update({
-                "QUIVER_AGENT_ACTION_APPROVAL_MODEL": approval_model,
+                "RIFTAVYR_AGENT_ACTION_APPROVAL_MODEL": approval_model,
                 "ACTION_APPROVAL_API_KEY": key,
                 "ACTION_APPROVAL_API_BASE": base_url,
             })
@@ -235,12 +235,12 @@ def apply_env(config: dict) -> None:
     global LAST_BURP_DECISION
     use_burp, burp_env, why = _burp_decision(burp)
     LAST_BURP_DECISION = (use_burp, dict(burp_env), why)
-    os.environ["QUIVER_PROXY_PROVIDER"] = "burp" if use_burp else "native"
-    os.environ["QUIVER_BURP_ENABLED"] = "1" if use_burp else "0"
-    os.environ["QUIVER_BURP_REQUIRED"] = "1" if use_burp and burp_env["required"] else "0"
+    os.environ["RIFTAVYR_PROXY_PROVIDER"] = "burp" if use_burp else "native"
+    os.environ["RIFTAVYR_BURP_ENABLED"] = "1" if use_burp else "0"
+    os.environ["RIFTAVYR_BURP_REQUIRED"] = "1" if use_burp and burp_env["required"] else "0"
     if use_burp:
-        os.environ["QUIVER_BURP_URL"] = burp_env["url"]
-        os.environ["QUIVER_BURP_PROXY"] = burp_env["proxy"]
+        os.environ["RIFTAVYR_BURP_URL"] = burp_env["url"]
+        os.environ["RIFTAVYR_BURP_PROXY"] = burp_env["proxy"]
 
 
 # (use_burp, values, reason) of the latest apply_env(); read by describe_sources().
@@ -248,7 +248,7 @@ LAST_BURP_DECISION: tuple[bool, dict, str] | None = None
 
 
 def _burp_reachable(url: str, timeout: float = 1.5) -> bool:
-    """Return True only when the Quiver bridge health API answers correctly.
+    """Return True only when the RIFTAVYR bridge health API answers correctly.
 
     A TCP listener alone is insufficient: another service may own the port,
     and ambient HTTP_PROXY settings must never intercept this loopback check.
@@ -266,33 +266,33 @@ def _burp_reachable(url: str, timeout: float = 1.5) -> bool:
                 return False
             payload = response.read(4096)
         data = yaml.safe_load(payload)
-        return isinstance(data, dict) and data.get("ok") is True and data.get("service") == "quiver-burp-bridge"
+        return isinstance(data, dict) and data.get("ok") is True and data.get("service") == "riftavyr-burp-bridge"
     except (OSError, ValueError, TypeError, yaml.YAMLError):
         return False
 
 
 def _burp_decision(burp: dict) -> tuple[bool, dict, str]:
-    """Decide Burp vs native capture. ``.env`` beats quiver.yaml beats defaults.
+    """Decide Burp vs native capture. ``.env`` beats riftavyr.yaml beats defaults.
 
     Burp is used when enabled and not switched off. The CLI then calls
     :func:`fallback_if_burp_unreachable`; native capture is the alternative
     whenever the local bridge is not usable.
     """
-    env_flag = _env_flag("QUIVER_BURP_ENABLED")
+    env_flag = _env_flag("RIFTAVYR_BURP_ENABLED")
     # An absent Burp section means native mode. "auto" is opt-in through an
     # explicit project setting; this avoids silently selecting an unconfigured bridge.
     flag = env_flag if env_flag is not None else burp.get("enabled", False)
     if flag not in (True, False, "true", "false", "on", "off", "auto"):
         raise ValueError("burp.enabled must be auto, true, or false")
-    forced = _env("QUIVER_PROXY_PROVIDER").lower()
+    forced = _env("RIFTAVYR_PROXY_PROVIDER").lower()
     if forced not in ("", "auto", "burp", "native"):
-        raise ValueError("QUIVER_PROXY_PROVIDER must be auto, burp, or native")
-    env_required = _env_flag("QUIVER_BURP_REQUIRED")
+        raise ValueError("RIFTAVYR_PROXY_PROVIDER must be auto, burp, or native")
+    env_required = _env_flag("RIFTAVYR_BURP_REQUIRED")
     required = (env_required is True) if env_required is not None else burp.get("required") is True
     values = {
         "required": required, "forced": forced,
-        "url": _env("QUIVER_BURP_URL") or str(burp.get("api_url") or "http://127.0.0.1:1338"),
-        "proxy": _env("QUIVER_BURP_PROXY") or str(burp.get("proxy_listener") or "http://127.0.0.1:8080"),
+        "url": _env("RIFTAVYR_BURP_URL") or str(burp.get("api_url") or "http://127.0.0.1:1338"),
+        "proxy": _env("RIFTAVYR_BURP_PROXY") or str(burp.get("proxy_listener") or "http://127.0.0.1:8080"),
     }
     if forced == "native":
         return False, values, "Burp switched off"
@@ -306,8 +306,8 @@ def _burp_decision(burp: dict) -> tuple[bool, dict, str]:
 def fallback_if_burp_unreachable(timeout: float = 1.5) -> str | None:
     """Switch to native capture when Burp was selected but its bridge does not answer.
 
-    Skipped when Burp is mandatory (``QUIVER_BURP_REQUIRED``) or explicitly forced
-    with ``QUIVER_PROXY_PROVIDER=burp``; those fail closed later instead.
+    Skipped when Burp is mandatory (``RIFTAVYR_BURP_REQUIRED``) or explicitly forced
+    with ``RIFTAVYR_PROXY_PROVIDER=burp``; those fail closed later instead.
     """
     global LAST_BURP_DECISION
     if LAST_BURP_DECISION is None or not LAST_BURP_DECISION[0]:
@@ -318,9 +318,9 @@ def fallback_if_burp_unreachable(timeout: float = 1.5) -> str | None:
     if _burp_reachable(values["url"], timeout):
         return None
     reason = f"Burp bridge not reachable at {values['url']}"
-    os.environ["QUIVER_PROXY_PROVIDER"] = "native"
-    os.environ["QUIVER_BURP_ENABLED"] = "0"
-    os.environ["QUIVER_BURP_REQUIRED"] = "0"
+    os.environ["RIFTAVYR_PROXY_PROVIDER"] = "native"
+    os.environ["RIFTAVYR_BURP_ENABLED"] = "0"
+    os.environ["RIFTAVYR_BURP_REQUIRED"] = "0"
     LAST_BURP_DECISION = (False, values, reason)
     return reason
 
@@ -331,19 +331,19 @@ def auto_auth_profiles(out_dir: Path, target: str) -> tuple[Path | None, list[st
     The generated YAML only contains ``${VAR}`` references, never secrets.
     Names accepted per identity (``A`` or ``B``): ``USER_<X>_EMAIL``,
     ``USER_<X>_PASSWORD``, ``USER_<X>_TOKEN``, ``USER_<X>_ID`` (comma separated
-    owned resource ids). ``QUIVER_USER_<X>_*`` is accepted as an alias. A token
-    gives a bearer identity; email + password needs ``QUIVER_LOGIN_URL``.
+    owned resource ids). ``RIFTAVYR_USER_<X>_*`` is accepted as an alias. A token
+    gives a bearer identity; email + password needs ``RIFTAVYR_LOGIN_URL``.
     """
     def lookup(slot: str, field: str) -> tuple[str, str]:
-        for prefix in ("USER_", "QUIVER_USER_"):
+        for prefix in ("USER_", "RIFTAVYR_USER_"):
             name = f"{prefix}{slot}_{field}"
             if _env(name):
                 return _env(name), name
         return "", ""
 
-    login_url, whoami_url = _env("QUIVER_LOGIN_URL"), _env("QUIVER_WHOAMI_URL")
-    header_name = _env("QUIVER_AUTH_HEADER") or "Authorization"
-    header_prefix = os.environ.get("QUIVER_AUTH_PREFIX", "Bearer").strip()
+    login_url, whoami_url = _env("RIFTAVYR_LOGIN_URL"), _env("RIFTAVYR_WHOAMI_URL")
+    header_name = _env("RIFTAVYR_AUTH_HEADER") or "Authorization"
+    header_prefix = os.environ.get("RIFTAVYR_AUTH_PREFIX", "Bearer").strip()
     identities: dict[str, dict] = {}
     notes: list[str] = []
     for slot in ("A", "B"):
@@ -356,14 +356,14 @@ def auto_auth_profiles(out_dir: Path, target: str) -> tuple[Path | None, list[st
             entry.update(auth_method="bearer_token", token="${%s}" % token_name)
         elif email_name and password_name:
             if not login_url:
-                notes.append(f"user_{slot.lower()}: email/password found but QUIVER_LOGIN_URL is empty; "
+                notes.append(f"user_{slot.lower()}: email/password found but RIFTAVYR_LOGIN_URL is empty; "
                              f"set it or use USER_{slot}_TOKEN")
                 continue
             entry.update(
                 auth_method="api_login", login_url=login_url,
                 credentials={"username": "${%s}" % email_name, "password": "${%s}" % password_name},
-                token_json_path=_env("QUIVER_TOKEN_JSON_PATH") or "access_token",
-                refresh_token_json_path=_env("QUIVER_REFRESH_JSON_PATH") or "refresh_token",
+                token_json_path=_env("RIFTAVYR_TOKEN_JSON_PATH") or "access_token",
+                refresh_token_json_path=_env("RIFTAVYR_REFRESH_JSON_PATH") or "refresh_token",
             )
         else:
             continue
@@ -387,15 +387,15 @@ def describe_sources(config: dict, *, auth_path: Path | None = None) -> list[str
     """Human-readable, secret-free summary of what was picked up from .env/config."""
     lines: list[str] = []
     loaded = env_loader.LAST_ENV_FILE
-    lines.append(f".env      : {loaded}" if loaded else ".env      : not found (using process environment and quiver.yaml)")
+    lines.append(f".env      : {loaded}" if loaded else ".env      : not found (using process environment and riftavyr.yaml)")
     ai = config.get("ai") or {}
     conn, reason = resolve_ai(config)
     if conn is not None:
         _key, source = _ai_key(ai, conn["provider"])
         lines.append(f"AI creds  : found  model={conn['model']} provider={conn['provider']} key<-{source}")
     else:
-        hint = {"no api_key": " - set QUIVER_LLM_API_KEY in .env",
-                "no model": " - set ai.model in quiver.yaml"}.get(reason, "")
+        hint = {"no api_key": " - set RIFTAVYR_LLM_API_KEY in .env",
+                "no model": " - set ai.model in riftavyr.yaml"}.get(reason, "")
         lines.append(f"AI creds  : missing ({reason}{hint})")
     burp = config.get("burp") or {}
     if LAST_BURP_DECISION is not None:
@@ -485,7 +485,7 @@ def apply_settings(settings: dict, config: dict) -> dict:
     allowed_limits = {"max_concurrent_requests", "requests_per_host_per_sec", "max_total_requests", "max_scan_duration_sec"}
     unknown = set(limits) - allowed_limits
     if unknown:
-        raise ValueError(f"Unsupported quiver.yaml limits: {', '.join(sorted(unknown))}")
+        raise ValueError(f"Unsupported riftavyr.yaml limits: {', '.join(sorted(unknown))}")
     for key, value in limits.items():
         if key == "requests_per_host_per_sec":
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 < value <= 1000:
@@ -534,7 +534,7 @@ def apply_settings(settings: dict, config: dict) -> dict:
             )
 
         triage["enabled"] = False
-    # ``ai.engine`` is ignored for compatibility with older quiver.yaml files.
+    # ``ai.engine`` is ignored for compatibility with older riftavyr.yaml files.
     extras = validate_ai_block(ai)
     settings["agent_engine"] = {
         "enabled": conn is not None,

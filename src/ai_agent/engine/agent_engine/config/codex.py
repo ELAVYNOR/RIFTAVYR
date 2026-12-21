@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """ChatGPT (Codex) subscription auth: OAuth login, token refresh, and the OpenAI
 client that routes inference through the ChatGPT backend.
 
@@ -57,7 +57,7 @@ _EXPIRY_SKEW_S = 300
 _refresh_lock = threading.Lock()
 
 # Kept separate from cli-config.json so OAuth tokens never land in the env-var config.
-AUTH_PATH = Path.home() / ".quiver_agent" / "subscription-auth.json"
+AUTH_PATH = Path.home() / ".riftavyr_agent" / "subscription-auth.json"
 
 
 def _read_store() -> dict[str, Any]:
@@ -105,7 +105,7 @@ def logout() -> None:
 
 @contextlib.contextmanager
 def _refresh_guard() -> Iterator[None]:
-    """Serialize token refresh within (lock) and across (flock) Quiver Agent processes,
+    """Serialize token refresh within (lock) and across (flock) RIFTAVYR Agent processes,
     so concurrent runs can't both spend the single-use refresh token."""
     with _refresh_lock:
         try:
@@ -143,7 +143,7 @@ class CodexContentGuardrailError(Exception):
         super().__init__(
             f"'{model}' was blocked by ChatGPT's content guardrails "
             f"(flagged as a possible cybersecurity risk). "
-            f"Set QUIVER_AGENT_LLM to a model that isn't blocked and re-run."
+            f"Set RIFTAVYR_AGENT_LLM to a model that isn't blocked and re-run."
         )
 
 
@@ -371,7 +371,7 @@ def build_openai_client() -> AsyncOpenAI:
     )
     request_log.observe_http_client(http_client)
     return AsyncOpenAI(
-        api_key="quiver-ai-codex-oauth",  # placeholder; the hook overwrites Authorization
+        api_key="riftavyr-ai-codex-oauth",  # placeholder; the hook overwrites Authorization
         base_url=CODEX_BASE_URL,
         http_client=http_client,
         default_headers={
@@ -395,7 +395,7 @@ SUBSCRIPTION_PREFIX = "chatgpt/"
 
 
 def subscription_model(model_name: str | None) -> str | None:
-    """The model slug behind a ``chatgpt/<model>`` QUIVER_AGENT_LLM, or None."""
+    """The model slug behind a ``chatgpt/<model>`` RIFTAVYR_AGENT_LLM, or None."""
     name = (model_name or "").strip()
     if not name.lower().startswith(SUBSCRIPTION_PREFIX):
         return None

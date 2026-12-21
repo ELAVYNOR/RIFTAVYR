@@ -13,7 +13,7 @@ from security_analyzer.runtime.stage_tool_client import StageToolClient
 
 
 def run_network_packet_analysis(ctx, stage_def) -> StageResult:
-    """Analyze a supplied or Quiver-captured PCAP; without capture rights, fall back to rootless wire metadata."""
+    """Analyze a supplied or RIFTAVYR-captured PCAP; without capture rights, fall back to rootless wire metadata."""
     pcap_path = ctx.config.get("supplied_pcap_path") or ctx.config.get("pcap_path")
     capture_info: dict = {"mode": "supplied_pcap"}
     if not pcap_path:
@@ -58,7 +58,7 @@ def run_network_packet_analysis(ctx, stage_def) -> StageResult:
                                f"No PCAP supplied ({skip_reason})",
                                artifacts=["analysis/network_packet_analysis.json"])
     pcap_path = _ensure_readable_pcap(ctx, pcap_path, capture_info)
-    # Analyse a fresh private copy (new inode, 0600, owned by the Quiver UID). This removes any
+    # Analyse a fresh private copy (new inode, 0600, owned by the RIFTAVYR UID). This removes any
     # odd ownership/ACL/label left on the original by a sudo/dumpcap capture.
     # PCAP inputs are processed as streams; no arbitrary file-size quota applies.
     pcap_path = _private_copy(pcap_path, capture_info)
@@ -66,7 +66,7 @@ def run_network_packet_analysis(ctx, stage_def) -> StageResult:
     # The ledger key includes strategy_id. Tie it to the capture's identity so a fresh capture is a
     # new investigation and a stale "retry limit reached" row from an earlier run cannot block it.
     # Stage a short-lived parser copy outside potentially private workspace
-    # ancestors; the original Quiver capture stays private throughout.
+    # ancestors; the original RIFTAVYR capture stays private throughout.
     gateway_pcap, gateway_tmpd = _stage_pcap_for_tshark(pcap_path)
     try:
         result = client.run("tshark", ctx.target, {"pcap_path": str(gateway_pcap)},
@@ -286,7 +286,7 @@ def _stage_pcap_for_tshark(pcap_path):
     source = Path(str(pcap_path))
     if source.is_symlink() or not source.is_file():
         raise ValueError("capture must be a regular, non-symlink file")
-    tmpd = Path(tempfile.mkdtemp(prefix="quiver-pcap-", dir="/tmp"))
+    tmpd = Path(tempfile.mkdtemp(prefix="riftavyr-pcap-", dir="/tmp"))
     try:
         # Keep the transient copy private. If TShark cannot read it under its
         # privilege model, the caller falls back to the built-in parser.
@@ -325,7 +325,7 @@ def _wire_or_failed(ctx, stage_def, capture_info, result):
 
 
 def _ensure_readable_pcap(ctx, pcap_path, info: dict) -> str:
-    """Make sure the Quiver UID can really open the capture before tshark -r runs.
+    """Make sure the RIFTAVYR UID can really open the capture before tshark -r runs.
 
     A capture taken through sudo/dumpcap can end up root-owned or with a non-traversable parent
     even though an earlier check passed. Repair ownership, else make a private readable copy.
@@ -350,7 +350,7 @@ def _ensure_readable_pcap(ctx, pcap_path, info: dict) -> str:
         st = path.stat()
         info["pcap_diagnostics"] = {
             "owner_uid": st.st_uid, "owner_gid": st.st_gid, "mode": oct(st.st_mode & 0o777),
-            "size": st.st_size, "quiver_uid": os.getuid(),
+            "size": st.st_size, "riftavyr_uid": os.getuid(),
             "parent_mode": oct(path.parent.stat().st_mode & 0o777),
             "parent_owner_uid": path.parent.stat().st_uid,
         }

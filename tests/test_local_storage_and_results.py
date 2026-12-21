@@ -11,7 +11,7 @@ import pytest
 
 from frontend.recorded import serve_recorded
 from frontend.stage_results import catalog
-from quiver_local import browser_dir, read_env, run_directory
+from riftavyr_local import browser_dir, read_env, run_directory
 from scripts.retire_runtime import migrate
 from security_analyzer.ui.plain import PlainProgress
 
@@ -104,11 +104,11 @@ def test_root_only(tmp_path, monkeypatch):
     (tmp_path/".env").write_text("BROWSER_ACCOUNT_ID=primary\nDEMO_UNIT_API_KEY=example\n")
     (nested/".env").write_text("BROWSER_ACCOUNT_ID=wrong\nDEMO_UNIT_API_KEY=wrong\n")
     monkeypatch.chdir(nested)
-    for name in ("BROWSER_ACCOUNT_ID", "DEMO_UNIT_API_KEY", "QUIVER_INHERITED_ENV"):
+    for name in ("BROWSER_ACCOUNT_ID", "DEMO_UNIT_API_KEY", "RIFTAVYR_INHERITED_ENV"):
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
     monkeypatch.setenv("BROWSER_ENV_FILE", str(nested/".env"))
-    monkeypatch.setenv("QUIVER_ENV_FILE", str(nested/".env"))
+    monkeypatch.setenv("RIFTAVYR_ENV_FILE", str(nested/".env"))
     assert BrowserSettings().browser_account_id == "primary"
     assert read_env()["DEMO_UNIT_API_KEY"] == "example"
     assert CredentialResolver(AIExecutionSettings()).environ["DEMO_UNIT_API_KEY"] == "example"
@@ -119,7 +119,7 @@ def test_root_only(tmp_path, monkeypatch):
     finally:
         for key in added:
             os.environ.pop(key, None)
-    monkeypatch.setenv("QUIVER_INHERITED_ENV", "1")
+    monkeypatch.setenv("RIFTAVYR_INHERITED_ENV", "1")
     assert read_env() == {}
 
 
@@ -134,7 +134,7 @@ def test_encrypted_sessions_and_browser(tmp_path, monkeypatch):
     run.mkdir(parents=True)
     monkeypatch.setenv("HOME", str(tmp_path/"user"))
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path/"user"))
-    monkeypatch.delenv("QUIVER_STORAGE_KEY", raising=False)
+    monkeypatch.delenv("RIFTAVYR_STORAGE_KEY", raising=False)
     store = StorageStateStore(checkout, "Alpha")
     state = {"cookies": [{"name": "demo", "value": "private-example"}], "origins": []}
     file = store.save_storage_state("demo", state)
@@ -158,7 +158,7 @@ def test_encrypted_sessions_and_browser(tmp_path, monkeypatch):
 
 
 def test_cleanup_preserves_data(tmp_path):
-    source = tmp_path/"src/quiver_evolution"
+    source = tmp_path/"src/riftavyr_evolution"
     dest = tmp_path/"QR upgradation"
     save(tmp_path/"pyproject.toml", {})
     save(source/"go.mod", {})
@@ -167,7 +167,7 @@ def test_cleanup_preserves_data(tmp_path):
     save(source/"logs/sample.json", {})
     save(source/"python/keep.json", {})
     (tmp_path/"secrets/nested").mkdir(parents=True)
-    for name in ("src/quiver_scanner.egg-info", "src/browser/quiver_browser.egg-info"):
+    for name in ("src/riftavyr_scanner.egg-info", "src/browser/riftavyr_browser.egg-info"):
         save(tmp_path/name/"PKG-INFO", {})
     migrate(tmp_path)
     assert (source/"logs/sample.json").exists()
@@ -178,7 +178,7 @@ def test_cleanup_preserves_data(tmp_path):
     assert (source/"python/keep.json").exists()
     assert json.loads((dest/"state/history.json").read_text())["v"] == 2
     assert json.loads(next(dest.glob("previous-*/state/history.json")).read_text())["v"] == 1
-    spec = importlib.util.spec_from_file_location("runtime_paths", ROOT/"src/quiver_evolution/python/runtime_paths.py")
+    spec = importlib.util.spec_from_file_location("runtime_paths", ROOT/"src/riftavyr_evolution/python/runtime_paths.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     assert module.runtime_root(source) == dest

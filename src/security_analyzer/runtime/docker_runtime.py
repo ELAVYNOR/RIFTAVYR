@@ -21,14 +21,14 @@ _SAFE_ID = re.compile(r"^[a-zA-Z0-9_.-]{1,128}$")
 
 class DockerRuntimeBackend:
     def __init__(
-        self, *, image: str = "quiver-sandbox:py312",
+        self, *, image: str = "riftavyr-sandbox:py312",
         docker_binary: str = "docker",
         proxy_container: str = "security-analyzer-egress-proxy",
         proxy_url: str = "http://security-analyzer-egress-proxy:3128",
     ) -> None:
-        configured_image = os.environ.get("QUIVER_SANDBOX_IMAGE", image)
+        configured_image = os.environ.get("RIFTAVYR_SANDBOX_IMAGE", image)
         configured_proxy = os.environ.get(
-            "QUIVER_EGRESS_PROXY_CONTAINER", proxy_container
+            "RIFTAVYR_EGRESS_PROXY_CONTAINER", proxy_container
         )
         if not configured_image or any(ch.isspace() for ch in configured_image):
             raise ValueError("Invalid sandbox image")
@@ -87,11 +87,11 @@ class DockerRuntimeBackend:
             raise ValueError("Sandbox script path contains unsupported mount characters")
         network = "none"
         if network_mode == "scoped_proxy":
-            network = f"quiver-sbx-net-{session_id}"
+            network = f"riftavyr-sbx-net-{session_id}"
             self._run([
                 "network", "create", "--driver", "bridge", "--internal",
-                "--label", "quiver.managed=true",
-                "--label", f"quiver.session_id={session_id}", network,
+                "--label", "riftavyr.managed=true",
+                "--label", f"riftavyr.session_id={session_id}", network,
             ], timeout=15)
             try:
                 self._run(["network", "connect", network, self.proxy_container], timeout=15)
@@ -99,9 +99,9 @@ class DockerRuntimeBackend:
                 self._run(["network", "rm", network], timeout=10, check=False)
                 raise
         args = [
-            "create", "--name", f"quiver-sandbox-{session_id}",
-            "--label", "quiver.managed=true",
-            "--label", f"quiver.session_id={session_id}",
+            "create", "--name", f"riftavyr-sandbox-{session_id}",
+            "--label", "riftavyr.managed=true",
+            "--label", f"riftavyr.session_id={session_id}",
             "--network", network,
             "--memory", f"{memory_mb}m",
             "--memory-swap", f"{memory_mb}m",
@@ -112,7 +112,7 @@ class DockerRuntimeBackend:
             "--init",
             "--ipc", "private",
             "--cgroupns", "private",
-            "--hostname", "quiver-agent-sandbox",
+            "--hostname", "riftavyr-agent-sandbox",
             "--restart", "no",
             "--oom-kill-disable=false",
             "--log-driver", "json-file",
@@ -192,7 +192,7 @@ class DockerRuntimeBackend:
 
     def remove(self, container_id: str) -> None:
         result = self._run([
-            "inspect", "--format", '{{ index .Config.Labels "quiver.session_id" }}',
+            "inspect", "--format", '{{ index .Config.Labels "riftavyr.session_id" }}',
             container_id,
         ], timeout=10, check=False)
         session_id = result.stdout.strip() if result.returncode == 0 else ""
@@ -203,7 +203,7 @@ class DockerRuntimeBackend:
     def cleanup_session(self, session_id: str) -> None:
         if not _SAFE_ID.fullmatch(session_id):
             return
-        network = f"quiver-sbx-net-{session_id}"
+        network = f"riftavyr-sbx-net-{session_id}"
         self._run(["network", "disconnect", "-f", network, self.proxy_container],
                   timeout=10, check=False)
         self._run(["network", "rm", network], timeout=10, check=False)

@@ -1,0 +1,73 @@
+RIFTAVYR AUTONOMOUS EVOLUTION ENGINE (Q-AEE)
+==========================================
+
+Supported baseline
+------------------
+- Go 1.23 or newer.
+- Python 3.10 or newer.
+- Linux (Ubuntu is the primary validation target).
+- No network service, external AI API, or API key is required at runtime.
+
+Install
+-------
+1. Extract the project so this directory is named riftavyr_evolution.
+2. From this directory, verify Go and Python:
+   go version
+   python3 --version
+3. Download Go modules when network access is available:
+   go mod download
+4. Validate the Python worker:
+   python3 -m compileall -q config python tests
+5. Install no Python third-party packages; the analytical worker uses the standard library.
+
+Build and static checks
+-----------------------
+From the riftavyr_evolution directory:
+   gofmt -w .
+   go vet ./...
+   mkdir -p bin
+   go build -o bin/riftavyr-evolution .
+   ./bin/riftavyr-evolution version
+   ./bin/riftavyr-evolution self-check
+
+Run
+---
+   ./bin/riftavyr-evolution run
+   ./bin/riftavyr-evolution profile
+   ./bin/riftavyr-evolution discover
+   ./bin/riftavyr-evolution benchmark
+   ./bin/riftavyr-evolution proposals
+   ./bin/riftavyr-evolution proposal --proposal-id <proposal-id>
+   ./bin/riftavyr-evolution release-check
+
+Promotion and recovery
+----------------------
+   ./bin/riftavyr-evolution dry-run-promote --candidate-id <candidate-id>
+   ./bin/riftavyr-evolution approve --candidate-id <candidate-id> --proposal-id <proposal-id> --approved-by <reviewer-id>
+   ./bin/riftavyr-evolution promote --candidate-id <candidate-id> --proposal-id <proposal-id>
+   ./bin/riftavyr-evolution backup --dest state/backups/manual.db
+   ./bin/riftavyr-evolution restore --src state/backups/manual.db
+   ./bin/riftavyr-evolution rollback [--version <version-id>] [--expected-active <version-id>]
+
+Tests
+-----
+From the riftavyr_evolution directory:
+   go test ./...
+   go test -race ./...
+   go vet ./...
+   go build ./...
+   python3 -m compileall -q config python tests
+   python3 -m unittest discover -s tests/python -v
+
+The normal run uses only local synthetic observations and versioned benchmark fixtures.
+Candidate promotion is always subject to the mandatory quality gate. With
+AUTO_APPLY_VALIDATED_UPGRADES=False, eligible candidates produce review proposals.
+The setting defaults to False and malformed/missing settings fail closed.
+
+Important limitations
+---------------------
+Executable-code promotion is intentionally disabled until a separately verified
+strong sandbox exists. A subprocess alone is not treated as a security sandbox.
+Performance reports must distinguish measured values from unavailable metrics.
+The existing security analyzer is outside this project and is never imported,
+modified, or invoked by Q-AEE.

@@ -98,7 +98,7 @@ When you discover a useful pivot (info leak, weak boundary, partial access), imm
 
 Methodical and systematic. Document as you go. Validate everything—no assumptions about exploitability. Think about business impact, not just technical severity.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Standard scan mode
 

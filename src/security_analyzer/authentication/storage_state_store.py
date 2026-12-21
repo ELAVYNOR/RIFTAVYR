@@ -14,17 +14,17 @@ class StorageStateStore:
     """Per-run encrypted authentication records. No writes during construction."""
 
     def __init__(self, project_root: Path | None = None, scan_id: str = "default") -> None:
-        from security_analyzer.core.installer.environment import quiver_data_dir
-        from quiver_local import private_path
+        from security_analyzer.core.installer.environment import riftavyr_data_dir
+        from riftavyr_local import private_path
 
         if project_root is None:
-            from quiver_local import project_root as locate_checkout
+            from riftavyr_local import project_root as locate_checkout
             try:
                 project_root = locate_checkout()
             except FileNotFoundError:
                 project_root = Path.cwd()
         self.project_root = project_root.resolve()
-        self._base = quiver_data_dir()
+        self._base = riftavyr_data_dir()
         self.secrets_root = private_path(self._base, "sessions")
         try:
             self.scan_secrets_dir = private_path(self.secrets_root, scan_id)
@@ -33,9 +33,9 @@ class StorageStateStore:
 
     def _cipher(self, create=False):
         from cryptography.fernet import Fernet
-        from quiver_local import read_env
+        from riftavyr_local import read_env
 
-        value = os.environ.get("QUIVER_STORAGE_KEY") or read_env(self.project_root).get("QUIVER_STORAGE_KEY")
+        value = os.environ.get("RIFTAVYR_STORAGE_KEY") or read_env(self.project_root).get("RIFTAVYR_STORAGE_KEY")
         if value:
             try:
                 return Fernet(value.encode("ascii"))
@@ -76,7 +76,7 @@ class StorageStateStore:
         return target
 
     def write_secret_json(self, filename: str, payload: dict[str, Any]) -> Path:
-        from quiver_local import private_directory
+        from riftavyr_local import private_directory
 
         target = self._resolve_secret_file(filename)
         cipher = self._cipher(create=True)

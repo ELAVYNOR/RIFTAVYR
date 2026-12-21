@@ -1,4 +1,4 @@
-"""Dependency graph projection for QUIVER agent tasks."""
+"""Dependency graph projection for RIFTAVYR agent tasks."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
@@ -80,7 +80,7 @@ def render_agent_graph(graph: AgentGraph) -> str:
     if not graph.nodes:
         return "No agent task graph is available."
     by_id = {node.task_id: node for node in graph.nodes}
-    lines = [f"QUIVER agent graph · scan {graph.scan_id}"]
+    lines = [f"RIFTAVYR agent graph · scan {graph.scan_id}"]
     for node in graph.nodes:
         marker = {"succeeded": "[+]", "done": "[+]", "partial": "[~]",
                   "failed": "[x]", "cancelled": "[-]", "waiting_approval": "[!]",

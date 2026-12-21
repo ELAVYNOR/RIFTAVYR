@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Agent-facing tools for evidence-triggered follow-up planning."""
 from __future__ import annotations
 from ai_agent.engine import host as _engine_host
@@ -46,7 +46,7 @@ async def _active_child_count(coordinator: Any, current_agent_id: str) -> int:
 def _task_instruction(task: dict[str, Any]) -> str:
     evidence = ", ".join(task.get("evidence_ids") or [])
     return (
-        "QUIVER adaptive follow-up task. This is a hypothesis, not a finding.\n"
+        "RIFTAVYR adaptive follow-up task. This is a hypothesis, not a finding.\n"
         f"Task ID: {task['task_id']}\n"
         f"Target: {task['method']} {task['endpoint_url']}\n"
         f"Vulnerability class: {task['vulnerability_class']}\n"

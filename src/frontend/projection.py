@@ -19,7 +19,7 @@ from security_analyzer.ui.sanitize import sanitize_display_text
 from .contracts import COMPONENT_IDS, ID_PATTERN, SCHEMA_VERSION
 
 COMPONENT_NAMES = {
-    "security-analyzer": "Security Analyzer", "quiver-evolution": "Quiver Evolution",
+    "security-analyzer": "Security Analyzer", "riftavyr-evolution": "RIFTAVYR Evolution",
     "qito": "Qito", "ai-agent": "AI Agent", "browser": "Browser",
 }
 UNAVAILABLE_SUMMARY = "No read-only summary is published for this component in this run."

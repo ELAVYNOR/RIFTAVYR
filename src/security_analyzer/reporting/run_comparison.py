@@ -1,4 +1,4 @@
-"""Deterministic finding comparison between two canonical QUIVER report payloads."""
+"""Deterministic finding comparison between two canonical RIFTAVYR report payloads."""
 from __future__ import annotations
 
 import hashlib

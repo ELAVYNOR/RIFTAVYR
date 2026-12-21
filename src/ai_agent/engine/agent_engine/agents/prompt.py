@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Jinja-based system-prompt renderer."""
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from ai_agent.prompts.registry import template_dir
 get_available_skills = _engine_host.load("agent_engine.skills", "get_available_skills")
 load_skills = _engine_host.load("agent_engine.skills", "load_skills")
 skill_search_dirs = _engine_host.load("agent_engine.skills", "skill_search_dirs")
-get_quiver_agent_resource_path = _engine_host.load("agent_engine.utils.resource_paths", "get_quiver_agent_resource_path")
+get_riftavyr_agent_resource_path = _engine_host.load("agent_engine.utils.resource_paths", "get_riftavyr_agent_resource_path")
 
 logger = logging.getLogger("ai_agent.engine.agent_engine.agents.prompt")
 
@@ -46,7 +46,7 @@ def _resolve_skills(
     3. ``tooling/agent_browser`` (always — every agent has shell + the
        agent-browser CLI).
     4. ``tooling/python`` (always — Python runs through ``exec_command``;
-       proxy history is accessed through registered Quiver tools).
+       proxy history is accessed through registered RIFTAVYR tools).
     5. ``analysis/counterevidence`` and ``analysis/severity_calibration``
        (always — closure discipline and severity rubric apply to every
        agent that can open or close a candidate, or file a report).

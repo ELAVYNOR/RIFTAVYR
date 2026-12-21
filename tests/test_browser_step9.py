@@ -412,4 +412,4 @@ def test_delete_removes_ciphertext_entry(tmp_path: Path) -> None:
     manager = SecretManager(None, backend)
     manager.save_tokens("x", TOKENS)
     manager.delete_tokens("x")
-    assert backend.get("quiver-browser", "x:oauth_tokens") is None
+    assert backend.get("riftavyr-browser", "x:oauth_tokens") is None

@@ -35,10 +35,10 @@ class _UsageContext:
 
 
 _ACTIVE_CONTEXT: contextvars.ContextVar[_UsageContext | None] = contextvars.ContextVar(
-    "quiver_ai_usage_context", default=None
+    "riftavyr_ai_usage_context", default=None
 )
 _SCAN_SCOPE: contextvars.ContextVar[tuple[Path, str, Path] | None] = contextvars.ContextVar(
-    "quiver_ai_usage_scan_scope", default=None
+    "riftavyr_ai_usage_scan_scope", default=None
 )
 _USAGE_CATEGORY: contextvars.ContextVar[str] = contextvars.ContextVar("qito_usage_category", default="")
 
@@ -59,7 +59,7 @@ def project_root(root: str | Path | None = None) -> Path:
         if not candidate.is_dir():
             raise AIUsageError(f"AI usage project root is not a directory: {candidate}")
         return candidate
-    override = os.environ.get("QUIVER_PROJECT_ROOT", "").strip()
+    override = os.environ.get("RIFTAVYR_PROJECT_ROOT", "").strip()
     candidates = [Path(override).expanduser()] if override else []
     candidates.append(Path.cwd().resolve())
     candidates.extend(Path.cwd().resolve().parents)
@@ -83,11 +83,11 @@ def configure_scan_budget(workspace: Any, scan_id: str | None = None) -> Path:
         raise AIUsageError("Workspace returned an invalid AI usage ledger path")
     path = Path(resolved_path).expanduser().resolve()
     path.parent.mkdir(parents=True, exist_ok=True)
-    os.environ["QUIVER_SCAN_ID"] = active_scan_id
-    os.environ["QUIVER_AI_BUDGET_DB"] = str(path)
+    os.environ["RIFTAVYR_SCAN_ID"] = active_scan_id
+    os.environ["RIFTAVYR_AI_BUDGET_DB"] = str(path)
     root = getattr(workspace, "project_root", None)
     if root is not None:
-        os.environ["QUIVER_PROJECT_ROOT"] = str(Path(root).resolve())
+        os.environ["RIFTAVYR_PROJECT_ROOT"] = str(Path(root).resolve())
     return path
 
 
@@ -105,7 +105,7 @@ def set_scan_budget_context(workspace: Any, scan_id: str) -> contextvars.Token:
 
 
 def browser_run() -> Path | None:
-    from quiver_local import private_path
+    from riftavyr_local import private_path
     scope = _SCAN_SCOPE.get()
     active = _ACTIVE_CONTEXT.get()
     if scope is not None:
@@ -139,7 +139,7 @@ def _context(
         scan_id
         or (active.scan_id if active else None)
         or (scan_scope[1] if scan_scope else None)
-        or os.environ.get("QUIVER_SCAN_ID", "").strip()
+        or os.environ.get("RIFTAVYR_SCAN_ID", "").strip()
         or "default"
     )
     configured_db: str | Path | None = db_path
@@ -148,7 +148,7 @@ def _context(
     if configured_db is None and scan_scope:
         configured_db = scan_scope[2]
     if not configured_db:
-        configured_db = os.environ.get("QUIVER_AI_BUDGET_DB", "").strip()
+        configured_db = os.environ.get("RIFTAVYR_AI_BUDGET_DB", "").strip()
     resolved_db_path = (
         Path(configured_db).expanduser().resolve()
         if configured_db

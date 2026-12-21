@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Local web viewer for Quiver Agent runs.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Local web viewer for RIFTAVYR Agent runs.
 
 Serves a prebuilt single-page app that renders a run (live or finished) read
 directly from the run's on-disk files. No cloud dependency, no file picker.

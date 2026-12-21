@@ -16,19 +16,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -152,7 +152,7 @@ def test_nuclei_extractor_revalidates_each_matched_endpoint_once():
 
 
 def test_scanner_diagnostic_does_not_misread_optional_burp_failure_as_missing_katana():
-    from quiver_audit.diagnostics import diagnose
+    from riftavyr_audit.diagnostics import diagnose
 
     summary = (
         "Katana status: success, 60 endpoint(s) added; 0 failed and 0 skipped; "
@@ -166,7 +166,7 @@ def test_scanner_diagnostic_does_not_misread_optional_burp_failure_as_missing_ka
 
 
 def test_scanner_diagnostic_still_detects_missing_katana_binary():
-    from quiver_audit.diagnostics import diagnose
+    from riftavyr_audit.diagnostics import diagnose
 
     causes = diagnose("Katana executable was not found")
     assert any(
@@ -391,7 +391,7 @@ def test_skill_loader_reports_legacy_contract_and_rejects_invalid_versioned_skil
 
     (tmp_path / "legacy.md").write_text("# Legacy skill\nUse read-only checks.\n", encoding="utf-8")
     (tmp_path / "strict.md").write_text(
-        "<!-- quiver-skill-contract: 1 -->\n# Purpose\nIncomplete contract.\n",
+        "<!-- riftavyr-skill-contract: 1 -->\n# Purpose\nIncomplete contract.\n",
         encoding="utf-8",
     )
     loader = SkillLoader(tmp_path)
@@ -573,7 +573,7 @@ def test_non_interactive_switch_forces_plain_ui(
     ])
     assert result == 0
     assert seen["mode"] == "plain"
-    assert __import__("os").environ["QUIVER_UI"] == "plain"
+    assert __import__("os").environ["RIFTAVYR_UI"] == "plain"
 
 
 @pytest.mark.parametrize("target", ["ftp://example.com", "file:///etc/passwd", "https://user:pass@example.com"])
@@ -928,7 +928,7 @@ def test_gcp_assessment_rejects_unconfigured_active_principal():
     cli = ReadOnlyCli(governor, timeout_sec=5)
     cli.available = lambda _binary: True
     assets, findings, status = assess_gcp(
-        cli, {"project_ids": ["quiver-prod1"], "principals": ["audit@example.com"]}
+        cli, {"project_ids": ["riftavyr-prod1"], "principals": ["audit@example.com"]}
     )
     assert not assets and not findings
     assert status["status"] == "FAILED"

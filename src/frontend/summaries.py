@@ -15,7 +15,7 @@ from typing import Any, Mapping
 
 from .contracts import ID_PATTERN
 
-QITO_DB_ENV = "QUIVER_AI_BUDGET_DB"
+QITO_DB_ENV = "RIFTAVYR_AI_BUDGET_DB"
 
 
 def _qito_db(scan_dir: Path) -> Path | None:

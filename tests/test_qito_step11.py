@@ -13,7 +13,7 @@ from qito import ExecutionRequest, QITO, QitoRequest, load_ai_execution_settings
 from qito.transport import TransportReply
 
 API = ("ai:\n  enabled: true\n  transport: api\n  api:\n    provider: meta\n    model: muse-spark-1.3\n"
-       "    base_url: https://api.meta.ai/v1\n    api_key_env: QUIVER_LLM_API_KEY\n"
+       "    base_url: https://api.meta.ai/v1\n    api_key_env: RIFTAVYR_LLM_API_KEY\n"
        "  browser:\n    provider: chatgpt\n    profile: default\n")
 
 

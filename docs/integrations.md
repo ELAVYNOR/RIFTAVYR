@@ -15,7 +15,7 @@ ai:
     provider: openai             # see providers below
     model: your-model
     base_url: "https://api.example/v1"
-    api_key_env: QUIVER_LLM_API_KEY   # name of the variable; the key stays in .env
+    api_key_env: RIFTAVYR_LLM_API_KEY   # name of the variable; the key stays in .env
   browser: {provider: chatgpt, profile: default, headless: false}
 ```
 
@@ -35,15 +35,15 @@ Wait for the terminal result of a stream. When a transport reports no token coun
 
 ## AI Agent engine
 
-`src/ai_agent/api.py` manages project registrations, application leases, task execution and cancellation. `quiver agent URL --scope FILE` runs the standalone scoped engine. Agent tools run in the `quiver-sandbox:py312` container.
+`src/ai_agent/api.py` manages project registrations, application leases, task execution and cancellation. `riftavyr agent URL --scope FILE` runs the standalone scoped engine. Agent tools run in the `riftavyr-sandbox:py312` container.
 
 ## Browser worker
 
-`quiver-browser-worker` (`src/browser/`) drives an authenticated web chat session for the QITO `browser` transport. Profile data lives under `~/.quiver-browser/<profile>/`; keep it private. Standalone settings use `BROWSER_*` variables. This is unrelated to the Playwright capture stage that crawls your target.
+`riftavyr-browser-worker` (`src/browser/`) drives an authenticated web chat session for the QITO `browser` transport. Profile data lives under `~/.riftavyr-browser/<profile>/`; keep it private. Standalone settings use `BROWSER_*` variables. This is unrelated to the Playwright capture stage that crawls your target.
 
 ## Burp Suite
 
-`quiver-burp-extension/` is a Java 21 Montoya extension that exposes Burp's proxy history, site map and request replay on a loopback HTTP bridge (default port 1338, `QUIVER_BURP_BRIDGE_PORT`). `burp.enabled: auto` in `quiver.yaml` uses it when the bridge answers; otherwise Quiver falls back to native capture. The bridge is unauthenticated; never expose it. Endpoints, limits and build steps: [quiver-burp-extension/README.md](../quiver-burp-extension/README.md).
+`riftavyr-burp-extension/` is a Java 21 Montoya extension that exposes Burp's proxy history, site map and request replay on a loopback HTTP bridge (default port 1338, `RIFTAVYR_BURP_BRIDGE_PORT`). `burp.enabled: auto` in `riftavyr.yaml` uses it when the bridge answers; otherwise RIFTAVYR falls back to native capture. The bridge is unauthenticated; never expose it. Endpoints, limits and build steps: [riftavyr-burp-extension/README.md](https://github.com/ELAVYNOR/RIFTAVYR/blob/main/riftavyr-burp-extension/README.md).
 
 ## MCP
 

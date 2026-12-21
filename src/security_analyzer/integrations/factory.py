@@ -38,7 +38,7 @@ def build_proxy_service(workspace, *, client=None, provider: str | None = None):
         backend = client or NativeBrowserBackend(workspace)
     elif selected == "burp":
         if not config.burp_enabled:
-            raise ValueError("Burp integration is disabled by QUIVER_BURP_ENABLED")
+            raise ValueError("Burp integration is disabled by RIFTAVYR_BURP_ENABLED")
         from security_analyzer.integrations.proxy.burp_client import BurpBackend
         configured_provider = "burp"
         backend = client or BurpBackend(base_url=config.burp_url)
@@ -81,7 +81,7 @@ def build_source_analysis_engine(workspace, *, project_root: str | Path | None =
             cfg = config_file("sast.yaml", root)
             raw = yaml.safe_load(cfg.read_text(encoding="utf-8")) if cfg.is_file() else {}
     if not isinstance(raw, dict) or raw.get("schema_version") != 1:
-        raise ValueError("Invalid QUIVER SAST configuration")
+        raise ValueError("Invalid RIFTAVYR SAST configuration")
     source_root = Path(raw.get("source_root", "."))
     source_root = source_root if source_root.is_absolute() else root / source_root
     rules_root = Path(raw.get("rules_root", "config/sast/rules"))

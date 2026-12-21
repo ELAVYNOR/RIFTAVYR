@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Scan bootstrap shared by the CLI entry point and the TUI setup flow.
 
 Target resolution, run preparation, model preflight, and start-of-run
@@ -104,12 +104,12 @@ async def preflight_model_connection(
     settings: Settings | None = None,
 ) -> None:
     """Verify the configured model route before starting a scan."""
-    from ai_agent.engine.agent_engine.config.models import QuiverAgentProvider, configure_sdk_model_defaults
+    from ai_agent.engine.agent_engine.config.models import RiftavyrAgentProvider, configure_sdk_model_defaults
 
     resolved_settings = load_settings() if settings is None else settings
     check_header_safe_credentials(resolved_settings)
     configure_sdk_model_defaults(resolved_settings)
-    model = QuiverAgentProvider().get_model(model_name)
+    model = RiftavyrAgentProvider().get_model(model_name)
     await preflight_request(
         model,
         model_name=model_name,

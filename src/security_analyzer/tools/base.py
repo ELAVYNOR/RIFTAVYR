@@ -1,4 +1,4 @@
-"""Base abstractions and typed failures for registered QUIVER tools."""
+"""Base abstractions and typed failures for registered RIFTAVYR tools."""
 
 from __future__ import annotations
 

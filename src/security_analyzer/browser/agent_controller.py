@@ -18,10 +18,10 @@ class AgentBrowserController:
         self.scope_engine = scope_engine
         self.workspace = context.get("workspace")
         if self.workspace is None:
-            raise RuntimeError("Agent browser requires an active Quiver workspace")
-        self._sessions: dict[str, BrowserSessionManager] = context.setdefault("_quiver_browser_sessions", {})
-        self._lock = context.setdefault("_quiver_browser_sessions_lock", threading.RLock())
-        self._condition = context.setdefault("_quiver_browser_sessions_condition", threading.Condition(self._lock))
+            raise RuntimeError("Agent browser requires an active RIFTAVYR workspace")
+        self._sessions: dict[str, BrowserSessionManager] = context.setdefault("_riftavyr_browser_sessions", {})
+        self._lock = context.setdefault("_riftavyr_browser_sessions_lock", threading.RLock())
+        self._condition = context.setdefault("_riftavyr_browser_sessions_condition", threading.Condition(self._lock))
 
     @staticmethod
     def _key(agent_id: str, identity_id: str = "anonymous") -> str:

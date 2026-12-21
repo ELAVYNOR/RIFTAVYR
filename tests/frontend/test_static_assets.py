@@ -3,6 +3,7 @@ import unittest
 from html.parser import HTMLParser
 
 import _support  # noqa: F401
+
 from frontend import config
 
 STATIC = config.STATIC_DIR

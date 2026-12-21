@@ -1,4 +1,4 @@
-"""AI Agent: the single AI execution authority of the QUIVER ecosystem."""
+"""AI Agent: the single AI execution authority of the RIFTAVYR ecosystem."""
 __version__ = "0.1.0"
 
 _LAZY = {"AIAgentApp": "ai_agent.main", "create_app": "ai_agent.main", "AIRequest": "ai_agent.contracts.common",

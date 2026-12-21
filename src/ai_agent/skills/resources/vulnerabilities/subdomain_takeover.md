@@ -166,7 +166,7 @@ TLS clues: certificate CN/SAN referencing provider default host instead of the c
 
 Subdomain safety is lifecycle safety: if DNS points at anything, you must own and verify the thing on every provider and product path. Remove or verify—there is no safe middle.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Dangling DNS ownership
 

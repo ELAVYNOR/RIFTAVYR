@@ -17,19 +17,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -505,12 +505,12 @@ def test_check_flag_passes_on_committed_file() -> None:
 # Merged from legacy tests/test_50_onboarding_and_remediation.py
 # ============================================================================
 # ==========================================================================
-# Source section 1/1: test_quiver_onboarding__remediation_stage.py
+# Source section 1/1: test_riftavyr_onboarding__remediation_stage.py
 # ==========================================================================
 # ============================================================================
-# merged from test_quiver_onboarding.py
+# merged from test_riftavyr_onboarding.py
 # ============================================================================
-"""Combined tests from: test_quiver_onboarding.py, test_install_script.py."""
+"""Combined tests from: test_riftavyr_onboarding.py, test_install_script.py."""
 
 import stat
 from pathlib import Path
@@ -518,19 +518,19 @@ from pathlib import Path
 import pytest
 import yaml
 
-from scripts.ops import quiver_init, quiver_scope_guard
-init_main = quiver_init.main
-ensure_scope = quiver_scope_guard.ensure_scope
+from scripts.ops import riftavyr_init, riftavyr_scope_guard
+init_main = riftavyr_init.main
+ensure_scope = riftavyr_scope_guard.ensure_scope
 from security_analyzer import cli
 
 # ----------------------------------------------------------------------------
-# Merged from test_quiver_onboarding.py
+# Merged from test_riftavyr_onboarding.py
 # ----------------------------------------------------------------------------
 
 
 def test_init_writes_exact_authorized_scope_and_private_config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
-    (tmp_path / ".env.example").write_text("QUIVER_LLM_API_KEY=\n", encoding="utf-8")
+    (tmp_path / ".env.example").write_text("RIFTAVYR_LLM_API_KEY=\n", encoding="utf-8")
     assert init_main([
         "--target", "https://example.com:8443/app", "--yes", "--subdomains", "no", "--mode", "quick",
         "--provider", "openai", "--non-interactive",
@@ -544,10 +544,10 @@ def test_init_writes_exact_authorized_scope_and_private_config(tmp_path: Path, m
         "excluded_paths": ["/logout", "/signout", "/admin/delete"],
         "allow_private_ips": False,
     }
-    config_path = tmp_path / "quiver.yaml"
+    config_path = tmp_path / "riftavyr.yaml"
     assert stat.S_IMODE(config_path.stat().st_mode) == 0o600
     config = config_path.read_text(encoding="utf-8")
-    assert 'api_key: "${QUIVER_LLM_API_KEY}"' in config
+    assert 'api_key: "${RIFTAVYR_LLM_API_KEY}"' in config
     assert "api_key: \"sk-" not in config
     assert (tmp_path / ".env").is_file()
 
@@ -556,7 +556,7 @@ def test_init_writes_exact_authorized_scope_and_private_config(tmp_path: Path, m
 def test_init_rejects_invalid_targets_without_writing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, target: str) -> None:
     monkeypatch.chdir(tmp_path)
     assert init_main(["--target", target, "--yes", "--subdomains", "no", "--mode", "quick", "--non-interactive"]) == 2
-    assert not (tmp_path / "quiver.yaml").exists()
+    assert not (tmp_path / "riftavyr.yaml").exists()
     assert not (tmp_path / "config/scope.yaml").exists()
 
 
@@ -564,13 +564,13 @@ def test_init_refuses_without_authorization_and_writes_nothing(tmp_path: Path, m
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("builtins.input", lambda _prompt: "n")
     assert init_main(["--target", "https://example.com", "--mode", "quick"]) == 2
-    assert not (tmp_path / "quiver.yaml").exists()
+    assert not (tmp_path / "riftavyr.yaml").exists()
     assert not (tmp_path / "config/scope.yaml").exists()
 
 
 def test_init_with_explicit_options_is_non_interactive_without_provider(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
-    (tmp_path / ".env.example").write_text("QUIVER_LLM_API_KEY=\n", encoding="utf-8")
+    (tmp_path / ".env.example").write_text("RIFTAVYR_LLM_API_KEY=\n", encoding="utf-8")
     monkeypatch.setattr("builtins.input", lambda _prompt: pytest.fail("unexpected prompt"))
     assert init_main([
         "--target", "https://example.com", "--yes", "--subdomains", "no", "--mode", "quick",
@@ -593,26 +593,26 @@ def test_scope_guard_adds_exact_host_and_rejects_lookalike_match(tmp_path: Path,
 
 
 def test_doctor_fix_dry_run_changes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("QUIVER_CONFIG_FILE", raising=False)
+    monkeypatch.delenv("RIFTAVYR_CONFIG_FILE", raising=False)
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(cli, "run_doctor", lambda **_kwargs: {"ready": True})
     assert cli.main(["doctor", "--fix", "--dry-run"]) == 0
     assert not (tmp_path / "output").exists()
     assert not (tmp_path / "secrets").exists()
-    assert not (tmp_path / "quiver.yaml").exists()
+    assert not (tmp_path / "riftavyr.yaml").exists()
 
 
 def test_doctor_fix_repairs_local_permissions_and_examples(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("QUIVER_CONFIG_FILE", raising=False)
+    monkeypatch.delenv("RIFTAVYR_CONFIG_FILE", raising=False)
     monkeypatch.chdir(tmp_path)
     (tmp_path / "output").mkdir(mode=0o755)
     (tmp_path / "output").chmod(0o755)
-    (tmp_path / "quiver.yaml").write_text("scan: {}\n", encoding="utf-8")
-    (tmp_path / "quiver.yaml").chmod(0o644)
-    (tmp_path / ".env.example").write_text("QUIVER_LLM_API_KEY=\n", encoding="utf-8")
+    (tmp_path / "riftavyr.yaml").write_text("scan: {}\n", encoding="utf-8")
+    (tmp_path / "riftavyr.yaml").chmod(0o644)
+    (tmp_path / ".env.example").write_text("RIFTAVYR_LLM_API_KEY=\n", encoding="utf-8")
     (tmp_path / "config").mkdir()
     (tmp_path / "config/example.yaml").write_text(
-        "quiver:\n  target: https://authorized.example\nscope:\n  allowed_domains: []\n"
+        "riftavyr:\n  target: https://authorized.example\nscope:\n  allowed_domains: []\n"
         "auth_profiles:\n  identities: {}\n",
         encoding="utf-8",
     )
@@ -621,7 +621,7 @@ def test_doctor_fix_repairs_local_permissions_and_examples(tmp_path: Path, monke
     assert cli.main(["doctor", "--fix"]) == 0
     assert stat.S_IMODE((tmp_path / "output").stat().st_mode) == 0o700
     assert not (tmp_path / "secrets").exists()
-    assert stat.S_IMODE((tmp_path / "quiver.yaml").stat().st_mode) == 0o600
+    assert stat.S_IMODE((tmp_path / "riftavyr.yaml").stat().st_mode) == 0o600
     assert (tmp_path / ".env").is_file()
     assert (tmp_path / "config/auth_profiles.yaml").is_file()
     assert stat.S_IMODE((tmp_path / "config/auth_profiles.yaml").stat().st_mode) == 0o600
@@ -633,7 +633,7 @@ def _launcher_fixture(tmp_path: Path) -> tuple[Path, Path]:
     (root / "scripts").mkdir(parents=True)
     (root / "config").mkdir()
     repo = Path(__file__).resolve().parents[1]
-    for script in ("quiver-docker.sh", "ops.py", "docker-common.sh"):
+    for script in ("riftavyr-docker.sh", "ops.py", "docker-common.sh"):
         (root / "scripts" / script).write_bytes((repo / "scripts" / script).read_bytes())
     (root / "docker-compose.yml").write_text("services: {}\n", encoding="utf-8")
     fake_bin = tmp_path / "bin"
@@ -641,7 +641,7 @@ def _launcher_fixture(tmp_path: Path) -> tuple[Path, Path]:
     docker = fake_bin / "docker"
     docker.write_text(
         '#!/bin/sh\n'
-        'printf "target=%s args=%s\n" "$QUIVER_ASSESSMENT_TARGET" "$*" >> "$QUIVER_DOCKER_LOG"\n'
+        'printf "target=%s args=%s\n" "$RIFTAVYR_ASSESSMENT_TARGET" "$*" >> "$RIFTAVYR_DOCKER_LOG"\n'
         'case "$*" in *"ps --status running --services"*) echo security-analyzer;; esac\n'
         'exit 0\n',
         encoding="utf-8",
@@ -653,26 +653,26 @@ def _launcher_fixture(tmp_path: Path) -> tuple[Path, Path]:
 def test_launcher_uses_cli_target_without_scope_yaml(tmp_path: Path) -> None:
     root, fake_bin = _launcher_fixture(tmp_path)
     log = tmp_path / "docker.log"
-    env = {**os.environ, "PATH": f"{fake_bin}:{os.environ['PATH']}", "QUIVER_DOCKER_LOG": str(log)}
+    env = {**os.environ, "PATH": f"{fake_bin}:{os.environ['PATH']}", "RIFTAVYR_DOCKER_LOG": str(log)}
     proc = subprocess.run(
-        ["sh", str(root / "scripts/quiver-docker.sh"), "-u", "https://example.com"],
+        ["sh", str(root / "scripts/riftavyr-docker.sh"), "-u", "https://example.com"],
         cwd=root, text=True, capture_output=True, env=env, check=False,
     )
     assert proc.returncode == 0, proc.stderr
     assert not (root / "config/scope.yaml").exists()
     output = log.read_text(encoding="utf-8")
     assert "target=https://example.com" in output
-    assert "exec security-analyzer quiver -u https://example.com" in output
-    assert "quiver-scope-guard" not in output
-    assert "QUIVER_SCOPE_AUTHORIZATION" not in output
+    assert "exec security-analyzer riftavyr -u https://example.com" in output
+    assert "riftavyr-scope-guard" not in output
+    assert "RIFTAVYR_SCOPE_AUTHORIZATION" not in output
 
 
 def test_launcher_refreshes_proxy_target_when_stack_is_already_running(tmp_path: Path) -> None:
     root, fake_bin = _launcher_fixture(tmp_path)
     log = tmp_path / "docker.log"
-    env = {**os.environ, "PATH": f"{fake_bin}:{os.environ['PATH']}", "QUIVER_DOCKER_LOG": str(log)}
+    env = {**os.environ, "PATH": f"{fake_bin}:{os.environ['PATH']}", "RIFTAVYR_DOCKER_LOG": str(log)}
     proc = subprocess.run(
-        ["sh", str(root / "scripts/quiver-docker.sh"), "-u", "https://second.example"],
+        ["sh", str(root / "scripts/riftavyr-docker.sh"), "-u", "https://second.example"],
         cwd=root, text=True, capture_output=True, env=env, check=False,
     )
     assert proc.returncode == 0, proc.stderr
@@ -697,7 +697,7 @@ def test_install_aborts_on_bad_checksum_before_extract(tmp_path: Path) -> None:
         "  if [ \"$1\" = -o ]; then shift; out=$1; fi\n"
         "  url=$1; shift\n"
         "done\n"
-        "case \"$url\" in *.sha256) printf '%s\\n' '0000000000000000000000000000000000000000000000000000000000000000  quiver-bundle.tar.gz' > \"$out\" ;; *) echo invalid > \"$out\" ;; esac\n",
+        "case \"$url\" in *.sha256) printf '%s\\n' '0000000000000000000000000000000000000000000000000000000000000000  riftavyr-bundle.tar.gz' > \"$out\" ;; *) echo invalid > \"$out\" ;; esac\n",
         encoding="utf-8",
     )
     marker = tmp_path / "tar-called"
@@ -708,8 +708,8 @@ def test_install_aborts_on_bad_checksum_before_extract(tmp_path: Path) -> None:
         **os.environ,
         "PATH": f"{fake_bin}:{os.environ['PATH']}",
         "HOME": str(tmp_path / "home"),
-        "QUIVER_HOME": str(tmp_path / "install"),
-        "QUIVER_VERSION": "v9.9.9",
+        "RIFTAVYR_HOME": str(tmp_path / "install"),
+        "RIFTAVYR_VERSION": "v9.9.9",
     }
     (tmp_path / "home").mkdir()
     result = subprocess.run(["sh", str(repo / "scripts/bootstrap.sh"), "install-release"], env=env, text=True, capture_output=True)
@@ -724,7 +724,7 @@ def test_install_rejects_missing_docker(tmp_path: Path) -> None:
     empty.mkdir()
     result = subprocess.run(
         ["/bin/sh", str(repo / "scripts/bootstrap.sh"), "install-release"],
-        env={"PATH": str(empty), "HOME": str(tmp_path), "QUIVER_VERSION": "v9.9.9"},
+        env={"PATH": str(empty), "HOME": str(tmp_path), "RIFTAVYR_VERSION": "v9.9.9"},
         text=True,
         capture_output=True,
         check=False,

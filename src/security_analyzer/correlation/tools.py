@@ -13,7 +13,7 @@ def _read_artifact(workspace, relative_path: str):
             or any(part in {"", ".", ".."} for part in relative_path.split("/"))
             or not relative_path.endswith(".json")
             or not relative_path.startswith(_ALLOWED_PREFIXES)):
-        raise ValueError("Artifact path is not an allowed QUIVER JSON artifact")
+        raise ValueError("Artifact path is not an allowed RIFTAVYR JSON artifact")
     return workspace.read_json(relative_path)
 
 def build_source_runtime_correlation_tool():

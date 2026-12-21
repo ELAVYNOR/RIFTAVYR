@@ -138,7 +138,7 @@ def evaluate_agent_quality(
 
     return {
         "schema_version": "1.0",
-        "evaluator": "quiver.deterministic_agent_quality",
+        "evaluator": "riftavyr.deterministic_agent_quality",
         "basis": [
             "terminal task completion",
             "evidence references attached to completed tasks",

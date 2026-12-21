@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Built-in viewer page used when the prebuilt SPA bundle is not present.
 
 Zero build step. It talks only to the viewer's existing /api/* endpoints and
@@ -9,7 +9,7 @@ from __future__ import annotations
 FALLBACK_INDEX_HTML = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quiver Agent Viewer</title>
+<title>RIFTAVYR Agent Viewer</title>
 <style>
 :root{--bg:#0f1419;--fg:#e6e6e6;--mut:#8b98a5;--card:#18202a;--bd:#2a3644;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
 @media (prefers-color-scheme: light){:root{--bg:#f6f8fa;--fg:#1f2328;--mut:#656d76;--card:#fff;--bd:#d0d7de}}
@@ -32,7 +32,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0;max-height:480px;overflo
 .tool-body{display:none;margin-top:8px}.tool-body.open{display:block}
 .tool-line{font-size:12.5px;color:var(--mut);margin:2px 0}
 </style></head><body>
-<header><h1>Quiver Agent Viewer</h1><span id="target" class="note"></span><span id="status" class="pill">loading</span></header>
+<header><h1>RIFTAVYR Agent Viewer</h1><span id="target" class="note"></span><span id="status" class="pill">loading</span></header>
 <main>
 <div class="card"><div class="grid" id="stats"></div></div>
 <div class="card"><h2 style="margin-top:0;font-size:15px">Findings</h2>
@@ -146,7 +146,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:0;max-height:480px;overflo
       render(a[0]||{},Array.isArray(a[1])?a[1]:[],(a[2]||{}).markdown||"");
       renderActivity((a[3]||{}).events);
     }).catch(function(e){var m=document.getElementById("err");m.hidden=false;m.textContent="Could not load run data: "+e.message+
-      " (open the tokened link printed by `quiver_agent view`)"}).then(function(){if(!DONE)setTimeout(tick,2000)});
+      " (open the tokened link printed by `riftavyr-agent view`)"}).then(function(){if(!DONE)setTimeout(tick,2000)});
   }
   tick();
 })();

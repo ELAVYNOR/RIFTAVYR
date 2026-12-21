@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""SDK session helpers for Quiver Agent agents."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""SDK session helpers for RIFTAVYR Agent agents."""
 
 from __future__ import annotations
 

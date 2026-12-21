@@ -16,19 +16,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -220,7 +220,7 @@ def test_followup_stage_gets_scope_proxy_env(monkeypatch, stage):
 
 
 def test_watcher_treats_recorded_unreachable_origin_as_note_not_warning():
-    from quiver_audit.stage_watcher import failures_are_known_unreachable
+    from riftavyr_audit.stage_watcher import failures_are_known_unreachable
     origins = {"https://console.myonne.com"}
     dead = [{"url": "https://console.myonne.com/", "error": "TimeoutError"}]
     mixed = dead + [{"url": "https://myonne.com/x", "error": "boom"}]
@@ -479,7 +479,7 @@ def test_burp_chain_refuses_to_use_random_port_when_configured_upstream_is_busy(
         require_configured_port=True,
     )
     assert (started, url, log_handle) == (None, None, None)
-    assert "occupied by a non-Quiver service" in error
+    assert "occupied by a non-RIFTAVYR service" in error
 
 
 def test_resolve_egress_host_enforced_without_proxy_uses_verified_native_proxy(monkeypatch):
@@ -495,7 +495,7 @@ def test_resolve_egress_host_enforced_without_proxy_uses_verified_native_proxy(m
     )
     assert result.allowed and result.mode == "proxy"
 
-def test_host_external_proxy_is_managed_only_after_quiver_healthcheck(monkeypatch):
+def test_host_external_proxy_is_managed_only_after_riftavyr_healthcheck(monkeypatch):
     from security_analyzer.core import egress as egress_module
 
     monkeypatch.setenv("SECURITY_ANALYZER_EGRESS_ENFORCED", "1")
@@ -902,7 +902,7 @@ def test_zap_spider_and_client_spider_are_proxy_pinned_and_scope_filtered(zap_ru
         max_children=80,
         timeout_sec=20,
         proxy_url="http://127.0.0.1:3128",
-        proxy_mode="quiver_scope_proxy",
+        proxy_mode="riftavyr_scope_proxy",
         check_dns=False,
     )
 
@@ -914,7 +914,7 @@ def test_zap_spider_and_client_spider_are_proxy_pinned_and_scope_filtered(zap_ru
     assert metadata["spider"] == "success"
     assert metadata["client_spider"] == "success"
     assert metadata["urls_rejected"] == 1
-    assert metadata["proxy_mode"] == "quiver_scope_proxy"
+    assert metadata["proxy_mode"] == "riftavyr_scope_proxy"
     assert any("connection.proxyChain.host=127.0.0.1" in arg for arg in processes[0].command)
     assert any("connection.proxyChain.port=3128" in arg for arg in processes[0].command)
     assert len(coverage.rejected) == 1
@@ -935,7 +935,7 @@ def test_zap_ajax_spider_is_fallback_when_client_spider_addon_is_missing(zap_run
         max_children=50,
         timeout_sec=20,
         proxy_url="http://127.0.0.1:3128",
-        proxy_mode="quiver_scope_proxy",
+        proxy_mode="riftavyr_scope_proxy",
         check_dns=False,
     )
 
@@ -959,7 +959,7 @@ def test_zap_refuses_untrusted_proxy_before_starting_process(zap_runtime):
         max_children=50,
         timeout_sec=20,
         proxy_url="http://attacker.example:8080",
-        proxy_mode="quiver_scope_proxy",
+        proxy_mode="riftavyr_scope_proxy",
         check_dns=False,
     )
 

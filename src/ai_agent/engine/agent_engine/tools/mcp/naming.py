@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """How an MCP server's tools are named for the model.
 
 Kept apart from the client, and stdlib-only, so a caller can build the

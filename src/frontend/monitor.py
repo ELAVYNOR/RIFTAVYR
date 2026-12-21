@@ -32,7 +32,7 @@ DISABLE_VALUES = {"off", "0", "false", "no"}
 
 
 def monitor_enabled(environ: dict | None = None) -> bool:
-    return str((environ if environ is not None else os.environ).get("QUIVER_MONITOR", "on")).strip().lower() not in DISABLE_VALUES
+    return str((environ if environ is not None else os.environ).get("RIFTAVYR_MONITOR", "on")).strip().lower() not in DISABLE_VALUES
 
 
 def _sanitize(text: str, limit: int) -> str:
@@ -213,7 +213,7 @@ class MonitorService:
                 last = exc
         if self.server is None:
             raise OSError(f"no free loopback port ({last})")
-        self._thread = threading.Thread(target=self.server.serve_forever, name="quiver-monitor", daemon=True)
+        self._thread = threading.Thread(target=self.server.serve_forever, name="riftavyr-monitor", daemon=True)
         self._thread.start()
         return self.server.url
 

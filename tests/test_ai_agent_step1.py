@@ -18,19 +18,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -48,9 +48,9 @@ def _hermetic_environment() -> Iterator[None]:
 
 @pytest.fixture
 def project(tmp_path, monkeypatch):
-    for name in ("QUIVER_SCAN_ID", "QUIVER_AI_BUDGET_DB"):
+    for name in ("RIFTAVYR_SCAN_ID", "RIFTAVYR_AI_BUDGET_DB"):
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
     monkeypatch.chdir(tmp_path)
 
     def write() -> Path:
@@ -90,7 +90,7 @@ from ai_agent.integrations.qito import messages as central_qito
 # ============================================================================
 PKG = (Path(__file__).resolve().parents[1] / "src" / "ai_agent")
 SRC = PKG.parent
-FORBIDDEN = ("security_analyzer", "quiver_evolution")
+FORBIDDEN = ("security_analyzer", "riftavyr_evolution")
 
 
 def _imports(path: Path, *, runtime_only: bool = False, eager_only: bool = False):
@@ -158,7 +158,7 @@ def test_no_import_cycles():
 
 def test_independent_import_and_stability():
     code = (f"import sys; sys.path.insert(0, {str(SRC)!r}); import ai_agent, ai_agent.api, ai_agent.main;"
-            "bad=[m for m in sys.modules if m.split('.')[0] in ('security_analyzer','quiver_evolution','qito')];"
+            "bad=[m for m in sys.modules if m.split('.')[0] in ('security_analyzer','riftavyr_evolution','qito')];"
             "assert not bad, bad")
     subprocess.run([sys.executable, "-I", "-c", code], check=True)
 
@@ -263,7 +263,7 @@ def test_config_yaml_file(tmp_path):
     f = tmp_path / "c.yaml"
     f.write_text("providers:\n  - {name: a, kind: k}\n")
     assert load_config(f).providers[0].name == "a"
-    assert load_config(None, env={"QUIVER_AI_AGENT_CONFIG": str(f)}).providers[0].name == "a"
+    assert load_config(None, env={"RIFTAVYR_AI_AGENT_CONFIG": str(f)}).providers[0].name == "a"
 
 
 def test_request_validation():
@@ -377,7 +377,7 @@ def test_tool_risk_and_memory_isolation():
         with pytest.raises(ProjectCapabilityError):
             await app.tools.invoke(ProjectIdentity("p"), "w", {})
         from ai_agent.contracts import MemoryScope
-        a, b = MemoryScope("security_analyzer"), MemoryScope("quiver_evolution")
+        a, b = MemoryScope("security_analyzer"), MemoryScope("riftavyr_evolution")
         await app.memory.put(a, "k", 1)
         assert await app.memory.get(b, "k") is None and (await app.memory.get(a, "k")).value == 1
     run(go())

@@ -1,4 +1,4 @@
-"""Argparse integration helpers for the existing Quiver CLI.
+"""Argparse integration helpers for the existing RIFTAVYR CLI.
 
 Wire these helpers into security_analyzer/cli.py; keeping the installer parser here
 avoids duplicating installation logic in the main CLI module.
@@ -27,7 +27,7 @@ def add_native_arguments(parser: argparse.ArgumentParser, *, default: str | None
 
 def add_install_parser(subparsers) -> argparse.ArgumentParser:
     parser = subparsers.add_parser(
-        "install", help="Install Quiver dependencies in a native Python environment",
+        "install", help="Install RIFTAVYR dependencies in a native Python environment",
     )
     add_native_arguments(parser)
     parser.add_argument("--native", action="store_true",

@@ -17,19 +17,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -182,7 +182,7 @@ def test_manifest_matches_tree():
 
 def test_ownership_inventory():
     assert all((SRC / e.path).is_file() for e in INVENTORY)
-    assert {"ai_agent", "security_analyzer", "quiver_evolution", "qito"} <= {e.owner for e in INVENTORY}
+    assert {"ai_agent", "security_analyzer", "riftavyr_evolution", "qito"} <= {e.owner for e in INVENTORY}
 
 
 def test_no_stale_project_name():
@@ -219,7 +219,7 @@ def test_central_retry_covers_transient_statuses(status, expected):
 
 def test_step2_provider_and_qito_ownership_boundaries():
     sync_source = (SRC / "ai_agent/providers/sync.py").read_text(encoding="utf-8")
-    evolution_source = (SRC / "quiver_evolution/python/ai/providers.py").read_text(encoding="utf-8")
+    evolution_source = (SRC / "riftavyr_evolution/python/ai/providers.py").read_text(encoding="utf-8")
     qito_source = (SRC / "ai_agent/integrations/qito/client.py").read_text(encoding="utf-8")
 
     assert "class OfflineProvider" not in sync_source

@@ -18,7 +18,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         "max_parallel_agents": 4, "max_verify_calls": 40,
     },
     "agent_sandbox": {
-        "enabled": True, "backend": "docker", "image": "quiver-sandbox:py312",
+        "enabled": True, "backend": "docker", "image": "riftavyr-sandbox:py312",
         "proxy_container": "security-analyzer-egress-proxy",
         "proxy_url": "http://security-analyzer-egress-proxy:3128",
         "require_egress_proxy": True, "default_network_mode": "none",

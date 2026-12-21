@@ -1,4 +1,4 @@
-"""Typed definitions and execution context for the QUIVER tool framework."""
+"""Typed definitions and execution context for the RIFTAVYR tool framework."""
 
 from __future__ import annotations
 

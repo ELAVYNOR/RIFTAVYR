@@ -30,7 +30,7 @@ class InstallReporter:
         succeeded = sum(item.status == InstallStatus.SUCCESS for item in results)
         if not self.quiet:
             print("\n" + "=" * 58)
-            print("QUIVER NATIVE INSTALLATION SUMMARY")
+            print("RIFTAVYR NATIVE INSTALLATION SUMMARY")
             print(f"Successful: {succeeded} | Skipped: {skipped} | Failed/blocked: {failed}")
             dry_run = len(results) == 1 and results[0].name == "plan"
             packages_only = any(item.name == "native-readiness" for item in results)

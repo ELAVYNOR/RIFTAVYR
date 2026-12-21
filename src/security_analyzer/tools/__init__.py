@@ -1,4 +1,4 @@
-"""Lazy public exports for the centralized QUIVER tool framework.
+"""Lazy public exports for the centralized RIFTAVYR tool framework.
 
 Lazy imports keep the low-level tool error/contracts modules usable by governance
 without creating a tools <-> governance package initialization cycle.

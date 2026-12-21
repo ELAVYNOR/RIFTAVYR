@@ -16,7 +16,7 @@ def main(argv: list[str] | None = None) -> int:
     # Load the same installer package without importing the application's runtime
     # before its third-party Python dependencies have been installed.
     module_dir = root / "src" / "security_analyzer" / "core" / "installer"
-    name = "_quiver_native_installer"
+    name = "_riftavyr_native_installer"
     spec = importlib.util.spec_from_file_location(
         name, module_dir / "__init__.py", submodule_search_locations=[str(module_dir)]
     )

@@ -13,19 +13,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -83,7 +83,7 @@ class TestUsageLedger:
     def test_project_root_honours_environment_override(self, tmp_path, monkeypatch):
         (tmp_path / "config").mkdir()
         (tmp_path / "config" / "settings.yaml").write_text("assessment: {}\n", encoding="utf-8")
-        monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+        monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
         assert gov.project_root() == tmp_path.resolve()
 
     def test_explicit_root_must_be_a_directory(self, tmp_path):

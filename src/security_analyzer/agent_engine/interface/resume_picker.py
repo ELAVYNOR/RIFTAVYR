@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Inline arrow-key picker for ``quiver_agent --resume`` with no run name.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Inline arrow-key picker for ``riftavyr-agent --resume`` with no run name.
 
 Draws a short list in the normal terminal (no alternate screen), redraws it in
 place on every key, and returns the chosen run. Keys: up/down, page up/down,

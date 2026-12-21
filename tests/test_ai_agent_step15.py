@@ -40,8 +40,8 @@ def _project_root(tmp_path, monkeypatch):
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "settings.yaml").write_text(
         "ai:\n  enabled: true\n  transport: api\n  api:\n    provider: meta\n    model: muse-spark-1.3\n"
-        "    base_url: https://api.meta.ai/v1\n    api_key_env: QUIVER_LLM_API_KEY\n", encoding="utf-8")
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+        "    base_url: https://api.meta.ai/v1\n    api_key_env: RIFTAVYR_LLM_API_KEY\n", encoding="utf-8")
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
 
 
 def _controller(transport: FakeTransport) -> QITO:

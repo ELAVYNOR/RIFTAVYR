@@ -32,7 +32,7 @@ def _api_settings() -> AIExecutionSettings:
             provider="openai",
             model="gpt-4o",
             base_url="https://api.openai.com/v1",
-            api_key_env="QUIVER_TEST_API_KEY",
+            api_key_env="RIFTAVYR_TEST_API_KEY",
         ),
     )
 

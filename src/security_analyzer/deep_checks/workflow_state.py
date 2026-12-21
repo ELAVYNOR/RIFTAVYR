@@ -1,4 +1,4 @@
-"""State-machine validation and conservative race planning for QUIVER.
+"""State-machine validation and conservative race planning for RIFTAVYR.
 
 This module is a planning/validation layer only. It never sends requests or performs
 state-changing operations. Destructive actions are classified semantically, including

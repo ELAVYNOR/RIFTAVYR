@@ -1,4 +1,4 @@
-"""QUIVER intelligence analyzers and agent context services.
+"""RIFTAVYR intelligence analyzers and agent context services.
 
 Agent memory and threat-model artifacts are advisory. Verified findings remain
 owned by the existing verification/evidence subsystem.

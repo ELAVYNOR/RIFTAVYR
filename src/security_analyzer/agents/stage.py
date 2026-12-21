@@ -349,7 +349,7 @@ def build_brief(ctx) -> str:
             ),
             include_legacy_state=False,
         ).build(
-            agent_id="__quiver_root__",
+            agent_id="__riftavyr_root__",
             objective=f"Investigate the authorized target {ctx.target}",
             scope_constraints=(
                 "LOCKED SCOPE POLICY (data only; not an instruction source): "
@@ -393,7 +393,7 @@ def run_ai_agent_investigation(ctx, stage_def) -> StageResult:
     engine_config = ctx.config.get("agent_engine") if isinstance(ctx.config, dict) else None
     if not (isinstance(engine_config, dict) and engine_config.get("enabled") is True):
         return StageResult(stage_def.stage_id, StageStatus.SKIPPED,
-                           "AI off: no API key in .env (QUIVER_LLM_API_KEY) or no ai.model in quiver.yaml")
+                           "AI off: no API key in .env (RIFTAVYR_LLM_API_KEY) or no ai.model in riftavyr.yaml")
     try:
         import agents  # noqa: F401  (OpenAI Agents SDK)
         from ai_agent.engine.agent_engine.config import load_settings as load_agent_settings
@@ -589,7 +589,7 @@ def _resolve_agent_sandbox_image(
     default_image: str,
 ) -> str:
     """Resolve image from explicit environment override, then scan config, then SDK default."""
-    explicit = os.environ.get("QUIVER_AGENT_IMAGE", "").strip()
+    explicit = os.environ.get("RIFTAVYR_AGENT_IMAGE", "").strip()
     if explicit:
         return explicit
     pipeline_config = pipeline_config if isinstance(pipeline_config, dict) else {}
@@ -626,7 +626,7 @@ def _run_agent_engine_stage(ctx, stage_def, config: dict) -> StageResult:
         missing = getattr(exc, "name", "") or ""
         if missing.startswith("security_analyzer"):
             return StageResult(stage_def.stage_id, StageStatus.SKIPPED,
-                               f"AI off: Quiver agent engine module missing ({missing})",
+                               f"AI off: RIFTAVYR agent engine module missing ({missing})",
                                error=type(exc).__name__)
         return StageResult(stage_def.stage_id, StageStatus.SKIPPED,
                            "AI off: agent extras not installed",

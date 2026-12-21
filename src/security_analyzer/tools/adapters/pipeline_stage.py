@@ -113,7 +113,7 @@ def build_pipeline_stage_tools(orchestrator, *, enabled: bool = False) -> tuple[
             return ToolResult(
                 invocation_id=context.invocation_id,
                 status=result_status,
-                summary=f"QUIVER pipeline stage {_stage_id}: {raw_status or status.value}",
+                summary=f"RIFTAVYR pipeline stage {_stage_id}: {raw_status or status.value}",
                 artifact_paths=artifacts,
                 error_code=None if result_status in {
                     ToolResultStatus.SUCCEEDED, ToolResultStatus.PARTIAL
@@ -122,7 +122,7 @@ def build_pipeline_stage_tools(orchestrator, *, enabled: bool = False) -> tuple[
 
         definitions.append(ToolDefinition(
             name=f"execute_stage_{stage_id}",
-            description=f"Execute the existing QUIVER {stage.title} stage through PipelineOrchestrator",
+            description=f"Execute the existing RIFTAVYR {stage.title} stage through PipelineOrchestrator",
             risk=ToolRisk.CONTROLLED_TEST,
             handler=handler,
             allowed_roles=_STAGE_ROLES[stage_id],

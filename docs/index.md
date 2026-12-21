@@ -1,8 +1,8 @@
-# Quiver handbook
+# RIFTAVYR handbook
 
-**Quiver** is an open-source, scope-enforced web application and API security assessment pipeline. This handbook explains how to install it, run it, read its results and work on its code.
+**RIFTAVYR** is an open-source, scope-enforced web application and API security assessment pipeline. This handbook explains how to install it, run it, read its results and work on its code.
 
-> Use Quiver only on systems you own or are explicitly authorised in writing to test.
+> Use RIFTAVYR only on systems you own or are explicitly authorised in writing to test.
 
 ## Start here
 
@@ -24,4 +24,4 @@
 
 *Did the work finish?* Check stage statuses and `coverage_summary.json`. *What does the evidence establish?* Read the finding, its verification record and the artifacts. A completed stage can still produce an unconfirmed observation, and a zero exit code does not prove full coverage.
 
-[Source repository](https://github.com/Quiver-Security/Quiver.git)
+[Source repository](https://github.com/ELAVYNOR/RIFTAVYR.git)

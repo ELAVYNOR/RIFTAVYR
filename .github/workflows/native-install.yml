@@ -19,14 +19,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Verify installer planning in a clean environment
-        run: |
-          python tests/test_native_install_portability.py
-          python tests/test_native_runtime_compat.py
-          python install.py --profile core-only --dry-run
-          python install.py --profile browser-enabled --dry-run
-          python install.py --profile python-runtime --dry-run
-          python install.py --profile full-scanner --dry-run
+      - name: python tests/test_native_install_portability.py
+        run: python tests/test_native_install_portability.py
+      - name: python tests/test_native_runtime_compat.py
+        run: python tests/test_native_runtime_compat.py
+      - name: python install.py --profile core-only --dry-run
+        run: python install.py --profile core-only --dry-run
+      - name: python install.py --profile browser-enabled --dry-run
+        run: python install.py --profile browser-enabled --dry-run
+      - name: python install.py --profile python-runtime --dry-run
+        run: python install.py --profile python-runtime --dry-run
+      - name: python install.py --profile full-scanner --dry-run
+        run: python install.py --profile full-scanner --dry-run
       - name: Prepare MSYS2 package manager (Windows runner only)
         if: runner.os == 'Windows'
         id: msys2
@@ -34,13 +38,18 @@ jobs:
         with:
           msystem: UCRT64
           update: true
+      - name: Install native libraries for WeasyPrint
+        if: runner.os == 'macOS'
+        run: |
+          brew install glib pango
+          echo "DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix glib)/lib:$(brew --prefix pango)/lib:$(brew --prefix)/lib:/usr/local/lib:/usr/lib" >> "$GITHUB_ENV"
       - name: Create isolated Python environment
         run: |
           python -m venv .venv
           python -c "import os; from pathlib import Path; p=Path('.venv', 'Scripts' if os.name == 'nt' else 'bin').resolve(); open(os.environ['GITHUB_PATH'], 'a', encoding='utf-8').write(str(p)+'\n')"
       - name: Install and verify complete portable Python runtime
         env:
-          QUIVER_MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
+          RIFTAVYR_MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
         run: python install.py --profile python-runtime --yes
       - name: Install development-only dependency group for Linux regression tests
         if: runner.os == 'Linux'
@@ -50,7 +59,7 @@ jobs:
       - name: Compile sources
         run: python -m compileall -q src tests scripts
       - name: Verify application entry points import
-        run: python -c "import security_analyzer.cli, browser, qito, ai_agent, quiver_evolution"
+        run: python -c "import security_analyzer.cli, browser, qito, ai_agent, riftavyr_evolution"
       - name: Run release structure and stage graph audit
         if: runner.os == 'Linux'
         run: python scripts/release_validation.py acceptance

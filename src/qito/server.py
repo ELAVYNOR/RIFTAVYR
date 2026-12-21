@@ -202,10 +202,10 @@ def create_server(host: str = "127.0.0.1", port: int = 8787,
 def main(argv: list[str] | None = None) -> None:
     env = os.environ.get
     parser = argparse.ArgumentParser(prog="python -m qito.server", description="QITO local proxy")
-    parser.add_argument("--host", default=env("QUIVER_QITO_PROXY_HOST", "127.0.0.1"))
-    parser.add_argument("--port", type=int, default=env("QUIVER_QITO_PROXY_PORT", "8787"))
-    parser.add_argument("--openai-url", default=env("QUIVER_QITO_OPENAI_URL", "https://api.openai.com"))
-    parser.add_argument("--anthropic-url", default=env("QUIVER_QITO_ANTHROPIC_URL", "https://api.anthropic.com"))
+    parser.add_argument("--host", default=env("RIFTAVYR_QITO_PROXY_HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=env("RIFTAVYR_QITO_PROXY_PORT", "8787"))
+    parser.add_argument("--openai-url", default=env("RIFTAVYR_QITO_OPENAI_URL", "https://api.openai.com"))
+    parser.add_argument("--anthropic-url", default=env("RIFTAVYR_QITO_ANTHROPIC_URL", "https://api.anthropic.com"))
     args = parser.parse_args(argv)
     server = create_server(args.host, args.port, args.openai_url, args.anthropic_url)
     print(f"QITO proxy on http://{args.host}:{server.server_port}", flush=True)

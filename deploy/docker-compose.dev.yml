@@ -1,6 +1,6 @@
 services:
   security-analyzer:
-    build: &quiver-dev-build
+    build: &riftavyr-dev-build
       context: .
       dockerfile: deploy/Dockerfile
       args:
@@ -9,11 +9,11 @@ services:
     pull_policy: missing
 
   egress-proxy:
-    build: *quiver-dev-build
+    build: *riftavyr-dev-build
     image: security-analyzer:local
     pull_policy: missing
 
   intel-egress-proxy:
-    build: *quiver-dev-build
+    build: *riftavyr-dev-build
     image: security-analyzer:local
     pull_policy: missing

@@ -1,4 +1,4 @@
-"""Native QUIVER proxy backend built on its own browser-capture history.
+"""Native RIFTAVYR proxy backend built on its own browser-capture history.
 
 Feature parity with the Burp backend for the operations the pipeline uses:
 history listing, request inspection, sitemap, and governed replay. It never

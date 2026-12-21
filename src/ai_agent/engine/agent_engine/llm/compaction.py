@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Provider-agnostic conversation compaction.
 
 When an agent's session grows past the model's usable context window, older
@@ -21,7 +21,7 @@ from agents.models.interface import ModelTracing
 from openai.types.responses import ResponseOutputMessage, ResponseOutputText
 
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
-from ai_agent.engine.agent_engine.config.models import QuiverAgentProvider
+from ai_agent.engine.agent_engine.config.models import RiftavyrAgentProvider
 from ai_agent.engine.agent_engine.core.inputs import make_model_settings
 from ai_agent.engine.agent_engine.core.sessions import replace_session_items, session_write_lock
 from ai_agent.engine.agent_engine.llm.context_budget import context_window, count_tokens, output_limit
@@ -268,7 +268,7 @@ async def _summarize(model: str, prompt: str, max_tokens: int) -> str | None:
     ).resolve(ModelSettings(max_tokens=max_tokens))
     try:
         response = (
-            await QuiverAgentProvider()
+            await RiftavyrAgentProvider()
             .get_model(model)
             .get_response(
                 system_instructions=None,

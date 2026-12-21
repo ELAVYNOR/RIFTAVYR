@@ -35,7 +35,7 @@ class ThreatModel:
             "status": "hypothesis_only",
             "disclaimer": (
                 "This is an analyst planning artifact, not a vulnerability finding. "
-                "Validate every hypothesis using in-scope tests and QUIVER evidence verification."
+                "Validate every hypothesis using in-scope tests and RIFTAVYR evidence verification."
             ),
         }
         self.workspace.write_json_atomic("agent_runtime/threat_model.json", model)

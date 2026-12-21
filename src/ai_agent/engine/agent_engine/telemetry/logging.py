@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Per-scan logging setup."""
 
 from __future__ import annotations
@@ -17,8 +17,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
-_SCAN_ID: ContextVar[str | None] = ContextVar("quiver_agent_scan_id", default=None)
-_AGENT_ID: ContextVar[str | None] = ContextVar("quiver_agent_agent_id", default=None)
+_SCAN_ID: ContextVar[str | None] = ContextVar("riftavyr_agent_scan_id", default=None)
+_AGENT_ID: ContextVar[str | None] = ContextVar("riftavyr_agent_agent_id", default=None)
 
 
 def set_scan_id(scan_id: str) -> None:
@@ -36,7 +36,7 @@ def set_agent_id(agent_id: str | None) -> None:
     _AGENT_ID.set(agent_id)
 
 
-class _QuiverAgentContextFilter(logging.Filter):
+class _RiftavyrAgentContextFilter(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
         record.scan_id = _SCAN_ID.get() or "-"
         record.agent_id = _AGENT_ID.get() or "-"
@@ -48,7 +48,7 @@ _DATEFMT = "%Y-%m-%d %H:%M:%S"
 
 
 # Third-party loggers that get noisy at DEBUG. Capped so the file isn't
-# drowned in their internals when QUIVER_AGENT_DEBUG=1.
+# drowned in their internals when RIFTAVYR_AGENT_DEBUG=1.
 _NOISY_LIBS: tuple[str, ...] = (
     "httpx",
     "httpcore",
@@ -59,12 +59,12 @@ _NOISY_LIBS: tuple[str, ...] = (
 )
 
 
-_HANDLER_TAG = "_quiver_agent_scan_handler"
-_STREAM_TAG = "_quiver_agent_stream_handler"
+_HANDLER_TAG = "_riftavyr_agent_scan_handler"
+_STREAM_TAG = "_riftavyr_agent_stream_handler"
 
 
 # ``openai.agents`` is the openai-agents SDK's canonical logger root.
-_TRACKED_ROOTS: tuple[str, ...] = ("quiver_agent", "openai.agents")
+_TRACKED_ROOTS: tuple[str, ...] = ("riftavyr_agent", "openai.agents")
 
 _STDOUT_QUIET_ROOTS: frozenset[str] = frozenset({"openai.agents"})
 
@@ -90,7 +90,7 @@ def _silence_pty_threshold_warning() -> None:
 
 
 def configure_dependency_logging() -> None:
-    """Quiet dependency logging/warnings that obscure Quiver Agent scan logs."""
+    """Quiet dependency logging/warnings that obscure RIFTAVYR Agent scan logs."""
     litellm = sys.modules.get("litellm")
     if litellm is not None:
         with contextlib.suppress(Exception):
@@ -132,13 +132,13 @@ class _CurrentStderrHandler(logging.StreamHandler):  # type: ignore[type-arg]
 def _debug_enabled(debug: bool | None) -> bool:
     if debug is not None:
         return debug
-    return (os.environ.get("QUIVER_AGENT_DEBUG") or "").strip().lower() in {"1", "true", "yes", "on"}
+    return (os.environ.get("RIFTAVYR_AGENT_DEBUG") or "").strip().lower() in {"1", "true", "yes", "on"}
 
 
 def _stream_handler(debug: bool) -> logging.Handler:
     handler = _CurrentStderrHandler(logging.DEBUG if debug else logging.ERROR)
     handler.setFormatter(logging.Formatter(_FORMAT, datefmt=_DATEFMT))
-    handler.addFilter(_QuiverAgentContextFilter())
+    handler.addFilter(_RiftavyrAgentContextFilter())
     handler.addFilter(_StdoutQuietFilter())
     setattr(handler, _STREAM_TAG, True)
     return handler
@@ -166,7 +166,7 @@ def setup_scan_logging(run_dir: Path, *, debug: bool | None = None) -> Callable[
             created if missing and opened append-mode (so re-runs of the
             same scan_id concatenate cleanly).
         debug: When ``True``, stderr handler runs at DEBUG instead of
-            ERROR. ``None`` (default) reads ``QUIVER_AGENT_DEBUG`` env: ``1`` /
+            ERROR. ``None`` (default) reads ``RIFTAVYR_AGENT_DEBUG`` env: ``1`` /
             ``true`` / ``yes`` / ``on`` enables debug.
 
     Returns:
@@ -184,7 +184,7 @@ def setup_scan_logging(run_dir: Path, *, debug: bool | None = None) -> Callable[
     file_handler = logging.FileHandler(log_path, mode="a", encoding="utf-8")
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(logging.Formatter(_FORMAT, datefmt=_DATEFMT))
-    file_handler.addFilter(_QuiverAgentContextFilter())
+    file_handler.addFilter(_RiftavyrAgentContextFilter())
     setattr(file_handler, _HANDLER_TAG, True)
 
     tracked_loggers = [logging.getLogger(name) for name in _TRACKED_ROOTS]

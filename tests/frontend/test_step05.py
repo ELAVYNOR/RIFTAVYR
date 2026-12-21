@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 import _support  # noqa: F401
+
 from frontend import config
 from frontend.server import start_in_thread
 

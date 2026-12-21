@@ -165,7 +165,7 @@ JWT/OIDC failures often enable token forgery, token confusion, cross-service acc
 
 Verification must bind the token to the correct issuer, audience, key, and client context on every acceptance path. Any missing binding enables forgery or confusion.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Authentication and token handling
 

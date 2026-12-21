@@ -279,7 +279,7 @@ def prepare_remediation(workspace, source_path: str | Path | None, progress=None
             progress(index, len(confirmed), finding_id)
         # Audit first; if the append-only record cannot be written, do not stage.
         audit.record(
-            event="remediation_patch_attempt", actor_id="quiver-remediation",
+            event="remediation_patch_attempt", actor_id="riftavyr-remediation",
             actor_type="system", scan_id=workspace.scan_id,
             tool_name="remediation_stage", status="started",
             reason=f"Patch preparation started for {finding_id}",
@@ -287,7 +287,7 @@ def prepare_remediation(workspace, source_path: str | Path | None, progress=None
         try:
             result = _prepare_one(root, scratch_root, finding)
             audit.record(
-                event="remediation_patch_result", actor_id="quiver-remediation",
+                event="remediation_patch_result", actor_id="riftavyr-remediation",
                 actor_type="system", scan_id=workspace.scan_id,
                 tool_name="remediation_stage",
                 status="staged" if result.get("patch_path") else "withheld",
@@ -297,7 +297,7 @@ def prepare_remediation(workspace, source_path: str | Path | None, progress=None
             outcomes.append(result)
         except (RemediationError, OSError, ValueError) as exc:
             audit.record(
-                event="remediation_patch_result", actor_id="quiver-remediation",
+                event="remediation_patch_result", actor_id="riftavyr-remediation",
                 actor_type="system", scan_id=workspace.scan_id,
                 tool_name="remediation_stage", status="rejected",
                 reason=f"Patch preparation rejected for {finding_id}: {type(exc).__name__}",
@@ -402,7 +402,7 @@ def apply_approved_replacement(workspace, source_path: str | Path, finding_id: s
     audit.record(
         event="remediation_patch_apply_requested", actor_id=approval_actor[:128],
         actor_type="human", scan_id=workspace.scan_id,
-        tool_name="quiver_apply", status="approved",
+        tool_name="riftavyr_apply", status="approved",
         reason=approval_reason[:500],
     )
 
@@ -415,7 +415,7 @@ def apply_approved_replacement(workspace, source_path: str | Path, finding_id: s
             backup.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(target, backup)
             backups.append((target, backup))
-            fd, temp_name = tempfile.mkstemp(prefix=f".{target.name}.quiver-", dir=target.parent)
+            fd, temp_name = tempfile.mkstemp(prefix=f".{target.name}.riftavyr-", dir=target.parent)
             temp_path = Path(temp_name)
             with os.fdopen(fd, "w", encoding="utf-8") as handle:
                 handle.write(updated)
@@ -439,7 +439,7 @@ def apply_approved_replacement(workspace, source_path: str | Path, finding_id: s
         audit.record(
             event="remediation_patch_apply_failed", actor_id=approval_actor[:128],
             actor_type="human", scan_id=workspace.scan_id,
-            tool_name="quiver_apply", status="rolled_back",
+            tool_name="riftavyr_apply", status="rolled_back",
             reason="filesystem error while applying patch",
         )
         raise
@@ -449,7 +449,7 @@ def apply_approved_replacement(workspace, source_path: str | Path, finding_id: s
     audit.record(
         event="remediation_patch_applied", actor_id=approval_actor[:128],
         actor_type="human", scan_id=workspace.scan_id,
-        tool_name="quiver_apply", status="applied",
+        tool_name="riftavyr_apply", status="applied",
         reason=approval_reason[:500],
     )
     row["applied_files"] = applied

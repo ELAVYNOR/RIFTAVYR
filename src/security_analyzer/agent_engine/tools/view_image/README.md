@@ -5,13 +5,13 @@ returns it as an image content block for vision-capable models.
 
 - **Implementation:** `agents.sandbox.capabilities.tools.view_image.ViewImageTool`
   (upstream `agents` SDK)
-- **Wired in:** `quiver_agent/agents/factory.py` — added per-run via the SDK
+- **Wired in:** `riftavyr_agent/agents/factory.py` — added per-run via the SDK
   `Filesystem` capability.
-- **Quiver Agent defaults:** screenshots default to
+- **RIFTAVYR Agent defaults:** screenshots default to
   `/workspace/.agent-browser-screenshots/` via `AGENT_BROWSER_SCREENSHOT_DIR`
   (set in `containers/Dockerfile`; dir is created at container start in
   `containers/docker-entrypoint.sh`).
-- **Skill:** screenshot workflow lives in `quiver_agent/skills/tooling/agent_browser.md`.
+- **Skill:** screenshot workflow lives in `riftavyr_agent/skills/tooling/agent_browser.md`.
 - **Recovery:** vision-not-supported model rejections are auto-recovered
   via `security_analyzer.agent_engine.core.sessions.strip_all_images_from_session`, invoked from
-  `quiver_agent/core/execution.py`.
+  `riftavyr_agent/core/execution.py`.

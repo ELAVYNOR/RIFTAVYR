@@ -57,7 +57,7 @@ class QitoProducerTests(unittest.TestCase):
         snap = build_snapshot({"state": state, "definitions": DEFS, "scan_id": "run-1", "finished": False}, generated="2026-01-01T00:00:00.000Z")
         by = {c["id"]: c for c in snap["components"]}
         self.assertEqual(by["qito"]["availability"], "available")
-        for cid in ("quiver-evolution", "ai-agent", "browser"):
+        for cid in ("riftavyr-evolution", "ai-agent", "browser"):
             self.assertEqual(by[cid]["availability"], "unavailable")
 
     def test_existing_recorded_summary_is_not_replaced(self):

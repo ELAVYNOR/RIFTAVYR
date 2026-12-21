@@ -32,7 +32,7 @@ def migrate_legacy_stage_ids(state: dict) -> dict:
     return state
 
 
-WORKFLOW_VERSION = "quiver-workflow-1"
+WORKFLOW_VERSION = "riftavyr-workflow-1"
 
 
 def stamp_workflow_metadata(state: dict, config_fingerprint: str) -> dict:

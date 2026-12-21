@@ -9,7 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Added `docs/installation.md`, `docs/stages.md` (generated from the stage registry), `docs/safety.md` and `docs/dashboard.md`; added `CONTRIBUTING.md` and `SECURITY.md`.
 - Rewrote `docs/usage.md`, `docs/reference.md`, `docs/architecture.md` and `docs/integrations.md` around the real CLI, configuration files and package layout.
 - Updated `docs/evolution.md`, `docs/development.md`, the implementation ledger and `mkdocs.yml`.
-- Unified every repository, issue, release and container-image link to <https://github.com/Quiver-Security/Quiver.git>.
+- Unified every repository, issue, release and container-image link to <https://github.com/ELAVYNOR/RIFTAVYR.git>.
 - Added the Burp extension README and GitHub issue and pull-request templates.
 
 ## 0.2.0 source snapshot

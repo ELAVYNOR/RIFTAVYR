@@ -19,19 +19,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -954,7 +954,7 @@ def test_agent_run_artifacts_default_inside_output_root(tmp_path: Path) -> None:
     run_dir = run_dir_for("scan-123", cwd=tmp_path)
     assert run_dir == tmp_path / "output" / "agent_runs" / "scan-123"
     assert runs_base_dir(cwd=tmp_path) == tmp_path / "output" / "agent_runs"
-    assert not (tmp_path / "quiver_agent_runs").exists()
+    assert not (tmp_path / "riftavyr_agent_runs").exists()
 
 
 def test_agent_stage_seeds_all_declared_prior_evidence_families() -> None:
@@ -1134,13 +1134,13 @@ def test_legacy_output_migration_keeps_audit_source_and_moves_generated_data(tmp
     import subprocess
 
     root = Path(__file__).resolve().parents[1]
-    run = tmp_path / "quiver_agent_runs" / "old-run"
+    run = tmp_path / "riftavyr_agent_runs" / "old-run"
     run.mkdir(parents=True)
     (run / "run.json").write_text("{}", encoding="utf-8")
-    semantic = tmp_path / "quiver_stage1_audit" / "semantic"
+    semantic = tmp_path / "riftavyr_stage1_audit" / "semantic"
     semantic.mkdir(parents=True)
     (semantic / "summary.json").write_text("{}", encoding="utf-8")
-    audit_source = tmp_path / "quiver_audit"
+    audit_source = tmp_path / "riftavyr_audit"
     audit_source.mkdir()
     (audit_source / "cli.py").write_text("SOURCE = True\n", encoding="utf-8")
     duplicate_dir = tmp_path / "output" / "scan-old" / "analysis" / "agent"
@@ -1149,7 +1149,7 @@ def test_legacy_output_migration_keeps_audit_source_and_moves_generated_data(tmp
     (canonical_dir / "agent_quality.json").write_text('{"quality": 1}', encoding="utf-8")
     (duplicate_dir / "agent_quality.json").write_text('{"quality": 1}', encoding="utf-8")
 
-    env = dict(os.environ, QUIVER_PROJECT_ROOT=str(tmp_path))
+    env = dict(os.environ, RIFTAVYR_PROJECT_ROOT=str(tmp_path))
     result = subprocess.run(
         [sys.executable, str(root / "scripts" / "release_validation.py"), "migrate-legacy-outputs"],
         cwd=root, env=env, capture_output=True, text=True, check=False, timeout=10,
@@ -1157,8 +1157,8 @@ def test_legacy_output_migration_keeps_audit_source_and_moves_generated_data(tmp
     assert result.returncode == 0, result.stdout + result.stderr
     assert (tmp_path / "output/agent_runs/old-run/run.json").is_file()
     assert (tmp_path / "output/audit/stage1/previous_semantic/summary.json").is_file()
-    assert not (tmp_path / "quiver_agent_runs").exists()
-    assert not (tmp_path / "quiver_stage1_audit").exists()
+    assert not (tmp_path / "riftavyr_agent_runs").exists()
+    assert not (tmp_path / "riftavyr_stage1_audit").exists()
     assert not duplicate_dir.exists()
     assert (audit_source / "cli.py").is_file()
 

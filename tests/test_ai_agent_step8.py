@@ -17,19 +17,19 @@ import pytest
 pytest.importorskip("agents")
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -49,9 +49,9 @@ def _hermetic_environment() -> Iterator[None]:
 def _isolate_mcp_config(monkeypatch, tmp_path_factory, _hermetic_environment) -> None:
     """Keep tests from connecting to a developer's configured MCP servers."""
     missing = tmp_path_factory.mktemp("mcp-isolation") / "no-servers.json"
-    monkeypatch.setenv("QUIVER_AGENT_MCP_CONFIG", str(missing))
-    monkeypatch.delenv("QUIVER_AGENT_MCP_ONLY", raising=False)
-    monkeypatch.delenv("QUIVER_AGENT_MCP_EXCLUDE", raising=False)
+    monkeypatch.setenv("RIFTAVYR_AGENT_MCP_CONFIG", str(missing))
+    monkeypatch.delenv("RIFTAVYR_AGENT_MCP_ONLY", raising=False)
+    monkeypatch.delenv("RIFTAVYR_AGENT_MCP_EXCLUDE", raising=False)
 
 
 @pytest.fixture(autouse=True)
@@ -267,7 +267,7 @@ def _patch_summary(
                 captured["model"] = model_name
             return FakeModel()
 
-    monkeypatch.setattr(compaction, "QuiverAgentProvider", FakeProvider)
+    monkeypatch.setattr(compaction, "RiftavyrAgentProvider", FakeProvider)
 
 
 @pytest.mark.asyncio
@@ -406,7 +406,7 @@ async def test_maybe_compact_skips_when_summary_fails(monkeypatch: pytest.Monkey
         def get_model(self, _model_name: str | None) -> Any:
             return BoomModel()
 
-    monkeypatch.setattr(compaction, "QuiverAgentProvider", BoomProvider)
+    monkeypatch.setattr(compaction, "RiftavyrAgentProvider", BoomProvider)
     session = FakeSession(_turns(12))
     before = await session.get_items()
 
@@ -760,7 +760,7 @@ def test_openrouter_stream_handler_records_cost() -> None:
         model="moonshotai/kimi-k3", provider=LlmProviders.OPENROUTER
     )
     assert config is not None
-    assert type(config).__name__ == "_QuiverAgentOpenrouterConfig"
+    assert type(config).__name__ == "_RiftavyrAgentOpenrouterConfig"
     handler = config.get_model_response_iterator(streaming_response=iter([]), sync_stream=True)
 
     chunk = {
@@ -1173,7 +1173,7 @@ async def test_full_budget_lifecycle_reserve_then_cap(  # noqa: PLR0915
     sessions: list[Any] = []
     run_config = MagicMock()
 
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     root_session = open_agent_session("root", db_path)
     sessions.append(root_session)
 
@@ -1285,7 +1285,7 @@ async def test_respawned_children_after_reserve_never_spend(
     monkeypatch.setattr(execution, "_compact_session", _noop_compact)
 
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child-a", "recon", parent_id="root")
     snap = await coordinator.snapshot()
     snap["reserve_stopped"] = True
@@ -1333,7 +1333,7 @@ async def test_resumed_parked_root_after_reserve_is_renotified_and_finalizes(
     monkeypatch.setattr(execution, "_compact_session", _noop_compact)
 
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.set_status("root", "waiting")
     snap = await coordinator.snapshot()
     snap["reserve_stopped"] = True
@@ -1384,7 +1384,7 @@ async def test_interactive_budget_pause_then_user_message_extends_and_resumes(
     monkeypatch.setattr(execution, "_compact_session", _noop_compact)
 
     coordinator.set_budget_extender(hooks.extend_budget)
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     root_session = open_agent_session("root", tmp_path / "agents.sqlite")
 
     with patch("security_analyzer.agent_engine.core.hooks.get_global_report_state", return_value=ledger):
@@ -1531,7 +1531,7 @@ async def _call_stop_agent(
 @pytest.mark.asyncio
 async def test_reserve_stop_notifies_root_once(monkeypatch: pytest.MonkeyPatch) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child-a", "recon", parent_id="root")
     await coordinator.register("child-b", "recon", parent_id="root")
 
@@ -1557,7 +1557,7 @@ async def test_reserve_stop_notifies_root_once(monkeypatch: pytest.MonkeyPatch) 
 async def test_reserve_notice_names_the_root_finish_tool(monkeypatch: pytest.MonkeyPatch) -> None:
     coordinator = AgentCoordinator()
     coordinator.root_finish_tool = "finish_pr_review"
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child-a", "recon", parent_id="root")
 
     sent: list[dict[str, Any]] = []
@@ -1577,7 +1577,7 @@ async def test_reserve_notice_names_the_root_finish_tool(monkeypatch: pytest.Mon
 @pytest.mark.asyncio
 async def test_concurrent_reserve_claims_yield_single_root() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     for i in range(12):
         await coordinator.register(f"child-{i}", "recon", parent_id="root")
 
@@ -1590,7 +1590,7 @@ async def test_concurrent_reserve_claims_yield_single_root() -> None:
 @pytest.mark.asyncio
 async def test_claim_reserve_sets_flag_and_wakes_parked_agents() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
 
     flag_before = coordinator.reserve_stopped
@@ -1609,7 +1609,7 @@ async def test_claim_reserve_sets_flag_and_wakes_parked_agents() -> None:
 @pytest.mark.asyncio
 async def test_finish_scan_bypasses_active_agent_guard_after_reserve() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     await coordinator.set_status("child", "running")
 
@@ -1627,7 +1627,7 @@ async def test_finish_scan_bypasses_active_agent_guard_after_reserve() -> None:
 @pytest.mark.asyncio
 async def test_finish_scan_gate_ignores_sub_agent_caller() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     await coordinator.set_status("child", "running")
 
@@ -1657,7 +1657,7 @@ async def test_reserve_stop_notify_noop_without_root(monkeypatch: pytest.MonkeyP
 @pytest.mark.asyncio
 async def test_snapshot_round_trip_preserves_stop_flags() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.trigger_budget_stop()
     await coordinator.claim_reserve_notification()
 
@@ -1674,7 +1674,7 @@ async def test_snapshot_round_trip_preserves_stop_flags() -> None:
 @pytest.mark.asyncio
 async def test_legacy_snapshot_without_stop_flags_defaults_to_false() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     snap = await coordinator.snapshot()
     del snap["budget_stopped"]
     del snap["reserve_stopped"]
@@ -1689,7 +1689,7 @@ async def test_legacy_snapshot_without_stop_flags_defaults_to_false() -> None:
 async def test_randomized_reserve_claim_race_many_interleavings() -> None:
     for seed in range(25):
         coordinator = AgentCoordinator()
-        await coordinator.register("root", "quiver", parent_id=None)
+        await coordinator.register("root", "riftavyr", parent_id=None)
         child_ids = [f"child-{i}" for i in range(8)]
         for child_id in child_ids:
             await coordinator.register(child_id, "recon", parent_id="root")
@@ -1713,7 +1713,7 @@ async def test_randomized_reserve_claim_race_many_interleavings() -> None:
 async def test_reserve_claim_never_loses_root_wake() -> None:
     for _ in range(10):
         coordinator = AgentCoordinator()
-        await coordinator.register("root", "quiver", parent_id=None)
+        await coordinator.register("root", "riftavyr", parent_id=None)
         await coordinator.register("child", "recon", parent_id="root")
 
         root_waiter = asyncio.create_task(coordinator.wait_for_message("root"))
@@ -1733,7 +1733,7 @@ async def test_reserve_claim_never_loses_root_wake() -> None:
 @pytest.mark.asyncio
 async def test_budget_stop_takes_precedence_over_reserve_for_all_roles() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     await coordinator.claim_reserve_notification()
     await coordinator.trigger_budget_stop()
@@ -1747,7 +1747,7 @@ async def test_budget_stop_takes_precedence_over_reserve_for_all_roles() -> None
 @pytest.mark.asyncio
 async def test_root_not_released_by_reserve_alone() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
 
     await coordinator.claim_reserve_notification()
@@ -1764,7 +1764,7 @@ async def test_root_not_released_by_reserve_alone() -> None:
 @pytest.mark.asyncio
 async def test_snapshot_during_concurrent_claims_is_consistent() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     for i in range(6):
         await coordinator.register(f"child-{i}", "recon", parent_id="root")
 
@@ -1785,7 +1785,7 @@ async def test_snapshot_during_concurrent_claims_is_consistent() -> None:
 @pytest.mark.asyncio
 async def test_budget_stop_sets_flag() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
 
     assert coordinator.budget_stopped is False
     await coordinator.trigger_budget_stop()
@@ -1797,7 +1797,7 @@ async def test_budget_stop_unblocks_parked_agent() -> None:
     # A parent parked in wait_for_message (awaiting a child) must be released so
     # it can exit, no matter where in the tree the budget limit was hit.
     coordinator = AgentCoordinator()
-    await coordinator.register("parent", "quiver", parent_id=None)
+    await coordinator.register("parent", "riftavyr", parent_id=None)
 
     waiter = asyncio.create_task(coordinator.wait_for_message("parent"))
     await asyncio.sleep(0)  # let the waiter park
@@ -1820,7 +1820,7 @@ async def test_wait_for_message_returns_immediately_after_budget_stop() -> None:
 @pytest.mark.asyncio
 async def test_pause_for_budget_sets_flag_and_status() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
 
     await coordinator.pause_for_budget("root")
     assert coordinator.budget_paused is True
@@ -1832,7 +1832,7 @@ async def test_resume_from_budget_pause_extends_and_nudges(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child-a", "recon", parent_id="root")
     await coordinator.register("child-b", "recon", parent_id="root")
     await coordinator.pause_for_budget("root")
@@ -1865,7 +1865,7 @@ async def test_resume_from_budget_pause_extends_and_nudges(
 @pytest.mark.asyncio
 async def test_user_send_resumes_budget_pause(tmp_path: Any) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     session = SQLiteSession("root", tmp_path / "agents.db")
     await coordinator.attach_runtime("root", session=session)
     await coordinator.pause_for_budget("root")
@@ -1886,7 +1886,7 @@ async def test_user_send_resumes_budget_pause(tmp_path: Any) -> None:
 @pytest.mark.asyncio
 async def test_non_user_send_does_not_resume_budget_pause(tmp_path: Any) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     session = SQLiteSession("root", tmp_path / "agents.db")
     await coordinator.attach_runtime("root", session=session)
     await coordinator.pause_for_budget("root")
@@ -1905,7 +1905,7 @@ async def test_non_user_send_does_not_resume_budget_pause(tmp_path: Any) -> None
 @pytest.mark.asyncio
 async def test_user_send_starts_fresh_resume_attempt_after_failure() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     await coordinator.park_waiting("child", wait_kind="stalled")
     await coordinator.record_recovery("child")
@@ -1928,7 +1928,7 @@ async def test_user_send_starts_fresh_resume_attempt_after_failure() -> None:
 @pytest.mark.asyncio
 async def test_non_user_send_preserves_failed_resume_state() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     await coordinator.park_waiting("child", wait_kind="stalled")
     await coordinator.record_recovery("child")
@@ -1948,7 +1948,7 @@ async def test_non_user_send_preserves_failed_resume_state() -> None:
 @pytest.mark.asyncio
 async def test_reset_budget_stops_clears_pause_and_normalizes_statuses() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.trigger_budget_stop()
     await coordinator.claim_reserve_notification()
     await coordinator.pause_for_budget("root")
@@ -1964,7 +1964,7 @@ async def test_reset_budget_stops_clears_pause_and_normalizes_statuses() -> None
 @pytest.mark.asyncio
 async def test_reset_budget_stops_can_preserve_pause() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.pause_for_budget("root")
 
     await coordinator.reset_budget_stops(
@@ -1978,7 +1978,7 @@ async def test_reset_budget_stops_can_preserve_pause() -> None:
 @pytest.mark.asyncio
 async def test_snapshot_round_trip_preserves_budget_pause() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.pause_for_budget("root")
 
     snap = await coordinator.snapshot()
@@ -1997,7 +1997,7 @@ async def test_terminal_child_wakes_parked_parent(tmp_path: Any, status: str) ->
     # plain "completed" - must wake the parent parked in wait_for_agents, so the root
     # can finalize the scan instead of hanging for a report that never arrives.
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "SQL Injection", parent_id="root")
     session = SQLiteSession("root", tmp_path / "agents.db")
     await coordinator.attach_runtime("root", session=session)
@@ -2019,7 +2019,7 @@ async def test_agent_finish_without_report_still_wakes_parent(tmp_path: Any) -> 
     # Regression for #947: a child that completes with report_to_parent=False owes its
     # parent a terminal notice, otherwise the parent waits out its full timeout.
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     session = SQLiteSession("root", tmp_path / "agents.db")
     await coordinator.attach_runtime("root", session=session)
@@ -2038,7 +2038,7 @@ async def test_agent_finish_without_report_still_wakes_parent(tmp_path: Any) -> 
 @pytest.mark.asyncio
 async def test_agent_finish_report_suppresses_the_terminal_notice(tmp_path: Any) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     session = SQLiteSession("root", tmp_path / "agents.db")
     await coordinator.attach_runtime("root", session=session)
@@ -2054,7 +2054,7 @@ async def test_agent_finish_report_suppresses_the_terminal_notice(tmp_path: Any)
 @pytest.mark.asyncio
 async def test_stop_agent_notifies_a_parent_that_is_not_the_stopper(tmp_path: Any) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     await coordinator.register("grandchild", "sqli", parent_id="child")
     session = SQLiteSession("child", tmp_path / "agents.db")
@@ -2072,7 +2072,7 @@ async def test_stop_agent_notifies_a_parent_that_is_not_the_stopper(tmp_path: An
 @pytest.mark.asyncio
 async def test_stop_agent_does_not_notify_the_stopping_parent(tmp_path: Any) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     session = SQLiteSession("root", tmp_path / "agents.db")
     await coordinator.attach_runtime("root", session=session)
@@ -2086,7 +2086,7 @@ async def test_stop_agent_does_not_notify_the_stopping_parent(tmp_path: Any) -> 
 @pytest.mark.asyncio
 async def test_notify_parent_on_terminal_ignores_non_terminal_status(tmp_path: Any) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     session = SQLiteSession("root", tmp_path / "agents.db")
     await coordinator.attach_runtime("root", session=session)
@@ -2110,7 +2110,7 @@ class _RecordingStream:
 @pytest.mark.asyncio
 async def test_terminal_notice_does_not_cancel_parent_stream(tmp_path: Any) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     session = SQLiteSession("root", tmp_path / "agents.db")
     stream = _RecordingStream()
@@ -2127,7 +2127,7 @@ async def test_terminal_notice_does_not_cancel_parent_stream(tmp_path: Any) -> N
 @pytest.mark.asyncio
 async def test_send_queues_without_session_and_drains_on_consume(tmp_path: Any) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
 
     assert await coordinator.send("root", {"from": "user", "content": "hello"}) is True
     assert coordinator.pending_counts["root"] == 1
@@ -2147,7 +2147,7 @@ async def test_send_queues_without_session_and_drains_on_consume(tmp_path: Any) 
 @pytest.mark.asyncio
 async def test_error_parked_agent_only_released_by_user_message(tmp_path: Any) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     session = SQLiteSession("child", tmp_path / "agents.db")
     await coordinator.attach_runtime("child", session=session)
@@ -2179,7 +2179,7 @@ async def test_wait_for_message_timeout_returns_false() -> None:
 @pytest.mark.asyncio
 async def test_snapshot_round_trip_preserves_mailboxes() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.send("root", {"from": "user", "content": "queued"})
 
     snap = await coordinator.snapshot()
@@ -2200,7 +2200,7 @@ async def test_run_cycle_parked_parks_instead_of_raising(
     monkeypatch.setattr(execution, "_run_cycle", _boom)
 
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
 
     result = await execution._run_cycle_parked(
         object(),
@@ -2284,7 +2284,7 @@ async def test_structured_provider_refusal_fails_interactive_agent(
         "security_analyzer.agent_engine.core.execution.Runner.run_streamed", lambda *_args, **_kwargs: stream
     )
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
 
     result = await execution._run_cycle(
         MagicMock(),
@@ -2316,7 +2316,7 @@ async def test_structured_provider_refusal_fails_noninteractive_child(
         "security_analyzer.agent_engine.core.execution.Runner.run_streamed", lambda *_args, **_kwargs: stream
     )
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     session = SQLiteSession("root", tmp_path / "agents.db")
     await coordinator.attach_runtime("root", session=session)
@@ -2353,7 +2353,7 @@ async def test_crashing_noninteractive_child_settles_and_wakes_its_parent(
 
     monkeypatch.setattr("security_analyzer.agent_engine.core.execution.Runner.run_streamed", _boom)
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
 
     with pytest.raises(RuntimeError, match="sandbox died mid-turn"):
@@ -2460,7 +2460,7 @@ async def test_interactive_text_only_turn_is_nudged_instead_of_parking(
 ) -> None:
     """A no-tool-call turn must not silently hand control back to the user."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2484,7 +2484,7 @@ async def test_interactive_explicit_park_gets_no_nudge(
 ) -> None:
     """``waiting`` is only reachable via wait_for_user / wait_for_agents."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2504,7 +2504,7 @@ async def test_interactive_recovery_exhaustion_parks_instead_of_crashing(
 ) -> None:
     """A human can resume an interactive scan, so exhaustion parks rather than dies."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2529,7 +2529,7 @@ async def test_interactive_subagent_exhaustion_tells_its_parent(
     report the child can no longer send.
     """
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     calls: list[Any] = []
     monkeypatch.setattr(
@@ -2554,7 +2554,7 @@ async def test_interactive_root_exhaustion_notifies_nobody(
 ) -> None:
     """The root has no parent to report to, so parking stays silent."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     monkeypatch.setattr(
         execution,
         "_run_cycle_parked",
@@ -2573,7 +2573,7 @@ async def test_noninteractive_recovery_exhaustion_crashes(
 ) -> None:
     """No user is present to resume an autonomous run, so it still fails loudly."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2615,7 +2615,7 @@ async def test_recovery_count_survives_a_snapshot_round_trip(
 ) -> None:
     """A resumed agent must not earn a fresh nudge budget and loop forever."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2649,7 +2649,7 @@ async def test_recovery_count_is_cleared_by_a_lifecycle_tool(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2666,7 +2666,7 @@ async def test_recovery_count_is_cleared_by_a_lifecycle_tool(
 async def test_agent_awaiting_a_human_is_never_auto_resumed() -> None:
     """The user can message any agent, so parking for one is not root-only."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
 
     for agent_id in ("root", "child"):
@@ -2677,7 +2677,7 @@ async def test_agent_awaiting_a_human_is_never_auto_resumed() -> None:
 @pytest.mark.asyncio
 async def test_agent_awaiting_other_agents_is_re_checked_on_a_timer() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.park_waiting("root", wait_kind="agents")
 
     timeout = await execution._plain_waiting_timeout(coordinator, "root")
@@ -2705,7 +2705,7 @@ async def test_idle_auto_resumes_stop_after_their_budget() -> None:
 @pytest.mark.asyncio
 async def test_wait_kind_survives_a_snapshot_round_trip() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.park_waiting("root", wait_kind="user")
     await coordinator.record_idle_resume("root")
 
@@ -2796,7 +2796,7 @@ async def test_silent_wait_for_user_is_sent_back_to_reply(
     second cycle, which does say something, parks for real.
     """
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2825,7 +2825,7 @@ async def test_wait_for_user_after_text_parks_without_a_nudge(
 ) -> None:
     """Text written in the same turn as the call is the reply; the park stands."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2851,7 +2851,7 @@ async def test_text_from_an_earlier_nudged_turn_counts_as_the_reply(
     not be bounced back for repeating them.
     """
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2878,7 +2878,7 @@ async def test_whitespace_only_text_does_not_count_as_a_reply(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2902,7 +2902,7 @@ async def test_a_stop_during_a_silent_yield_is_kept(
 ) -> None:
     """An operator stop that lands while the agent is parked must survive the bounce."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
 
     async def _park_then_get_stopped(*_args: Any, **kwargs: Any) -> Any:
@@ -2922,7 +2922,7 @@ async def test_a_stop_during_a_silent_yield_is_kept(
 @pytest.mark.asyncio
 async def test_resume_silent_user_wait_only_touches_a_user_park() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
 
     await coordinator.park_waiting("root", wait_kind="user")
     assert await coordinator.resume_silent_user_wait("root") is True
@@ -2944,7 +2944,7 @@ async def test_a_wait_on_agents_is_never_a_silent_yield(
 ) -> None:
     """Only the human wait needs words first; waiting on a child says nothing by design."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -2964,7 +2964,7 @@ async def test_repeated_silent_yields_exhaust_the_recovery_budget(
 ) -> None:
     """An agent that never writes anything is parked as stalled, not looped forever."""
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     calls: list[Any] = []
     monkeypatch.setattr(
         execution,
@@ -3032,7 +3032,7 @@ async def test_text_only_filter_scrubs_images_then_chains_existing_filter() -> N
 
 The SDK's built-in ``http_status`` policy only retries errors that carry a known
 HTTP status code. Quota/billing (and other provider-side) failures often surface
-*inside* a streamed response as a bare error with no status code, so Quiver adds a
+*inside* a streamed response as a bare error with no status code, so RIFTAVYR adds a
 statusless retry policy to ``DEFAULT_MODEL_RETRY`` to keep them recoverable — the
 behavior the pre-SDK engine had.
 """
@@ -3139,7 +3139,7 @@ from agents.models.openai_responses import OpenAIResponsesModel
 
 from security_analyzer.agent_engine.config import models
 from security_analyzer.agent_engine.config.models import (
-    QuiverAgentProvider,
+    RiftavyrAgentProvider,
     _NonStreamingModel,
     _TurnGuardModel,
     configure_sdk_model_defaults,
@@ -3208,7 +3208,7 @@ def test_other_routes_keep_strict_tool_schemas(model_name: str) -> None:
 def test_routes_through_litellm_matches_the_provider(
     managed: bool, monkeypatch: pytest.MonkeyPatch, model_name: str, litellm: bool
 ) -> None:
-    """The helper must agree with what QuiverAgentProvider actually builds.
+    """The helper must agree with what RiftavyrAgentProvider actually builds.
 
     Callers use it to decide whether a LiteLLM-only request field is safe to
     attach; on the SDK's own clients such a field raises TypeError mid-turn, so
@@ -3219,7 +3219,7 @@ def test_routes_through_litellm_matches_the_provider(
     from ai_agent.engine.agent_engine.config import qito_model
     monkeypatch.setattr(qito_model, "qito_ai_enabled", lambda: managed)
     try:
-        model = QuiverAgentProvider().get_model(model_name)
+        model = RiftavyrAgentProvider().get_model(model_name)
     except ImportError:
         # any-llm's client is an optional dependency; reaching it at all already
         # proves the route is not LiteLLM's.
@@ -3234,13 +3234,13 @@ def test_routes_through_litellm_matches_the_provider(
 
 
 def test_api_type_override_settings(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "gpt-4")
-    monkeypatch.setenv("QUIVER_AGENT_API_TYPE", "chat_completions")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "gpt-4")
+    monkeypatch.setenv("RIFTAVYR_AGENT_API_TYPE", "chat_completions")
     assert uses_chat_completions_tool_schema("gpt-4", Settings()) is True
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "openai/gpt-4")
-    monkeypatch.setenv("QUIVER_AGENT_API_TYPE", "responses")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "openai/gpt-4")
+    monkeypatch.setenv("RIFTAVYR_AGENT_API_TYPE", "responses")
     assert uses_chat_completions_tool_schema("openai/gpt-4", Settings()) is False
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "anthropic/claude-sonnet-4-5")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "anthropic/claude-sonnet-4-5")
     assert uses_chat_completions_tool_schema("anthropic/claude-sonnet-4-5", Settings()) is True
 
 
@@ -3266,22 +3266,22 @@ def test_api_type_overrides_the_api_base_route(
     monkeypatch.setattr(litellm, "api_base", None)
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.setenv("OPENAI_BASE_URL", "")
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "gpt-5")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "gpt-5")
     monkeypatch.setenv("LLM_API_KEY", "test-key")
     monkeypatch.setenv("LLM_API_BASE", "https://gateway.example/v1")
-    monkeypatch.delenv("QUIVER_AGENT_API_TYPE", raising=False)
+    monkeypatch.delenv("RIFTAVYR_AGENT_API_TYPE", raising=False)
     if api_type is not None:
-        monkeypatch.setenv("QUIVER_AGENT_API_TYPE", api_type)
+        monkeypatch.setenv("RIFTAVYR_AGENT_API_TYPE", api_type)
     configure_sdk_model_defaults(Settings())
-    model = QuiverAgentProvider().get_model("gpt-5")
+    model = RiftavyrAgentProvider().get_model("gpt-5")
     while isinstance(model, _NonStreamingModel | _TurnGuardModel | RequestLoggingModel):
         model = model._inner
     assert isinstance(model, qito_model.QitoBackedModel if managed else expected)
 
 
 def _settings(monkeypatch: pytest.MonkeyPatch, model: str, api_base: str | None) -> Settings:
-    monkeypatch.setenv("QUIVER_AGENT_LLM", model)
-    monkeypatch.delenv("QUIVER_AGENT_API_TYPE", raising=False)
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", model)
+    monkeypatch.delenv("RIFTAVYR_AGENT_API_TYPE", raising=False)
     for name in ("LLM_API_BASE", "OPENAI_API_BASE", "OPENAI_BASE_URL"):
         monkeypatch.delenv(name, raising=False)
     if api_base is not None:
@@ -3307,9 +3307,9 @@ def test_resolve_api_type_follows_the_catalog_not_the_base_url(
 
 def test_resolve_api_type_explicit_override_wins(monkeypatch: pytest.MonkeyPatch) -> None:
     _settings(monkeypatch, "gpt-daybreak-blue-latest", "https://gateway.example/v1")
-    monkeypatch.setenv("QUIVER_AGENT_API_TYPE", "chat_completions")
+    monkeypatch.setenv("RIFTAVYR_AGENT_API_TYPE", "chat_completions")
     assert resolve_api_type("gpt-daybreak-blue-latest", Settings()) == "chat_completions"
-    monkeypatch.setenv("QUIVER_AGENT_API_TYPE", "Responses")
+    monkeypatch.setenv("RIFTAVYR_AGENT_API_TYPE", "Responses")
     assert resolve_api_type("gpt-5", Settings()) == "responses"
 
 
@@ -3320,8 +3320,8 @@ def test_resolve_api_type_explicit_override_wins(monkeypatch: pytest.MonkeyPatch
 def test_reasoning_effort_is_case_insensitive(
     monkeypatch: pytest.MonkeyPatch, raw: str, expected: str
 ) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_REASONING_EFFORT", raw)
-    monkeypatch.setenv("QUIVER_AGENT_DEDUPE_REASONING_EFFORT", raw)
+    monkeypatch.setenv("RIFTAVYR_AGENT_REASONING_EFFORT", raw)
+    monkeypatch.setenv("RIFTAVYR_AGENT_DEDUPE_REASONING_EFFORT", raw)
     settings = Settings()
     assert settings.llm.reasoning_effort == expected
     assert settings.dedupe.reasoning_effort == expected
@@ -3330,7 +3330,7 @@ def test_reasoning_effort_is_case_insensitive(
 def test_configure_sdk_api_route_follows_the_given_model(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """A ``model=`` override picks its own route, not ``QUIVER_AGENT_LLM``'s."""
+    """A ``model=`` override picks its own route, not ``RIFTAVYR_AGENT_LLM``'s."""
     routes: list[str] = []
     monkeypatch.setattr(models, "set_default_openai_api", routes.append)
     settings = _settings(monkeypatch, "gpt-5", "https://gateway.example/v1")
@@ -3373,9 +3373,9 @@ if TYPE_CHECKING:
 
 
 PRICE_ENV = (
-    "QUIVER_AGENT_LLM_INPUT_COST_PER_MTOK",
-    "QUIVER_AGENT_LLM_OUTPUT_COST_PER_MTOK",
-    "QUIVER_AGENT_LLM_CACHED_INPUT_COST_PER_MTOK",
+    "RIFTAVYR_AGENT_LLM_INPUT_COST_PER_MTOK",
+    "RIFTAVYR_AGENT_LLM_OUTPUT_COST_PER_MTOK",
+    "RIFTAVYR_AGENT_LLM_CACHED_INPUT_COST_PER_MTOK",
 )
 
 
@@ -3383,7 +3383,7 @@ PRICE_ENV = (
 def _isolated_settings(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     for name in PRICE_ENV:
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "gateway/unpriced-model")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "gateway/unpriced-model")
     monkeypatch.setattr(loader, "_override", tmp_path / "missing.json")
     monkeypatch.setattr(loader, "_cached", None)
 
@@ -3467,8 +3467,8 @@ def test_unpriced_model_without_manual_rates_costs_zero() -> None:
 def test_manual_rates_price_usage_and_override_observed_cost(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM_INPUT_COST_PER_MTOK", "2")
-    monkeypatch.setenv("QUIVER_AGENT_LLM_OUTPUT_COST_PER_MTOK", "8")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_INPUT_COST_PER_MTOK", "2")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_OUTPUT_COST_PER_MTOK", "8")
     ledger = LLMUsageLedger()
 
     ledger.record(agent_id="a", usage=_usage(1000, 200), model="gateway/unpriced-model")
@@ -3485,8 +3485,8 @@ def test_manual_rates_from_config_file(tmp_path: Path, monkeypatch: pytest.Monke
         json.dumps(
             {
                 "env": {
-                    "QUIVER_AGENT_LLM_INPUT_COST_PER_MTOK": "2",
-                    "QUIVER_AGENT_LLM_OUTPUT_COST_PER_MTOK": "8",
+                    "RIFTAVYR_AGENT_LLM_INPUT_COST_PER_MTOK": "2",
+                    "RIFTAVYR_AGENT_LLM_OUTPUT_COST_PER_MTOK": "8",
                 }
             }
         ),
@@ -3502,8 +3502,8 @@ def test_manual_rates_from_config_file(tmp_path: Path, monkeypatch: pytest.Monke
 
 @_merge_pytest.mark.usefixtures('_isolated_settings')
 def test_manual_rates_only_price_the_configured_model(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM_INPUT_COST_PER_MTOK", "2")
-    monkeypatch.setenv("QUIVER_AGENT_LLM_OUTPUT_COST_PER_MTOK", "8")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_INPUT_COST_PER_MTOK", "2")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_OUTPUT_COST_PER_MTOK", "8")
     ledger = LLMUsageLedger()
 
     ledger.record(agent_id="a", usage=_usage(1000, 200), model="gateway/unpriced-model")
@@ -3520,8 +3520,8 @@ def test_manual_rates_only_price_the_configured_model(monkeypatch: pytest.Monkey
 
 @_merge_pytest.mark.usefixtures('_isolated_settings')
 def test_cached_tokens_fall_back_to_input_rate(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM_INPUT_COST_PER_MTOK", "5")
-    monkeypatch.setenv("QUIVER_AGENT_LLM_OUTPUT_COST_PER_MTOK", "7")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_INPUT_COST_PER_MTOK", "5")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_OUTPUT_COST_PER_MTOK", "7")
     ledger = LLMUsageLedger()
 
     ledger.record(
@@ -3535,8 +3535,8 @@ def test_cached_tokens_fall_back_to_input_rate(monkeypatch: pytest.MonkeyPatch) 
 def test_hydrated_usage_uses_configured_rates_not_persisted_cost(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM_INPUT_COST_PER_MTOK", "2")
-    monkeypatch.setenv("QUIVER_AGENT_LLM_OUTPUT_COST_PER_MTOK", "8")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_INPUT_COST_PER_MTOK", "2")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_OUTPUT_COST_PER_MTOK", "8")
     original = LLMUsageLedger()
     original.record(agent_id="a", usage=_usage(1000, 200), model="gateway/unpriced-model")
     persisted = original.to_record()
@@ -3552,14 +3552,14 @@ def test_hydrated_usage_uses_configured_rates_not_persisted_cost(
 @_merge_pytest.mark.usefixtures('_isolated_settings')
 @pytest.mark.parametrize("value", ["invalid", "-1", "nan", "inf"])
 def test_invalid_manual_rate_is_rejected(value: str, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM_INPUT_COST_PER_MTOK", value)
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_INPUT_COST_PER_MTOK", value)
     with pytest.raises(ValidationError):
         LlmSettings()
 
 
 @_merge_pytest.mark.usefixtures('_isolated_settings')
 def test_zero_cost_overrides_manual_rates(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM_INPUT_COST_PER_MTOK", "10")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM_INPUT_COST_PER_MTOK", "10")
     ledger = LLMUsageLedger()
     ledger.zero_cost = True
 

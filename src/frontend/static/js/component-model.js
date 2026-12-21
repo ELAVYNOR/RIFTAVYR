@@ -114,7 +114,7 @@ export const itemTone = (status) => ITEM_TONES[status] || "neutral";
 
 export const COMPONENT_NOTICES = Object.freeze({
   "security-analyzer": "Summary data only. This page has no controls to start, stop, retry or change an assessment.",
-  "quiver-evolution": "Summary data only. Recorded task and usage figures are shown; nothing here can start or alter a cycle.",
+  "riftavyr-evolution": "Summary data only. Recorded task and usage figures are shown; nothing here can start or alter a cycle.",
   qito: "Test identifiers and aggregates only. Raw prompts, session material, transport credentials and policy configuration are never displayed.",
   "ai-agent": "High-level summaries only. Hidden reasoning, private prompts and sensitive artifacts are never displayed, and there are no tool controls.",
   browser: "Status summaries only. There is no remote browser control, and account or session secrets are never displayed.",

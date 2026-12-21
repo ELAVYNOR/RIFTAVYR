@@ -17,30 +17,30 @@ class OwnershipEntry:
 
 
 _E = OwnershipEntry
-_EV = "quiver_evolution/python/"
+_EV = "riftavyr_evolution/python/"
 _SA = "security_analyzer/"
 _EN = "ai_agent/engine/agent_engine/"
 
 INVENTORY: tuple[OwnershipEntry, ...] = (
     _E(_EV + "ai/contracts.py", "model request/response contracts", "ai_agent", "ai_agent/contracts", "migrate"),
-    _E(_EV + "ai/providers.py", "Evolution provider construction and deterministic offline reasoning", "quiver_evolution", _EV + "ai/providers.py", "keep", True),
+    _E(_EV + "ai/providers.py", "Evolution provider construction and deterministic offline reasoning", "riftavyr_evolution", _EV + "ai/providers.py", "keep", True),
     _E(_EV + "ai/router.py", "model routing, retries, fallback, budget, QITO call", "ai_agent", "ai_agent/models + orchestration", "migrate", True),
     _E(_EV + "ai/usage.py", "usage ledger", "ai_agent", "ai_agent/governance", "migrate"),
     _E(_EV + "ai/guard.py", "output schema validation and grounding", "ai_agent", "ai_agent/verification", "migrate"),
-    _E(_EV + "ai/prompts.py", "compatibility facade for centrally owned Evolution prompts and schemas", "ai_agent", "ai_agent/prompts/projects/quiver_evolution.py", "adapter"),
+    _E(_EV + "ai/prompts.py", "compatibility facade for centrally owned Evolution prompts and schemas", "ai_agent", "ai_agent/prompts/projects/riftavyr_evolution.py", "adapter"),
     _E("ai_agent/prompts/registry.py", "reusable versioned prompt registry and templates", "ai_agent", "ai_agent/prompts/registry.py", "keep"),
     _E("ai_agent/prompts/texts.py", "reusable agent and runtime prompt texts", "ai_agent", "ai_agent/prompts/texts.py", "keep"),
     _E("ai_agent/prompts/templates/system_prompt.jinja", "generic agent system prompt template", "ai_agent", "ai_agent/prompts/templates/system_prompt.jinja", "keep"),
     _E("ai_agent/prompts/templates/scope.jinja", "generic scope context prompt template", "ai_agent", "ai_agent/prompts/templates/scope.jinja", "keep"),
     _E("ai_agent/memory/agent_memory.py", "generic append-only evidence-aware agent memory", "ai_agent", "ai_agent/memory/agent_memory.py", "keep"),
     _E("ai_agent/memory/sqlite_store.py", "durable project/tenant/run/agent-scoped memory store", "ai_agent", "ai_agent/memory/sqlite_store.py", "keep"),
-    _E(_EV + "reasoning/ai_reasoner.py", "root-cause AI reasoning caller", "quiver_evolution", "integrations/ai_agent_client.py", "adapter"),
-    _E(_EV + "reasoning/planner.py", "plan review AI caller", "quiver_evolution", "integrations/ai_agent_client.py", "adapter"),
-    _E(_EV + "evolution/generator.py", "codegen AI caller", "quiver_evolution", "integrations/ai_agent_client.py", "adapter"),
-    _E(_EV + "evolution/pipeline.py", "pipeline AI caller", "quiver_evolution", "integrations/ai_agent_client.py", "adapter"),
-    _E(_EV + "continuous/engine.py", "continuous-loop AI caller", "quiver_evolution", "integrations/ai_agent_client.py", "adapter"),
-    _E(_EV + "evaluation/intel_bench.py", "AI benchmark caller", "quiver_evolution", "integrations/ai_agent_client.py", "adapter"),
-    _E(_EV + "step2_cli.py", "CLI constructing ModelRouter", "quiver_evolution", "integrations/ai_agent_client.py", "adapter"),
+    _E(_EV + "reasoning/ai_reasoner.py", "root-cause AI reasoning caller", "riftavyr_evolution", "integrations/ai_agent_client.py", "adapter"),
+    _E(_EV + "reasoning/planner.py", "plan review AI caller", "riftavyr_evolution", "integrations/ai_agent_client.py", "adapter"),
+    _E(_EV + "evolution/generator.py", "codegen AI caller", "riftavyr_evolution", "integrations/ai_agent_client.py", "adapter"),
+    _E(_EV + "evolution/pipeline.py", "pipeline AI caller", "riftavyr_evolution", "integrations/ai_agent_client.py", "adapter"),
+    _E(_EV + "continuous/engine.py", "continuous-loop AI caller", "riftavyr_evolution", "integrations/ai_agent_client.py", "adapter"),
+    _E(_EV + "evaluation/intel_bench.py", "AI benchmark caller", "riftavyr_evolution", "integrations/ai_agent_client.py", "adapter"),
+    _E(_EV + "step2_cli.py", "CLI constructing ModelRouter", "riftavyr_evolution", "integrations/ai_agent_client.py", "adapter"),
     _E(_SA + "core/ai_provider_registry.py", "provider metadata and trusted hosts", "ai_agent", "ai_agent/providers", "migrate"),
     _E(_SA + "core/model_capabilities.py", "model capability profile", "ai_agent", "ai_agent/models", "migrate"),
     _E(_SA + "core/model_price_overrides.py", "model pricing overrides", "ai_agent", "ai_agent/models", "migrate"),
@@ -90,12 +90,12 @@ INVENTORY: tuple[OwnershipEntry, ...] = (
     _E(_SA + "policy/tool_runtime.py", "scanner tool gateway", "security_analyzer", "ai_agent/contracts.ToolProvider", "keep"),
     _E(_SA + "policy/orchestration.py", "sandbox runtime controller", "security_analyzer", "security_analyzer/agent_engine/runtime", "keep"),
     _E("ai_agent/models/sync_router.py", "compatibility exports for the synchronous provider contract", "ai_agent", "ai_agent/providers/sync.py", "adapter"),
-    _E(_EV + "integrations/sync_router.py", "Evolution routing, config and policy adapter over the central router", "quiver_evolution", "quiver_evolution/python/integrations/sync_router.py", "keep", True),
-    _E(_EV + "integrations/ai_agent_client.py", "Evolution task API over the project router", "quiver_evolution", "quiver_evolution/python/integrations/sync_router.py", "adapter"),
+    _E(_EV + "integrations/sync_router.py", "Evolution routing, config and policy adapter over the central router", "riftavyr_evolution", "riftavyr_evolution/python/integrations/sync_router.py", "keep", True),
+    _E(_EV + "integrations/ai_agent_client.py", "Evolution task API over the project router", "riftavyr_evolution", "riftavyr_evolution/python/integrations/sync_router.py", "adapter"),
     _E("ai_agent/integrations/sync_bridge.py", "sync-to-async bridge for adapters", "ai_agent", "ai_agent/integrations", "keep"),
     _E("ai_agent/integrations/completion.py", "central text completion for direct-wire callers", "ai_agent", "ai_agent/integrations", "keep"),
     _E("ai_agent/integrations/backends.py", "internal backend dispatch (interactive agent runtime)", "ai_agent", "ai_agent/integrations", "keep"),
-    _E("ai_agent/integrations/client.py", "generic project-bound client (Quiver Evolution uses its own integrations/ai_agent_client.py)", "ai_agent", "ai_agent/integrations", "keep"),
+    _E("ai_agent/integrations/client.py", "generic project-bound client (RIFTAVYR Evolution uses its own integrations/ai_agent_client.py)", "ai_agent", "ai_agent/integrations", "keep"),
     _E("qito/api.py", "QITO controller", "qito", "qito", "keep"),
     _E("qito/provider_adapter.py", "QITO provider capabilities", "qito", "qito", "keep"),
 )

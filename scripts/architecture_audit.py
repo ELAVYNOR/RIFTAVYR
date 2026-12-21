@@ -969,7 +969,7 @@ _SOURCES: dict[str, str] = {'semantic': '#!/usr/bin/env python3\n'
          '    runtime_scans = []\n'
          '    try:\n'
          '        from security_analyzer.core.workspace import WorkspaceManager\n'
-         '        from quiver_audit.runtime_verifier import RuntimeVerifier\n'
+         '        from riftavyr_audit.runtime_verifier import RuntimeVerifier\n'
          '        output_root_name = str(settings.get("output_root") or "output")\n'
          '        runtime_root = (root / output_root_name).resolve()\n'
          '        if runtime_root.is_dir() and root in runtime_root.parents:\n'
@@ -1460,10 +1460,10 @@ _SOURCES: dict[str, str] = {'semantic': '#!/usr/bin/env python3\n'
                        'if __name__ == "__main__":\n'
                        '    raise SystemExit(main())\n'}
 
-_SOURCE_FILES: dict[str, str] = {'semantic': 'quiver_stage1_semantic_audit.py',
- 'deep': 'quiver_stage1_deep_verifier.py',
- 'callgraph': 'quiver_stage_callgraph.py',
- 'restriction-review': 'quiver_restriction_review_gate.py'}
+_SOURCE_FILES: dict[str, str] = {'semantic': 'riftavyr_stage1_semantic_audit.py',
+ 'deep': 'riftavyr_stage1_deep_verifier.py',
+ 'callgraph': 'riftavyr_stage_callgraph.py',
+ 'restriction-review': 'riftavyr_restriction_review_gate.py'}
 
 
 _MODULES: dict[str, types.ModuleType] = {}
@@ -1478,7 +1478,7 @@ def load_module(command: str) -> types.ModuleType:
         return cached
     source_name = _SOURCE_FILES[command]
     virtual_path = ROOT / "scripts" / source_name
-    module_name = f"_quiver_architecture_audit_{command.replace('-', '_')}"
+    module_name = f"_riftavyr_architecture_audit_{command.replace('-', '_')}"
     module = types.ModuleType(module_name)
     module.__file__ = str(virtual_path)
     module.__package__ = ""

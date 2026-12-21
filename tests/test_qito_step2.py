@@ -17,19 +17,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -131,15 +131,15 @@ def _req(scope, **kw):
 
 
 def test_qito_cannot_be_disabled(monkeypatch):
-    monkeypatch.setenv("QUIVER_QITO_ENABLED", "false")
+    monkeypatch.setenv("RIFTAVYR_QITO_ENABLED", "false")
     cfg = QitoConfig.from_env()
     assert not hasattr(cfg, "enabled")
 
 
 def test_no_limit_or_disable_code_left_in_src():
     banned = re.compile(
-        r"QUIVER_QITO_ENABLED|assert_budget_available|BudgetLimitExceeded|mark_unpriced|"
-        r"QUIVER_UNKNOWN_PRICE_TOKEN_CAP|spendable_limit_usd|reserve_fraction"
+        r"RIFTAVYR_QITO_ENABLED|assert_budget_available|BudgetLimitExceeded|mark_unpriced|"
+        r"RIFTAVYR_UNKNOWN_PRICE_TOKEN_CAP|spendable_limit_usd|reserve_fraction"
     )
     hits = [
         str(path.relative_to(ROOT))
@@ -280,15 +280,15 @@ def test_agent_runtime_rejects_usage_ceilings():
 # ============================================================================
 def test_config_defaults_and_env():
     assert QitoConfig__54_qito_step1_workspace_co.from_env({}).mode is QitoMode.BALANCED
-    c = QitoConfig__54_qito_step1_workspace_co.from_env({"QUIVER_QITO_ENABLED": "false", "QUIVER_QITO_MODE": "Precision",
-                             "QUIVER_QITO_TELEMETRY": "0"})
+    c = QitoConfig__54_qito_step1_workspace_co.from_env({"RIFTAVYR_QITO_ENABLED": "false", "RIFTAVYR_QITO_MODE": "Precision",
+                             "RIFTAVYR_QITO_TELEMETRY": "0"})
     assert not hasattr(c, "enabled") and c.mode is QitoMode.PRECISION and not c.telemetry
 
 
 def test_config_invalid():
     with pytest__54_qito_step1_workspace_co.raises(ValueError):
-        QitoConfig__54_qito_step1_workspace_co.from_env({"QUIVER_QITO_MODE": "x"})
-    assert not hasattr(QitoConfig__54_qito_step1_workspace_co.from_env({"QUIVER_QITO_ENABLED": "maybe"}), "enabled")
+        QitoConfig__54_qito_step1_workspace_co.from_env({"RIFTAVYR_QITO_MODE": "x"})
+    assert not hasattr(QitoConfig__54_qito_step1_workspace_co.from_env({"RIFTAVYR_QITO_ENABLED": "maybe"}), "enabled")
 
 
 def test_mode_policies_ordered():
@@ -390,7 +390,7 @@ def test_compact_session_failure_propagates():
 
 
 def test_singleton_reset(monkeypatch):
-    monkeypatch.setenv("QUIVER_QITO_MODE", "aggressive")
+    monkeypatch.setenv("RIFTAVYR_QITO_MODE", "aggressive")
     reset_engine()
     from qito import get_engine
     assert get_engine().config.mode is QitoMode.AGGRESSIVE
@@ -596,10 +596,10 @@ def _big_recon() -> str:
 
 @pytest.fixture
 def _fresh_engine(monkeypatch, tmp_path):
-    monkeypatch.setenv("QUIVER_QITO_TELEMETRY", "0")
-    monkeypatch.delenv("QUIVER_QITO_ENABLED", raising=False)
-    monkeypatch.setenv("QUIVER_SCAN_ID", "qito-tests")
-    monkeypatch.setenv("QUIVER_AI_BUDGET_DB", str(tmp_path / "ai_budget.sqlite3"))
+    monkeypatch.setenv("RIFTAVYR_QITO_TELEMETRY", "0")
+    monkeypatch.delenv("RIFTAVYR_QITO_ENABLED", raising=False)
+    monkeypatch.setenv("RIFTAVYR_SCAN_ID", "qito-tests")
+    monkeypatch.setenv("RIFTAVYR_AI_BUDGET_DB", str(tmp_path / "ai_budget.sqlite3"))
     reset_engine__60_qito_wiring_fixes()
     yield
     reset_engine__60_qito_wiring_fixes()
@@ -784,7 +784,7 @@ def test_agent_gateway_accounts_for_instructions_and_tool_schemas(monkeypatch):
     from qito import reset_engine
     from qito.engine import get_engine
 
-    monkeypatch.setenv("QUIVER_QITO_TELEMETRY", "1")
+    monkeypatch.setenv("RIFTAVYR_QITO_TELEMETRY", "1")
     reset_engine()
     try:
         optimize_messages__60_qito_wiring_fixes(

@@ -18,19 +18,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -73,8 +73,8 @@ import io
 # Merged from legacy tests/ai_agent/test_step4.py
 # ============================================================================
 SRC = (Path(__file__).resolve().parents[1] / "src")
-EVOLUTION = SRC / "quiver_evolution" / "python"
-PROJECTS = ("security_analyzer", "quiver_evolution")
+EVOLUTION = SRC / "riftavyr_evolution" / "python"
+PROJECTS = ("security_analyzer", "riftavyr_evolution")
 WIRE_MARKS = ("/chat/completions", "/v1/messages", ":generateContent", "/api/embeddings", "/api/generate")
 
 
@@ -114,7 +114,7 @@ def test_projects_build_no_provider_endpoints():
     assert bad == []
 
 
-@pytest.mark.parametrize("package", ["quiver_evolution"])
+@pytest.mark.parametrize("package", ["riftavyr_evolution"])
 def test_evolution_has_no_static_analyzer_import(package):
     bad = [(str(p.relative_to(SRC)), m) for p in _files(package) for m in _imports(p)
            if m.split(".")[0] == "security_analyzer"]
@@ -146,8 +146,8 @@ def test_evolution_aliases(monkeypatch):
     for old, new in (("ai.guard", "guard"), ("ingest.schema_validator", "schema")):
         assert importlib.import_module(old) is importlib.import_module(f"ai_agent.engine.evolution.{new}")
     prompts = importlib.import_module("ai.prompts")
-    central = importlib.import_module("ai_agent.prompts.projects.quiver_evolution")
-    assert prompts.__file__.endswith("quiver_evolution/python/ai/prompts.py")
+    central = importlib.import_module("ai_agent.prompts.projects.riftavyr_evolution")
+    assert prompts.__file__.endswith("riftavyr_evolution/python/ai/prompts.py")
     assert prompts.PROMPTS is central.PROMPTS
     assert prompts.build_request is central.build_request
 
@@ -342,9 +342,9 @@ class ArchitectureTests(unittest.TestCase):
     AI_MODULES = (
         "security_analyzer/ai/triage.py", "security_analyzer/ai/review.py",
         "security_analyzer/policy/orchestration.py",
-        "quiver_evolution/python/ai/providers.py", "quiver_evolution/python/ai/router.py",
-        "quiver_evolution/python/reasoning/ai_reasoner.py", "quiver_evolution/python/reasoning/planner.py",
-        "quiver_evolution/python/evolution/generator.py", "quiver_evolution/python/evolution/pipeline.py")
+        "riftavyr_evolution/python/ai/providers.py", "riftavyr_evolution/python/ai/router.py",
+        "riftavyr_evolution/python/reasoning/ai_reasoner.py", "riftavyr_evolution/python/reasoning/planner.py",
+        "riftavyr_evolution/python/evolution/generator.py", "riftavyr_evolution/python/evolution/pipeline.py")
 
     def test_ai_callers_import_no_transport_or_http_client(self):
         banned = {"requests", "httpx", "urllib.request", "litellm", "openai", "anthropic",
@@ -355,15 +355,15 @@ class ArchitectureTests(unittest.TestCase):
     def test_no_provider_wire_paths_in_applications(self):
         marks = ("/chat/completions\"", "/v1/messages\"", ":generateContent\"", "api.openai.com", "api.anthropic.com")
         bad = [(m, k) for m in self.AI_MODULES for k in marks if k in (SRC / m).read_text()
-               and not m.endswith("quiver_evolution/python/ai/providers.py")]
+               and not m.endswith("riftavyr_evolution/python/ai/providers.py")]
         self.assertEqual(bad, [])
 
     def test_agent_runtime_only_reached_through_backend(self):
         allowed = {"ai_agent/integrations/backends.py"}
         bad = []
-        for package in ("security_analyzer", "quiver_evolution"):
+        for package in ("security_analyzer", "riftavyr_evolution"):
             for path in _project_files(package):
-                if "run_quiver_agent_scan" in path.read_text(encoding="utf-8"):
+                if "run_riftavyr_agent_scan" in path.read_text(encoding="utf-8"):
                     bad.append(str(path.relative_to(SRC)))
         self.assertEqual([b for b in bad if b not in allowed], [])
 
@@ -374,7 +374,7 @@ class ArchitectureTests(unittest.TestCase):
 
     def test_ai_agent_never_imports_projects(self):
         bad = [(str(p.relative_to(SRC)), i) for p in _project_files("ai_agent") for i in _imports(p)
-               if i.split(".")[0] in ("security_analyzer", "quiver_evolution")]
+               if i.split(".")[0] in ("security_analyzer", "riftavyr_evolution")]
         self.assertEqual(bad, [])
 
 
@@ -385,7 +385,7 @@ if __name__ == "__main__":
 # ============================================================================
 # Merged from legacy tests/ai_agent/test_step5.py
 # ============================================================================
-APPS = ("security_analyzer", "quiver_evolution")
+APPS = ("security_analyzer", "riftavyr_evolution")
 # Cost-table lookup and SDK types only; no model traffic.
 CLASSIFIED = {("security_analyzer/agent_engine/report/state.py", "litellm")}
 ENGINE = SRC / "ai_agent" / "engine" / "agent_engine"
@@ -452,7 +452,7 @@ class _Gateway:
 # ============================================================================
 # Merged from legacy tests/ai_agent/test_step5_evolution.py
 # ============================================================================
-EVOLUTION__step5_evolution = (Path(__file__).resolve().parents[1] / "src") / "quiver_evolution"
+EVOLUTION__step5_evolution = (Path(__file__).resolve().parents[1] / "src") / "riftavyr_evolution"
 
 
 @pytest.fixture
@@ -460,7 +460,7 @@ def _ai_budget_settings(tmp_path, monkeypatch):
     config = tmp_path / "project" / "config"
     config.mkdir(parents=True)
     (config / "settings.yaml").write_text("assessment: {}\n")
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(config.parent))
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(config.parent))
     yield
 
 

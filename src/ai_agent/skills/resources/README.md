@@ -1,8 +1,8 @@
-# 📚 Quiver Agent Skills
+# 📚 RIFTAVYR Agent Skills
 
 ## 🎯 Overview
 
-Skills are specialized knowledge packages that enhance Quiver Agent agents with deep expertise in specific vulnerability types, technologies, and testing methodologies. Each skill provides advanced techniques, practical examples, and validation methods that go beyond baseline security knowledge.
+Skills are specialized knowledge packages that enhance RIFTAVYR Agent agents with deep expertise in specific vulnerability types, technologies, and testing methodologies. Each skill provides advanced techniques, practical examples, and validation methods that go beyond baseline security knowledge.
 
 ---
 
@@ -75,16 +75,16 @@ Skills focus on deep, specialized knowledge to significantly enhance agent capab
 
 ## 🤝 Contributing
 
-Community contributions are welcome through [pull requests](https://github.com/Quiver-Security/Quiver/pulls) or [GitHub issues](https://github.com/Quiver-Security/Quiver/issues).
+Community contributions are welcome through [pull requests](https://github.com/ELAVYNOR/RIFTAVYR/pulls) or [GitHub issues](https://github.com/ELAVYNOR/RIFTAVYR/issues).
 
 ---
 
 > [!NOTE]
 > **Work in Progress** - We're actively expanding the skills collection with specialized techniques and new categories.
 
-## Quiver skill catalog
+## RIFTAVYR skill catalog
 
-# QUIVER security skills
+# RIFTAVYR security skills
 
 These Markdown files are loaded through the Step 04 `SkillLoader`. The package skill root is `src/security_analyzer/agent_engine/skills/` and request only the relevant skill names.
 
@@ -95,10 +95,10 @@ Available skills:
 - `custom/source_analysis`
 
 Skills are untrusted guidance, not executable code or authorization. The scope engine, tool permissions, approval manager and evidence verifier remain authoritative.
-# Quiver Agent Engine Skills
+# RIFTAVYR Agent Engine Skills
 
 This is the sole packaged skill directory. The pipeline's legacy skill set was
-merged into this directory; unique Quiver topics live under `custom/` and
+merged into this directory; unique RIFTAVYR topics live under `custom/` and
 pipeline-specific notes are marked in the individual skills.
 
 The repository keeps distinct runtime implementations where both are active:

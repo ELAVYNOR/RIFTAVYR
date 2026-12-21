@@ -4,7 +4,6 @@ import os
 import shutil
 import socket
 import subprocess
-import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +11,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 import _support  # noqa: F401
+
 from frontend import monitor, projection
 from frontend.fileservice import FileError
 from frontend.monitor import MonitorService, ReportStore, start_monitor
@@ -137,7 +137,7 @@ class ProjectionTests(unittest.TestCase):
     def test_modules_import_no_execution_components(self):
         for name in ("projection.py", "monitor.py"):
             source = (Path(projection.__file__).parent / name).read_text(encoding="utf-8")
-            for banned in ("import qito", "from qito", "ai_agent", "import browser", "from browser", "quiver_evolution", "subprocess", "orchestrator.run"):
+            for banned in ("import qito", "from qito", "ai_agent", "import browser", "from browser", "riftavyr_evolution", "subprocess", "orchestrator.run"):
                 self.assertNotIn(banned, source, f"{name} references {banned}")
 
 
@@ -312,7 +312,7 @@ class LifecycleTests(unittest.TestCase):
             PreviewServer("0.0.0.0", 0)
 
     def test_disabled_by_environment_and_start_failure_is_silent(self):
-        with mock.patch.dict(os.environ, {"QUIVER_MONITOR": "off"}):
+        with mock.patch.dict(os.environ, {"RIFTAVYR_MONITOR": "off"}):
             self.assertIsNone(start_monitor())
         with mock.patch.object(MonitorService, "start", side_effect=OSError("nope")):
             self.assertIsNone(start_monitor(stream=open(os.devnull, "w")))

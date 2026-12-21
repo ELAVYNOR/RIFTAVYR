@@ -164,7 +164,7 @@ Open redirects enable phishing, OAuth/OIDC code and token theft, and allowlist b
 
 Redirection is safe only when the final destination is constrained after canonicalization. Enforce exact origins, verify per hop, and treat client-provided destinations as untrusted across every stack.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # Redirect handling
 

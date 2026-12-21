@@ -1,7 +1,7 @@
-site_name: Quiver
-site_description: Review Quiver runs, evidence, reports and configuration.
-repo_name: Quiver-Security/Quiver
-repo_url: https://github.com/Quiver-Security/Quiver
+site_name: RIFTAVYR
+site_description: Review RIFTAVYR runs, evidence, reports and configuration.
+repo_name: ELAVYNOR/RIFTAVYR
+repo_url: https://github.com/ELAVYNOR/RIFTAVYR
 edit_uri: ""
 theme:
   name: material
@@ -12,12 +12,12 @@ theme:
     - search.highlight
   palette:
     - scheme: default
-      primary: teal
+      primary: deep purple
       toggle:
         icon: material/weather-night
         name: Dark mode
     - scheme: slate
-      primary: teal
+      primary: deep purple
       toggle:
         icon: material/weather-sunny
         name: Light mode
@@ -29,10 +29,15 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Review a run:
+      - Installation: installation.md
       - Local preview: quickstart.md
       - Status and reports: usage.md
       - Configuration: reference.md
-  - How Quiver works:
+      - Generated reference: generated-reference.md
+      - Dashboard: dashboard.md
+      - Safety: safety.md
+      - Stages: stages.md
+  - How RIFTAVYR works:
       - Architecture: architecture.md
       - Integrations: integrations.md
       - Evolution: evolution.md

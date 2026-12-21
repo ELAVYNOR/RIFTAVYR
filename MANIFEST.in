@@ -1,24 +1,26 @@
+include assets/banner.svg
+include NOTICE
 include install.py
 include requirements.txt
 include scripts/ops.py
 include config/settings.yaml config/example.yaml config/permissions.yaml
-include config/wordlists/quiver-directories.txt
+include config/wordlists/riftavyr-directories.txt
 global-exclude .env .env.* *.pyc
 prune src/browser/runtime_data
 prune src/frontend/fixtures
 exclude src/frontend/static/js/mock-stream.js
 
-prune src/quiver_evolution/state
-prune src/quiver_evolution/logs
-prune src/quiver_evolution/workspaces
-prune src/quiver_evolution/reports
-prune src/quiver_evolution/proposals
-prune src/quiver_evolution/artifacts
-prune src/quiver_evolution/approvals
-prune src/quiver_evolution/candidates
-prune src/quiver_evolution/releases
-prune src/quiver_evolution/queue
-prune src/quiver_evolution/rollback
-prune src/quiver_evolution/bin
+prune src/riftavyr_evolution/state
+prune src/riftavyr_evolution/logs
+prune src/riftavyr_evolution/workspaces
+prune src/riftavyr_evolution/reports
+prune src/riftavyr_evolution/proposals
+prune src/riftavyr_evolution/artifacts
+prune src/riftavyr_evolution/approvals
+prune src/riftavyr_evolution/candidates
+prune src/riftavyr_evolution/releases
+prune src/riftavyr_evolution/queue
+prune src/riftavyr_evolution/rollback
+prune src/riftavyr_evolution/bin
 exclude src/browser/env
 global-exclude *.key *.pem *.state *.sqlite* *.db *.har *.jsonl

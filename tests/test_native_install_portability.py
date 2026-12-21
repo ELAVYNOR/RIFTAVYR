@@ -151,7 +151,7 @@ class NativeInstallTests(unittest.TestCase):
                 )
                 keep, path = result.stdout.splitlines()
                 self.assertEqual(keep, "1")
-                self.assertEqual(path.split(os.pathsep)[0], str(env.quiver_data_dir() / "bin"))
+                self.assertEqual(path.split(os.pathsep)[0], str(env.riftavyr_data_dir() / "bin"))
 
     @unittest.skipIf(os.name == "nt", "POSIX shell startup files")
     def test_repairs_previous_escaped_newline_block(self):
@@ -160,7 +160,7 @@ class NativeInstallTests(unittest.TestCase):
             home = Path(tmp)
             profile = home / ".profile"
             with patch.object(env.Path, "home", return_value=home):
-                target = env.quiver_data_dir() / "bin"
+                target = env.riftavyr_data_dir() / "bin"
                 legacy = r"\n\n" + env._MARKER + r"\n" + f'export PATH="{target}:$PATH"' + r"\n"
                 profile.write_text("export KEEP_ME=1" + legacy, encoding="utf-8")
                 env.ensure_path_configuration()
@@ -174,7 +174,7 @@ class NativeInstallTests(unittest.TestCase):
         env = module("environment")
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)
-            with patch.object(env, "quiver_data_dir", return_value=home / "missing"):
+            with patch.object(env, "riftavyr_data_dir", return_value=home / "missing"):
                 self.assertFalse(env.path_status()["present_in_current_path"])
                 self.assertFalse((home / "missing").exists())
 

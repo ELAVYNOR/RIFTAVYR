@@ -1,10 +1,10 @@
 services:
   security-analyzer:
     volumes:
-      - ${QUIVER_CI_SOURCE_PATH:-.}:/source:ro
-      - ${QUIVER_CI_SCOPE_FILE:-./config/scope.yaml}:/app/config/scope.yaml:ro
-      - ${QUIVER_CI_CONFIG_FILE:-./quiver.yaml}:/app/quiver.yaml:ro
+      - ${RIFTAVYR_CI_SOURCE_PATH:-.}:/source:ro
+      - ${RIFTAVYR_CI_SCOPE_FILE:-./config/scope.yaml}:/app/config/scope.yaml:ro
+      - ${RIFTAVYR_CI_CONFIG_FILE:-./riftavyr.yaml}:/app/riftavyr.yaml:ro
 
   egress-proxy:
     volumes:
-      - ${QUIVER_CI_SCOPE_FILE:-./config/scope.yaml}:/app/config/scope.yaml:ro
+      - ${RIFTAVYR_CI_SCOPE_FILE:-./config/scope.yaml}:/app/config/scope.yaml:ro

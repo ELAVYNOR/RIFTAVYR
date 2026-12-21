@@ -1,4 +1,4 @@
-"""QUIVER agent-runtime contracts and orchestration primitives."""
+"""RIFTAVYR agent-runtime contracts and orchestration primitives."""
 
 from security_analyzer.agent_runtime.contracts import (
     AgentContext,

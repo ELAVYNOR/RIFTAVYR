@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Startup environment validation and Docker image management."""
 
 import logging
@@ -42,7 +42,7 @@ def validate_environment() -> None:
     if codex.subscription_model(settings.llm.model):
         if not codex.is_authenticated():
             console.print(
-                f"[red]QUIVER_AGENT_LLM={settings.llm.model} uses your ChatGPT subscription, "
+                f"[red]RIFTAVYR_AGENT_LLM={settings.llm.model} uses your ChatGPT subscription, "
                 "but you're not signed in.[/] Configure credentials with the Codex CLI first."
             )
             report_error("subscription_not_signed_in")
@@ -51,7 +51,7 @@ def validate_environment() -> None:
         return
 
     if not settings.llm.model:
-        missing_required_vars.append("QUIVER_AGENT_LLM")
+        missing_required_vars.append("RIFTAVYR_AGENT_LLM")
 
     if not settings.llm.api_key:
         missing_optional_vars.append("LLM_API_KEY")
@@ -78,9 +78,9 @@ def validate_environment() -> None:
 
         error_text.append("\nRequired environment variables:\n", style="white")
         for var in missing_required_vars:
-            if var == "QUIVER_AGENT_LLM":
+            if var == "RIFTAVYR_AGENT_LLM":
                 error_text.append("• ", style="white")
-                error_text.append("QUIVER_AGENT_LLM", style="bold cyan")
+                error_text.append("RIFTAVYR_AGENT_LLM", style="bold cyan")
                 error_text.append(
                     " - Model name to use (e.g., 'openrouter/z-ai/glm-5.3' or "
                     "'anthropic/claude-opus-4-7')\n",
@@ -111,9 +111,9 @@ def validate_environment() -> None:
                         " - API key for Exa web search (enables real-time research)\n",
                         style="white",
                     )
-                elif var == "QUIVER_AGENT_REASONING_EFFORT":
+                elif var == "RIFTAVYR_AGENT_REASONING_EFFORT":
                     error_text.append("• ", style="white")
-                    error_text.append("QUIVER_AGENT_REASONING_EFFORT", style="bold cyan")
+                    error_text.append("RIFTAVYR_AGENT_REASONING_EFFORT", style="bold cyan")
                     error_text.append(
                         " - Reasoning effort level: none, minimal, low, medium, high, xhigh, "
                         "max (default: high)\n",
@@ -121,7 +121,7 @@ def validate_environment() -> None:
                     )
 
         error_text.append("\nExample setup:\n", style="white")
-        error_text.append("export QUIVER_AGENT_LLM='openrouter/z-ai/glm-5.3'\n", style="dim white")
+        error_text.append("export RIFTAVYR_AGENT_LLM='openrouter/z-ai/glm-5.3'\n", style="dim white")
 
         if missing_optional_vars:
             for var in missing_optional_vars:
@@ -137,15 +137,15 @@ def validate_environment() -> None:
                     )
                 elif var == "EXA_API_KEY":
                     error_text.append("export EXA_API_KEY='your-exa-key-here'\n", style="dim white")
-                elif var == "QUIVER_AGENT_REASONING_EFFORT":
+                elif var == "RIFTAVYR_AGENT_REASONING_EFFORT":
                     error_text.append(
-                        "export QUIVER_AGENT_REASONING_EFFORT='high'\n",
+                        "export RIFTAVYR_AGENT_REASONING_EFFORT='high'\n",
                         style="dim white",
                     )
 
         panel = Panel(
             error_text,
-            title="[bold white]QUIVER AGENT",
+            title="[bold white]RIFTAVYR AGENT",
             title_align="left",
             border_style="red",
             padding=(1, 2),
@@ -177,7 +177,7 @@ def check_docker_installed() -> None:
 
         panel = Panel(
             error_text,
-            title="[bold white]QUIVER AGENT",
+            title="[bold white]RIFTAVYR AGENT",
             title_align="left",
             border_style="red",
             padding=(1, 2),
@@ -225,7 +225,7 @@ def pull_docker_image() -> None:
 
             panel = Panel(
                 error_text,
-                title="[bold white]QUIVER AGENT",
+                title="[bold white]RIFTAVYR AGENT",
                 title_align="left",
                 border_style="red",
                 padding=(1, 2),

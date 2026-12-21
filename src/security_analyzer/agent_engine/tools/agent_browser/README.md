@@ -6,7 +6,7 @@ through `exec_command` (not a function tool).
 - **Implementation:** sandbox CLI at
   `/home/pentester/.npm-global/bin/agent-browser` — npm package
   `agent-browser@0.26.0` (Vercel), driving Chromium directly.
-- **Quiver Agent config:** `containers/Dockerfile` sets `AGENT_BROWSER_*` env
+- **RIFTAVYR Agent config:** `containers/Dockerfile` sets `AGENT_BROWSER_*` env
   (executable path, UA, launch args, screenshot dir).
-- **Skill:** `quiver_agent/skills/tooling/agent_browser.md` — **always-loaded**
-  into every agent prompt by `quiver_agent/agents/prompt.py:_resolve_skills`.
+- **Skill:** `riftavyr_agent/skills/tooling/agent_browser.md` — **always-loaded**
+  into every agent prompt by `riftavyr_agent/agents/prompt.py:_resolve_skills`.

@@ -40,7 +40,7 @@ class BudgetConfig:
 class MemoryConfig:
     backend: str = "in_memory"
     max_records_per_scope: int = 1000
-    sqlite_path: str = "~/.local/share/quiver/ai_agent_memory.sqlite3"
+    sqlite_path: str = "~/.local/share/riftavyr/ai_agent_memory.sqlite3"
 
 
 @dataclass(frozen=True, slots=True)

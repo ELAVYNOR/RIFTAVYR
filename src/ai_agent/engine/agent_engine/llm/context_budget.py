@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Model-aware token budgets, resolved from LiteLLM model metadata with a
 large configurable fallback for models LiteLLM doesn't map.
 """

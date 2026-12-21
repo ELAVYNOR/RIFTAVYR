@@ -18,19 +18,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -55,7 +55,7 @@ import textwrap
 import qito
 from qito import QITO, QitoRequest, QitoSettings
 from qito.adapters import ApplicationAdapter
-from qito.adapters.quiver_evolution import EVOLUTION_ADAPTER, EVOLUTION_TASKS
+from qito.adapters.riftavyr_evolution import EVOLUTION_ADAPTER, EVOLUTION_TASKS
 from qito.compression import structured
 from qito.compression.evidence import EvidenceVault, REF_PREFIX
 from qito.compression.integrity import has_secrets, redact_secrets, validate
@@ -81,7 +81,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 QITO_DIR = SRC / "qito"
 BIG = "\n".join(f"GET /api/items/{i % 3} 200 OK 12ms" for i in range(600))
-APPS = ("security_analyzer", "quiver_evolution")
+APPS = ("security_analyzer", "riftavyr_evolution")
 
 ORIGINAL_MODULES = [
     "engine", "gateway", "optimizer", "contracts", "policies", "provider_adapter", "telemetry",
@@ -95,7 +95,7 @@ def _msgs():
     return [{"role": "user", "content": BIG}] + [{"role": "user", "content": f"q{i}"} for i in range(10)]
 
 
-def _req(app="quiver_evolution", **kw):
+def _req(app="riftavyr_evolution", **kw):
     kw.setdefault("task_type", "root_cause")  # GENERAL policy intentionally leaves log-like text alone
     return QitoRequest(application=app, messages=_msgs(), model="gpt-4o", provider="openai", **kw)
 
@@ -132,7 +132,7 @@ def test_qito_has_no_application_imports_ast():
 
 @pytest.mark.usefixtures("_clean")
 def test_qito_has_no_dynamic_application_references():
-    pat = re.compile(r"import_module\(\s*['\"](security_analyzer|quiver_evolution)|__import__\(\s*['\"](security_analyzer|quiver_evolution)")
+    pat = re.compile(r"import_module\(\s*['\"](security_analyzer|riftavyr_evolution)|__import__\(\s*['\"](security_analyzer|riftavyr_evolution)")
     hits = [p.name for p in QITO_DIR.rglob("*.py") if pat.search(p.read_text(encoding="utf-8"))]
     assert not hits, hits
 
@@ -144,7 +144,7 @@ def test_qito_works_with_applications_blocked():
         import sys
         class Block:
             def find_spec(self, name, path=None, target=None):
-                if name.split('.')[0] in ('security_analyzer', 'quiver_evolution'):
+                if name.split('.')[0] in ('security_analyzer', 'riftavyr_evolution'):
                     raise ImportError('blocked ' + name)
         sys.meta_path.insert(0, Block())
         from qito import QITO, QitoRequest
@@ -152,7 +152,7 @@ def test_qito_works_with_applications_blocked():
         r = QITO().optimize(QitoRequest(application="solo", messages=[{"role": "user", "content": big}], model="gpt-4o"))
         assert r.status in ("optimized", "unchanged") and r.integrity_ok
         import qito.recovery.overflow, qito.benchmark, qito.inventory, qito.telemetry
-        assert not [m for m in sys.modules if m.split('.')[0] in ('security_analyzer', 'quiver_evolution')]
+        assert not [m for m in sys.modules if m.split('.')[0] in ('security_analyzer', 'riftavyr_evolution')]
         print('OK')
     """)
     out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, env=_env())
@@ -268,7 +268,7 @@ def test_evidence_refs_in_result_resolve(tmp_path):
     q = QITO(QitoConfig(evidence_dir=str(tmp_path)))
     r = q.optimize(_req())
     for ref in r.evidence_refs:
-        assert ref in q.engine_for("quiver_evolution").vault
+        assert ref in q.engine_for("riftavyr_evolution").vault
 
 
 @pytest.mark.usefixtures("_clean")
@@ -301,7 +301,7 @@ def test_failure_path_does_not_return_corrupted_messages():
 @pytest.mark.parametrize("evo_task, expected", sorted(EVOLUTION_TASKS.items()))
 def test_every_evolution_task_maps(evo_task, expected):
     assert EVOLUTION_ADAPTER.classify_task(evo_task) is expected
-    assert QITO(adapters=(EVOLUTION_ADAPTER,)).optimize(_req(task_type=evo_task)).application == "quiver_evolution"
+    assert QITO(adapters=(EVOLUTION_ADAPTER,)).optimize(_req(task_type=evo_task)).application == "riftavyr_evolution"
 
 
 @pytest.mark.usefixtures("_clean")
@@ -316,7 +316,7 @@ def test_exactly_once_optimization_across_boundary():
     first = q.optimize(_req())
     assert first.status == "optimized"
     rebuilt = [{"role": m["role"], "content": m["content"]} for m in first.messages]  # metadata lost
-    second = q.optimize(QitoRequest(application="quiver_evolution", messages=rebuilt, model="gpt-4o",
+    second = q.optimize(QitoRequest(application="riftavyr_evolution", messages=rebuilt, model="gpt-4o",
                                     provider="openai"))
     assert second.status == "already_optimized"
     assert fingerprint(second.messages) == fingerprint(rebuilt)
@@ -336,7 +336,7 @@ def test_receipt_rejects_tamper_and_is_application_bound():
     assert OptimizationReceipt.from_token("garbage") is None
     STORE.clear()
     rebuilt = [{"role": m["role"], "content": m["content"]} for m in first.messages]
-    again = q.optimize(QitoRequest(application="quiver_evolution", messages=rebuilt, model="gpt-4o",
+    again = q.optimize(QitoRequest(application="riftavyr_evolution", messages=rebuilt, model="gpt-4o",
                                    provider="openai", receipt=token))
     assert again.status == "already_optimized"
     STORE.clear()
@@ -372,7 +372,7 @@ def test_both_apps_share_one_implementation_and_version():
 def test_settings_and_vaults_do_not_overwrite_each_other(tmp_path):
     q = QITO(settings=QitoSettings(default=QitoConfig(evidence_dir=str(tmp_path)),
                                    overrides={"security_analyzer": {"mode": "aggressive"}}))
-    a, b = q.engine_for("quiver_evolution"), q.engine_for("security_analyzer")
+    a, b = q.engine_for("riftavyr_evolution"), q.engine_for("security_analyzer")
     assert a is not b and a.vault is not b.vault
     assert a.config.mode != b.config.mode
     assert a.config.evidence_dir != b.config.evidence_dir
@@ -384,9 +384,9 @@ def test_settings_and_vaults_do_not_overwrite_each_other(tmp_path):
 def test_telemetry_attributed_to_correct_application():
     q = QITO()
     for _ in range(3):
-        q.optimize(_req("quiver_evolution"))
+        q.optimize(_req("riftavyr_evolution"))
     q.optimize(_req("security_analyzer"))
-    assert q.telemetry("quiver_evolution")["requests"] == 3
+    assert q.telemetry("riftavyr_evolution")["requests"] == 3
     assert q.telemetry("security_analyzer")["requests"] == 1
 
 
@@ -395,7 +395,7 @@ def test_failure_in_one_app_does_not_corrupt_the_other():
     q = QITO()
     before = q.optimize(_req("security_analyzer"))
     with pytest.raises(ValueError):
-        q.optimize(QitoRequest(application="quiver_evolution", messages=[], model=""))
+        q.optimize(QitoRequest(application="riftavyr_evolution", messages=[], model=""))
     assert q.telemetry("security_analyzer")["requests"] == 1
     after = q.optimize(_req("security_analyzer"))
     assert after.integrity_ok and after.application == "security_analyzer"
@@ -417,13 +417,13 @@ def test_app_adapter_hooks_are_scoped_per_application():
 @pytest.mark.usefixtures("_clean")
 def test_concurrent_requests_do_not_leak_state():
     q = QITO(adapters=(EVOLUTION_ADAPTER,))
-    marks = {"quiver_evolution": "EVO-MARK-1111", "security_analyzer": "SA-MARK-2222"}
+    marks = {"riftavyr_evolution": "EVO-MARK-1111", "security_analyzer": "SA-MARK-2222"}
 
     def work(i):
-        app = ("quiver_evolution", "security_analyzer")[i % 2]
+        app = ("riftavyr_evolution", "security_analyzer")[i % 2]
         m = [{"role": "user", "content": BIG + f"\n{marks[app]} id={i}"}] + [{"role": "user", "content": "q"}]
         r = q.optimize(QitoRequest(application=app, messages=m, model="gpt-4o", request_id=f"r{i}"))
-        other = marks["security_analyzer" if app == "quiver_evolution" else "quiver_evolution"]
+        other = marks["security_analyzer" if app == "riftavyr_evolution" else "riftavyr_evolution"]
         assert r.application == app and r.request_id == f"r{i}"
         assert other not in json.dumps(r.messages)
         return r.lifecycle_id
@@ -431,7 +431,7 @@ def test_concurrent_requests_do_not_leak_state():
     with cf.ThreadPoolExecutor(8) as ex:
         ids = list(ex.map(work, range(64)))
     assert len(set(ids)) == 64  # unique lifecycle per request
-    t = q.telemetry("quiver_evolution")["requests"] + q.telemetry("security_analyzer")["requests"]
+    t = q.telemetry("riftavyr_evolution")["requests"] + q.telemetry("security_analyzer")["requests"]
     assert t == 64
 
 
@@ -439,9 +439,9 @@ def test_concurrent_requests_do_not_leak_state():
 def test_single_consumer_startup():
     """QITO must work when only one consumer is initialized."""
     code = ("from qito import QITO, QitoRequest\n"
-            "from qito.adapters.quiver_evolution import EVOLUTION_ADAPTER\n"
+            "from qito.adapters.riftavyr_evolution import EVOLUTION_ADAPTER\n"
             "q=QITO(adapters=(EVOLUTION_ADAPTER,))\n"
-            "r=q.optimize(QitoRequest(application='quiver_evolution',messages=[{'role':'user','content':'hi'}],"
+            "r=q.optimize(QitoRequest(application='riftavyr_evolution',messages=[{'role':'user','content':'hi'}],"
             "model='gpt-4o',task_type='root_cause'))\n"
             "import sys; assert 'security_analyzer' not in sys.modules; print('OK')")
     out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, env=_env())
@@ -451,7 +451,7 @@ def test_single_consumer_startup():
 # ---------------------------------------------------------------- 4.6 architectural regressions
 EXEC_SUFFIXES = {".py", ".toml", ".yaml", ".yml", ".sh", ".cfg", ".ini", ".json", ".go", ".mk"}
 STALE = re.compile(r"security_analyzer[./\\]+qito(?![_a-z])")
-SKIP_DIRS = {".git", "__pycache__", "node_modules", "output", "docs", ".venv", "quiver_scanner.egg-info"}
+SKIP_DIRS = {".git", "__pycache__", "node_modules", "output", "docs", ".venv", "riftavyr_scanner.egg-info"}
 
 
 def _exec_files():

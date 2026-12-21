@@ -17,19 +17,19 @@ import pytest
 pytest.importorskip("agents")
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -49,9 +49,9 @@ def _hermetic_environment() -> Iterator[None]:
 def _isolate_mcp_config(monkeypatch, tmp_path_factory, _hermetic_environment) -> None:
     """Keep tests from connecting to a developer's configured MCP servers."""
     missing = tmp_path_factory.mktemp("mcp-isolation") / "no-servers.json"
-    monkeypatch.setenv("QUIVER_AGENT_MCP_CONFIG", str(missing))
-    monkeypatch.delenv("QUIVER_AGENT_MCP_ONLY", raising=False)
-    monkeypatch.delenv("QUIVER_AGENT_MCP_EXCLUDE", raising=False)
+    monkeypatch.setenv("RIFTAVYR_AGENT_MCP_CONFIG", str(missing))
+    monkeypatch.delenv("RIFTAVYR_AGENT_MCP_ONLY", raising=False)
+    monkeypatch.delenv("RIFTAVYR_AGENT_MCP_EXCLUDE", raising=False)
 
 
 @pytest.fixture(autouse=True)
@@ -197,7 +197,7 @@ def _patch_engine_scaffold(
             captured["kwargs"] = kwargs
         return object()
 
-    monkeypatch.setattr(runner, "build_quiver_agent_agent", _build_agent)
+    monkeypatch.setattr(runner, "build_riftavyr_agent_agent", _build_agent)
     monkeypatch.setattr(runner, "make_child_factory", lambda **_kwargs: lambda **_k: object())
     monkeypatch.setattr(runner, "open_agent_session", lambda _root_id, _db: object())
 
@@ -355,7 +355,7 @@ from openai.types.responses import ResponseFunctionToolCall
 
 from security_analyzer.agent_engine.config import loader
 from security_analyzer.agent_engine.config.loader import load_settings
-from security_analyzer.agent_engine.config.models import QuiverAgentProvider, _NonStreamingModel, _TurnGuardModel
+from security_analyzer.agent_engine.config.models import RiftavyrAgentProvider, _NonStreamingModel, _TurnGuardModel
 from security_analyzer.agent_engine.config.tool_call_arguments import (
     MALFORMED_ARGUMENTS_KEY,
     _loads_strict,
@@ -1155,7 +1155,7 @@ async def test_response_below_the_cap_is_untouched(runaway_gateway: str) -> None
 
 @pytest.fixture
 def _reset_settings(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
-    for key in ("QUIVER_AGENT_LLM", "LLM_DISABLE_STREAMING", "LLM_MAX_TOOL_CALLS_PER_TURN"):
+    for key in ("RIFTAVYR_AGENT_LLM", "LLM_DISABLE_STREAMING", "LLM_MAX_TOOL_CALLS_PER_TURN"):
         monkeypatch.delenv(key, raising=False)
     monkeypatch.setattr(loader, "_cached", None)
     monkeypatch.setattr(loader, "_override", None)
@@ -1175,7 +1175,7 @@ def test_cap_is_configurable(monkeypatch: pytest.MonkeyPatch, _reset_settings: N
     monkeypatch.setenv("LLM_MAX_TOOL_CALLS_PER_TURN", "7")
     load_settings()
 
-    model = QuiverAgentProvider().get_model("openai/gpt-4o-mini")
+    model = RiftavyrAgentProvider().get_model("openai/gpt-4o-mini")
     assert isinstance(model, _TurnGuardModel)
     assert model._max_tool_calls_per_turn == 7
 
@@ -1468,7 +1468,7 @@ class _Scan:
 
     async def start_root(self, *, calls: int) -> None:
         self.ledger.remaining["root"] = calls
-        await self.coordinator.register("root", "quiver", parent_id=None)
+        await self.coordinator.register("root", "riftavyr", parent_id=None)
         session = open_agent_session("root", self.db_path)
         self.sessions.append(session)
         self.root_task = asyncio.create_task(
@@ -1524,7 +1524,7 @@ class _Scan:
 async def test_resume_between_park_decision_and_wait_is_not_missed() -> None:
     coordinator = AgentCoordinator()
     coordinator.set_budget_policy("pause")
-    await coordinator.register("a", "quiver", parent_id=None)
+    await coordinator.register("a", "riftavyr", parent_id=None)
 
     parked_epoch = coordinator.resume_epoch
     await coordinator.park_for_budget("a")
@@ -1541,7 +1541,7 @@ async def test_resume_between_park_decision_and_wait_is_not_missed() -> None:
 async def test_parked_wait_returns_on_stop_signals() -> None:
     coordinator = AgentCoordinator()
     coordinator.set_budget_policy("pause")
-    await coordinator.register("a", "quiver", parent_id=None)
+    await coordinator.register("a", "riftavyr", parent_id=None)
     await coordinator.register("b", "recon", parent_id="a")
     await coordinator.park_for_budget("a")
     await coordinator.park_for_budget("b")
@@ -1570,7 +1570,7 @@ async def test_parked_wait_returns_on_stop_signals() -> None:
 async def test_park_never_overwrites_a_stop_that_landed_first() -> None:
     coordinator = AgentCoordinator()
     coordinator.set_budget_policy("pause")
-    await coordinator.register("a", "quiver", parent_id=None)
+    await coordinator.register("a", "riftavyr", parent_id=None)
 
     parked_epoch = coordinator.resume_epoch
     await coordinator.request_stop("a")
@@ -1587,7 +1587,7 @@ async def test_park_never_overwrites_a_stop_that_landed_first() -> None:
 async def test_parked_children_keep_the_scan_open() -> None:
     coordinator = AgentCoordinator()
     coordinator.set_budget_policy("pause")
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "recon", parent_id="root")
     assert await coordinator.park_for_budget("child") is True
 
@@ -1699,7 +1699,7 @@ async def test_operator_pause_gates_the_stop_policy_hooks() -> None:
 @pytest.mark.asyncio
 async def test_a_user_message_lifts_only_the_limit_pause(tmp_path: Path) -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     session = open_agent_session("root", tmp_path / "agents.db")
     await coordinator.attach_runtime("root", session=session)
     extensions: list[int] = []
@@ -1724,7 +1724,7 @@ async def test_a_user_message_lifts_only_the_limit_pause(tmp_path: Path) -> None
 @pytest.mark.asyncio
 async def test_snapshot_and_reset_keep_an_operator_pause() -> None:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.pause_budget()
     snap = await coordinator.snapshot()
 
@@ -1759,16 +1759,16 @@ if TYPE_CHECKING:
 
 
 _LLM_ENV_KEYS = [
-    "QUIVER_AGENT_ACTION_APPROVALS",
-    "QUIVER_AGENT_ACTION_APPROVAL_MODE",
-    "QUIVER_AGENT_ACTION_APPROVAL_TOOLS",
-    "QUIVER_AGENT_ACTION_APPROVAL_MODEL",
-    "QUIVER_AGENT_ACTION_APPROVAL_THRESHOLD",
-    "QUIVER_AGENT_ACTION_APPROVAL_TIMEOUT_SECONDS",
-    "QUIVER_AGENT_ACTION_APPROVAL_ON_TIMEOUT",
+    "RIFTAVYR_AGENT_ACTION_APPROVALS",
+    "RIFTAVYR_AGENT_ACTION_APPROVAL_MODE",
+    "RIFTAVYR_AGENT_ACTION_APPROVAL_TOOLS",
+    "RIFTAVYR_AGENT_ACTION_APPROVAL_MODEL",
+    "RIFTAVYR_AGENT_ACTION_APPROVAL_THRESHOLD",
+    "RIFTAVYR_AGENT_ACTION_APPROVAL_TIMEOUT_SECONDS",
+    "RIFTAVYR_AGENT_ACTION_APPROVAL_ON_TIMEOUT",
     "ACTION_APPROVAL_API_KEY",
     "ACTION_APPROVAL_API_BASE",
-    "QUIVER_AGENT_LLM",
+    "RIFTAVYR_AGENT_LLM",
     "LLM_API_KEY",
     "OPENAI_API_KEY",
     "LLM_API_BASE",
@@ -1776,21 +1776,21 @@ _LLM_ENV_KEYS = [
     "OPENAI_BASE_URL",
     "LITELLM_BASE_URL",
     "OLLAMA_API_BASE",
-    "QUIVER_AGENT_REASONING_EFFORT",
-    "QUIVER_AGENT_FORCE_REQUIRED_TOOL_CHOICE",
+    "RIFTAVYR_AGENT_REASONING_EFFORT",
+    "RIFTAVYR_AGENT_FORCE_REQUIRED_TOOL_CHOICE",
     "LLM_TIMEOUT",
     "PERPLEXITY_API_KEY",
     "EXA_API_KEY",
-    "QUIVER_AGENT_WEB_SEARCH_PROVIDER",
+    "RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER",
     # RuntimeSettings
-    "QUIVER_AGENT_IMAGE",
-    "QUIVER_AGENT_RUNTIME_BACKEND",
+    "RIFTAVYR_AGENT_IMAGE",
+    "RIFTAVYR_AGENT_RUNTIME_BACKEND",
     # TelemetrySettings
-    "QUIVER_AGENT_TELEMETRY",
+    "RIFTAVYR_AGENT_TELEMETRY",
     # JSON-object settings
     "LLM_EXTRA_HEADERS",
     "LLM_EXTRA_BODY",
-    "QUIVER_AGENT_DEDUPE_MODEL",
+    "RIFTAVYR_AGENT_DEDUPE_MODEL",
     "DEDUPE_LLM_EXTRA_HEADERS",
     "DEDUPE_LLM_EXTRA_BODY",
 ]
@@ -1833,7 +1833,7 @@ def test_read_json_overrides_non_dict_env(tmp_path: Path__m2) -> None:
 def test_read_json_overrides_maps_to_nested_settings(tmp_path: Path__m2) -> None:
     path = tmp_path / "cli-config.json"
     path.write_text(
-        json.dumps({"env": {"QUIVER_AGENT_LLM": "my-model", "PERPLEXITY_API_KEY": "pk"}}),
+        json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "my-model", "PERPLEXITY_API_KEY": "pk"}}),
         encoding="utf-8",
     )
     assert loader._read_json_overrides(path) == {
@@ -1846,7 +1846,7 @@ def test_read_json_overrides_maps_to_nested_settings(tmp_path: Path__m2) -> None
 def test_read_json_overrides_maps_exa_and_provider(tmp_path: Path__m2) -> None:
     path = tmp_path / "cli-config.json"
     path.write_text(
-        json.dumps({"env": {"EXA_API_KEY": "exa-key", "QUIVER_AGENT_WEB_SEARCH_PROVIDER": "exa"}}),
+        json.dumps({"env": {"EXA_API_KEY": "exa-key", "RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER": "exa"}}),
         encoding="utf-8",
     )
     assert loader._read_json_overrides(path) == {
@@ -1858,9 +1858,9 @@ def test_read_json_overrides_maps_exa_and_provider(tmp_path: Path__m2) -> None:
 def test_read_json_overrides_skips_keys_already_in_environ(
     tmp_path: Path__m2, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "from-env")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "from-env")
     path = tmp_path / "cli-config.json"
-    path.write_text(json.dumps({"env": {"QUIVER_AGENT_LLM": "from-file"}}), encoding="utf-8")
+    path.write_text(json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "from-file"}}), encoding="utf-8")
     # env wins -> the JSON value is not surfaced as an init kwarg.
     assert loader._read_json_overrides(path) == {}
 
@@ -1883,9 +1883,9 @@ def test_read_json_overrides_env_wins_case_insensitively(
     tmp_path: Path__m2, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # Settings use case_sensitive=False, so a lowercase env var also counts as set.
-    monkeypatch.setenv("quiver_agent_llm", "from-env")
+    monkeypatch.setenv("riftavyr_agent_llm", "from-env")
     path = tmp_path / "cli-config.json"
-    path.write_text(json.dumps({"env": {"QUIVER_AGENT_LLM": "from-file"}}), encoding="utf-8")
+    path.write_text(json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "from-file"}}), encoding="utf-8")
     assert loader._read_json_overrides(path) == {}
 
 
@@ -1901,12 +1901,12 @@ def test_read_json_overrides_uses_json_when_no_alias_in_environ(tmp_path: Path__
 @_merge_pytest.mark.usefixtures('_reset_loader_state')
 def test_tool_output_max_bytes_rejects_sub_notice_values() -> None:
     with pytest.raises(ValidationError):
-        ContextSettings(QUIVER_AGENT_TOOL_OUTPUT_MAX_BYTES=64)
+        ContextSettings(RIFTAVYR_AGENT_TOOL_OUTPUT_MAX_BYTES=64)
 
 
 @_merge_pytest.mark.usefixtures('_reset_loader_state')
 def test_tool_output_max_bytes_accepts_floor() -> None:
-    assert ContextSettings(QUIVER_AGENT_TOOL_OUTPUT_MAX_BYTES=1024).tool_output_max_bytes == 1024
+    assert ContextSettings(RIFTAVYR_AGENT_TOOL_OUTPUT_MAX_BYTES=1024).tool_output_max_bytes == 1024
 
 
 # --------------------------------------------------------------------------- #
@@ -1949,7 +1949,7 @@ def test_aliases_for_no_alias() -> None:
 def test_apply_override_and_load_settings_round_trip(tmp_path: Path__m2) -> None:
     path = tmp_path / "cli-config.json"
     path.write_text(
-        json.dumps({"env": {"QUIVER_AGENT_LLM": "round-trip-model", "PERPLEXITY_API_KEY": "pk"}}),
+        json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "round-trip-model", "PERPLEXITY_API_KEY": "pk"}}),
         encoding="utf-8",
     )
 
@@ -1965,9 +1965,9 @@ def test_apply_override_and_load_settings_round_trip(tmp_path: Path__m2) -> None
 @_merge_pytest.mark.usefixtures('_reset_loader_state')
 def test_apply_config_override_invalidates_cache(tmp_path: Path__m2) -> None:
     first = tmp_path / "first.json"
-    first.write_text(json.dumps({"env": {"QUIVER_AGENT_LLM": "first-model"}}), encoding="utf-8")
+    first.write_text(json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "first-model"}}), encoding="utf-8")
     second = tmp_path / "second.json"
-    second.write_text(json.dumps({"env": {"QUIVER_AGENT_LLM": "second-model"}}), encoding="utf-8")
+    second.write_text(json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "second-model"}}), encoding="utf-8")
 
     loader.apply_config_override(first)
     assert loader.load_settings().llm.model == "first-model"
@@ -1983,7 +1983,7 @@ def test_apply_config_override_invalidates_cache(tmp_path: Path__m2) -> None:
 
 @_merge_pytest.mark.usefixtures('_reset_loader_state')
 def test_persist_current_writes_env_block(tmp_path: Path__m2, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "persisted-model")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "persisted-model")
     target = tmp_path / "sub" / "cli-config.json"
     loader.apply_config_override(target)
 
@@ -1991,7 +1991,7 @@ def test_persist_current_writes_env_block(tmp_path: Path__m2, monkeypatch: pytes
 
     assert target.exists()
     assert json.loads(target.read_text(encoding="utf-8")) == {
-        "env": {"QUIVER_AGENT_LLM": "persisted-model"}
+        "env": {"RIFTAVYR_AGENT_LLM": "persisted-model"}
     }
 
 
@@ -1999,7 +1999,7 @@ def test_persist_current_writes_env_block(tmp_path: Path__m2, monkeypatch: pytes
 def test_persist_current_keeps_file_values_when_env_is_unset(tmp_path: Path__m2) -> None:
     target = tmp_path / "cli-config.json"
     target.write_text(
-        json.dumps({"env": {"QUIVER_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}}),
+        json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}}),
         encoding="utf-8",
     )
     loader.apply_config_override(target)
@@ -2008,7 +2008,7 @@ def test_persist_current_keeps_file_values_when_env_is_unset(tmp_path: Path__m2)
     loader.persist_current()
 
     assert json.loads(target.read_text(encoding="utf-8")) == {
-        "env": {"QUIVER_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}
+        "env": {"RIFTAVYR_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}
     }
 
 
@@ -2018,7 +2018,7 @@ def test_persist_current_env_overrides_file_value(
 ) -> None:
     target = tmp_path / "cli-config.json"
     target.write_text(
-        json.dumps({"env": {"QUIVER_AGENT_LLM": "file-model", "PERPLEXITY_API_KEY": "file-pplx"}}),
+        json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "file-model", "PERPLEXITY_API_KEY": "file-pplx"}}),
         encoding="utf-8",
     )
     loader.apply_config_override(target)
@@ -2027,7 +2027,7 @@ def test_persist_current_env_overrides_file_value(
     loader.persist_current()
 
     assert json.loads(target.read_text(encoding="utf-8")) == {
-        "env": {"QUIVER_AGENT_LLM": "file-model", "PERPLEXITY_API_KEY": "env-pplx"}
+        "env": {"RIFTAVYR_AGENT_LLM": "file-model", "PERPLEXITY_API_KEY": "env-pplx"}
     }
 
 
@@ -2040,7 +2040,7 @@ def test_linked_llm_model_change_drops_stored_key_and_base(
         json.dumps(
             {
                 "env": {
-                    "QUIVER_AGENT_LLM": "file-model",
+                    "RIFTAVYR_AGENT_LLM": "file-model",
                     "LLM_API_KEY": "file-key",
                     "LLM_API_BASE": "http://file-base",
                     "PERPLEXITY_API_KEY": "pplx",
@@ -2050,7 +2050,7 @@ def test_linked_llm_model_change_drops_stored_key_and_base(
         encoding="utf-8",
     )
     loader.apply_config_override(target)
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "env-model")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "env-model")
 
     llm = loader.load_settings().llm
     assert llm.model == "env-model"
@@ -2060,7 +2060,7 @@ def test_linked_llm_model_change_drops_stored_key_and_base(
     loader.persist_current()
 
     assert json.loads(target.read_text(encoding="utf-8")) == {
-        "env": {"QUIVER_AGENT_LLM": "env-model", "PERPLEXITY_API_KEY": "pplx"}
+        "env": {"RIFTAVYR_AGENT_LLM": "env-model", "PERPLEXITY_API_KEY": "pplx"}
     }
 
 
@@ -2070,7 +2070,7 @@ def test_linked_llm_key_change_drops_stored_model(
 ) -> None:
     target = tmp_path / "cli-config.json"
     target.write_text(
-        json.dumps({"env": {"QUIVER_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}}),
+        json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}}),
         encoding="utf-8",
     )
     loader.apply_config_override(target)
@@ -2089,7 +2089,7 @@ def test_linked_llm_secondary_alias_in_env_is_not_a_change(
 ) -> None:
     target = tmp_path / "cli-config.json"
     target.write_text(
-        json.dumps({"env": {"QUIVER_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}}),
+        json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}}),
         encoding="utf-8",
     )
     loader.apply_config_override(target)
@@ -2103,7 +2103,7 @@ def test_linked_llm_secondary_alias_in_env_is_not_a_change(
     loader.persist_current()
 
     assert json.loads(target.read_text(encoding="utf-8")) == {
-        "env": {"QUIVER_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}
+        "env": {"RIFTAVYR_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}
     }
 
 
@@ -2113,18 +2113,18 @@ def test_linked_llm_unchanged_env_keeps_stored_key(
 ) -> None:
     target = tmp_path / "cli-config.json"
     target.write_text(
-        json.dumps({"env": {"QUIVER_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}}),
+        json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}}),
         encoding="utf-8",
     )
     loader.apply_config_override(target)
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "file-model")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "file-model")
 
     assert loader.load_settings().llm.api_key == "file-key"
 
     loader.persist_current()
 
     assert json.loads(target.read_text(encoding="utf-8")) == {
-        "env": {"QUIVER_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}
+        "env": {"RIFTAVYR_AGENT_LLM": "file-model", "LLM_API_KEY": "file-key"}
     }
 
 
@@ -2148,7 +2148,7 @@ def test_persist_current_empty_env_clears_file_value(
 ) -> None:
     target = tmp_path / "cli-config.json"
     target.write_text(
-        json.dumps({"env": {"QUIVER_AGENT_LLM": "file-model", "PERPLEXITY_API_KEY": "pplx"}}),
+        json.dumps({"env": {"RIFTAVYR_AGENT_LLM": "file-model", "PERPLEXITY_API_KEY": "pplx"}}),
         encoding="utf-8",
     )
     loader.apply_config_override(target)
@@ -2156,7 +2156,7 @@ def test_persist_current_empty_env_clears_file_value(
 
     loader.persist_current()
 
-    assert json.loads(target.read_text(encoding="utf-8")) == {"env": {"QUIVER_AGENT_LLM": "file-model"}}
+    assert json.loads(target.read_text(encoding="utf-8")) == {"env": {"RIFTAVYR_AGENT_LLM": "file-model"}}
 
 
 @_merge_pytest.mark.usefixtures('_reset_loader_state')
@@ -2183,11 +2183,11 @@ def test_persist_current_replaces_corrupt_file(
     target = tmp_path / "cli-config.json"
     target.write_text("{not json", encoding="utf-8")
     loader.apply_config_override(target)
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "env-model")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "env-model")
 
     loader.persist_current()
 
-    assert json.loads(target.read_text(encoding="utf-8")) == {"env": {"QUIVER_AGENT_LLM": "env-model"}}
+    assert json.loads(target.read_text(encoding="utf-8")) == {"env": {"RIFTAVYR_AGENT_LLM": "env-model"}}
 
 
 @_merge_pytest.mark.usefixtures('_reset_loader_state')
@@ -2239,7 +2239,7 @@ def test_invalid_saved_json_object_setting_is_rejected(tmp_path: Path__m2) -> No
 @_merge_pytest.mark.usefixtures('_reset_loader_state')
 def test_saved_string_setting_is_not_json_decoded(tmp_path: Path__m2) -> None:
     target = tmp_path / "cli-config.json"
-    target.write_text(json.dumps({"env": {"QUIVER_AGENT_LLM": '{"not": "decoded"}'}}), encoding="utf-8")
+    target.write_text(json.dumps({"env": {"RIFTAVYR_AGENT_LLM": '{"not": "decoded"}'}}), encoding="utf-8")
     loader.apply_config_override(target)
 
     assert loader.load_settings().llm.model == '{"not": "decoded"}'
@@ -2247,7 +2247,7 @@ def test_saved_string_setting_is_not_json_decoded(tmp_path: Path__m2) -> None:
 
 @_merge_pytest.mark.usefixtures('_reset_loader_state')
 def test_persist_current_sets_0600_mode(tmp_path: Path__m2, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_LLM", "persisted-model")
+    monkeypatch.setenv("RIFTAVYR_AGENT_LLM", "persisted-model")
     target = tmp_path / "cli-config.json"
     loader.apply_config_override(target)
 
@@ -2817,7 +2817,7 @@ def _wire_runner(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
     monkeypatch.setattr(runner, "build_root_task", lambda _scan_config: "task")
     monkeypatch.setattr(runner, "build_scope_context", lambda _scan_config: "")
     monkeypatch.setattr(runner, "make_model_settings", lambda *_a, **_k: ModelSettings())
-    monkeypatch.setattr(runner, "build_quiver_agent_agent", lambda **_kwargs: object())
+    monkeypatch.setattr(runner, "build_riftavyr_agent_agent", lambda **_kwargs: object())
     monkeypatch.setattr(runner, "make_child_factory", lambda **_kwargs: lambda **_k: object())
     monkeypatch.setattr(runner, "open_agent_session", lambda _root_id, _db: object())
 
@@ -2842,7 +2842,7 @@ async def test_user_interrupt_leaves_the_root_running_for_resume(
     coordinator = AgentCoordinator()
 
     with pytest.raises(interrupt):
-        await runner.run_quiver_agent_scan(
+        await runner.run_riftavyr_agent_scan(
             scan_config={"targets": [], "scan_mode": "deep"},
             scan_id="scan-test",
             image="img",
@@ -2865,7 +2865,7 @@ async def test_a_real_crash_still_marks_root_failed(
     coordinator = AgentCoordinator()
 
     with pytest.raises(RuntimeError, match="boom"):
-        await runner.run_quiver_agent_scan(
+        await runner.run_riftavyr_agent_scan(
             scan_config={"targets": [], "scan_mode": "deep"},
             scan_id="scan-test",
             image="img",
@@ -2904,7 +2904,7 @@ def _wire_runner_runner_teardown(monkeypatch: pytest.MonkeyPatch, tmp_path: Any)
     monkeypatch.setattr(runner, "build_root_task", lambda _c: "task")
     monkeypatch.setattr(runner, "build_scope_context", lambda _c: "")
     monkeypatch.setattr(runner, "make_model_settings", lambda *_a, **_k: ModelSettings())
-    monkeypatch.setattr(runner, "build_quiver_agent_agent", lambda **_k: object())
+    monkeypatch.setattr(runner, "build_riftavyr_agent_agent", lambda **_k: object())
     monkeypatch.setattr(runner, "make_child_factory", lambda **_k: lambda **_kk: object())
     monkeypatch.setattr(runner, "open_agent_session", lambda _root_id, _db: object())
 
@@ -2951,7 +2951,7 @@ async def test_a_live_child_is_settled_before_sessions_close(
 
     monkeypatch.setattr(runner, "run_agent_loop", _root_finishes)
 
-    await runner.run_quiver_agent_scan(
+    await runner.run_riftavyr_agent_scan(
         scan_config={"targets": [], "scan_mode": "deep"},
         scan_id="scan-test",
         image="img",
@@ -2981,7 +2981,7 @@ async def test_missing_finish_is_logged_only_when_root_did_not_complete(
 
     monkeypatch.setattr(runner, "run_agent_loop", _root_ends_with_text)
 
-    await runner.run_quiver_agent_scan(
+    await runner.run_riftavyr_agent_scan(
         scan_config={"targets": [], "scan_mode": "deep"},
         scan_id="scan-test",
         image="img",
@@ -3077,7 +3077,7 @@ def test_missing_model_reports_not_found(tmp_path: Path) -> None:
 def test_saved_model_round_trips(tmp_path: Path) -> None:
     repo = _make_repo(tmp_path)
 
-    assert _save_impl(str(repo), _MODEL, "Quiver Agent")["success"] is True
+    assert _save_impl(str(repo), _MODEL, "RIFTAVYR Agent")["success"] is True
     result = _get_impl(str(repo))
 
     assert result["found"] is True
@@ -3437,7 +3437,7 @@ def test_explicit_exa_ignores_a_configured_perplexity_key() -> None:
     integrations = IntegrationSettings(
         PERPLEXITY_API_KEY="pk",
         EXA_API_KEY="ek",
-        QUIVER_AGENT_WEB_SEARCH_PROVIDER="exa",
+        RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER="exa",
     )
     assert tool._resolve_provider(integrations) == ("exa", "ek")
 
@@ -3446,7 +3446,7 @@ def test_explicit_perplexity_ignores_a_configured_exa_key() -> None:
     integrations = IntegrationSettings(
         PERPLEXITY_API_KEY="pk",
         EXA_API_KEY="ek",
-        QUIVER_AGENT_WEB_SEARCH_PROVIDER="perplexity",
+        RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER="perplexity",
     )
     assert tool._resolve_provider(integrations) == ("perplexity", "pk")
 
@@ -3454,7 +3454,7 @@ def test_explicit_perplexity_ignores_a_configured_exa_key() -> None:
 def test_explicit_exa_without_a_key_names_only_exa() -> None:
     integrations = IntegrationSettings(
         PERPLEXITY_API_KEY="pk",
-        QUIVER_AGENT_WEB_SEARCH_PROVIDER="exa",
+        RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER="exa",
     )
     resolved = tool._resolve_provider(integrations)
     assert isinstance(resolved, dict)
@@ -3552,10 +3552,10 @@ def test_do_search_reports_empty_exa_results_as_unexpected(
         ({}, ["EXA_API_KEY", "PERPLEXITY_API_KEY"]),
         ({"EXA_API_KEY": "ek"}, []),
         ({"PERPLEXITY_API_KEY": "pk"}, []),
-        ({"QUIVER_AGENT_WEB_SEARCH_PROVIDER": "exa", "PERPLEXITY_API_KEY": "pk"}, ["EXA_API_KEY"]),
-        ({"QUIVER_AGENT_WEB_SEARCH_PROVIDER": "exa", "EXA_API_KEY": "ek"}, []),
-        ({"QUIVER_AGENT_WEB_SEARCH_PROVIDER": "perplexity", "EXA_API_KEY": "ek"}, ["PERPLEXITY_API_KEY"]),
-        ({"QUIVER_AGENT_WEB_SEARCH_PROVIDER": "perplexity", "PERPLEXITY_API_KEY": "pk"}, []),
+        ({"RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER": "exa", "PERPLEXITY_API_KEY": "pk"}, ["EXA_API_KEY"]),
+        ({"RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER": "exa", "EXA_API_KEY": "ek"}, []),
+        ({"RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER": "perplexity", "EXA_API_KEY": "ek"}, ["PERPLEXITY_API_KEY"]),
+        ({"RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER": "perplexity", "PERPLEXITY_API_KEY": "pk"}, []),
     ],
 )
 def test_environment_validation_follows_provider_rules(
@@ -3573,8 +3573,8 @@ def test_exa_search_type_and_num_results_are_configurable(
     class _Settings:
         integrations = IntegrationSettings(
             EXA_API_KEY="ek",
-            QUIVER_AGENT_EXA_SEARCH_TYPE="deep-reasoning",
-            QUIVER_AGENT_EXA_NUM_RESULTS=3,
+            RIFTAVYR_AGENT_EXA_SEARCH_TYPE="deep-reasoning",
+            RIFTAVYR_AGENT_EXA_NUM_RESULTS=3,
         )
 
     def fake_post(_url: str, **kwargs: Any) -> _FakeResponse:
@@ -3680,7 +3680,7 @@ def test_do_get_contents_refuses_a_perplexity_pinned_provider(
         integrations = IntegrationSettings(
             EXA_API_KEY="ek",
             PERPLEXITY_API_KEY="pk",
-            QUIVER_AGENT_WEB_SEARCH_PROVIDER="perplexity",
+            RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER="perplexity",
         )
 
     monkeypatch.setattr(tool, "load_settings", _Settings)

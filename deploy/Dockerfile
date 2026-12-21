@@ -14,7 +14,7 @@ COPY --chmod=0755 deploy/build-support/qv-fetch /usr/local/bin/qv-fetch
 
 COPY --chmod=0755 deploy/build-support/qv-clone /usr/local/bin/qv-clone
 
-COPY --chmod=0644 deploy/build-support/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --chmod=0644 deploy/build-support/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 
 
 # ============================================================
@@ -23,7 +23,7 @@ COPY --chmod=0644 deploy/build-support/80-quiver-network /etc/apt/apt.conf.d/80-
 
 FROM python:3.12-slim-bookworm AS builder
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
@@ -175,7 +175,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     qv-retry 5 20 /opt/bbot-venv/bin/pip install bbot
 
 # ------------------------------------------------------------
-# Build Quiver application environment
+# Build RIFTAVYR application environment
 # ------------------------------------------------------------
 
 RUN python -m venv /opt/venv && \
@@ -187,7 +187,7 @@ COPY pyproject.toml README.md LICENSE MANIFEST.in requirements.txt install.py se
 COPY scripts/ops.py ./scripts/ops.py
 COPY deploy/build-support/install-application.py /tmp/install-application.py
 COPY src/ ./src/
-COPY quiver_audit/ ./quiver_audit/
+COPY riftavyr_audit/ ./riftavyr_audit/
 COPY config/ ./config/
 
 ARG INSTALL_BROWSER=true
@@ -210,7 +210,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 # --- Go tools (Go 1.24 toolchain) --------------------------------------------
 FROM golang:1.24-bookworm AS tools-go
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
@@ -244,14 +244,14 @@ RUN CGO_ENABLED=0 qv-retry 4 20 go install github.com/projectdiscovery/interacts
 RUN CGO_ENABLED=0 qv-retry 4 20 go install -ldflags "-X github.com/zricethezav/gitleaks/v8/version.Version=8.30.1" \
       github.com/zricethezav/gitleaks/v8@v8.30.1
 
-# Quiver Evolution loop binary (used by security_analyzer.integrations.quiver_evolution).
-COPY src/quiver_evolution/ /build/quiver_evolution/
-RUN cd /build/quiver_evolution && CGO_ENABLED=0 qv-retry 4 20 go build -o /out/bin/qaee-loop ./cmd/qaee-loop
+# RIFTAVYR Evolution loop binary (used by security_analyzer.integrations.riftavyr_evolution).
+COPY src/riftavyr_evolution/ /build/riftavyr_evolution/
+RUN cd /build/riftavyr_evolution && CGO_ENABLED=0 qv-retry 4 20 go build -o /out/bin/qaee-loop ./cmd/qaee-loop
 
 # --- Node tools and tree-sitter grammars -------------------------------------
 FROM node:22-bookworm-slim AS tools-npm
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
@@ -286,7 +286,7 @@ RUN set -eux; \
 # --- Python engine and supporting tools --------------------------------------
 FROM python:3.12-slim-bookworm AS tools-builder
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
@@ -310,21 +310,21 @@ RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-instal
     && qv-retry 4 20 pip install --no-cache-dir uv
 
 RUN set -eux; \
-    mkdir -p /opt/quiver-tools/bin; \
-    qv-clone https://github.com/aravind0x7/JS-Snooper.git /opt/quiver-tools/JS-Snooper; \
-    qv-clone https://github.com/xchopath/jsniper.sh.git /opt/quiver-tools/jsniper.sh; \
-    qv-clone https://github.com/ticarpi/jwt_tool.git /opt/quiver-tools/jwt_tool; \
-    chmod +x /opt/quiver-tools/JS-Snooper/js_snooper.sh /opt/quiver-tools/jsniper.sh/jsniper.sh /opt/quiver-tools/jwt_tool/jwt_tool.py
+    mkdir -p /opt/riftavyr-tools/bin; \
+    qv-clone https://github.com/aravind0x7/JS-Snooper.git /opt/riftavyr-tools/JS-Snooper; \
+    qv-clone https://github.com/xchopath/jsniper.sh.git /opt/riftavyr-tools/jsniper.sh; \
+    qv-clone https://github.com/ticarpi/jwt_tool.git /opt/riftavyr-tools/jwt_tool; \
+    chmod +x /opt/riftavyr-tools/JS-Snooper/js_snooper.sh /opt/riftavyr-tools/jsniper.sh/jsniper.sh /opt/riftavyr-tools/jwt_tool/jwt_tool.py
 
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv venv --clear /opt/quiver-tools-venv --python 3.12 && \
-    qv-retry 5 20 uv pip install --python /opt/quiver-tools-venv/bin/python \
+    uv venv --clear /opt/riftavyr-tools-venv --python 3.12 && \
+    qv-retry 5 20 uv pip install --python /opt/riftavyr-tools-venv/bin/python \
       arjun dirsearch "setuptools<81" wafw00f bandit wapiti3 sqlmap \
       checkov semgrep \
       requests httpx beautifulsoup4 lxml pyjwt cryptography && \
-    qv-retry 5 20 uv pip install --python /opt/quiver-tools-venv/bin/python -r /opt/quiver-tools/jwt_tool/requirements.txt && \
-    printf '#!/bin/sh\nexec /opt/quiver-tools-venv/bin/python /opt/quiver-tools/jwt_tool/jwt_tool.py "$@"\n' > /opt/quiver-tools/bin/jwt_tool && \
-    chmod 0755 /opt/quiver-tools/bin/jwt_tool
+    qv-retry 5 20 uv pip install --python /opt/riftavyr-tools-venv/bin/python -r /opt/riftavyr-tools/jwt_tool/requirements.txt && \
+    printf '#!/bin/sh\nexec /opt/riftavyr-tools-venv/bin/python /opt/riftavyr-tools/jwt_tool/jwt_tool.py "$@"\n' > /opt/riftavyr-tools/bin/jwt_tool && \
+    chmod 0755 /opt/riftavyr-tools/bin/jwt_tool
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     qv-retry 4 30 uv venv --clear /opt/theharvester-venv --python 3.14 && \
@@ -375,13 +375,13 @@ RUN set -eux; \
     grep -rlZ 'license: proprietary' . | xargs -0 -r rm -f; \
     find . -type d -empty -delete; \
     chmod -R a+rX /opt/opengrep-rules
-COPY config/sast/rules/ /tmp/quiver-rules/
-RUN mkdir -p /opt/opengrep-rules/quiver && cp -r /tmp/quiver-rules/. /opt/opengrep-rules/quiver/ && chmod -R a+rX /opt/opengrep-rules/quiver
+COPY config/sast/rules/ /tmp/riftavyr-rules/
+RUN mkdir -p /opt/opengrep-rules/riftavyr && cp -r /tmp/riftavyr-rules/. /opt/opengrep-rules/riftavyr/ && chmod -R a+rX /opt/opengrep-rules/riftavyr
 
 # --- Java tools: jadx + apktool (mobile analysis) ---------------------------
 FROM eclipse-temurin:17-jre-noble AS tools-java
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 ARG JADX_VERSION=1.5.1
@@ -390,10 +390,10 @@ RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-instal
     && rm -rf /var/lib/apt/lists/* \
     && qv-fetch "https://github.com/skylot/jadx/releases/download/v${JADX_VERSION}/jadx-${JADX_VERSION}.zip" /tmp/jadx.zip \
     && unzip -q /tmp/jadx.zip -d /opt/jadx \
-    && mkdir -p /opt/quiver-tools/bin \
+    && mkdir -p /opt/riftavyr-tools/bin \
     && qv-fetch "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar" /opt/apktool.jar \
-    && printf '#!/bin/sh\nexec java -jar /opt/apktool.jar "$@"\n' > /opt/quiver-tools/bin/apktool \
-    && chmod 0755 /opt/quiver-tools/bin/apktool /opt/jadx/bin/jadx \
+    && printf '#!/bin/sh\nexec java -jar /opt/apktool.jar "$@"\n' > /opt/riftavyr-tools/bin/apktool \
+    && chmod 0755 /opt/riftavyr-tools/bin/apktool /opt/jadx/bin/jadx \
     && rm -f /tmp/jadx.zip
 
 # ============================================================
@@ -406,11 +406,11 @@ RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-instal
 # below silently continued inside the `tools-builder` stage, so
 # the shipped image was actually a Python-build image with the
 # scanner venv copied in — but PATH never pointed at it, so the
-# `quiver` entrypoint could not be found at container start.
+# `riftavyr` entrypoint could not be found at container start.
 # ============================================================
 FROM python:3.12-slim-bookworm AS runtime
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
-COPY --from=net-helpers /etc/apt/apt.conf.d/80-quiver-network /etc/apt/apt.conf.d/80-quiver-network
+COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
@@ -447,7 +447,7 @@ RUN groupadd --gid 1000 scanner && \
       --gid 1000 \
       --create-home \
       --shell /bin/bash scanner && \
-    mkdir -p /app/output /home/scanner/.local/share/quiver /app/config && \
+    mkdir -p /app/output /home/scanner/.local/share/riftavyr /app/config && \
     chown -R scanner:scanner /app /home/scanner
 
 # ------------------------------------------------------------
@@ -498,17 +498,17 @@ RUN qv-clone https://github.com/sullo/nikto.git /opt/nikto 2.5.0 \
     && rm -rf /opt/nikto/.git /var/lib/apt/lists/*
 
 COPY --from=tools-builder /opt/uv-python /opt/uv-python
-COPY --from=tools-builder /opt/quiver-tools-venv /opt/quiver-tools-venv
+COPY --from=tools-builder /opt/riftavyr-tools-venv /opt/riftavyr-tools-venv
 COPY --from=tools-builder /opt/theharvester-venv /opt/theharvester-venv
-COPY --from=tools-builder /opt/quiver-tools /opt/quiver-tools
+COPY --from=tools-builder /opt/riftavyr-tools /opt/riftavyr-tools
 COPY --from=tools-builder /opt/opengrep-rules /opt/opengrep-rules
 # Reserved CA bundle location; custom trust roots must be mounted explicitly.
-RUN mkdir -p /opt/quiver-certs && chown scanner:scanner /opt/quiver-certs
+RUN mkdir -p /opt/riftavyr-certs && chown scanner:scanner /opt/riftavyr-certs
 COPY --from=tools-builder /usr/local/bin/trivy /usr/local/bin/trufflehog /usr/local/bin/opengrep /usr/local/bin/
 COPY --from=tools-java /opt/java/openjdk /opt/java/openjdk
 COPY --from=tools-java /opt/jadx /opt/jadx
 COPY --from=tools-java /opt/apktool.jar /opt/apktool.jar
-COPY --from=tools-java /opt/quiver-tools/bin/apktool /opt/quiver-tools/bin/apktool
+COPY --from=tools-java /opt/riftavyr-tools/bin/apktool /opt/riftavyr-tools/bin/apktool
 COPY --from=tools-go /out/bin/ /usr/local/bin/
 COPY --from=tools-npm /usr/local/bin/node /usr/local/bin/node
 COPY --from=tools-npm /opt/npm-global /opt/npm-global
@@ -517,25 +517,25 @@ COPY --from=tools-npm /opt/tree-sitter-config /opt/tree-sitter-config
 
 RUN set -eux; \
     for t in arjun dirsearch wafw00f bandit wapiti sqlmap checkov semgrep; do \
-      ln -sf "/opt/quiver-tools-venv/bin/${t}" "/usr/local/bin/${t}"; \
+      ln -sf "/opt/riftavyr-tools-venv/bin/${t}" "/usr/local/bin/${t}"; \
     done; \
     ln -sf /opt/theharvester-venv/bin/theHarvester /usr/local/bin/theHarvester; \
     ln -sf /opt/java/openjdk/bin/java /usr/local/bin/java; \
     ln -sf /opt/jadx/bin/jadx /usr/local/bin/jadx; \
-    ln -sf /opt/quiver-tools/bin/apktool /usr/local/bin/apktool; \
-    ln -sf /opt/quiver-tools/bin/jwt_tool /usr/local/bin/jwt_tool; \
-    ln -sf /opt/quiver-tools/JS-Snooper/js_snooper.sh /usr/local/bin/js_snooper; \
-    ln -sf /opt/quiver-tools/jsniper.sh/jsniper.sh /usr/local/bin/jsniper; \
+    ln -sf /opt/riftavyr-tools/bin/apktool /usr/local/bin/apktool; \
+    ln -sf /opt/riftavyr-tools/bin/jwt_tool /usr/local/bin/jwt_tool; \
+    ln -sf /opt/riftavyr-tools/JS-Snooper/js_snooper.sh /usr/local/bin/js_snooper; \
+    ln -sf /opt/riftavyr-tools/jsniper.sh/jsniper.sh /usr/local/bin/jsniper; \
     CH="$(find /opt/ms-playwright -type f -name chrome ! -path '*headless*' 2>/dev/null | head -n 1)"; \
     if [ -n "${CH}" ]; then ln -sf "${CH}" /usr/local/bin/chromium; fi
 
-# FIX: /opt/venv/bin was missing from PATH. Without it, `quiver`
+# FIX: /opt/venv/bin was missing from PATH. Without it, `riftavyr`
 # (installed by `pip install` into /opt/venv) cannot be found by
-# ENTRYPOINT ["quiver"], and the container fails on every run.
+# ENTRYPOINT ["riftavyr"], and the container fails on every run.
 # AGENT_BROWSER_EXECUTABLE_PATH is only dereferenced when a browser tool runs;
 # the /usr/local/bin/chromium symlink it points at is created above only when
 # INSTALL_BROWSER=true. Release images must be built with INSTALL_BROWSER=true.
-ENV QUIVER_IMAGE_BROWSER="${INSTALL_BROWSER}" \
+ENV RIFTAVYR_IMAGE_BROWSER="${INSTALL_BROWSER}" \
     PATH="/opt/venv/bin:/opt/npm-global/bin:$PATH" \
     PLAYWRIGHT_BROWSERS_PATH="/opt/ms-playwright" \
     TREE_SITTER_DIR="/opt/tree-sitter-config" \
@@ -552,15 +552,15 @@ WORKDIR /app
 
 # Build-time network helpers are not needed at runtime.
 RUN rm -f /usr/local/bin/qv-retry /usr/local/bin/qv-fetch /usr/local/bin/qv-clone \
-          /etc/apt/apt.conf.d/80-quiver-network
+          /etc/apt/apt.conf.d/80-riftavyr-network
 
 RUN mkdir -p /home/scanner && chown scanner:scanner /home/scanner
 USER scanner
 
-VOLUME ["/app/output", "/home/scanner/.local/share/quiver"]
+VOLUME ["/app/output", "/home/scanner/.local/share/riftavyr"]
 
 
-ENTRYPOINT ["quiver"]
+ENTRYPOINT ["riftavyr"]
 
 CMD ["--help"]
 

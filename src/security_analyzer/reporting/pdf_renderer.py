@@ -1,4 +1,4 @@
-"""PDF export of the canonical self-contained QUIVER HTML report.
+"""PDF export of the canonical self-contained RIFTAVYR HTML report.
 
 The PDF deliberately has no independent finding/report layout. HtmlRenderer is
 the single source of presentation structure; WeasyPrint converts that HTML.

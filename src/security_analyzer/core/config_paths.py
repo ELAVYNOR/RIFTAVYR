@@ -1,11 +1,11 @@
-"""Resolve Quiver configuration from the single config directory."""
+"""Resolve RIFTAVYR configuration from the single config directory."""
 from __future__ import annotations
 
 import os
 import sys
 from pathlib import Path
 
-_ENV_VAR = "QUIVER_CONFIG_DIR"
+_ENV_VAR = "RIFTAVYR_CONFIG_DIR"
 
 
 def _candidates(project_root: Path | str | None = None) -> list[Path]:

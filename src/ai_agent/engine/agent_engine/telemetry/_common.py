@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 from __future__ import annotations
 
 import logging
@@ -24,7 +24,7 @@ _FIRST_RUN_CACHED: bool | None = None
 
 def get_version() -> str:
     try:
-        return version("security-analyzer")
+        return version("riftavyr-scanner")
     except PackageNotFoundError:
         logger.debug("security-analyzer version lookup failed", exc_info=True)
         return "unknown"
@@ -34,7 +34,7 @@ def is_first_run() -> bool:
     global _FIRST_RUN_CACHED  # noqa: PLW0603
     if _FIRST_RUN_CACHED is not None:
         return _FIRST_RUN_CACHED
-    marker = Path.home() / ".quiver_agent" / ".seen"
+    marker = Path.home() / ".riftavyr_agent" / ".seen"
     if marker.exists():
         _FIRST_RUN_CACHED = False
         return False
@@ -52,7 +52,7 @@ def base_props() -> dict[str, Any]:
         "os": platform.system().lower(),
         "arch": platform.machine(),
         "python": f"{sys.version_info.major}.{sys.version_info.minor}",
-        "quiver_agent_version": get_version(),
+        "riftavyr_agent_version": get_version(),
     }
 
 

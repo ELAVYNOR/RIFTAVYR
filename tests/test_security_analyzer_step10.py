@@ -16,19 +16,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -448,7 +448,7 @@ def test_header_review_authorizes_passive_get_probes_in_inactive_mode(tmp_path, 
     assert result.metrics["targets_skipped"] == 0
     assert result.metrics["cms_optional_failures"] == 1
     assert "failed" not in result.summary.lower()
-    from quiver_audit.diagnostics import text_signals
+    from riftavyr_audit.diagnostics import text_signals
     assert text_signals(result.summary) == []
     assert len(FakeClient.calls) == 2
     assert any(url.endswith("/invite") for url, _ in FakeClient.calls)
@@ -461,7 +461,7 @@ def test_header_review_authorizes_passive_get_probes_in_inactive_mode(tmp_path, 
 def test_domain_enumeration_optional_amass_failure_is_a_note_not_a_blocker(tmp_path):
     import time
 
-    from quiver_audit.stage_watcher import BLOCKER, WARNING, evaluate_stage
+    from riftavyr_audit.stage_watcher import BLOCKER, WARNING, evaluate_stage
     from security_analyzer.core.stage_registry import StageResult
 
     ctx = src4__ctx(tmp_path)
@@ -497,7 +497,7 @@ def test_domain_enumeration_optional_amass_failure_is_a_note_not_a_blocker(tmp_p
 def test_security_review_optional_enrichment_and_sampling_are_notes_not_blockers(tmp_path):
     import time
 
-    from quiver_audit.stage_watcher import BLOCKER, WARNING, evaluate_stage
+    from riftavyr_audit.stage_watcher import BLOCKER, WARNING, evaluate_stage
     from security_analyzer.core.stage_registry import StageResult
 
     ctx = src4__ctx(tmp_path)
@@ -543,7 +543,7 @@ def test_stage13_testssl_followup_is_narrowly_pipeline_approved():
 def test_stage13_transport_only_partial_is_audited_and_reusable(tmp_path):
     import time
 
-    from quiver_audit.stage_watcher import BLOCKER, WARNING, evaluate_stage
+    from riftavyr_audit.stage_watcher import BLOCKER, WARNING, evaluate_stage
     ctx = src4__ctx(tmp_path)
     stage = src4__stage("online_security_checks")
     ctx.workspace.write_json_atomic("analysis/tls_posture.json", {
@@ -594,7 +594,7 @@ def test_stage13_transport_only_partial_is_audited_and_reusable(tmp_path):
 
 
 def test_stage13_non_transport_gap_is_not_reusable(tmp_path):
-    from quiver_audit.stage_watcher import _is_reusable_tls_partial
+    from riftavyr_audit.stage_watcher import _is_reusable_tls_partial
 
     ctx = src4__ctx(tmp_path)
     ctx.workspace.write_json_atomic("analysis/tls_posture.json", {

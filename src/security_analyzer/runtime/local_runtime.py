@@ -4,7 +4,7 @@ Same ``RuntimeBackend`` contract, so ``SandboxRuntime`` does not care which one
 it drives. A script runs as a child Python process with:
 
 * a scrubbed environment (no LLM keys, no Burp token),
-* a private scratch directory as cwd (also exported as ``QUIVER_SANDBOX_OUTPUT``),
+* a private scratch directory as cwd (also exported as ``RIFTAVYR_SANDBOX_OUTPUT``),
 * CPU-time, address-space, file-size, open-file and core-dump rlimits,
 * its own process group so a timeout kills the whole tree,
 * no network (``network_mode="none"``) via an unshared network namespace when
@@ -66,7 +66,7 @@ class LocalRuntimeBackend:
 
     def __init__(self, *, proxy_url: str | None = None, python: str | None = None) -> None:
         self.proxy_url = (
-            proxy_url or os.environ.get("QUIVER_SANDBOX_LOCAL_PROXY")
+            proxy_url or os.environ.get("RIFTAVYR_SANDBOX_LOCAL_PROXY")
             or os.environ.get("SECURITY_ANALYZER_PROXY") or "http://127.0.0.1:3128"
         )
         self.python = python or sys.executable
@@ -89,7 +89,7 @@ class LocalRuntimeBackend:
             env.pop(name, None)
         env.update({
             "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUNBUFFERED": "1", "PYTHONNOUSERSITE": "1",
-            "HOME": str(work), "TMPDIR": str(work), "QUIVER_SANDBOX_OUTPUT": str(work),
+            "HOME": str(work), "TMPDIR": str(work), "RIFTAVYR_SANDBOX_OUTPUT": str(work),
         })
         if network_mode == "scoped_proxy":
             for name in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
@@ -138,7 +138,7 @@ class LocalRuntimeBackend:
         script = Path(script_path)
         if script.is_symlink() or not script.is_file():
             raise RuntimeExecutionError("Sandbox script is not a regular file")
-        work = Path(tempfile.mkdtemp(prefix=f"quiver-sbx-{session_id[:12]}-"))
+        work = Path(tempfile.mkdtemp(prefix=f"riftavyr-sbx-{session_id[:12]}-"))
         work.chmod(0o700)
         log = work / ".sandbox.log"
         argv = [self.python, "-I"]

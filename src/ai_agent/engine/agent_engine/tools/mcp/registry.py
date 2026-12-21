@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Per-run registry of the MCP connections a scan may reach.
 
 Replaces per-tool registration. The old model turned every tool of every
@@ -15,7 +15,7 @@ the run context under :data:`MCP_REGISTRY_CONTEXT_KEY`, and shared by the root
 agent and every child (the child context is a copy of the parent's, so it
 carries the same registry object).
 
-quiver-ai-pro imports :class:`McpRegistry` to add its cloud connections into the
+riftavyr-ai-pro imports :class:`McpRegistry` to add its cloud connections into the
 same registry and to attach a per-connection ``result_transform`` (its
 sanitizer), which :func:`ai_agent.engine.agent_engine.tools.mcp.client.dispatch_mcp_call` applies at the
 single dispatch point.
@@ -42,7 +42,7 @@ if TYPE_CHECKING:
 
 # The run-context key under which the runner stores the per-run registry, and
 # the two dispatch tools read it back. Kept here so the tools, the runner, and
-# quiver-ai-pro all agree on one name.
+# riftavyr-ai-pro all agree on one name.
 MCP_REGISTRY_CONTEXT_KEY = "mcp_registry"
 
 
@@ -50,7 +50,7 @@ MCP_REGISTRY_CONTEXT_KEY = "mcp_registry"
 # MCP connection. ``call_mcp`` runs one tool on a connection; ``describe_mcp``
 # lists a connection's tool schemas. (``list_mcps`` is deliberately not here: it
 # names no single connection, so it renders as an ordinary tool call.) Kept here
-# (not in the interface layer) so the engine, the OSS viewer, and quiver-ai-pro's
+# (not in the interface layer) so the engine, the OSS viewer, and riftavyr-ai-pro's
 # tracer all recognise a connection-scoped dispatch call by the same names.
 CALL_MCP_TOOL = "call_mcp"
 DESCRIBE_MCP_TOOL = "describe_mcp"
@@ -298,7 +298,7 @@ class McpConnectionRequest:
     owns connecting and cleaning up. ``provider`` is an optional source label
     (e.g. ``"supabase"``; empty for the command-line path). ``result_transform``
     is an optional per-connection transform run on each call's structured result
-    at the single dispatch point (quiver-ai-pro's sanitizer; empty for the
+    at the single dispatch point (riftavyr-ai-pro's sanitizer; empty for the
     command-line path). ``purpose`` is the human label ``list_mcps`` reports as the
     connection's description; when unset it falls back to ``config.notes``.
     ``refresh_token`` optionally fetches a new bearer asynchronously after an HTTP
@@ -328,7 +328,7 @@ class McpRegistry:
     """Connection name -> live MCP connection, built per run and shared by every
     agent in the run.
 
-    Public API (quiver-ai-pro builds against it): the constructor, :meth:`add`,
+    Public API (riftavyr-ai-pro builds against it): the constructor, :meth:`add`,
     :meth:`get`, and :meth:`summaries`.
     """
 
@@ -368,7 +368,7 @@ class McpRegistry:
 
         Pass ``session`` for a session the engine already supervises (the attach
         path does this). Pass ``server`` for an already-connected server the caller
-        owns (quiver-ai-pro's cloud sessions): it is adopted into a session that runs
+        owns (riftavyr-ai-pro's cloud sessions): it is adopted into a session that runs
         calls inline against it, and reconnects only when a ``config`` is also
         given. Exactly one of ``session`` or ``server`` is required.
         """
@@ -486,7 +486,7 @@ def resolve_mcp_call(
 ) -> McpCallInfo | None:
     """Resolve one tool call to the MCP connection/tool/provider it went out to.
 
-    The single resolver both the OSS viewer and quiver-ai-pro's tracer read a
+    The single resolver both the OSS viewer and riftavyr-ai-pro's tracer read a
     dispatch call through, so a call is attributed the same way everywhere. Every
     MCP call an agent makes goes through ``call_mcp`` or ``describe_mcp``, and the
     connection (and, for ``call_mcp``, the server's own tool name) ride in the

@@ -1,4 +1,4 @@
-"""Step 1 integration contracts: one import surface over QUIVER's existing schemas.
+"""Step 1 integration contracts: one import surface over RIFTAVYR's existing schemas.
 
 Existing types are re-exported, never redefined: FindingRecord (models/finding),
 EvidenceEnvelope (models/unified_evidence), exploitation constants

@@ -28,7 +28,7 @@ def test_loads_api_transport_from_settings_yaml(tmp_path: Path) -> None:
     provider: openai
     model: gpt-4o
     base_url: https://api.openai.com/v1
-    api_key_env: QUIVER_LLM_API_KEY
+    api_key_env: RIFTAVYR_LLM_API_KEY
   browser:
     provider: chatgpt
     profile: default
@@ -39,7 +39,7 @@ def test_loads_api_transport_from_settings_yaml(tmp_path: Path) -> None:
     assert settings.transport == "api"
     assert settings.api.provider == "openai"
     assert settings.api.model == "gpt-4o"
-    assert settings.api.api_key_env == "QUIVER_LLM_API_KEY"
+    assert settings.api.api_key_env == "RIFTAVYR_LLM_API_KEY"
 
 
 def test_loads_browser_transport_without_api_credentials(tmp_path: Path) -> None:
@@ -57,7 +57,7 @@ def test_loads_browser_transport_without_api_credentials(tmp_path: Path) -> None
     assert settings.transport == "browser"
     assert settings.browser.provider == "chatgpt"
     assert settings.browser.profile == "work"
-    assert settings.api.api_key_env == "QUIVER_LLM_API_KEY"
+    assert settings.api.api_key_env == "RIFTAVYR_LLM_API_KEY"
 
 
 def test_qito_owns_runtime_config_and_scoped_controller_inherits_it(tmp_path: Path) -> None:
@@ -114,14 +114,14 @@ def test_rejects_invalid_or_secret_bearing_configuration(tmp_path: Path, body: s
 
 
 def test_missing_discovered_settings_file_uses_disabled_default(tmp_path: Path) -> None:
-    settings = load_ai_execution_settings(environ={"QUIVER_PROJECT_ROOT": str(tmp_path)})
+    settings = load_ai_execution_settings(environ={"RIFTAVYR_PROJECT_ROOT": str(tmp_path)})
     assert settings.enabled is False
 
 
-def test_scanner_compatibility_view_uses_settings_yaml_not_quiver_yaml(tmp_path: Path) -> None:
-    from security_analyzer.core.easy_config import load as load_quiver_config
+def test_scanner_compatibility_view_uses_settings_yaml_not_riftavyr_yaml(tmp_path: Path) -> None:
+    from security_analyzer.core.easy_config import load as load_riftavyr_config
 
-    (tmp_path / "quiver.yaml").write_text(
+    (tmp_path / "riftavyr.yaml").write_text(
         """scan: {mode: deep}
 ai: {provider: legacy-provider, model: legacy-model, api_key: must-not-be-used}
 """,
@@ -135,16 +135,16 @@ ai: {provider: legacy-provider, model: legacy-model, api_key: must-not-be-used}
   api: {provider: openai, model: gpt-4o, base_url: https://api.openai.com/v1}
 """,
     )
-    config = load_quiver_config(tmp_path)
+    config = load_riftavyr_config(tmp_path)
     assert config["ai"]["provider"] == "openai"
     assert config["ai"]["model"] == "gpt-4o"
     assert "api_key" not in config["ai"]
 
 
 def test_browser_selection_is_not_silently_converted_to_api(tmp_path: Path) -> None:
-    from security_analyzer.core.easy_config import load as load_quiver_config, resolve_ai
+    from security_analyzer.core.easy_config import load as load_riftavyr_config, resolve_ai
 
-    (tmp_path / "quiver.yaml").write_text("scan: {mode: deep}\n", encoding="utf-8")
+    (tmp_path / "riftavyr.yaml").write_text("scan: {mode: deep}\n", encoding="utf-8")
     _write_settings(
         tmp_path / "config" / "settings.yaml",
         """ai:
@@ -153,7 +153,7 @@ def test_browser_selection_is_not_silently_converted_to_api(tmp_path: Path) -> N
   browser: {provider: chatgpt, profile: default}
 """,
     )
-    config = load_quiver_config(tmp_path)
+    config = load_riftavyr_config(tmp_path)
     connection, reason = resolve_ai(config)
     assert connection is None
     assert "browser transport selected" in reason

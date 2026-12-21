@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""UI-independent state and command controller for interactive Quiver Agent clients."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""UI-independent state and command controller for interactive RIFTAVYR Agent clients."""
 
 from __future__ import annotations
 
@@ -369,7 +369,7 @@ class TuiController:
             raise TypeError("mount_working_dir must be a boolean")
         model = (load_settings().llm.model or "").strip()
         if not model:
-            raise ValueError("No model configured. Set QUIVER_AGENT_LLM first.")
+            raise ValueError("No model configured. Set RIFTAVYR_AGENT_LLM first.")
         if self._on_start is None:
             raise RuntimeError("Scan start is unavailable")
         if not self.targets and not mount_working_dir:

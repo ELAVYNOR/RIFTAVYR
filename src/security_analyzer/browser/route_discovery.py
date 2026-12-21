@@ -25,7 +25,7 @@ class DiscoveredForm:
 
 
 class RouteDiscovery:
-    """Extract links and form contracts under Quiver's authoritative assessment mode."""
+    """Extract links and form contracts under RIFTAVYR's authoritative assessment mode."""
 
     def __init__(self, *, safe_mode: bool = True) -> None:
         self.safe_mode = bool(safe_mode)

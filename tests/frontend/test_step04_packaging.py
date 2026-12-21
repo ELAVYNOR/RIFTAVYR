@@ -1,5 +1,4 @@
 import importlib.util
-import io
 import re
 import tomllib
 import unittest
@@ -23,11 +22,11 @@ def make_wheel(tmp: Path, names, index=None) -> Path:
     path = tmp / "w.whl"
     required = [
         "browser/__init__.py", "qito/browser_transport.py", "ai_agent/__init__.py",
-        "security_analyzer/core/installer/registry.py", "quiver_evolution/__init__.py",
+        "security_analyzer/core/installer/registry.py", "riftavyr_evolution/__init__.py",
         "security_analyzer/core/installer/reporting_runtime.py", "security_analyzer/core/installer/native_lock.py",
         "security_analyzer/utils/native_lock.py", "frontend/monitor.py", "frontend/recorded.py", "frontend/server.py",
         "frontend/projection.py", "frontend/static/index.html", "frontend/static/js/main.js",
-        "quiver_local/__init__.py", "frontend/stage_results.py", "frontend/static/js/stage-results.js",
+        "riftavyr_local/__init__.py", "frontend/stage_results.py", "frontend/static/js/stage-results.js",
     ]
     with zipfile.ZipFile(path, "w") as z:
         for n in required:
@@ -53,7 +52,7 @@ class PackagingDeclarationTests(unittest.TestCase):
         self.assertIn("prune src/frontend/fixtures", manifest)
 
     def test_entry_point_and_single_version_source(self):
-        self.assertEqual(self.meta["project"]["scripts"]["quiver-frontend"], "frontend.server:main")
+        self.assertEqual(self.meta["project"]["scripts"]["riftavyr-frontend"], "frontend.server:main")
         self.assertIn("version", self.meta["project"])
         self.assertNotIn("version", (ROOT / "setup.cfg").read_text(encoding="utf-8").lower().split("[egg_info]")[0])
 

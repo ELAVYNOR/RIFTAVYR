@@ -1,4 +1,4 @@
-"""Coverage gap analysis backed by QUIVER's canonical endpoint coverage registry."""
+"""Coverage gap analysis backed by RIFTAVYR's canonical endpoint coverage registry."""
 from __future__ import annotations
 
 from typing import Any

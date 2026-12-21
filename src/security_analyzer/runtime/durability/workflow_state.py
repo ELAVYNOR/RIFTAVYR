@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 WORKFLOW_SCHEMA_VERSION = "1.0"
-WORKFLOW_VERSION = "quiver-workflow-1"
+WORKFLOW_VERSION = "riftavyr-workflow-1"
 STATE_PATH = "runtime/workflow_state.json"
 BUCKETS = ("completed", "failed", "skipped", "blocked", "pending", "running")
 _BUCKET_OF = {"SUCCESS": "completed", "PARTIAL": "completed", "FAILED": "failed",

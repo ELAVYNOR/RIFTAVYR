@@ -384,7 +384,7 @@ def run_metasploit_validation(ctx, stage_def) -> StageResult:
             candidate["status"] = "BLOCKED_BY_POLICY"
             candidate["reason"] = "proxy_enforcement_marker_missing"
         payload["summary"]["blocked_by_policy"] = len(eligible)
-        return write(StageStatus.PARTIAL, "Proxy configuration lacked Quiver's egress-enforcement marker.")
+        return write(StageStatus.PARTIAL, "Proxy configuration lacked RIFTAVYR's egress-enforcement marker.")
     if not proxy_url and (require_proxy or not allow_direct):
         for candidate in eligible:
             candidate["status"] = "BLOCKED_BY_POLICY"
@@ -460,7 +460,7 @@ def run_metasploit_validation(ctx, stage_def) -> StageResult:
             continue
 
         # The candidate was derived from an upstream finding and its target was
-        # revalidated against Quiver scope above. Bind the discovered module and
+        # revalidated against RIFTAVYR scope above. Bind the discovered module and
         # exact finding target for the adapter's independent scope revalidation.
         for score, module, info in approved_matches:
             started = datetime.now(UTC).isoformat()
@@ -520,7 +520,7 @@ def run_metasploit_validation(ctx, stage_def) -> StageResult:
                     "scope_revalidated": True,
                     "destructive_actions_allowed": False,
                 },
-                "execution_mode": result_data.get("mode") or ("quiver_scope_proxy" if proxy_url else "native_authorized"),
+                "execution_mode": result_data.get("mode") or ("riftavyr_scope_proxy" if proxy_url else "native_authorized"),
                 "action": "check",
                 "started_at": started, "completed_at": completed,
                 "execution_status": status, "exit_code": result.get("exit_code"),

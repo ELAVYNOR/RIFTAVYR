@@ -189,7 +189,7 @@ Humans often use Burp's **EsPReSSO** (RUB-NDS) SSO extension for flow visualizat
 
 OAuth security hinges on strict redirect URI binding, unguessable state/nonce, PKCE for public clients, and consistent token audience validation. Any gap in the authorize-to-token chain is a potential account takeover.
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # OAuth flow review
 

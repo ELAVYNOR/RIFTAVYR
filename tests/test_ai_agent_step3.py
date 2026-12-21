@@ -14,19 +14,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -81,7 +81,7 @@ def test_old_path_aliases_new_module(old, new):
 
 
 def test_evolution_aliases():
-    sys.path.insert(0, str(SRC / "quiver_evolution" / "python"))
+    sys.path.insert(0, str(SRC / "riftavyr_evolution" / "python"))
     from ai import contracts, providers, router, usage  # noqa: F401
 
     assert contracts is importlib.import_module("ai_agent.contracts.model_io")
@@ -98,13 +98,13 @@ class Reply:
 def test_no_wire_calls_outside_ai_agent():
     pattern = re.compile(r"litellm\.acompletion\(|litellm\.completion\(|requests\.post\(endpoint")
     scoped = ["security_analyzer/intelligence", "security_analyzer/verification", "security_analyzer/core",
-              "quiver_evolution/python/ai"]
+              "riftavyr_evolution/python/ai"]
     hits = [str(f) for d in scoped for f in (SRC / d).rglob("*.py") if pattern.search(f.read_text(encoding="utf-8"))]
     assert hits == []
 
 
 def test_ai_agent_imports_no_project():
-    pattern = re.compile(r"^\s*(from|import) (security_analyzer|quiver_evolution)\b", re.M)
+    pattern = re.compile(r"^\s*(from|import) (security_analyzer|riftavyr_evolution)\b", re.M)
     hits = [str(f) for f in (SRC / "ai_agent").rglob("*.py")
             if "tests" not in f.parts and pattern.search(f.read_text(encoding="utf-8"))]
     assert hits == []

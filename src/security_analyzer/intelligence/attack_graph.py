@@ -1,4 +1,4 @@
-"""Provenance-aware, scan-scoped attack-surface graph for QUIVER.
+"""Provenance-aware, scan-scoped attack-surface graph for RIFTAVYR.
 
 The graph is a planning artifact. It never expands scope, grants permissions,
 executes requests, or promotes a hypothesis into a verified finding.

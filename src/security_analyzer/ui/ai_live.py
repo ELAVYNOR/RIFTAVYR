@@ -370,7 +370,7 @@ class AiLiveBus:
         except Exception:  # noqa: BLE001 - agent engine is optional
             return
         cls = rl.RequestLoggingModel
-        if getattr(cls, "_quiver_live_orig", None):
+        if getattr(cls, "_riftavyr_live_orig", None):
             return
         orig_get, orig_stream = cls.get_response, cls.stream_response
         bus = self
@@ -402,17 +402,17 @@ class AiLiveBus:
             finally:
                 bus.llm_end(mdl, err is None, usage, err, t0)
 
-        cls._quiver_live_orig = (orig_get, orig_stream)
+        cls._riftavyr_live_orig = (orig_get, orig_stream)
         cls.get_response, cls.stream_response = get_response, stream_response
 
     def _unhook_models(self) -> None:
         try:
             from ai_agent.engine.agent_engine.llm import request_log as rl
             cls = rl.RequestLoggingModel
-            orig = getattr(cls, "_quiver_live_orig", None)
+            orig = getattr(cls, "_riftavyr_live_orig", None)
             if orig:
                 cls.get_response, cls.stream_response = orig
-                del cls._quiver_live_orig
+                del cls._riftavyr_live_orig
         except Exception:  # noqa: BLE001
             pass
         self.model_hooked = False
@@ -704,7 +704,7 @@ def _center(text: str, width: int) -> str:
 def render_frame(d: dict[str, Any], *, frame: int, columns: int, unicode_ok: bool, color_ok: bool) -> list[str]:
     p = Painter(unicode_ok=unicode_ok, color_ok=color_ok)
     st = {s["sid"]: s for s in d["stages"]}
-    head = (p.s("QUIVER · AI PIPELINE", "1;36") + "  "
+    head = (p.s("RIFTAVYR · AI PIPELINE", "1;36") + "  "
             + p.s(f"elapsed {fmt_duration(d['elapsed'])}", "2"))
     head = _fit(head, max(20, min(columns, 118))).rstrip()
     wide = columns >= 100
@@ -761,7 +761,7 @@ def render_frame(d: dict[str, Any], *, frame: int, columns: int, unicode_ok: boo
 def render_mini(d: dict[str, Any], *, columns: int, unicode_ok: bool, color_ok: bool) -> list[str]:
     """Short frame (7 lines) for terminals too small for the full layout."""
     p = Painter(unicode_ok=unicode_ok, color_ok=color_ok)
-    out = [p.s("QUIVER · AI PIPELINE", "1;36") + "  " + p.s(f"elapsed {fmt_duration(d['elapsed'])}", "2")]
+    out = [p.s("RIFTAVYR · AI PIPELINE", "1;36") + "  " + p.s(f"elapsed {fmt_duration(d['elapsed'])}", "2")]
     for s in d["stages"]:
         if not s["enabled"]:
             continue
@@ -851,7 +851,7 @@ class AiLive:
         except (OSError, ValueError):
             self.live = False
             return
-        self._thread = threading.Thread(target=self._loop, name="quiver-ai-live", daemon=True)
+        self._thread = threading.Thread(target=self._loop, name="riftavyr-ai-live", daemon=True)
         self._thread.start()
 
     def _loop(self) -> None:

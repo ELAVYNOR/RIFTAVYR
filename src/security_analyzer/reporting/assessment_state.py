@@ -29,7 +29,7 @@ def durability_status(scan_dir: str | Path) -> dict[str, Any]:
 
 
 class AssessmentState:
-    MANIFEST="quiver-assessment-manifest.json"
+    MANIFEST="riftavyr-assessment-manifest.json"
     def export(self, scan_dir: str|Path, destination: str|Path) -> dict[str,Any]:
         raw_source=Path(scan_dir)
         if raw_source.is_symlink(): raise ValueError("scan directory must not be a symlink")
@@ -97,7 +97,7 @@ class AssessmentState:
             if actual!=set(expected): raise ValueError("archive contents do not match manifest")
             target=(root/scan_id).resolve()
             if target.parent!=root or target.exists(): raise ValueError("destination exists or escapes destination root")
-            staging=Path(tempfile.mkdtemp(prefix=".quiver-import-",dir=root))
+            staging=Path(tempfile.mkdtemp(prefix=".riftavyr-import-",dir=root))
             try:
                 for name in sorted(actual):
                     rel=PurePosixPath(name)

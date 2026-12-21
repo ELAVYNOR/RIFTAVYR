@@ -1,4 +1,4 @@
-"""Public resource-governor snapshot for QUIVER monitoring."""
+"""Public resource-governor snapshot for RIFTAVYR monitoring."""
 from __future__ import annotations
 
 import os

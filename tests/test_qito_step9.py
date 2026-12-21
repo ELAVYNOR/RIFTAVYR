@@ -33,7 +33,7 @@ class FakeTransport:
 def _root(tmp_path, monkeypatch):
     (tmp_path / "config").mkdir()
     (tmp_path / "config" / "settings.yaml").write_text("ai:\n  enabled: true\n", encoding="utf-8")
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
 
 
 def _qito(kind: str, transport: FakeTransport) -> QITO:
@@ -115,7 +115,7 @@ def test_execute_sync_twice_uses_one_loop() -> None:
 
 
 async def test_only_settings_choose_transport(monkeypatch) -> None:
-    monkeypatch.setenv("QUIVER_AI_TRANSPORT", "browser")
+    monkeypatch.setenv("RIFTAVYR_AI_TRANSPORT", "browser")
     transport = FakeTransport()
     result = await _qito("api", transport).execute(_req(
         options={"transport": "browser"}, metadata={"transport": "browser"}))

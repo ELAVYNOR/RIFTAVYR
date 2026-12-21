@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """SDK model configuration helpers."""
 
 from __future__ import annotations
@@ -181,7 +181,7 @@ class _NonStreamingModel(Model):
     Some OpenAI-compatible gateways do not support Server-Sent Events, or
     deliver them unreliably (dropping structured tool-call deltas, or stalling
     mid-stream so the whole turn waits out the read timeout). The SDK run loop
-    Quiver Agent uses only issues streamed requests, so such a gateway fails every
+    RIFTAVYR Agent uses only issues streamed requests, so such a gateway fails every
     turn. Opt in with ``LLM_DISABLE_STREAMING=true`` to wrap the resolved model
     so each turn makes one non-streaming ``get_response`` (``stream:false`` on
     the wire) and the completed result is replayed as a single terminal stream
@@ -649,7 +649,7 @@ class _CredentialedLitellmProvider(ModelProvider):
         )
 
 
-class QuiverAgentProvider(MultiProvider):
+class RiftavyrAgentProvider(MultiProvider):
     """Route any non-OpenAI prefix through LiteLLM with the prefix preserved,
     so users type ``deepseek/deepseek-chat`` rather than
     ``litellm/deepseek/deepseek-chat``.
@@ -803,7 +803,7 @@ DEFAULT_MODEL_RETRY = ModelRetrySettings(
 
 
 def configure_sdk_model_defaults(settings: Settings) -> None:
-    """Apply Quiver Agent config to SDK-native defaults."""
+    """Apply RIFTAVYR Agent config to SDK-native defaults."""
     llm = settings.llm
     set_tracing_disabled(True)
     record_llm_request = _engine_host.load("agent_engine.report.state", "record_llm_request")
@@ -844,7 +844,7 @@ _RESPONSES_ENDPOINT = "/v1/responses"
 def resolve_api_type(model_name: str, settings: Settings) -> ApiType:
     """The SDK-native OpenAI route for ``model_name``: Responses or chat completions.
 
-    An explicit ``QUIVER_AGENT_API_TYPE`` wins. Otherwise the model decides: Responses
+    An explicit ``RIFTAVYR_AGENT_API_TYPE`` wins. Otherwise the model decides: Responses
     when LiteLLM's catalog lists ``/v1/responses`` for it, chat completions for
     everything else.
     """
@@ -887,7 +887,7 @@ def _configure_litellm_compatibility() -> None:
     litellm.drop_params = True
     litellm.modify_params = True
     litellm.turn_off_message_logging = True
-    # Quiver Agent uses LiteLLM's success callback to capture provider-reported cost.
+    # RIFTAVYR Agent uses LiteLLM's success callback to capture provider-reported cost.
     # Disabling streaming logging also disables that callback for streamed calls.
     litellm.disable_streaming_logging = False
     litellm.suppress_debug_info = True
@@ -908,7 +908,7 @@ def _install_openrouter_stream_cost_capture() -> None:
     chunk, but LiteLLM rebuilds streamed responses from token-only fields and
     discards it (its non-streamed path stashes the cost in hidden params; the
     streaming path does not). Every scan streams, so without this the cost is
-    lost and Quiver Agent falls back to a cost-map estimate that is missing entirely
+    lost and RIFTAVYR Agent falls back to a cost-map estimate that is missing entirely
     for new models (e.g. kimi-k3), reporting $0. Subclass the OpenRouter
     streaming handler to record the cost keyed by response id so the cost
     callback can recover the exact charge for the matching rebuilt response.
@@ -922,7 +922,7 @@ def _install_openrouter_stream_cost_capture() -> None:
     record_openrouter_provider = _engine_host.load("agent_engine.report.state", "record_openrouter_provider")
     streamed_openrouter_costs = _engine_host.load("agent_engine.report.state", "streamed_openrouter_costs")
 
-    class _QuiverAgentOpenRouterStreamingHandler(OpenRouterChatCompletionStreamingHandler):
+    class _RiftavyrAgentOpenRouterStreamingHandler(OpenRouterChatCompletionStreamingHandler):
         def chunk_parser(self, chunk: dict[str, Any]) -> Any:
             # Before parsing: LiteLLM raises on an error chunk and drops its
             # top-level ``provider``.
@@ -937,11 +937,11 @@ def _install_openrouter_stream_cost_capture() -> None:
                 record_openrouter_provider(chunk.get("provider"), usage)
             return stream
 
-    class _QuiverAgentOpenrouterConfig(OpenrouterConfig):
+    class _RiftavyrAgentOpenrouterConfig(OpenrouterConfig):
         def get_model_response_iterator(
             self, streaming_response: Any, sync_stream: bool, json_mode: bool | None = False
         ) -> Any:
-            return _QuiverAgentOpenRouterStreamingHandler(
+            return _RiftavyrAgentOpenRouterStreamingHandler(
                 streaming_response=streaming_response,
                 sync_stream=sync_stream,
                 json_mode=json_mode,
@@ -980,7 +980,7 @@ def _install_openrouter_stream_cost_capture() -> None:
     # LiteLLM's provider-config factory reads litellm.OpenrouterConfig at call
     # time, so overriding the attribute is enough for the subclass to take
     # effect. (type: ignore — mypy rejects reassigning a class attribute.)
-    litellm.OpenrouterConfig = _QuiverAgentOpenrouterConfig  # type: ignore[misc]
+    litellm.OpenrouterConfig = _RiftavyrAgentOpenrouterConfig  # type: ignore[misc]
 
 
 def _openrouter_error_type(error: object) -> object:
@@ -992,7 +992,7 @@ def _openrouter_error_type(error: object) -> object:
 
 
 APP_ATTRIBUTION_HEADERS = {
-    "X-Title": "Quiver Agent",
+    "X-Title": "RIFTAVYR Agent",
 }
 
 OPENROUTER_ATTRIBUTION_HEADERS = {
@@ -1034,7 +1034,7 @@ def _configure_extra_headers(llm: LlmSettings) -> None:
     them via ``LLM_EXTRA_HEADERS``; they are applied to both routing paths:
     the LiteLLM route (``litellm.headers``) and the SDK-native OpenAI route
     (a default client carrying ``default_headers``), so they take effect
-    regardless of the ``QUIVER_AGENT_LLM`` prefix.
+    regardless of the ``RIFTAVYR_AGENT_LLM`` prefix.
     """
     headers = llm.extra_headers
     if not headers:
@@ -1099,10 +1099,10 @@ def uses_chat_completions_tool_schema(model_name: str, settings: Settings) -> bo
 
 
 def supports_strict_tool_schemas(model_name: str) -> bool:
-    """Return whether the route accepts strict tool schemas for Quiver Agent's toolset.
+    """Return whether the route accepts strict tool schemas for RIFTAVYR Agent's toolset.
 
     Claude caps a request at 20 strict tools and 16 union-typed parameters
-    across all strict schemas. Quiver Agent ships ~30 tools and the strict dialect
+    across all strict schemas. RIFTAVYR Agent ships ~30 tools and the strict dialect
     turns every optional parameter into a nullable union, so both caps are
     exceeded and the request is rejected outright.
     """
@@ -1158,7 +1158,7 @@ def is_claude_model(model_name: str) -> bool:
 
 
 def routes_through_litellm(model_name: str | None) -> bool:
-    """Whether :class:`QuiverAgentProvider` sends this model through LiteLLM.
+    """Whether :class:`RiftavyrAgentProvider` sends this model through LiteLLM.
 
     Bare names and the ``openai/``/``any-llm/`` prefixes are served by the SDK's
     own clients, which raise ``TypeError`` on request fields they do not know,

@@ -5,7 +5,7 @@ from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from browser.config.schema import RuntimeEnvironment
-from quiver_local import browser_dir, env_path, read_env
+from riftavyr_local import browser_dir, env_path, read_env
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,7 +57,7 @@ class BrowserSettings(BaseSettings):
     browser_shutdown_grace_seconds: float = Field(default=10.0, ge=0)
 
     browser_chatgpt_mode: Literal["browser", "http"] = "browser"
-    browser_chatgpt_agent_name: str = "Quiver"
+    browser_chatgpt_agent_name: str = "RIFTAVYR"
     browser_secret_store_key: SecretStr | None = None
 
     @field_validator("browser_chatgpt_mode", mode="before")

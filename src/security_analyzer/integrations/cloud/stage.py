@@ -520,7 +520,7 @@ def run_network_service_mapping(ctx, stage_def):
     from security_analyzer.core.env_loader import resolve_flag
     direct_allowed = resolve_flag(
         scanner_config.get("allow_direct_network_tools"),
-        "QUIVER_ALLOW_DIRECT_NETWORK_TOOLS",
+        "RIFTAVYR_ALLOW_DIRECT_NETWORK_TOOLS",
     )
     scope_ports = list(getattr(ctx.scope_engine.policy, "allowed_ports", []) or [])
     scan_ports = sorted({int(port) for port in scope_ports if 1 <= int(port) <= 65535})

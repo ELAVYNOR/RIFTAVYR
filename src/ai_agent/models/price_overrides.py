@@ -1,8 +1,8 @@
 """Operator-maintained price table for models LiteLLM does not know (Step 1.3).
 
 Prices are per 1,000,000 tokens, in USD, matching LiteLLM's own convention.
-Edit this table (or point QUIVER_PRICE_OVERRIDES_FILE at a YAML file with the
-same shape) whenever a new/unpriced model is configured in quiver.yaml.
+Edit this table (or point RIFTAVYR_PRICE_OVERRIDES_FILE at a YAML file with the
+same shape) whenever a new/unpriced model is configured in riftavyr.yaml.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from functools import lru_cache
 
 import yaml
 
-# model name (as configured in quiver.yaml, e.g. "llama-4-maverick") ->
+# model name (as configured in riftavyr.yaml, e.g. "llama-4-maverick") ->
 # (input_cost_per_million, cached_input_cost_per_million, output_cost_per_million)
 _BUILTIN_OVERRIDES: dict[str, tuple[float, float, float]] = {
     "llama-4-maverick": (0.27, 0.07, 0.85),
@@ -54,6 +54,6 @@ def lookup_override_price(model: str) -> tuple[float, float, float] | None:
         if name.startswith(prefix):
             name = name.removeprefix(prefix)
     bare = name.rsplit("/", 1)[-1]
-    path = os.environ.get("QUIVER_PRICE_OVERRIDES_FILE", "").strip()
+    path = os.environ.get("RIFTAVYR_PRICE_OVERRIDES_FILE", "").strip()
     overrides = {**_BUILTIN_OVERRIDES, **_external_overrides(path)}
     return overrides.get(name) or overrides.get(bare)

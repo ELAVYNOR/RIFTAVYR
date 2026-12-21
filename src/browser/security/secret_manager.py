@@ -21,7 +21,7 @@ try:
 except ImportError:  # pragma: no cover - non-POSIX
     fcntl = None  # type: ignore[assignment]
 
-SERVICE = "quiver-browser"
+SERVICE = "riftavyr-browser"
 
 
 @dataclass(frozen=True, slots=True)

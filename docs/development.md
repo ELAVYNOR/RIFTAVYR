@@ -54,8 +54,8 @@ Edit `docs/*.md` and `mkdocs.yml`. The README and component notes live outside `
 
 ## Packaging boundary
 
-`pyproject.toml` (dependencies, scripts, package data), `setup.cfg` + `setup.py` (egg-info goes to `build/egg-info`), `MANIFEST.in` (excludes runtime state, `.env`, keys, `*.state`, HAR/DB files, demo fixtures). `deploy/Dockerfile` and `deploy/sandbox/Dockerfile` consume different file sets. `quiver-burp-extension/` has its own Java build; `src/quiver_evolution/` has its own Go tests.
+`pyproject.toml` (dependencies, scripts, package data), `setup.cfg` + `setup.py` (egg-info goes to `build/egg-info`), `MANIFEST.in` (excludes runtime state, `.env`, keys, `*.state`, HAR/DB files, demo fixtures). `deploy/Dockerfile` and `deploy/sandbox/Dockerfile` consume different file sets. `riftavyr-burp-extension/` has its own Java build; `src/riftavyr_evolution/` has its own Go tests.
 
 ## Pull requests
 
-Include affected paths, reproduction with synthetic data, expected and observed behaviour. Add one case with missing data and one with a measured zero for reporting changes. Remove credentials and customer data. See [CONTRIBUTING.md](../CONTRIBUTING.md), the [ledger](implementation_ledger.md) and [versioning](VERSIONING.md).
+Include affected paths, reproduction with synthetic data, expected and observed behaviour. Add one case with missing data and one with a measured zero for reporting changes. Remove credentials and customer data. See [CONTRIBUTING.md](https://github.com/ELAVYNOR/RIFTAVYR/blob/main/CONTRIBUTING.md), the [ledger](implementation_ledger.md) and [versioning](VERSIONING.md).

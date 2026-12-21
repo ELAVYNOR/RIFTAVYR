@@ -280,7 +280,7 @@ GET with query params
 - Minimal payloads with exact selection sets and variable shapes
 - Document exact resolver paths that missed enforcement
 
-## Quiver-specific guidance merged from the pipeline skill
+## RIFTAVYR-specific guidance merged from the pipeline skill
 
 # GraphQL protocol review
 

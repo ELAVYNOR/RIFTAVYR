@@ -271,7 +271,7 @@ def _run_katana(
         ]
         if scope_hosts:
             command.extend(["-cs", ",".join(scope_hosts)])
-        # Katana is a network client too: route it through the same Quiver
+        # Katana is a network client too: route it through the same RIFTAVYR
         # scope-aware proxy as Playwright. Do not let its supplemental crawl
         # become a direct-network bypass.
         if proxy_url:
@@ -398,7 +398,7 @@ def _zap_crawl_policy(browser_cfg: dict[str, Any], config: dict[str, Any]) -> tu
 
 
 def _zap_proxy_authority(proxy_url: str | None) -> tuple[str, int] | None:
-    """Accept only Quiver's fixed scope proxy or a loopback Burp listener."""
+    """Accept only RIFTAVYR's fixed scope proxy or a loopback Burp listener."""
     if not proxy_url:
         return None
     from security_analyzer.core.egress import scope_proxy_parts
@@ -449,8 +449,8 @@ def _run_zap_crawlers(
 ) -> tuple[str, list[dict[str, Any]], str, dict[str, Any]]:
     """Run ZAP Spider and Client Spider (AJAX fallback) in an isolated daemon.
 
-    ZAP's outbound proxy is pinned to Quiver's scope-aware proxy, or to the
-    validated Burp listener whose upstream is Quiver's scope-aware proxy. An
+    ZAP's outbound proxy is pinned to RIFTAVYR's scope-aware proxy, or to the
+    validated Burp listener whose upstream is RIFTAVYR's scope-aware proxy. An
     isolated ZAP context constrains crawling to the supplied origins, and every
     returned URL is revalidated by ScopeEngine before inventory insertion.
     """
@@ -477,7 +477,7 @@ def _run_zap_crawlers(
         metadata["proxy_mode"] = proxy_mode
     elif not bool(browser_cfg.get("lab_mode", False)):
         metadata["status"] = "blocked_no_scope_proxy"
-        return "failed", [], "ZAP requires Quiver's scope-aware proxy outside private lab mode", metadata
+        return "failed", [], "ZAP requires RIFTAVYR's scope-aware proxy outside private lab mode", metadata
     else:
         metadata["proxy_mode"] = "private_lab_direct"
 
@@ -513,7 +513,7 @@ def _run_zap_crawlers(
     process = None
     session = None
     records: list[dict[str, Any]] = []
-    context_name = f"quiver-stage8-{uuid.uuid4().hex[:12]}"
+    context_name = f"riftavyr-stage8-{uuid.uuid4().hex[:12]}"
     deadline = time.monotonic() + max(1, int(timeout_sec))
     status = "failed"
     message = ""
@@ -910,7 +910,7 @@ def _tcp_reachable(url: str, timeout: float = 1.5) -> bool:
 
 
 def _start_native_scope_proxy(ctx: ExecutionContext, browser_cfg: dict[str, Any], *, require_configured_port: bool = False):
-    """Reuse or start Quiver's scoped proxy for native browser runs.
+    """Reuse or start RIFTAVYR's scoped proxy for native browser runs.
 
     Docker runs use the Compose-managed proxy supplied through
     SECURITY_ANALYZER_PROXY and never start a host-side proxy process.
@@ -929,7 +929,7 @@ def _start_native_scope_proxy(ctx: ExecutionContext, browser_cfg: dict[str, Any]
     proxy_cfg = browser_cfg.get("proxy") if isinstance(browser_cfg.get("proxy"), dict) else {}
     # A stage-level wrapper may start the native proxy before the runner so
     # post-stage targeted revalidation can use the same enforced egress path.
-    # Reuse only a verified Quiver proxy; never trust a loopback URL by itself.
+    # Reuse only a verified RIFTAVYR proxy; never trust a loopback URL by itself.
     candidates = [
         os.environ.get("SECURITY_ANALYZER_PROXY", "").strip(),
         str(proxy_cfg.get("upstream") or "http://127.0.0.1:3128").strip(),
@@ -944,7 +944,7 @@ def _start_native_scope_proxy(ctx: ExecutionContext, browser_cfg: dict[str, Any]
     proxy_url = candidates[-1]
     parts = scope_proxy_parts(proxy_url)
     if parts is None:
-        return None, None, None, "browser.proxy.upstream is not a trusted local Quiver proxy URL"
+        return None, None, None, "browser.proxy.upstream is not a trusted local RIFTAVYR proxy URL"
 
     host, port = parts
     import ipaddress
@@ -956,14 +956,14 @@ def _start_native_scope_proxy(ctx: ExecutionContext, browser_cfg: dict[str, Any]
     if not loopback:
         return None, None, None, "native browser proxy must bind to a loopback address"
 
-    # Host mode: the port may be taken by something that is not Quiver's proxy
+    # Host mode: the port may be taken by something that is not RIFTAVYR's proxy
     # (squid, another tool, a stale process). Use a free loopback port instead
     # of failing; any loopback port is an accepted trusted proxy endpoint.
     if _port_in_use(host, port):
         if require_configured_port:
             return (
                 None, None, None,
-                "configured Quiver upstream proxy port is occupied by a non-Quiver service; "
+                "configured RIFTAVYR upstream proxy port is occupied by a non-RIFTAVYR service; "
                 "refusing to route Burp around the scope-aware proxy",
             )
         try:
@@ -1133,7 +1133,7 @@ def run_browser_capture(ctx: ExecutionContext, stage_def: StageDefinition) -> St
         if native_proxy_url:
             egress_override = BrowserEgress(
                 "proxy", native_proxy_url,
-                "using the native Quiver scope-aware egress proxy",
+                "using the native RIFTAVYR scope-aware egress proxy",
             )
         elif native_proxy_error:
             egress_override = BrowserEgress("blocked", "", native_proxy_error)
@@ -1564,7 +1564,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                 check_dns=check_dns,
                 block_resource_types=block_resource_types,
                 # A healthy Burp listener is the browser-facing proxy. Burp
-                # must forward through the already-running Quiver scope proxy
+                # must forward through the already-running RIFTAVYR scope proxy
                 # (configured as Burp's upstream proxy); otherwise this remains
                 # native-only and proxy_server is None.
                 proxy_server=burp_proxy_server,
@@ -2167,7 +2167,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
         )
         zap_proxy_mode = (
             "burp" if burp_proxy_server else
-            "quiver_scope_proxy" if egress.mode == "proxy" else "private_lab_direct"
+            "riftavyr_scope_proxy" if egress.mode == "proxy" else "private_lab_direct"
         )
         zap_status, zap_records, zap_message, zap_metadata = _run_zap_crawlers(
             ctx,

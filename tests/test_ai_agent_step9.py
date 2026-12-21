@@ -17,19 +17,19 @@ import pytest
 pytest.importorskip("agents")
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -49,9 +49,9 @@ def _hermetic_environment() -> Iterator[None]:
 def _isolate_mcp_config(monkeypatch, tmp_path_factory, _hermetic_environment) -> None:
     """Keep tests from connecting to a developer's configured MCP servers."""
     missing = tmp_path_factory.mktemp("mcp-isolation") / "no-servers.json"
-    monkeypatch.setenv("QUIVER_AGENT_MCP_CONFIG", str(missing))
-    monkeypatch.delenv("QUIVER_AGENT_MCP_ONLY", raising=False)
-    monkeypatch.delenv("QUIVER_AGENT_MCP_EXCLUDE", raising=False)
+    monkeypatch.setenv("RIFTAVYR_AGENT_MCP_CONFIG", str(missing))
+    monkeypatch.delenv("RIFTAVYR_AGENT_MCP_ONLY", raising=False)
+    monkeypatch.delenv("RIFTAVYR_AGENT_MCP_EXCLUDE", raising=False)
 
 
 @pytest.fixture(autouse=True)
@@ -121,7 +121,7 @@ def report_state(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Re
 
 async def _graph(*, interactive: bool) -> AgentCoordinator:
     coordinator = AgentCoordinator()
-    await coordinator.register("root", "quiver", parent_id=None)
+    await coordinator.register("root", "riftavyr", parent_id=None)
     await coordinator.register("child", "Validator", parent_id="root")
     await coordinator.attach_runtime("root", resumable=interactive)
     await coordinator.attach_runtime("child", resumable=interactive)
@@ -615,8 +615,8 @@ def test_registered_tools_appear_before_lifecycle_tool() -> None:
     tool = _tool("extra")
     factory.register_agent_tools(tool)
 
-    root = factory.build_quiver_agent_agent(is_root=True)
-    child = factory.build_quiver_agent_agent(is_root=False)
+    root = factory.build_riftavyr_agent_agent(is_root=True)
+    child = factory.build_riftavyr_agent_agent(is_root=False)
 
     root_names = [t.name for t in root.tools]
     child_names = [t.name for t in child.tools]
@@ -627,7 +627,7 @@ def test_registered_tools_appear_before_lifecycle_tool() -> None:
 
 @_merge_pytest.mark.usefixtures('_reset_registry')
 def test_root_ends_with_the_given_finish_tool() -> None:
-    root = factory.build_quiver_agent_agent(is_root=True, finish_tool=_tool("finish_pr_review"))
+    root = factory.build_riftavyr_agent_agent(is_root=True, finish_tool=_tool("finish_pr_review"))
 
     root_names = [t.name for t in root.tools]
 
@@ -639,7 +639,7 @@ def test_root_ends_with_the_given_finish_tool() -> None:
 def test_per_call_extra_tools_stack_with_registry() -> None:
     factory.register_agent_tools(_tool("registered"))
 
-    agent = factory.build_quiver_agent_agent(is_root=True, extra_tools=[_tool("per_call")])
+    agent = factory.build_riftavyr_agent_agent(is_root=True, extra_tools=[_tool("per_call")])
     names = [t.name for t in agent.tools]
 
     assert "registered" in names
@@ -660,13 +660,13 @@ def test_per_call_extra_tools_reject_duplicate_registered_names() -> None:
     factory.register_agent_tools(_tool("same_name"))
 
     with pytest.raises(ValueError, match="same_name"):
-        factory.build_quiver_agent_agent(is_root=True, extra_tools=[_tool("same_name")])
+        factory.build_riftavyr_agent_agent(is_root=True, extra_tools=[_tool("same_name")])
 
 
 @_merge_pytest.mark.usefixtures('_reset_registry')
 def test_report_tool_replaces_create_vulnerability_report() -> None:
     for is_root in (True, False):
-        agent = factory.build_quiver_agent_agent(is_root=is_root, report_tool=_tool("file_pr_finding"))
+        agent = factory.build_riftavyr_agent_agent(is_root=is_root, report_tool=_tool("file_pr_finding"))
         names = [t.name for t in agent.tools]
         assert "file_pr_finding" in names
         assert "create_vulnerability_report" not in names
@@ -683,8 +683,8 @@ def _descriptions(tools: list[Any]) -> list[str]:
 def test_coverage_tools_can_be_turned_off() -> None:
     coverage = {"record_coverage", "update_coverage", "list_coverage"}
     for is_root in (True, False):
-        on = factory.build_quiver_agent_agent(is_root=is_root, is_whitebox=True)
-        off = factory.build_quiver_agent_agent(is_root=is_root, is_whitebox=True, coverage_tools=False)
+        on = factory.build_riftavyr_agent_agent(is_root=is_root, is_whitebox=True)
+        off = factory.build_riftavyr_agent_agent(is_root=is_root, is_whitebox=True, coverage_tools=False)
         assert coverage <= {t.name for t in on.tools}
         assert not coverage & {t.name for t in off.tools}
         assert isinstance(on.instructions, str)
@@ -699,8 +699,8 @@ def test_coverage_tools_can_be_turned_off() -> None:
             assert "Coverage reconciliation" not in off_descriptions
         assert not any(name in off_descriptions for name in coverage)
 
-    diff_on = factory.build_quiver_agent_agent(is_root=True, is_diff_scoped=True)
-    diff_off = factory.build_quiver_agent_agent(is_root=True, is_diff_scoped=True, coverage_tools=False)
+    diff_on = factory.build_riftavyr_agent_agent(is_root=True, is_diff_scoped=True)
+    diff_off = factory.build_riftavyr_agent_agent(is_root=True, is_diff_scoped=True, coverage_tools=False)
     assert isinstance(diff_on.instructions, str)
     assert isinstance(diff_off.instructions, str)
     assert "Record coverage per changed component" in diff_on.instructions
@@ -714,14 +714,14 @@ def test_coverage_tools_can_be_turned_off() -> None:
 def test_instructions_override_is_used_verbatim() -> None:
     custom = "You are a scan agent. Follow the provided scope."
 
-    agent = factory.build_quiver_agent_agent(is_root=True, instructions_override=custom)
+    agent = factory.build_riftavyr_agent_agent(is_root=True, instructions_override=custom)
 
     assert agent.instructions == custom
 
 
 @_merge_pytest.mark.usefixtures('_reset_registry')
 def test_no_override_renders_builtin_prompt() -> None:
-    agent = factory.build_quiver_agent_agent(is_root=True)
+    agent = factory.build_riftavyr_agent_agent(is_root=True)
 
     assert isinstance(agent.instructions, str)
     assert agent.instructions != ""
@@ -730,8 +730,8 @@ def test_no_override_renders_builtin_prompt() -> None:
 @_merge_pytest.mark.usefixtures('_reset_registry')
 def test_wait_for_user_is_interactive_only() -> None:
     """Yielding to the user is meaningless when no user is attached."""
-    interactive = factory.build_quiver_agent_agent(is_root=True, interactive=True)
-    autonomous = factory.build_quiver_agent_agent(is_root=True, interactive=False)
+    interactive = factory.build_riftavyr_agent_agent(is_root=True, interactive=True)
+    autonomous = factory.build_riftavyr_agent_agent(is_root=True, interactive=False)
 
     assert "wait_for_user" in [t.name for t in interactive.tools]
     assert "wait_for_user" not in [t.name for t in autonomous.tools]
@@ -740,14 +740,14 @@ def test_wait_for_user_is_interactive_only() -> None:
 @_merge_pytest.mark.usefixtures('_reset_registry')
 def test_wait_for_agents_is_available_in_both_modes() -> None:
     for interactive in (True, False):
-        agent = factory.build_quiver_agent_agent(is_root=True, interactive=interactive)
+        agent = factory.build_riftavyr_agent_agent(is_root=True, interactive=interactive)
         assert "wait_for_agents" in [t.name for t in agent.tools]
 
 
 @_merge_pytest.mark.usefixtures('_reset_registry')
 def test_strict_tool_schemas_can_be_disabled_per_route() -> None:
     """Claude routes cap strict tools; the toolset must be sendable without strict."""
-    agent = factory.build_quiver_agent_agent(is_root=True, strict_tool_schemas=False)
+    agent = factory.build_riftavyr_agent_agent(is_root=True, strict_tool_schemas=False)
 
     function_tools = [t for t in agent.tools if isinstance(t, FunctionTool)]
     assert function_tools
@@ -756,8 +756,8 @@ def test_strict_tool_schemas_can_be_disabled_per_route() -> None:
 
 @_merge_pytest.mark.usefixtures('_reset_registry')
 def test_disabling_strict_leaves_shared_tools_untouched() -> None:
-    factory.build_quiver_agent_agent(is_root=True, strict_tool_schemas=False)
-    agent = factory.build_quiver_agent_agent(is_root=True)
+    factory.build_riftavyr_agent_agent(is_root=True, strict_tool_schemas=False)
+    agent = factory.build_riftavyr_agent_agent(is_root=True)
 
     assert any(t.strict_json_schema for t in agent.tools if isinstance(t, FunctionTool))
 
@@ -787,7 +787,7 @@ def test_select_tools_picks_each_agents_tools() -> None:
         return [t for t in tools if t.name in {"think", "agent_finish"}]
 
     child = factory.make_child_factory(select_tools=select)(name="v", skills=["xss"])
-    root = factory.build_quiver_agent_agent(is_root=True, select_tools=select)
+    root = factory.build_riftavyr_agent_agent(is_root=True, select_tools=select)
 
     assert [t.name for t in child.tools] == ["think", "agent_finish"]
     assert [t.name for t in root.tools] == ["think"]
@@ -807,8 +807,8 @@ def test_proxy_tools_can_be_turned_off() -> None:
         "inspect_burp_exchange",
     }
     for is_root in (True, False):
-        on = factory.build_quiver_agent_agent(is_root=is_root)
-        off = factory.build_quiver_agent_agent(is_root=is_root, proxy_tools=False)
+        on = factory.build_riftavyr_agent_agent(is_root=is_root)
+        off = factory.build_riftavyr_agent_agent(is_root=is_root, proxy_tools=False)
         assert proxy <= {t.name for t in on.tools}
         assert not proxy & {t.name for t in off.tools}
         assert isinstance(on.instructions, str)
@@ -1012,7 +1012,7 @@ async def _aclose_all(connections: list[Any]) -> None:
 @pytest.fixture(autouse=False)
 def _clear_mcp_env(monkeypatch: pytest.MonkeyPatch) -> None:
     """Hide any MCP settings the developer has exported in their own shell."""
-    for name in ("QUIVER_AGENT_MCP_CONFIG", "QUIVER_AGENT_MCP_ONLY", "QUIVER_AGENT_MCP_EXCLUDE"):
+    for name in ("RIFTAVYR_AGENT_MCP_CONFIG", "RIFTAVYR_AGENT_MCP_ONLY", "RIFTAVYR_AGENT_MCP_EXCLUDE"):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -2003,8 +2003,8 @@ async def test_call_mcp_replaces_images_for_a_text_only_model() -> None:
 def test_agent_carries_exactly_the_generic_mcp_tools_regardless_of_connections() -> None:
     """No matter how many MCP connections a run makes, an agent's tool list gains
     exactly the generic MCP tools and never a per-connection provider tool."""
-    root = factory.build_quiver_agent_agent(is_root=True)
-    child = factory.build_quiver_agent_agent(is_root=False)
+    root = factory.build_riftavyr_agent_agent(is_root=True)
+    child = factory.build_riftavyr_agent_agent(is_root=False)
 
     root_names = [t.name for t in root.tools]
     child_names = [t.name for t in child.tools]
@@ -2032,7 +2032,7 @@ def test_agent_carries_exactly_the_generic_mcp_tools_regardless_of_connections()
     # The tool list does not grow with connection count: it is the same set of
     # names whether or not any connection exists, because connections never
     # contribute tools.
-    assert root_names == [t.name for t in factory.build_quiver_agent_agent(is_root=True).tools]
+    assert root_names == [t.name for t in factory.build_riftavyr_agent_agent(is_root=True).tools]
 
 
 # --- prompt guidance replaces the old per-connection inventory ---------------
@@ -2212,7 +2212,7 @@ def test_loader_reads_env_var_override(tmp_path: Path, monkeypatch: pytest.Monke
         json.dumps([{"name": "local_fs", "transport": "stdio", "command": "npx"}]),
         encoding="utf-8",
     )
-    monkeypatch.setenv("QUIVER_AGENT_MCP_CONFIG", str(config_file))
+    monkeypatch.setenv("RIFTAVYR_AGENT_MCP_CONFIG", str(config_file))
 
     configs = load_user_mcp_configs()
 
@@ -2253,7 +2253,7 @@ def test_loader_include_selection_keeps_only_named(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     config_file = _names_file(tmp_path, "a", "b", "c")
-    monkeypatch.setenv("QUIVER_AGENT_MCP_ONLY", "a,c")
+    monkeypatch.setenv("RIFTAVYR_AGENT_MCP_ONLY", "a,c")
 
     configs = load_user_mcp_configs(config_file)
 
@@ -2265,7 +2265,7 @@ def test_loader_exclude_selection_drops_named(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     config_file = _names_file(tmp_path, "a", "b", "c")
-    monkeypatch.setenv("QUIVER_AGENT_MCP_EXCLUDE", "b")
+    monkeypatch.setenv("RIFTAVYR_AGENT_MCP_EXCLUDE", "b")
 
     configs = load_user_mcp_configs(config_file)
 
@@ -3345,7 +3345,7 @@ async def test_extra_files_are_staged_inside_the_deferred_bring_up(backend: _Bac
     try:
         bundle = await _create(
             scan_id,
-            extra_files=[{"workspace_path": "/workspace/.quiver_agent/notes.md", "content": "hi"}],
+            extra_files=[{"workspace_path": "/workspace/.riftavyr_agent/notes.md", "content": "hi"}],
         )
         assert backend.session.writes == []
         backend.gate.set()
@@ -3366,7 +3366,7 @@ async def test_awaitable_extra_files_do_not_delay_the_backend_call(backend: _Bac
         await _settle()
         assert backend.calls == 1
         assert backend.session.writes == []
-        files.set_result([{"workspace_path": "/workspace/.quiver_agent/notes.md", "content": "hi"}])
+        files.set_result([{"workspace_path": "/workspace/.riftavyr_agent/notes.md", "content": "hi"}])
         await asyncio.wait_for(bundle["session"].resolve(), timeout=1)
         assert len(backend.session.writes) == 1
     finally:
@@ -3448,7 +3448,7 @@ from urllib3.exceptions import ProtocolError
 
 from security_analyzer.agent_engine.runtime import backends, docker_connection
 from security_analyzer.agent_engine.runtime.docker_client import (
-    QuiverAgentDockerSandboxClient,
+    RiftavyrAgentDockerSandboxClient,
     _apply_resource_limits,
     _apply_log_limits,
     _apply_sandbox_network,
@@ -3650,7 +3650,7 @@ async def test_sandbox_backend_uses_the_same_endpoint(monkeypatch: pytest.Monkey
             captured["image"] = options.image
             return FakeSession()
 
-    monkeypatch.setattr("security_analyzer.agent_engine.runtime.docker_client.QuiverAgentDockerSandboxClient", FakeClient)
+    monkeypatch.setattr("security_analyzer.agent_engine.runtime.docker_client.RiftavyrAgentDockerSandboxClient", FakeClient)
 
     client, session = await backends._docker_backend(
         image="img:1", manifest=cast("Any", SimpleNamespace()), exposed_ports=(8080,)
@@ -3664,7 +3664,7 @@ async def test_sandbox_backend_uses_the_same_endpoint(monkeypatch: pytest.Monkey
 
 # ----------------------------------------------------------------------------
 # Merged from test_docker_client_delete.py
-# QuiverAgentDockerSandboxClient.delete() best-effort teardown.
+# RiftavyrAgentDockerSandboxClient.delete() best-effort teardown.
 #
 # delete() kills the sandbox container before delegating to the SDK's delete().
 # The kill is meant to be best-effort, but the ``contextlib.suppress`` around it
@@ -3676,9 +3676,9 @@ async def test_sandbox_backend_uses_the_same_endpoint(monkeypatch: pytest.Monkey
 # ----------------------------------------------------------------------------
 
 
-def _client_with_kill_error(exc: Exception) -> QuiverAgentDockerSandboxClient:
-    """A QuiverAgentDockerSandboxClient whose containers.get(...).kill() raises ``exc``."""
-    client = QuiverAgentDockerSandboxClient.__new__(QuiverAgentDockerSandboxClient)
+def _client_with_kill_error(exc: Exception) -> RiftavyrAgentDockerSandboxClient:
+    """A RiftavyrAgentDockerSandboxClient whose containers.get(...).kill() raises ``exc``."""
+    client = RiftavyrAgentDockerSandboxClient.__new__(RiftavyrAgentDockerSandboxClient)
     docker_client = MagicMock()
     docker_client.containers.get.side_effect = exc
     client.docker_client = docker_client
@@ -3728,7 +3728,7 @@ async def test_delete_does_not_swallow_unrelated_errors() -> None:
 @pytest.mark.asyncio
 async def test_delete_noop_without_container_id() -> None:
     """No container_id -> no kill attempt, just delegate."""
-    client = QuiverAgentDockerSandboxClient.__new__(QuiverAgentDockerSandboxClient)
+    client = RiftavyrAgentDockerSandboxClient.__new__(RiftavyrAgentDockerSandboxClient)
     client.docker_client = MagicMock()
     session = _session(container_id=None)
 
@@ -3743,8 +3743,8 @@ async def test_delete_noop_without_container_id() -> None:
 
 def test_agent_sandbox_resource_limits_are_bounded_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
     for key in (
-        "QUIVER_AGENT_SANDBOX_MEM_LIMIT", "QUIVER_AGENT_SANDBOX_SHM_SIZE",
-        "QUIVER_AGENT_SANDBOX_CPUS", "QUIVER_AGENT_SANDBOX_PIDS_LIMIT",
+        "RIFTAVYR_AGENT_SANDBOX_MEM_LIMIT", "RIFTAVYR_AGENT_SANDBOX_SHM_SIZE",
+        "RIFTAVYR_AGENT_SANDBOX_CPUS", "RIFTAVYR_AGENT_SANDBOX_PIDS_LIMIT",
     ):
         monkeypatch.delenv(key, raising=False)
     kwargs: dict[str, Any] = {}
@@ -3758,13 +3758,13 @@ def test_agent_sandbox_resource_limits_are_bounded_by_default(monkeypatch: pytes
 
 
 def test_agent_sandbox_rejects_invalid_resource_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_SANDBOX_CPUS", "nan")
+    monkeypatch.setenv("RIFTAVYR_AGENT_SANDBOX_CPUS", "nan")
     with pytest.raises(ValueError, match="CPUS"):
         _apply_resource_limits({})
 
 
 def test_agent_sandbox_without_network_config_is_network_none(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("QUIVER_AGENT_DOCKER_SANDBOX_NETWORK", raising=False)
+    monkeypatch.delenv("RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK", raising=False)
     kwargs: dict[str, Any] = {"ports": {8080: None}}
     _apply_sandbox_network(kwargs)
     assert kwargs["network_mode"] == "none"
@@ -3775,15 +3775,15 @@ def test_agent_sandbox_without_network_config_is_network_none(monkeypatch: pytes
 def test_agent_sandbox_requires_internal_network_with_proxy_attached(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_EGRESS_PROXY_CONTAINER", "quiver-egress")
+    monkeypatch.setenv("RIFTAVYR_AGENT_EGRESS_PROXY_CONTAINER", "riftavyr-egress")
     network = MagicMock()
     network.attrs = {
         "Internal": True,
-        "Containers": {"abc": {"Name": "quiver-egress"}},
+        "Containers": {"abc": {"Name": "riftavyr-egress"}},
     }
     docker_client = MagicMock()
     docker_client.networks.get.return_value = network
-    _validate_internal_sandbox_network(docker_client, "quiver-internal")
+    _validate_internal_sandbox_network(docker_client, "riftavyr-internal")
     network.reload.assert_called_once()
 
 
@@ -3835,13 +3835,13 @@ def test_manifest_local_sources_have_read_only_permissions(tmp_path: Path) -> No
 
 
 def test_agent_sandbox_rejects_unbounded_logs(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_SANDBOX_LOG_MAX_SIZE", "off")
+    monkeypatch.setenv("RIFTAVYR_AGENT_SANDBOX_LOG_MAX_SIZE", "off")
     with pytest.raises(ValueError, match="LOG_MAX_SIZE"):
         _apply_log_limits({})
 
 
 def test_agent_sandbox_rejects_excessive_memory_override(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("QUIVER_AGENT_SANDBOX_MEM_LIMIT", "9g")
+    monkeypatch.setenv("RIFTAVYR_AGENT_SANDBOX_MEM_LIMIT", "9g")
     with pytest.raises(ValueError, match="resource range"):
         _apply_resource_limits({})
 
@@ -4210,7 +4210,7 @@ def test_write_sarif_basic_shape(tmp_path: Path) -> None:
     assert doc["version"] == "2.1.0"
     assert "2.1.0" in doc["$schema"]
     run = doc["runs"][0]
-    assert run["tool"]["driver"]["name"] == "Quiver Agent"
+    assert run["tool"]["driver"]["name"] == "RIFTAVYR Agent"
     assert len(run["results"]) == 1
     loc = run["results"][0]["locations"][0]["physicalLocation"]
     assert loc["artifactLocation"]["uri"] == "app.py"
@@ -4295,7 +4295,7 @@ def test_write_sarif_never_embeds_poc_script(tmp_path: Path) -> None:
     assert marker not in raw
     assert "EXPLOIT-PAYLOAD-MARKER" not in raw
 
-    poc = _read(tmp_path)["runs"][0]["results"][0]["properties"]["quiver_agent"]["poc"]
+    poc = _read(tmp_path)["runs"][0]["results"][0]["properties"]["riftavyr_agent"]["poc"]
     assert poc["script_available"] is True
     assert "script" not in poc
     assert poc["description"] == "Send a crafted request to trigger the sink."
@@ -4383,7 +4383,7 @@ def test_write_sarif_emits_version_control_provenance(tmp_path: Path) -> None:
         },
     )
     run = _read(tmp_path)["runs"][0]
-    assert run["automationDetails"] == {"id": "quiver_agent/acme/widget"}
+    assert run["automationDetails"] == {"id": "riftavyr_agent/acme/widget"}
     provenance = run["versionControlProvenance"][0]
     assert provenance == {
         "repositoryUri": "https://github.com/acme/widget",
@@ -4490,7 +4490,7 @@ def test_coverage_results_declare_their_own_rules(tmp_path: Path) -> None:
     )
     run = _read(tmp_path)["runs"][0]
     rules = run["tool"]["driver"]["rules"]
-    coverage_rules = [rule for rule in rules if rule["id"].startswith("quiver-ai-coverage/")]
+    coverage_rules = [rule for rule in rules if rule["id"].startswith("riftavyr-ai-coverage/")]
 
     # Both entries share one rule, and every result's ruleIndex resolves to it.
     assert len(coverage_rules) == 1
@@ -4536,13 +4536,13 @@ def test_calibration_metadata_survives_into_result_properties(tmp_path: Path) ->
             )
         ],
     )
-    quiver_agent = _read(tmp_path)["runs"][0]["results"][0]["properties"]["quiver_agent"]
+    riftavyr_agent = _read(tmp_path)["runs"][0]["results"][0]["properties"]["riftavyr_agent"]
 
-    assert quiver_agent["confidence"] == "medium"
-    assert quiver_agent["counterevidence"] == "WAF blocks the naive payload."
-    assert quiver_agent["confidence_rationale"] == "Reproduced once out of three attempts."
-    assert quiver_agent["severity_change_conditions"] == "Critical if the WAF rule is removed."
-    assert quiver_agent["fix_verification"] == "Not retested."
+    assert riftavyr_agent["confidence"] == "medium"
+    assert riftavyr_agent["counterevidence"] == "WAF blocks the naive payload."
+    assert riftavyr_agent["confidence_rationale"] == "Reproduced once out of three attempts."
+    assert riftavyr_agent["severity_change_conditions"] == "Critical if the WAF rule is removed."
+    assert riftavyr_agent["fix_verification"] == "Not retested."
 
 
 # ============================================================================

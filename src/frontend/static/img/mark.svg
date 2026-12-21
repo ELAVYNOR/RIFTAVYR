@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M16 7a9 9 0 1 0 5.6 16l3.4 3 1.6-1.8-3.3-2.9A9 9 0 0 0 16 7zm0 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-label="RIFTAVYR">
+  <defs>
+    <linearGradient id="s" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b2b5c6"/></linearGradient>
+    <linearGradient id="v" x2="0" y2="1"><stop stop-color="#bc55ff"/><stop offset="1" stop-color="#6b00df"/></linearGradient>
+  </defs>
+  <rect width="1254" height="1254" rx="230" fill="#070714"/>
+  <path fill="url(#s)" fill-rule="evenodd" d="M258 325 627 191 996 329V441Q994 521 930 579L561 718 510 670Q494 654 476 654H424V811L335 853Q258 752 258 630ZM424 374V532H710C818 532 821 374 710 374Z"/>
+  <path fill="url(#v)" fill-rule="evenodd" d="M344 866 879 632 788 709 921 856Q827 972 630 1103Q439 975 344 866ZM557 823V1033L632 1083 791 968 640 823Z"/>
+</svg>

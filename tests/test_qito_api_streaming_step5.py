@@ -21,7 +21,7 @@ def _settings() -> AIExecutionSettings:
             provider="openai",
             model="gpt-4o",
             base_url="https://api.example.test/v1",
-            api_key_env="QUIVER_TEST_API_KEY",
+            api_key_env="RIFTAVYR_TEST_API_KEY",
         ),
     )
 
@@ -49,7 +49,7 @@ def _request() -> TransportRequest:
 
 
 def _resolver() -> CredentialResolver:
-    return CredentialResolver(_settings(), {"QUIVER_TEST_API_KEY": "test-secret"})
+    return CredentialResolver(_settings(), {"RIFTAVYR_TEST_API_KEY": "test-secret"})
 
 
 def _sse(*events: dict | str) -> bytes:
@@ -220,7 +220,7 @@ def test_api_stream_requires_configured_credential() -> None:
     )
 
     async def run():
-        with pytest.raises(Exception, match="QUIVER_TEST_API_KEY"):
+        with pytest.raises(Exception, match="RIFTAVYR_TEST_API_KEY"):
             async for _ in transport.stream(_request()):
                 pass
 

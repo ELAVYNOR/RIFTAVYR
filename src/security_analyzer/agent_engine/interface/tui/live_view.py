@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """TUI-owned projection of SDK session history and stream events."""
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ class TuiLiveView:
         """Event fields naming the MCP server a tool call went out to, if any.
 
         Delegates to the shared engine resolver :func:`resolve_mcp_call` so a
-        dispatch call is attributed the same way here and in quiver-ai-pro's tracer.
+        dispatch call is attributed the same way here and in riftavyr-ai-pro's tracer.
         The projection has no live registry, so it passes none: it reports the
         connection and tool read from the call's arguments and leaves the provider
         out. Empty for every other tool, which is what tells an interface to

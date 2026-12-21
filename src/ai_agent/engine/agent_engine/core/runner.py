@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Top-level Quiver Agent scan runner."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Top-level RIFTAVYR Agent scan runner."""
 
 from __future__ import annotations
 
@@ -22,13 +22,13 @@ from agents.sandbox import SandboxRunConfig
 from openai import RateLimitError
 
 from ai_agent.engine.agent_engine.agents.factory import (
-    build_quiver_agent_agent, make_child_factory, register_agent_tools,
+    build_riftavyr_agent_agent, make_child_factory, register_agent_tools,
 )
 from ai_agent.engine.agent_engine.agents.prompt import render_scope_prompt, render_system_prompt
 from ai_agent.engine.agent_engine.config import codex
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
 from ai_agent.engine.agent_engine.config.models import (
-    QuiverAgentProvider,
+    RiftavyrAgentProvider,
     configure_sdk_api_route,
     configure_sdk_model_defaults,
     model_supports_images,
@@ -264,7 +264,7 @@ def _compose_root_instructions_override(
     )
 
 
-async def run_quiver_agent_scan(
+async def run_riftavyr_agent_scan(
     *,
     scan_config: dict[str, Any],
     scan_id: str | None = None,
@@ -301,7 +301,7 @@ async def run_quiver_agent_scan(
     subagent_turn_limits: Mapping[str, int] | None = None,
     select_tools: Callable[..., Sequence[Tool]] | None = None,
 ) -> RunResultBase | None:
-    """Run or resume one Quiver Agent scan against a sandbox.
+    """Run or resume one RIFTAVYR Agent scan against a sandbox.
 
     ``root_instructions_override`` adds root scan instructions to the rendered
     root prompt without replacing the system-verified scope block.
@@ -318,7 +318,7 @@ async def run_quiver_agent_scan(
     ``coordinator.pause_budget()`` remains an independent operator control.
     ``mcp_connection_requests`` supplies the run's MCP connections from any
     source: when given, the engine connects those requests; when ``None`` (the
-    command-line default) it reads ``~/.quiver_agent/mcp-servers.json`` itself. Either
+    command-line default) it reads ``~/.riftavyr_agent/mcp-servers.json`` itself. Either
     way the engine does the connecting, so the caller passes inert configs plus
     metadata and never live sessions.
     ``action_approvals`` overrides action approval settings for this scan.
@@ -332,7 +332,7 @@ async def run_quiver_agent_scan(
     ``subagent_turn_limits`` maps a skill name to a soft turn limit for sub-agents
     spawned with that skill (the largest applies). Agents are warned 10 turns
     before it and reminded past it, but never stopped.
-    ``select_tools`` picks each agent's tools; see ``build_quiver_agent_agent``.
+    ``select_tools`` picks each agent's tools; see ``build_riftavyr_agent_agent``.
     """
 
     def report(phase: str) -> None:
@@ -351,7 +351,7 @@ async def run_quiver_agent_scan(
     if max_budget_usd is not None or budget_policy != "stop":
         raise ValueError("usage ceilings are not supported: QITO measures usage and never enforces a limit")
     budget_root = getattr(workspace, "project_root", None)
-    os.environ["QUIVER_SCAN_ID"] = scan_id
+    os.environ["RIFTAVYR_SCAN_ID"] = scan_id
     if workspace is not None and callable(getattr(workspace, "resolve_path", None)):
         configure_scan_budget(workspace, scan_id)
 
@@ -389,7 +389,7 @@ async def run_quiver_agent_scan(
     is_resume = agents_path.exists()
 
     logger.info(
-        "%s Quiver Agent scan %s (image=%s, max_turns=%d, interactive=%s, assessment_mode=%s, run_dir=%s)",
+        "%s RIFTAVYR Agent scan %s (image=%s, max_turns=%d, interactive=%s, assessment_mode=%s, run_dir=%s)",
         "Resuming" if is_resume else "Starting",
         scan_id,
         image,
@@ -424,7 +424,7 @@ async def run_quiver_agent_scan(
     resolved_model = (model or settings.llm.model or "").strip()
     if not resolved_model:
         raise RuntimeError(
-            "No LLM model configured. Set QUIVER_AGENT_LLM env or pass model= to run_quiver_agent_scan().",
+            "No LLM model configured. Set RIFTAVYR_AGENT_LLM env or pass model= to run_riftavyr_agent_scan().",
         )
     if resolved_model != (settings.llm.model or "").strip() and not codex.subscription_model(
         resolved_model
@@ -562,7 +562,7 @@ async def run_quiver_agent_scan(
         )
         run_config = RunConfig(
             model=resolved_model,
-            model_provider=QuiverAgentProvider(),
+            model_provider=RiftavyrAgentProvider(),
             model_settings=model_settings,
             sandbox=SandboxRunConfig(client=bundle["client"], session=bundle["session"]),
             trace_include_sensitive_data=False,
@@ -639,7 +639,7 @@ async def run_quiver_agent_scan(
         # per-run registry. The connections are source-agnostic: a caller
         # (the SaaS/pro product) can supply them as mcp_connection_requests, and
         # when it does not the command-line path reads them from
-        # ~/.quiver_agent/mcp-servers.json here. Either way one shared engine routine
+        # ~/.riftavyr_agent/mcp-servers.json here. Either way one shared engine routine
         # does the connecting and populating. Nothing is registered as an agent
         # tool: every agent reaches these connections on demand through the
         # list_mcps / describe_mcp / call_mcp tools, guided by brief static prompt
@@ -708,7 +708,7 @@ async def run_quiver_agent_scan(
             replace_scan_prompt=replace_root_scan_prompt,
         )
 
-        root_agent = build_quiver_agent_agent(
+        root_agent = build_riftavyr_agent_agent(
             name="Root Agent",
             skills=skills,
             is_root=True,
@@ -805,7 +805,7 @@ async def run_quiver_agent_scan(
         # enforcing browser-session limits and cleanup across all specialists.
         AgentBrowserController = _engine_host.load("browser.agent_controller", "AgentBrowserController")
         if context.get("workspace") is not None:
-            context["_quiver_agent_browser_controller"] = AgentBrowserController(context, scope_engine)
+            context["_riftavyr_agent_browser_controller"] = AgentBrowserController(context, scope_engine)
 
         root_session = open_agent_session(root_id, agents_db)
         sessions_to_close.append(root_session)
@@ -920,7 +920,7 @@ async def run_quiver_agent_scan(
     except RateLimitError as exc:
         logger.warning(
             "Scan %s stopped: persistent rate limit from the LLM provider (%s). "
-            "Resume with 'quiver_agent --resume %s' once the limit clears.",
+            "Resume with 'riftavyr-agent --resume %s' once the limit clears.",
             scan_id,
             exc,
             scan_id,
@@ -937,7 +937,7 @@ async def run_quiver_agent_scan(
                 await coordinator.set_status(root_id, "running")
         raise
     except BaseException:
-        logger.exception("Quiver Agent scan %s failed", scan_id)
+        logger.exception("RIFTAVYR Agent scan %s failed", scan_id)
         if root_id is not None:
             with contextlib.suppress(Exception):
                 await coordinator.set_status(root_id, "failed")
@@ -950,7 +950,7 @@ async def run_quiver_agent_scan(
         if root_id is not None:
             with contextlib.suppress(Exception):
                 await coordinator.cancel_descendants(root_id)
-        browser_controller = context.get("_quiver_agent_browser_controller") if "context" in locals() else None
+        browser_controller = context.get("_riftavyr_agent_browser_controller") if "context" in locals() else None
         if browser_controller is not None:
             with contextlib.suppress(Exception):
                 await asyncio.to_thread(browser_controller.close_all)
@@ -972,5 +972,5 @@ async def run_quiver_agent_scan(
         if cleanup_on_exit:
             logger.info("Tearing down sandbox session for scan %s", scan_id)
             await session_manager.cleanup(scan_id)
-        logger.info("Quiver Agent scan %s done", scan_id)
+        logger.info("RIFTAVYR Agent scan %s done", scan_id)
         teardown_logging()

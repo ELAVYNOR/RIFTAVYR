@@ -301,14 +301,14 @@ async def test_browser_mode_preserves_long_response_without_truncation(
 
 ROOT = Path(browser.__file__).parent
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-FORBIDDEN = {"ai_agent", "qito", "security_analyzer", "quiver_evolution"}
+FORBIDDEN = {"ai_agent", "qito", "security_analyzer", "riftavyr_evolution"}
 
 
 def _settings(tmp_path: Path, **values: object) -> BrowserSettings:
     return BrowserSettings(_env_file=None, browser_data_dir=tmp_path, **values)
 
 
-def test_no_quiver_imports() -> None:
+def test_no_riftavyr_imports() -> None:
     for path in ROOT.rglob("*.py"):
         if ".venv" in path.parts:
             continue
@@ -336,7 +336,7 @@ def test_every_package_is_listed_for_install() -> None:
     package_find = project["tool"]["setuptools"]["packages"]["find"]
     assert "browser*" in package_find["include"]
     assert project["tool"]["setuptools"]["package-dir"][""] == "src"
-    assert project["project"]["scripts"]["quiver-browser-worker"] == "browser.worker:main"
+    assert project["project"]["scripts"]["riftavyr-browser-worker"] == "browser.worker:main"
 
 
 async def test_startup_and_shutdown(tmp_path: Path) -> None:

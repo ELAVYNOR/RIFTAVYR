@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Per-run coverage ledger — mirrored to {state_dir}/coverage.json.
 
 Findings answer "what did we find". Coverage answers "what did we look at,
@@ -566,7 +566,7 @@ async def record_test_coverage(
 
     When task_id is supplied, the same record updates the durable task ledger.
     Args:
-        endpoint_id: Canonical endpoint ID from Quiver's endpoint inventory.
+        endpoint_id: Canonical endpoint ID from RIFTAVYR's endpoint inventory.
         vulnerability_class: Test class, e.g. IDOR, authentication, SQL injection.
         status: Current test/task execution state.
         identity_id: Identity used, or anonymous.

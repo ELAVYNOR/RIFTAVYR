@@ -5,7 +5,7 @@ REQUIRED_SECTIONS = (
     "purpose", "supported", "prerequisite", "required input", "methodology",
     "expected output", "evidence", "failure", "stop condition", "remediation",
 )
-STRICT_MARKER = "<!-- quiver-skill-contract: 1 -->"
+STRICT_MARKER = "<!-- riftavyr-skill-contract: 1 -->"
 
 
 def validate_skill(text: str) -> list[str]:

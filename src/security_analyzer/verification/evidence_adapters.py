@@ -1,4 +1,4 @@
-"""Adapters that normalize existing QUIVER stage artifacts and proxy exchanges."""
+"""Adapters that normalize existing RIFTAVYR stage artifacts and proxy exchanges."""
 from __future__ import annotations
 
 import base64
@@ -112,7 +112,7 @@ def ingest_validated_artifacts(
     *,
     max_records: int | None = None,
 ) -> dict[str, Any]:
-    """Ingest only artifacts already accepted by QUIVER's stage provenance validator.
+    """Ingest only artifacts already accepted by RIFTAVYR's stage provenance validator.
 
     The caller must pass artifacts returned by load_validated_stage_artifact;
     this helper deliberately does not open arbitrary workspace paths itself.
@@ -422,7 +422,7 @@ async def record_burp_replay(
         task_id=task_id, replay_of=original_record.evidence_id,
         target_url=replay_url, method=replay_method,
         summary="Scope-approved replay response",
-        metadata={"original_request_id": request_id, "replay_transport": "quiver_scope_proxy",
+        metadata={"original_request_id": request_id, "replay_transport": "riftavyr_scope_proxy",
                   "evidence_contract": _contract_metadata(store, producer_id=f"burp-replay:{request_id}:{replay_body_hash}",
                       task_id=task_id, stage_id=stage_id, invocation_id=request_id)},
     )

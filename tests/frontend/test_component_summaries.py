@@ -19,7 +19,7 @@ def comp(s, cid):
 class ComponentSummaryTests(unittest.TestCase):
     def test_absent_is_unavailable(self):
         s = snap(None)
-        for cid in ("quiver-evolution", "qito", "ai-agent", "browser"):
+        for cid in ("riftavyr-evolution", "qito", "ai-agent", "browser"):
             self.assertEqual(comp(s, cid)["availability"], "unavailable")
         self.assertEqual(comp(s, "security-analyzer")["availability"], "available")
 

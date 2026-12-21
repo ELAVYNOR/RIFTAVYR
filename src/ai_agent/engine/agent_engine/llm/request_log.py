@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Structured record of every model provider call.
 
 One :class:`LlmRequestEvent` per HTTP attempt against a provider, whatever the
@@ -126,7 +126,7 @@ LlmRequestSink = Callable[[LlmRequestEvent], None]
 
 _sinks: list[LlmRequestSink] = []
 _DEFAULT_CALL_CONTEXT = LlmCallContext()
-_call_context: ContextVar[LlmCallContext] = ContextVar("quiver_agent_llm_call_context")
+_call_context: ContextVar[LlmCallContext] = ContextVar("riftavyr_agent_llm_call_context")
 
 
 def bind_call_context(agent_id: str | None, agent_name: str | None) -> Token[LlmCallContext]:
@@ -163,7 +163,7 @@ class HttpReply:
     upstream_error_type: str | None = None
 
 
-_http_reply: ContextVar[HttpReply | None] = ContextVar("quiver_agent_llm_http_reply", default=None)
+_http_reply: ContextVar[HttpReply | None] = ContextVar("riftavyr_agent_llm_http_reply", default=None)
 
 
 def record_upstream_provider(provider: object, error_type: object = None) -> None:
@@ -852,7 +852,7 @@ def _litellm_failure(
 def _build_litellm_logger() -> Any:
     from litellm.integrations.custom_logger import CustomLogger
 
-    class _QuiverAgentRequestLogger(CustomLogger):
+    class _RiftavyrAgentRequestLogger(CustomLogger):
         """Forwards each LiteLLM attempt to the registered sinks.
 
         Only the async handlers are implemented: the engine calls
@@ -871,7 +871,7 @@ def _build_litellm_logger() -> Any:
         ) -> None:
             _dispatch(kwargs, response_obj, start_time, end_time, outcome="error")
 
-    return _QuiverAgentRequestLogger()
+    return _RiftavyrAgentRequestLogger()
 
 
 def _dispatch(
@@ -1348,7 +1348,7 @@ def _is_abandonment(exc: BaseException | None) -> bool:
 
 
 # Prefixes the reason a stream timeout gives when it cancels an attempt.
-CANCEL_REASON_PREFIX = "quiver_agent:"
+CANCEL_REASON_PREFIX = "riftavyr_agent:"
 
 
 def _cancel_reason(exc: BaseException) -> str | None:

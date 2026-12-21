@@ -15,19 +15,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -94,7 +94,7 @@ from security_analyzer.tools.registry import ToolRegistry
 
 # ----------------------------------------------------------------------------
 # Merged from test_governance.py
-# Tests for Quiver governance and runtime behavior.
+# Tests for RIFTAVYR governance and runtime behavior.
 # ----------------------------------------------------------------------------
 
 
@@ -770,7 +770,7 @@ def test_terminal_approval_cannot_be_reissued_for_same_invocation(tmp_path):
     assert retry.error_code == "approval_invalid"
     assert calls == []
 
-def test_default_quiver_permissions_load_from_package_location():
+def test_default_riftavyr_permissions_load_from_package_location():
     policy = ActionPolicy.from_file()
     assert policy.deny_destructive is True
     assert policy.for_agent("recon-agent").max_risk == ToolRisk.CONTROLLED_TEST
@@ -887,7 +887,7 @@ def test_docker_backend_uses_hardened_flags_and_per_session_network():
 
     backend = RecordingBackend()
     cid = backend.create(
-        session_id="a" * 32, script_path="/tmp/quiver/input.py",
+        session_id="a" * 32, script_path="/tmp/riftavyr/input.py",
         network_mode="none", timeout_sec=30, memory_mb=256,
         cpu_count=1.0, pids_limit=64,
     )
@@ -1017,7 +1017,7 @@ def test_scoped_proxy_backend_creates_unique_internal_network_and_connects_only_
 
     backend = RecordingBackend()
     backend.create(
-        session_id="b" * 32, script_path="/tmp/quiver/input.py",
+        session_id="b" * 32, script_path="/tmp/riftavyr/input.py",
         network_mode="scoped_proxy", timeout_sec=30, memory_mb=256,
         cpu_count=1.0, pids_limit=64,
     )
@@ -1026,10 +1026,10 @@ def test_scoped_proxy_backend_creates_unique_internal_network_and_connects_only_
     container_create = backend.calls[2]
     assert network_create[:3] == ["network", "create", "--driver"]
     assert "--internal" in network_create
-    assert network_connect[:3] == ["network", "connect", "quiver-sbx-net-" + "b" * 32]
+    assert network_connect[:3] == ["network", "connect", "riftavyr-sbx-net-" + "b" * 32]
     assert network_connect[3] == "security-analyzer-egress-proxy"
     assert "--network" in container_create
-    assert container_create[container_create.index("--network") + 1] == "quiver-sbx-net-" + "b" * 32
+    assert container_create[container_create.index("--network") + 1] == "riftavyr-sbx-net-" + "b" * 32
     assert "HTTPS_PROXY=http://security-analyzer-egress-proxy:3128" in container_create
 
 def test_scoped_proxy_session_network_is_removed_with_container():
@@ -1046,8 +1046,8 @@ def test_scoped_proxy_session_network_is_removed_with_container():
     backend = RecordingBackend()
     backend.remove("container-789")
     assert backend.calls[1] == ["rm", "-f", "container-789"]
-    assert backend.calls[2][:4] == ["network", "disconnect", "-f", "quiver-sbx-net-" + "c" * 32]
-    assert backend.calls[3] == ["network", "rm", "quiver-sbx-net-" + "c" * 32]
+    assert backend.calls[2][:4] == ["network", "disconnect", "-f", "riftavyr-sbx-net-" + "c" * 32]
+    assert backend.calls[3] == ["network", "rm", "riftavyr-sbx-net-" + "c" * 32]
 
 def test_scoped_proxy_fails_closed_when_path_exclusions_exist(tmp_path):
     class ScopeWithExcludedPaths(ScopeAllow_15):
@@ -1123,14 +1123,14 @@ def test_real_docker_sandbox_is_non_root_read_only_and_network_isolated(tmp_path
     backend = DockerRuntimeBackend()
     health = backend.health()
     if not health.get("ready"):
-        pytest.skip("Docker daemon or quiver-sandbox:py312 image is unavailable")
+        pytest.skip("Docker daemon or riftavyr-sandbox:py312 image is unavailable")
     runtime = SandboxRuntime(workspace, backend, default_timeout_sec=15, max_timeout_sec=30)
     script = """import os
 import socket
 from pathlib import Path
 assert os.geteuid() == 10001
 try:
-    Path('/quiver-rootfs-write-test').write_text('x')
+    Path('/riftavyr-rootfs-write-test').write_text('x')
 except OSError:
     print('rootfs-read-only')
 else:
@@ -1141,7 +1141,7 @@ except OSError:
     print('network-isolated')
 else:
     raise SystemExit(12)
-Path('/tmp/quiver-tmpfs-test').write_text('ok')
+Path('/tmp/riftavyr-tmpfs-test').write_text('ok')
 print('non-root-ok')
 """
     result = asyncio.run(runtime.execute(
@@ -1233,7 +1233,7 @@ def test_every_profile_tool_has_install_guidance() -> None:
 
 
 def test_unknown_tool_falls_back_to_docker_guidance() -> None:
-    assert hint_for("not-a-quiver-tool") == DOCKER_HINT
+    assert hint_for("not-a-riftavyr-tool") == DOCKER_HINT
 
 
 def test_known_tools_have_specific_guidance() -> None:

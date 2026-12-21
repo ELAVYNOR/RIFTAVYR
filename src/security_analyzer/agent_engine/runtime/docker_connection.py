@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 from __future__ import annotations
 import logging
 
@@ -18,7 +18,7 @@ DEFAULT_CONTEXT = "default"
 
 @dataclass(frozen=True)
 class DockerEndpoint:
-    """Where quiver_agent talks to Docker and how that address was chosen."""
+    """Where riftavyr_agent talks to Docker and how that address was chosen."""
 
     host: str | None
     source: str

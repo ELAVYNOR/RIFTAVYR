@@ -1,1 +1,1 @@
-"""Optional, policy-gated external integrations for QUIVER."""
+"""Optional, policy-gated external integrations for RIFTAVYR."""

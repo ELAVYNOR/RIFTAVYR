@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Quiver Agent application settings — pydantic-settings powered."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""RIFTAVYR Agent application settings — pydantic-settings powered."""
 
 from __future__ import annotations
 
@@ -29,10 +29,10 @@ _BASE_CONFIG = SettingsConfigDict(
 class LlmSettings(BaseSettings):
     model_config = _BASE_CONFIG
 
-    model: str | None = Field(default=None, alias="QUIVER_AGENT_LLM")
+    model: str | None = Field(default=None, alias="RIFTAVYR_AGENT_LLM")
     api_type: ApiType | None = Field(
         default=None,
-        validation_alias=AliasChoices("QUIVER_AGENT_API_TYPE", "QUIVER_AGENT_FORCE_API"),
+        validation_alias=AliasChoices("RIFTAVYR_AGENT_API_TYPE", "RIFTAVYR_AGENT_FORCE_API"),
         description="Force 'responses' or 'chat_completions' API path",
     )
     api_key: str | None = Field(
@@ -60,35 +60,35 @@ class LlmSettings(BaseSettings):
         alias="LLM_EXTRA_BODY",
         repr=False,
     )
-    reasoning_effort: ReasoningEffort = Field(default="high", alias="QUIVER_AGENT_REASONING_EFFORT")
+    reasoning_effort: ReasoningEffort = Field(default="high", alias="RIFTAVYR_AGENT_REASONING_EFFORT")
     input_cost_per_mtok: float | None = Field(
-        default=None, ge=0, allow_inf_nan=False, alias="QUIVER_AGENT_LLM_INPUT_COST_PER_MTOK"
+        default=None, ge=0, allow_inf_nan=False, alias="RIFTAVYR_AGENT_LLM_INPUT_COST_PER_MTOK"
     )
     output_cost_per_mtok: float | None = Field(
-        default=None, ge=0, allow_inf_nan=False, alias="QUIVER_AGENT_LLM_OUTPUT_COST_PER_MTOK"
+        default=None, ge=0, allow_inf_nan=False, alias="RIFTAVYR_AGENT_LLM_OUTPUT_COST_PER_MTOK"
     )
     cached_input_cost_per_mtok: float | None = Field(
-        default=None, ge=0, allow_inf_nan=False, alias="QUIVER_AGENT_LLM_CACHED_INPUT_COST_PER_MTOK"
+        default=None, ge=0, allow_inf_nan=False, alias="RIFTAVYR_AGENT_LLM_CACHED_INPUT_COST_PER_MTOK"
     )
     force_required_tool_choice: bool = Field(
         default=False,
-        alias="QUIVER_AGENT_FORCE_REQUIRED_TOOL_CHOICE",
+        alias="RIFTAVYR_AGENT_FORCE_REQUIRED_TOOL_CHOICE",
     )
     parallel_tool_calls: bool = Field(
         default=False,
-        alias="QUIVER_AGENT_PARALLEL_TOOL_CALLS",
+        alias="RIFTAVYR_AGENT_PARALLEL_TOOL_CALLS",
     )
     prompt_cache: bool = Field(
         default=True,
-        alias="QUIVER_AGENT_PROMPT_CACHE",
+        alias="RIFTAVYR_AGENT_PROMPT_CACHE",
     )
     # Providers cache prompts in fixed-size token blocks, so a fully cached prompt
     # can read back up to a block short. 128 covers the largest common size
     # (OpenAI; DeepSeek and GLM use 64, vLLM defaults to 16).
-    cache_block_tokens: int = Field(default=128, ge=1, alias="QUIVER_AGENT_CACHE_BLOCK_TOKENS")
+    cache_block_tokens: int = Field(default=128, ge=1, alias="RIFTAVYR_AGENT_CACHE_BLOCK_TOKENS")
     openrouter_sticky_sessions: bool = Field(
         default=False,
-        alias="QUIVER_AGENT_OPENROUTER_STICKY_SESSIONS",
+        alias="RIFTAVYR_AGENT_OPENROUTER_STICKY_SESSIONS",
     )
     disable_streaming: bool = Field(
         default=False,
@@ -116,10 +116,10 @@ class LlmSettings(BaseSettings):
 class DedupeSettings(BaseSettings):
     model_config = _BASE_CONFIG
 
-    model: str | None = Field(default=None, alias="QUIVER_AGENT_DEDUPE_MODEL")
+    model: str | None = Field(default=None, alias="RIFTAVYR_AGENT_DEDUPE_MODEL")
     reasoning_effort: ReasoningEffort | None = Field(
         default=None,
-        alias="QUIVER_AGENT_DEDUPE_REASONING_EFFORT",
+        alias="RIFTAVYR_AGENT_DEDUPE_REASONING_EFFORT",
     )
     api_key: str | None = Field(default=None, alias="DEDUPE_LLM_API_KEY", repr=False)
     api_base: str | None = Field(default=None, alias="DEDUPE_LLM_API_BASE")
@@ -143,14 +143,14 @@ class DedupeSettings(BaseSettings):
 class ActionApprovalSettings(BaseSettings):
     model_config = _BASE_CONFIG
 
-    enabled: bool = Field(default=False, alias="QUIVER_AGENT_ACTION_APPROVALS")
-    mode: Literal["auto", "ask"] = Field(default="ask", alias="QUIVER_AGENT_ACTION_APPROVAL_MODE")
-    model: str | None = Field(default=None, alias="QUIVER_AGENT_ACTION_APPROVAL_MODEL")
+    enabled: bool = Field(default=False, alias="RIFTAVYR_AGENT_ACTION_APPROVALS")
+    mode: Literal["auto", "ask"] = Field(default="ask", alias="RIFTAVYR_AGENT_ACTION_APPROVAL_MODE")
+    model: str | None = Field(default=None, alias="RIFTAVYR_AGENT_ACTION_APPROVAL_MODEL")
     timeout_seconds: float = Field(
-        default=300, gt=0, allow_inf_nan=False, alias="QUIVER_AGENT_ACTION_APPROVAL_TIMEOUT_SECONDS"
+        default=300, gt=0, allow_inf_nan=False, alias="RIFTAVYR_AGENT_ACTION_APPROVAL_TIMEOUT_SECONDS"
     )
     on_timeout: Literal["block", "allow"] = Field(
-        default="block", alias="QUIVER_AGENT_ACTION_APPROVAL_ON_TIMEOUT"
+        default="block", alias="RIFTAVYR_AGENT_ACTION_APPROVAL_ON_TIMEOUT"
     )
     api_key: str | None = Field(default=None, alias="ACTION_APPROVAL_API_KEY", repr=False)
     api_base: str | None = Field(default=None, alias="ACTION_APPROVAL_API_BASE")
@@ -166,18 +166,18 @@ class ContextSettings(BaseSettings):
 
     model_config = _BASE_CONFIG
 
-    auto_compact: bool = Field(default=True, alias="QUIVER_AGENT_CONTEXT_AUTO_COMPACT")
-    compact_buffer_tokens: int = Field(default=20_000, gt=0, alias="QUIVER_AGENT_CONTEXT_BUFFER_TOKENS")
-    keep_tokens: int = Field(default=8_000, gt=0, alias="QUIVER_AGENT_CONTEXT_KEEP_TOKENS")
+    auto_compact: bool = Field(default=True, alias="RIFTAVYR_AGENT_CONTEXT_AUTO_COMPACT")
+    compact_buffer_tokens: int = Field(default=20_000, gt=0, alias="RIFTAVYR_AGENT_CONTEXT_BUFFER_TOKENS")
+    keep_tokens: int = Field(default=8_000, gt=0, alias="RIFTAVYR_AGENT_CONTEXT_KEEP_TOKENS")
     fallback_context_tokens: int = Field(
-        default=200_000, gt=0, alias="QUIVER_AGENT_CONTEXT_FALLBACK_TOKENS"
+        default=200_000, gt=0, alias="RIFTAVYR_AGENT_CONTEXT_FALLBACK_TOKENS"
     )
-    summary_max_tokens: int = Field(default=4_096, gt=0, alias="QUIVER_AGENT_CONTEXT_SUMMARY_TOKENS")
-    tool_output_max_tokens: int = Field(default=8_000, gt=0, alias="QUIVER_AGENT_TOOL_OUTPUT_MAX_TOKENS")
-    tool_output_max_lines: int = Field(default=2_000, gt=0, alias="QUIVER_AGENT_TOOL_OUTPUT_MAX_LINES")
+    summary_max_tokens: int = Field(default=4_096, gt=0, alias="RIFTAVYR_AGENT_CONTEXT_SUMMARY_TOKENS")
+    tool_output_max_tokens: int = Field(default=8_000, gt=0, alias="RIFTAVYR_AGENT_TOOL_OUTPUT_MAX_TOKENS")
+    tool_output_max_lines: int = Field(default=2_000, gt=0, alias="RIFTAVYR_AGENT_TOOL_OUTPUT_MAX_LINES")
     # Floor above the truncation-notice size so a preview always fits.
     tool_output_max_bytes: int = Field(
-        default=50 * 1024, ge=1024, alias="QUIVER_AGENT_TOOL_OUTPUT_MAX_BYTES"
+        default=50 * 1024, ge=1024, alias="RIFTAVYR_AGENT_TOOL_OUTPUT_MAX_BYTES"
     )
 
 
@@ -185,70 +185,70 @@ class RuntimeSettings(BaseSettings):
     model_config = _BASE_CONFIG
 
     image: str = Field(
-        default="quiver-sandbox:py312",
-        alias="QUIVER_AGENT_IMAGE",
+        default="riftavyr-sandbox:py312",
+        alias="RIFTAVYR_AGENT_IMAGE",
     )
     # auto = Docker when ready, else the local host sandbox; docker | local force one.
-    backend: str = Field(default="auto", alias="QUIVER_AGENT_RUNTIME_BACKEND")
+    backend: str = Field(default="auto", alias="RIFTAVYR_AGENT_RUNTIME_BACKEND")
     # Max screenshot/image tool outputs kept live per agent context (0 = none).
-    max_context_images: int = Field(default=3, ge=0, alias="QUIVER_AGENT_MAX_CONTEXT_IMAGES")
+    max_context_images: int = Field(default=3, ge=0, alias="RIFTAVYR_AGENT_MAX_CONTEXT_IMAGES")
     max_concurrent_agents: int = Field(
-        default=4, ge=1, le=64, alias="QUIVER_AGENT_MAX_CONCURRENT_AGENTS"
+        default=4, ge=1, le=64, alias="RIFTAVYR_AGENT_MAX_CONCURRENT_AGENTS"
     )
     max_concurrent_tools: int = Field(
-        default=8, ge=1, le=64, alias="QUIVER_AGENT_MAX_CONCURRENT_TOOLS"
+        default=8, ge=1, le=64, alias="RIFTAVYR_AGENT_MAX_CONCURRENT_TOOLS"
     )
     agent_slot_wait_timeout_sec: float = Field(
         default=120.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_SLOT_WAIT_TIMEOUT_SECONDS",
+        alias="RIFTAVYR_AGENT_SLOT_WAIT_TIMEOUT_SECONDS",
     )
     tool_timeout_sec: float = Field(
         default=300.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_TOOL_TIMEOUT_SECONDS",
+        alias="RIFTAVYR_AGENT_TOOL_TIMEOUT_SECONDS",
     )
     agent_turn_timeout_sec: float = Field(
         default=900.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_TURN_TIMEOUT_SECONDS",
+        alias="RIFTAVYR_AGENT_TURN_TIMEOUT_SECONDS",
     )
     heartbeat_timeout_sec: float = Field(
         default=960.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_HEARTBEAT_TIMEOUT_SECONDS",
+        alias="RIFTAVYR_AGENT_HEARTBEAT_TIMEOUT_SECONDS",
     )
     watchdog_interval_sec: float = Field(
         default=30.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_WATCHDOG_INTERVAL_SECONDS",
+        alias="RIFTAVYR_AGENT_WATCHDOG_INTERVAL_SECONDS",
     )
     max_tool_wait_timeout_sec: float = Field(
         default=120.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_TOOL_SLOT_WAIT_TIMEOUT_SECONDS",
+        alias="RIFTAVYR_AGENT_TOOL_SLOT_WAIT_TIMEOUT_SECONDS",
     )
     agent_startup_timeout_sec: float = Field(
         default=30.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_STARTUP_TIMEOUT_SECONDS",
+        alias="RIFTAVYR_AGENT_STARTUP_TIMEOUT_SECONDS",
     )
     agent_task_timeout_sec: float = Field(
         default=3600.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_TASK_TIMEOUT_SECONDS",
+        alias="RIFTAVYR_AGENT_TASK_TIMEOUT_SECONDS",
     )
     max_scan_duration_sec: float = Field(
         default=14400.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_MAX_SCAN_DURATION_SECONDS",
+        alias="RIFTAVYR_AGENT_MAX_SCAN_DURATION_SECONDS",
     )
     sandbox_startup_timeout_sec: float = Field(
         default=180.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_SANDBOX_STARTUP_TIMEOUT_SECONDS",
+        alias="RIFTAVYR_AGENT_SANDBOX_STARTUP_TIMEOUT_SECONDS",
     )
     proxy_connect_timeout_sec: float = Field(
         default=10.0, gt=0, allow_inf_nan=False,
-        alias="QUIVER_AGENT_PROXY_CONNECT_TIMEOUT_SECONDS",
+        alias="RIFTAVYR_AGENT_PROXY_CONNECT_TIMEOUT_SECONDS",
     )
 
 
 class TelemetrySettings(BaseSettings):
     model_config = _BASE_CONFIG
 
-    enabled: bool = Field(default=True, alias="QUIVER_AGENT_TELEMETRY")
-    run_record_timings: bool = Field(default=False, alias="QUIVER_AGENT_RUN_RECORD_TIMINGS")
+    enabled: bool = Field(default=True, alias="RIFTAVYR_AGENT_TELEMETRY")
+    run_record_timings: bool = Field(default=False, alias="RIFTAVYR_AGENT_RUN_RECORD_TIMINGS")
 
 
 WebSearchProvider = Literal["auto", "perplexity", "exa"]
@@ -270,17 +270,17 @@ class IntegrationSettings(BaseSettings):
     )
     web_search_provider: WebSearchProvider = Field(
         default="auto",
-        alias="QUIVER_AGENT_WEB_SEARCH_PROVIDER",
+        alias="RIFTAVYR_AGENT_WEB_SEARCH_PROVIDER",
     )
     exa_search_type: ExaSearchType = Field(
         default="auto",
-        alias="QUIVER_AGENT_EXA_SEARCH_TYPE",
+        alias="RIFTAVYR_AGENT_EXA_SEARCH_TYPE",
     )
     exa_num_results: int = Field(
         default=5,
         ge=1,
         le=100,
-        alias="QUIVER_AGENT_EXA_NUM_RESULTS",
+        alias="RIFTAVYR_AGENT_EXA_NUM_RESULTS",
     )
     postman_api_key: str | None = Field(
         default=None,

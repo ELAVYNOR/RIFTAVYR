@@ -16,9 +16,9 @@ _LOCK = threading.RLock()
 
 
 async def _agents_sdk(**kwargs: Any) -> Any:
-    from ai_agent.engine.agent_engine.core.runner import run_quiver_agent_scan
+    from ai_agent.engine.agent_engine.core.runner import run_riftavyr_agent_scan
 
-    return await run_quiver_agent_scan(**kwargs)
+    return await run_riftavyr_agent_scan(**kwargs)
 
 
 def register_backend(name: str, backend: Backend, *, replace: bool = False) -> None:

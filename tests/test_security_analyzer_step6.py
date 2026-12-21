@@ -19,19 +19,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -52,7 +52,7 @@ def _hermetic_environment() -> Iterator[None]:
 import shutil
 import stat
 from types import SimpleNamespace
-from quiver_audit.stage_watcher import BLOCKER, WARNING, evaluate_stage
+from riftavyr_audit.stage_watcher import BLOCKER, WARNING, evaluate_stage
 from security_analyzer.core.coverage_tracker import CoverageTracker
 from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
 from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus
@@ -62,7 +62,7 @@ from security_analyzer.core.workspace import WorkspaceManager
 # Source section 1/3: test_directory_discovery_partial_gate.py
 # ==========================================================================
 from types import SimpleNamespace as SimpleNamespace__18_directory_discovery_gat
-from quiver_audit.stage_watcher import _is_reusable_directory_partial
+from riftavyr_audit.stage_watcher import _is_reusable_directory_partial
 # ==========================================================================
 # Source section 1/1: test_jwt_audit_safety__oauth_auditor.py
 # ==========================================================================

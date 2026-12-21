@@ -13,19 +13,19 @@ from pathlib import Path
 import pytest
 
 _SRC = Path(__file__).resolve().parents[1] / "src"
-for _entry in (str(_SRC), str(_SRC / "quiver_evolution" / "python")):
+for _entry in (str(_SRC), str(_SRC / "riftavyr_evolution" / "python")):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 from security_analyzer.core import env_loader  # noqa: E402
 
-_SCRUB_PREFIXES = ("QUIVER_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
+_SCRUB_PREFIXES = ("RIFTAVYR_", "ACTION_APPROVAL_", "DEDUPE_LLM_", "SECURITY_ANALYZER_")
 _SCRUB_SUFFIXES = ("_API_KEY", "_API_BASE")
 
 
 @pytest.fixture(autouse=True)
 def _hermetic_environment() -> Iterator[None]:
-    """Scrub Quiver/provider variables and block fallback .env discovery for every test."""
+    """Scrub RIFTAVYR/provider variables and block fallback .env discovery for every test."""
     saved = dict(os.environ)
     original_fallback_env_files = env_loader._fallback_env_files
     env_loader._fallback_env_files = lambda: []
@@ -224,7 +224,7 @@ class TestTaskPlanner:
 # --- price overrides & provider catalog -------------------------------------------------------------------
 class TestPriceOverrides:
     def test_builtin_override_and_prefix_stripping(self, monkeypatch):
-        monkeypatch.delenv("QUIVER_PRICE_OVERRIDES_FILE", raising=False)
+        monkeypatch.delenv("RIFTAVYR_PRICE_OVERRIDES_FILE", raising=False)
         assert price_overrides.lookup_override_price("llama-4-scout") == (0.11, 0.03, 0.34)
         assert price_overrides.lookup_override_price("litellm/vendor/llama-4-scout") == (0.11, 0.03, 0.34)
         assert price_overrides.lookup_override_price("unknown-model") is None
@@ -238,7 +238,7 @@ class TestPriceOverrides:
             "nan: {input_cost_per_million: .nan, output_cost_per_million: 2}\n"
             "partial: {input_cost_per_million: 1}\n"
         )
-        monkeypatch.setenv("QUIVER_PRICE_OVERRIDES_FILE", str(f))
+        monkeypatch.setenv("RIFTAVYR_PRICE_OVERRIDES_FILE", str(f))
         price_overrides._external_overrides.cache_clear()
         assert price_overrides.lookup_override_price("good") == (1.0, 1.0, 2.0)
         for name in ("neg", "nan", "partial"):

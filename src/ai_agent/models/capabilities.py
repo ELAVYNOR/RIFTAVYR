@@ -4,7 +4,7 @@ Turn limits, compaction thresholds and prompt sizing all read from this
 profile instead of assuming a fixed context window / output limit / single
 tool call per turn. The profile is seeded from static knowledge, then
 overwritten by whatever the Step 1.2 preflight probe actually measures, then
-overridden again by anything explicit in quiver.yaml.
+overridden again by anything explicit in riftavyr.yaml.
 """
 from __future__ import annotations
 
@@ -75,7 +75,7 @@ def known_profile(model: str) -> ModelCapabilityProfile | None:
 
 
 class ModelCapabilityRegistry:
-    """Run-scoped store: seed -> preflight-measured -> quiver.yaml override."""
+    """Run-scoped store: seed -> preflight-measured -> riftavyr.yaml override."""
 
     def __init__(self) -> None:
         self._profiles: dict[str, ModelCapabilityProfile] = {}

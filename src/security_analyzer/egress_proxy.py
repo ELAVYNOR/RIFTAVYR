@@ -38,7 +38,7 @@ def load_scope_engine(
             raise ValueError("Pass either an explicit target or an approved scope file.")
         return load_docker_proxy_scope(scope_path)
     return TargetContext(
-        target or os.environ.get("QUIVER_ASSESSMENT_TARGET", "https://localhost")
+        target or os.environ.get("RIFTAVYR_ASSESSMENT_TARGET", "https://localhost")
     )
 
 
@@ -305,12 +305,12 @@ class ScopedProxyHandler(BaseHTTPRequestHandler):
         self.close_connection = True
 
     def do_GET(self) -> None:
-        # Local, non-forwarding health endpoint used by native Quiver runs to
+        # Local, non-forwarding health endpoint used by native RIFTAVYR runs to
         # verify the configured proxy before enabling browser egress.
-        if self.path == "/__quiver_health__":
+        if self.path == "/__riftavyr_health__":
             body = json.dumps({
                 "ok": True,
-                "service": "quiver-scope-aware-egress-proxy",
+                "service": "riftavyr-scope-aware-egress-proxy",
             }, separators=(",", ":")).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")

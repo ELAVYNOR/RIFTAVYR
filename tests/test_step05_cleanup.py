@@ -58,10 +58,10 @@ class CleanupTests(unittest.TestCase):
         compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
         self.assertNotIn("./secrets", compose)
         self.assertNotIn("/app/secrets", compose)
-        self.assertIn("quiver_sessions:/home/scanner/.local/share/quiver", compose)
+        self.assertIn("riftavyr_sessions:/home/scanner/.local/share/riftavyr", compose)
         image = (ROOT / "deploy" / "Dockerfile").read_text(encoding="utf-8")
         self.assertNotIn("/app/secrets", image)
-        self.assertIn("/home/scanner/.local/share/quiver", image)
+        self.assertIn("/home/scanner/.local/share/riftavyr", image)
         self.assertNotIn("$ROOT_DIR/secrets", (ROOT / "scripts" / "bootstrap.sh").read_text(encoding="utf-8"))
 
 

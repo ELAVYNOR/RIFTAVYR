@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Sandbox backend registry — QUIVER_AGENT_RUNTIME_BACKEND: auto (default) | docker | local."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Sandbox backend registry — RIFTAVYR_AGENT_RUNTIME_BACKEND: auto (default) | docker | local."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ async def _docker_backend(
 ) -> tuple[Any, Any]:
     """Bring up a session backed by the local Docker daemon.
 
-    Uses :class:`QuiverAgentDockerSandboxClient` to inject NET_ADMIN /
+    Uses :class:`RiftavyrAgentDockerSandboxClient` to inject NET_ADMIN /
     NET_RAW caps + ``host.docker.internal`` host-gateway, on the same
     endpoint the startup check resolved (``DOCKER_HOST``, docker context,
     default socket). Imports ``docker`` lazily so deployments that target
@@ -35,16 +35,16 @@ async def _docker_backend(
     ``session.start()`` is what materializes the manifest into the running
     container — the SDK's ``client.create()`` only builds the inner session
     object without applying it. ``async with session:`` would call it too, but
-    Quiver Agent manages session lifetime explicitly via ``client.delete()`` so we
+    RIFTAVYR Agent manages session lifetime explicitly via ``client.delete()`` so we
     trigger ``start()`` ourselves.
     """
     from agents.sandbox.sandboxes.docker import DockerSandboxClientOptions
 
-    from security_analyzer.agent_engine.runtime.docker_client import QuiverAgentDockerSandboxClient
+    from security_analyzer.agent_engine.runtime.docker_client import RiftavyrAgentDockerSandboxClient
     from security_analyzer.agent_engine.runtime.docker_connection import connect_docker
 
-    client = QuiverAgentDockerSandboxClient(connect_docker())
-    client.quiver_agent_bind_mounts = bind_mounts or []
+    client = RiftavyrAgentDockerSandboxClient(connect_docker())
+    client.riftavyr_agent_bind_mounts = bind_mounts or []
     options = DockerSandboxClientOptions(image=image, exposed_ports=exposed_ports)
     session = await client.create(options=options, manifest=manifest)
     await session.start()
@@ -86,7 +86,7 @@ def get_backend(name: str) -> SandboxBackend:
     if backend is None:
         supported = ", ".join(sorted(_BACKENDS))
         raise ValueError(
-            f"Unknown QUIVER_AGENT_RUNTIME_BACKEND: {name!r} (supported: {supported})",
+            f"Unknown RIFTAVYR_AGENT_RUNTIME_BACKEND: {name!r} (supported: {supported})",
         )
     logger.debug("Selected sandbox backend: %s", name)
     return backend

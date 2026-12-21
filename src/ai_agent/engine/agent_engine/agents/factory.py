@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Build SandboxAgents for root + child Quiver runs."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Build SandboxAgents for root + child RIFTAVYR runs."""
 
 from __future__ import annotations
 
@@ -168,7 +168,7 @@ def _format_tool_error(exc: Exception) -> str:
 
 def _with_bounded_result(tool: FunctionTool) -> FunctionTool:
     """Cap a tool's result size before it enters history (idempotent)."""
-    if getattr(tool, "_quiver_bounded", False):
+    if getattr(tool, "_riftavyr_bounded", False):
         return tool
     invoke_tool = tool.on_invoke_tool
 
@@ -176,7 +176,7 @@ def _with_bounded_result(tool: FunctionTool) -> FunctionTool:
         return await _bound_result(await invoke_tool(ctx, raw_input))
 
     tool.on_invoke_tool = invoke
-    tool._quiver_bounded = True  # type: ignore[attr-defined]
+    tool._riftavyr_bounded = True  # type: ignore[attr-defined]
     return tool
 
 
@@ -280,7 +280,7 @@ def _coerce_arguments(raw_input: str, schema: dict[str, Any], *, nullish: bool =
 
 
 def _with_coerced_arguments(tool: FunctionTool) -> FunctionTool:
-    if getattr(tool, "_quiver_coerced", False):
+    if getattr(tool, "_riftavyr_coerced", False):
         return tool
     invoke_tool = tool.on_invoke_tool
     schema = tool.params_json_schema
@@ -294,7 +294,7 @@ def _with_coerced_arguments(tool: FunctionTool) -> FunctionTool:
         return await invoke_tool(ctx, _coerce_arguments(raw_input, schema, nullish=nullish))
 
     tool.on_invoke_tool = invoke
-    tool._quiver_coerced = True  # type: ignore[attr-defined]
+    tool._riftavyr_coerced = True  # type: ignore[attr-defined]
     return tool
 
 
@@ -519,7 +519,7 @@ def _annotate_running_non_tty(parsed: dict[str, Any], result: Any) -> Any:
 
 
 def _scope_message(tool_name: str, exc: ScopeViolationError) -> str:
-    return f"Blocked by Quiver scope policy ({tool_name}): {exc}. Use only authorized targets."
+    return f"Blocked by RIFTAVYR scope policy ({tool_name}): {exc}. Use only authorized targets."
 
 
 def _wrap_exec_command(tool: FunctionTool) -> FunctionTool:
@@ -630,7 +630,7 @@ _PARKING_TOOLS: frozenset[str] = frozenset({"wait_for_user", "wait_for_agents"})
 _LIFECYCLE_TOOLS: dict[str, str] = {
     "agent_finish": "agent_completed",
     "finish_scan": "scan_completed",
-    # Registered by quiver-pro.
+    # Registered by riftavyr-pro.
     "finish_pr_review": "review_completed",
     "investigator_finish": "agent_completed",
     "validator_finish": "agent_completed",
@@ -781,8 +781,8 @@ _BASE_TOOLS: tuple[Tool, ...] = (
 
 
 # Extra tools registered for scan agents. Mirrors
-# ``quiver.runtime.backends.register_backend``: register before the first
-# ``build_quiver_agent_agent`` call and every agent (root + children) gets them.
+# ``riftavyr.runtime.backends.register_backend``: register before the first
+# ``build_riftavyr_agent_agent`` call and every agent (root + children) gets them.
 _EXTRA_TOOLS: list[Tool] = []
 
 
@@ -822,7 +822,7 @@ def registered_agent_tools() -> tuple[Tool, ...]:
     return tuple(_EXTRA_TOOLS)
 
 
-def build_quiver_agent_agent(
+def build_riftavyr_agent_agent(
     *,
     name: str = "agent",
     skills: list[str] | None = None,
@@ -966,7 +966,7 @@ def make_child_factory(
     """
 
     def _factory(*, name: str, skills: list[str]) -> SandboxAgent[Any]:
-        return build_quiver_agent_agent(
+        return build_riftavyr_agent_agent(
             name=name,
             skills=skills,
             is_root=False,

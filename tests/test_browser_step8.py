@@ -598,7 +598,7 @@ def test_defaults_do_not_depend_on_working_directory(tmp_path: Path) -> None:
 def test_nested_env_override_is_ignored(monkeypatch, tmp_path: Path) -> None:
     target = tmp_path / "custom.env"
     monkeypatch.setenv("BROWSER_ENV_FILE", str(target))
-    monkeypatch.setenv("QUIVER_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("RIFTAVYR_PROJECT_ROOT", str(tmp_path))
     assert module.default_env_file() == tmp_path / ".env"
 
 

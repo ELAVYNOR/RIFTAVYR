@@ -1,4 +1,4 @@
-"""Optional offset/cursor pagination adapter for the Quiver Burp Extension.
+"""Optional offset/cursor pagination adapter for the RIFTAVYR Burp Extension.
 
 Integration: make BurpBackend inherit BurpHistoryPaginationMixin:
     class BurpBackend(BurpHistoryPaginationMixin):

@@ -1,5 +1,5 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
-"""Command-line argument parsing for the ``quiver_agent`` scan entrypoint."""
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
+"""Command-line argument parsing for the ``riftavyr_agent`` scan entrypoint."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def get_version() -> str:
     try:
         from importlib.metadata import version
 
-        return version("security-analyzer")
+        return version("riftavyr-scanner")
     except Exception:
         return "unknown"
 
@@ -59,51 +59,51 @@ def _positive_int(value: str) -> int:
 
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Quiver Agent Multi-Agent Cybersecurity Penetration Testing Tool",
+        description="RIFTAVYR Agent Multi-Agent Cybersecurity Penetration Testing Tool",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
   # Web application penetration test
-  quiver_agent --target https://example.com
+  riftavyr-agent --target https://example.com
 
   # GitHub repository analysis
-  quiver_agent --target https://github.com/user/repo
-  quiver_agent --target git@github.com:user/repo.git
+  riftavyr-agent --target https://github.com/user/repo
+  riftavyr-agent --target git@github.com:user/repo.git
 
   # Local code analysis
-  quiver_agent --target ./my-project
+  riftavyr-agent --target ./my-project
 
   # API spec test (OpenAPI/Swagger file or Postman collection export)
-  quiver_agent --target ./openapi.yaml --target https://api.example.com
-  quiver_agent --target ./collection.postman_collection.json
+  riftavyr-agent --target ./openapi.yaml --target https://api.example.com
+  riftavyr-agent --target ./collection.postman_collection.json
 
   # Postman collection pulled live by id (needs POSTMAN_API_KEY); optional environment
-  quiver_agent --target postman://<collection-uuid> --target https://api.example.com
-  quiver_agent --target "postman://<collection-uuid>?env=<environment-uuid>"
+  riftavyr-agent --target postman://<collection-uuid> --target https://api.example.com
+  riftavyr-agent --target "postman://<collection-uuid>?env=<environment-uuid>"
 
   # Domain penetration test
-  quiver_agent --target example.com
+  riftavyr-agent --target example.com
 
   # IP address penetration test
-  quiver_agent --target 192.168.1.42
+  riftavyr-agent --target 192.168.1.42
 
   # Multiple targets (e.g., white-box testing with source and deployed app)
-  quiver_agent --target https://github.com/user/repo --target https://example.com
-  quiver_agent --target ./my-project --target https://staging.example.com --target https://prod.example.com
+  riftavyr-agent --target https://github.com/user/repo --target https://example.com
+  riftavyr-agent --target ./my-project --target https://staging.example.com --target https://prod.example.com
 
   # Targets from a file, one target per non-empty, non-comment line
-  quiver_agent --target-list ./targets.txt
+  riftavyr-agent --target-list ./targets.txt
 
   # Custom instructions (inline)
-  quiver_agent --target example.com --instruction "Focus on authentication vulnerabilities"
+  riftavyr-agent --target example.com --instruction "Focus on authentication vulnerabilities"
 
   # Custom instructions (from file)
-  quiver_agent --target example.com --instruction-file ./instructions.txt
-  quiver_agent --target https://app.com --instruction-file /path/to/detailed_instructions.md
+  riftavyr-agent --target example.com --instruction-file ./instructions.txt
+  riftavyr-agent --target https://app.com --instruction-file /path/to/detailed_instructions.md
 
   # Extra files placed in the sandbox workspace
-  quiver_agent --target ./my-project --workspace-file ./wordlist.txt
-  quiver_agent --target https://app.com --workspace-file ./openapi.yaml:specs/openapi.yaml
+  riftavyr-agent --target ./my-project --workspace-file ./wordlist.txt
+  riftavyr-agent --target https://app.com --workspace-file ./openapi.yaml:specs/openapi.yaml
 
         """,
     )
@@ -112,7 +112,7 @@ Examples:
         "-v",
         "--version",
         action="version",
-        version=f"quiver_agent {get_version()}",
+        version=f"riftavyr-agent {get_version()}",
     )
 
     parser.add_argument(
@@ -181,7 +181,7 @@ Examples:
         help="Place a file from this machine into the sandbox workspace before the scan "
         "starts, for example a wordlist, an API specification, or notes. Repeat the option "
         "for more files. DEST is the path inside /workspace and defaults to the file name "
-        "(for example '--workspace-file ./wordlist.txt:lists/wordlist.txt'). Quiver Agent copies "
+        "(for example '--workspace-file ./wordlist.txt:lists/wordlist.txt'). RIFTAVYR Agent copies "
         "the file into the sandbox, outside every target directory. The agent can edit the "
         "copy. The file on this machine does not change.",
     )
@@ -229,7 +229,7 @@ Examples:
         "--scope-policy",
         type=Path,
         default=None,
-        help="Quiver scope policy YAML applied to agent network tools and sandbox egress.",
+        help="RIFTAVYR scope policy YAML applied to agent network tools and sandbox egress.",
     )
 
     parser.add_argument(
@@ -257,14 +257,14 @@ Examples:
     parser.add_argument(
         "--config",
         type=str,
-        help="Path to a custom config file (JSON) to use instead of ~/.quiver_agent/cli-config.json",
+        help="Path to a custom config file (JSON) to use instead of ~/.riftavyr_agent/cli-config.json",
     )
 
     parser.add_argument(
         "--mcp-config",
         type=str,
         metavar="PATH",
-        help="Path to an MCP servers JSON file to use instead of ~/.quiver_agent/mcp-servers.json.",
+        help="Path to an MCP servers JSON file to use instead of ~/.riftavyr_agent/mcp-servers.json.",
     )
 
     parser.add_argument(
@@ -343,7 +343,7 @@ Examples:
             parser.error(f"--mcp-config file not found: {args.mcp_config}")
         # The MCP loader reads this env var as its config-path override, so
         # setting it here makes the flag win over the default location.
-        os.environ["QUIVER_AGENT_MCP_CONFIG"] = str(mcp_config_path)
+        os.environ["RIFTAVYR_AGENT_MCP_CONFIG"] = str(mcp_config_path)
 
     # The skill registry reads this env var on every lookup, so writing the flag
     # into it (ahead of any entries the user already set) is enough to register.
@@ -363,9 +363,9 @@ Examples:
 
     # The MCP loader reads these as its per-run include/exclude selection.
     if args.mcp_server:
-        os.environ["QUIVER_AGENT_MCP_ONLY"] = ",".join(args.mcp_server)
+        os.environ["RIFTAVYR_AGENT_MCP_ONLY"] = ",".join(args.mcp_server)
     if args.mcp_exclude:
-        os.environ["QUIVER_AGENT_MCP_EXCLUDE"] = ",".join(args.mcp_exclude)
+        os.environ["RIFTAVYR_AGENT_MCP_EXCLUDE"] = ",".join(args.mcp_exclude)
 
     if args.fail_on and not args.non_interactive and terminal_attached():
         # Without a terminal main() switches to headless anyway, so the

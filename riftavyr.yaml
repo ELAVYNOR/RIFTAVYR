@@ -1,0 +1,21 @@
+# RIFTAVYR settings. Secrets, tokens and URLs live in .env only (see .env.example).
+scan:
+  mode: deep
+  output_root: output
+scope:
+  auto: true
+  include_subdomains: true
+  extra_domains: []
+  excluded_paths: [/logout, /signout, /admin/delete]
+  allow_private_ips: false
+# AI transport/provider/model configuration is owned by config/settings.yaml (QITO).
+burp:
+  enabled: auto          # auto = use Burp when enabled and the loopback bridge answers
+  required: false
+wordlist:
+  directories: config/wordlists/riftavyr-directories.txt
+limits:
+  max_concurrent_requests: 10
+  requests_per_host_per_sec: 10
+  max_total_requests: 120000
+  max_scan_duration_sec: 14400

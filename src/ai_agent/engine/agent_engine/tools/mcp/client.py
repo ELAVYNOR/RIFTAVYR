@@ -1,4 +1,4 @@
-# Modified by Quiver contributors from the upstream Apache-2.0 source named in NOTICE.
+# Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Connect to MCP servers so a run can reach their tools on demand.
 
 Given one :class:`McpConnectionConfig` per server, :func:`connect_mcp_servers`
@@ -240,7 +240,7 @@ async def dispatch_mcp_call(
     Shared single dispatch point for the generic ``call_mcp`` tool. Calls
     ``server.call_tool`` with the tool's unprefixed name, then:
 
-    - with a ``result_transform`` (quiver-ai-pro's sanitizer), hands the parsed
+    - with a ``result_transform`` (riftavyr-ai-pro's sanitizer), hands the parsed
       :class:`CallToolResult` to it as ``result_transform(label, structured)`` and
       returns whatever the transform returns; or
     - without one, serializes the result the way the agents SDK does (see
