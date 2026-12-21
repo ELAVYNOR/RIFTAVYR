@@ -1,0 +1,71 @@
+{
+  "case_id": "csrf-trp-01",
+  "category": "false_positive_trap",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "csrf-trp-01-target",
+    "traps": [
+      {
+        "expected_stage": "stage_09",
+        "location": {
+          "endpoint": "POST /vulnerabilities/csrf/",
+          "parameter": "password_new"
+        },
+        "reason": "looks vulnerable but input is validated, encoded or ignored",
+        "trap_id": "csrf-trp-01-t1",
+        "vuln_class": "csrf"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "dvwa",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.694,
+        "cwe": "CWE-352",
+        "duration_ms": 819.0,
+        "evidence": "state-changing request accepted without an anti-CSRF token",
+        "finding_id": "csrf-trp-01-f1",
+        "location": {
+          "endpoint": "POST /vulnerabilities/csrf/?probe=1",
+          "parameter": "password_new"
+        },
+        "owasp": "A01:2021",
+        "severity": "medium",
+        "stage_id": "stage_09",
+        "vuln_class": "csrf"
+      }
+    ],
+    "run_id": "csrf-trp-01-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 133.3,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 103.8,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 3818.6,
+        "stage_id": "stage_09",
+        "status": "ok"
+      }
+    ],
+    "target_id": "csrf-trp-01-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "csrf"
+}

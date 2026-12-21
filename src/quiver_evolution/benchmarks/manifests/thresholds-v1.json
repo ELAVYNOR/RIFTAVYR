@@ -1,0 +1,16 @@
+{
+  "maximum_false_positive_rate": 0.05,
+  "maximum_false_positive_rate_increase": 0.0,
+  "maximum_precision_regression": 0.0,
+  "maximum_recall_regression": 0.05,
+  "minimum_coverage": 0.95,
+  "minimum_evidence_quality": 0.8,
+  "minimum_holdout_samples": 8,
+  "minimum_precision": 0.9,
+  "minimum_recall": 0.75,
+  "minimum_reliability": 0.95,
+  "require_candidate_hash_match": true,
+  "require_complete_evaluation": true,
+  "require_reproducible_metrics": true,
+  "thresholds_version": "1.0.0"
+}

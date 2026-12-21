@@ -1,0 +1,27 @@
+allowed_domains:
+  - crt.sh
+  - publicsuffix.org
+  - raw.githubusercontent.com
+  - api.certspotter.com
+  - certspotter.com
+  - otx.alienvault.com
+  - www.virustotal.com
+  - virustotal.com
+  - api.hackertarget.com
+  - hackertarget.com
+  - dns.bufferover.run
+  - dnsdumpster.com
+  - www.dnsdumpster.com
+  - rapiddns.io
+  - urlscan.io
+  - api.urlscan.io
+include_subdomains: true
+allowed_schemes:
+  - http
+  - https
+allowed_ports:
+  - 80
+  - 443
+excluded_paths: []
+allowed_cidrs: []
+allow_private_ips: false

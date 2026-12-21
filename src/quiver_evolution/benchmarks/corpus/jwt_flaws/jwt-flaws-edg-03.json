@@ -1,0 +1,58 @@
+{
+  "case_id": "jwt-flaws-edg-03",
+  "category": "edge",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-347",
+        "entry_id": "jwt-flaws-edg-03-e1",
+        "expected_stage": "stage_12",
+        "location": {
+          "endpoint": "POST /workshop/api/shop/apply_coupon",
+          "parameter": "cookie.session"
+        },
+        "must_find": true,
+        "proof": "token accepted despite weak or missing signature verification",
+        "severity": "high",
+        "vuln_class": "jwt_flaws"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "jwt-flaws-edg-03-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "jwt-flaws-edg-03-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 143.2,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 113.6,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 3383.4,
+        "stage_id": "stage_12",
+        "status": "ok"
+      }
+    ],
+    "target_id": "jwt-flaws-edg-03-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "jwt_flaws"
+}

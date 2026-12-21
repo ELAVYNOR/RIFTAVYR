@@ -1,0 +1,16 @@
+Q-AEE SYNTHETIC WORKFLOW PERFORMANCE PROFILE
+Generated: 2026-12-10T20:41:00.018848743Z
+Platform: linux/amd64
+Go: go1.26.8
+Self-check startup duration: 68 ms
+End-to-end workflow wall time: 401 ms
+Process CPU seconds: 5.000477
+Process I/O delta: read=286720 bytes, write=1654784 bytes
+Process RSS: current=18886656 bytes, peak=19390464 bytes
+Go heap allocation: 2427456 bytes
+Go heap system: 6619136 bytes
+Goroutines at completion: 3
+Candidate benchmark evaluations: 4
+Candidate evaluations per wall-clock second: 9.975062
+
+Scope: process CPU/I/O/RSS values cover the Go controller process; Python worker subprocess resource use is not included. I/O/RSS depend on Linux /proc. This is a synthetic local workload, not a production throughput claim.

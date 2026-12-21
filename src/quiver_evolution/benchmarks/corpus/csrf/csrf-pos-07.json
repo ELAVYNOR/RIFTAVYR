@@ -1,0 +1,74 @@
+{
+  "case_id": "csrf-pos-07",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-352",
+        "entry_id": "csrf-pos-07-e1",
+        "expected_stage": "stage_09",
+        "location": {
+          "endpoint": "POST /vulnerabilities/csrf/",
+          "parameter": "password_new"
+        },
+        "must_find": true,
+        "proof": "state-changing request accepted without an anti-CSRF token",
+        "severity": "medium",
+        "vuln_class": "csrf"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "csrf-pos-07-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "dvwa",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.727,
+        "cwe": "CWE-352",
+        "duration_ms": 118.0,
+        "evidence": "state-changing request accepted without an anti-CSRF token",
+        "finding_id": "csrf-pos-07-f1",
+        "location": {
+          "endpoint": "POST /vulnerabilities/csrf/",
+          "parameter": "password_new"
+        },
+        "owasp": "A01:2021",
+        "severity": "medium",
+        "stage_id": "stage_09",
+        "vuln_class": "cross_site_request_forgery"
+      }
+    ],
+    "run_id": "csrf-pos-07-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 69.6,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 83.4,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 2202.6,
+        "stage_id": "stage_09",
+        "status": "ok"
+      }
+    ],
+    "target_id": "csrf-pos-07-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "csrf"
+}

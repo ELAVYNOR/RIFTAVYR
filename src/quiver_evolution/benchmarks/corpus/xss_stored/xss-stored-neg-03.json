@@ -1,0 +1,51 @@
+{
+  "case_id": "xss-stored-neg-03",
+  "category": "negative",
+  "ground_truth": {
+    "clean_locations": [
+      {
+        "check_id": "xss-stored-neg-03-c1",
+        "endpoint": "POST /rest/products/103/reviews",
+        "expected_stage": "stage_22",
+        "vuln_class": "xss_stored"
+      }
+    ],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "xss-stored-neg-03-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "dvwa",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "xss-stored-neg-03-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 246.9,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 118.7,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 1010.4,
+        "stage_id": "stage_22",
+        "status": "ok"
+      }
+    ],
+    "target_id": "xss-stored-neg-03-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "xss_stored"
+}

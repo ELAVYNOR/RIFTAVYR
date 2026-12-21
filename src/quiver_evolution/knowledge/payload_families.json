@@ -1,0 +1,239 @@
+{
+  "families": [
+    {
+      "class": "api_bola",
+      "damage": "none",
+      "expected_evidence": "object returned with caller token",
+      "family_id": "PF-API_BOLA-FOREIGN_OBJECT",
+      "name": "foreign_object",
+      "probes": [
+        "{object_id_owned_by_other}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "broken_access_control",
+      "damage": "none",
+      "expected_evidence": "other identity's content returned",
+      "family_id": "PF-BROKEN_ACCESS_CONTROL-IDENTITY_SWAP",
+      "name": "identity_swap",
+      "probes": [
+        "{id_owned_by_other}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "broken_auth",
+      "damage": "none",
+      "expected_evidence": "protected content without a valid credential",
+      "family_id": "PF-BROKEN_AUTH-EMPTY_SECRET",
+      "name": "empty_secret",
+      "probes": [
+        ""
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "business_logic",
+      "damage": "none",
+      "expected_evidence": "documented limit exceeded",
+      "family_id": "PF-BUSINESS_LOGIC-REPEAT_ACTION",
+      "name": "repeat_action",
+      "probes": [
+        "{action_repeated_n_times}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "command_injection",
+      "damage": "none",
+      "expected_evidence": "canary in output",
+      "family_id": "PF-COMMAND_INJECTION-ECHO_CANARY",
+      "name": "echo_canary",
+      "probes": [
+        "; echo qaee{n}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "csrf",
+      "damage": "none",
+      "expected_evidence": "state change succeeds without token",
+      "family_id": "PF-CSRF-NO_TOKEN",
+      "name": "no_token",
+      "probes": [
+        "{request_without_token}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "excessive_data_exposure",
+      "damage": "none",
+      "expected_evidence": "undocumented sensitive field present",
+      "family_id": "PF-EXCESSIVE_DATA_EXPOSURE-SCHEMA_DIFF",
+      "name": "schema_diff",
+      "probes": [
+        "{response_body}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "insecure_deserialization",
+      "damage": "none",
+      "expected_evidence": "library-specific parse error",
+      "family_id": "PF-INSECURE_DESERIALIZATION-MALFORMED_BLOB",
+      "name": "malformed_blob",
+      "probes": [
+        "{truncated_value}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "jwt_flaws",
+      "damage": "none",
+      "expected_evidence": "authorization outcome changes",
+      "family_id": "PF-JWT_FLAWS-MODIFIED_CLAIM",
+      "name": "modified_claim",
+      "probes": [
+        "{owned_token_with_changed_claim}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "mass_assignment",
+      "damage": "none",
+      "expected_evidence": "property persisted on re-read",
+      "family_id": "PF-MASS_ASSIGNMENT-EXTRA_PROPERTY",
+      "name": "extra_property",
+      "probes": [
+        "{protected_property}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "open_redirect",
+      "damage": "none",
+      "expected_evidence": "location header equals the supplied host",
+      "family_id": "PF-OPEN_REDIRECT-EXTERNAL_HOST",
+      "name": "external_host",
+      "probes": [
+        "https://{collaborator_host}/"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "path_traversal",
+      "damage": "none",
+      "expected_evidence": "known file signature in output",
+      "family_id": "PF-PATH_TRAVERSAL-KNOWN_FILE",
+      "name": "known_file",
+      "probes": [
+        "../../../{known_file}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "security_misconfiguration",
+      "damage": "none",
+      "expected_evidence": "known interface signature",
+      "family_id": "PF-SECURITY_MISCONFIGURATION-DOCUMENTED_PATHS",
+      "name": "documented_paths",
+      "probes": [
+        "{documented_path}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "sensitive_data_exposure",
+      "damage": "none",
+      "expected_evidence": "validated secret or personal data pattern",
+      "family_id": "PF-SENSITIVE_DATA_EXPOSURE-PATTERN_SCAN",
+      "name": "pattern_scan",
+      "probes": [
+        "{response_body}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "sqli",
+      "damage": "none",
+      "expected_evidence": "database error signature unique to the probe",
+      "family_id": "PF-SQLI-QUOTE_BREAK",
+      "name": "quote_break",
+      "probes": [
+        "'",
+        "\""
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "sqli",
+      "damage": "none",
+      "expected_evidence": "consistent response difference between the pair",
+      "family_id": "PF-SQLI-BOOLEAN_PAIR",
+      "name": "boolean_pair",
+      "probes": [
+        "{v} AND 1=1",
+        "{v} AND 1=2"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "ssrf",
+      "damage": "none",
+      "expected_evidence": "inbound interaction from the server",
+      "family_id": "PF-SSRF-COLLABORATOR",
+      "name": "collaborator",
+      "probes": [
+        "{collaborator_url}"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "xss_dom",
+      "damage": "none",
+      "expected_evidence": "marker present as markup in rendered DOM",
+      "family_id": "PF-XSS_DOM-DOM_MARKER",
+      "name": "dom_marker",
+      "probes": [
+        "#qaee{n}<i>x"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "xss_reflected",
+      "damage": "none",
+      "expected_evidence": "marker reflected with markup characters intact",
+      "family_id": "PF-XSS_REFLECTED-INERT_MARKER",
+      "name": "inert_marker",
+      "probes": [
+        "qaee{n}\"'<b>x"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "xss_stored",
+      "damage": "none",
+      "expected_evidence": "marker rendered unescaped on a retrieval page",
+      "family_id": "PF-XSS_STORED-INERT_MARKER_STORE",
+      "name": "inert_marker_store",
+      "probes": [
+        "qaee{n}-stored<i>x"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "class": "xxe",
+      "damage": "none",
+      "expected_evidence": "entity value reflected",
+      "family_id": "PF-XXE-INTERNAL_ENTITY",
+      "name": "internal_entity",
+      "probes": [
+        "<!DOCTYPE a [<!ENTITY e \"qaee{n}\">]><a>&e;</a>"
+      ],
+      "version": "1.0.0"
+    }
+  ],
+  "schema_version": "payload-families-v1",
+  "version": "1.0.0"
+}

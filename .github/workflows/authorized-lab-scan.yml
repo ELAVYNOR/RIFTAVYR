@@ -1,0 +1,66 @@
+name: Authorized Juice Shop scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      juice_shop_image:
+        description: Exact trusted Juice Shop image reference pinned by sha256 digest
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  run-juice-shop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Validate pinned lab image
+        env:
+          JUICE_SHOP_IMAGE: ${{ inputs.juice_shop_image }}
+        run: |
+          if [[ ! "$JUICE_SHOP_IMAGE" =~ ^bkimminich/juice-shop@sha256:[a-f0-9]{64}$ ]]; then
+            echo "Use the official bkimminich/juice-shop image pinned by a 64-character sha256 digest" >&2
+            exit 2
+          fi
+      - name: Install Quiver core runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Start isolated Juice Shop lab
+        env:
+          JUICE_SHOP_IMAGE: ${{ inputs.juice_shop_image }}
+        run: |
+          docker run -d --rm --name quiver-juice-shop \
+            --publish 127.0.0.1:3000:3000 "$JUICE_SHOP_IMAGE"
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          echo "Juice Shop did not become ready" >&2
+          exit 1
+      - name: Run authorized lab scan
+        shell: bash
+        run: |
+          run_juice_shop_scan() {
+            quiver -u http://127.0.0.1:3000 \
+              --scope config/scope.benchmark.yaml \
+              --mode standard --agents off -n
+          }
+          run_juice_shop_scan
+      - name: Upload scan output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quiver-juice-shop-scan
+          path: output/
+          if-no-files-found: ignore
+      - name: Stop lab
+        if: always()
+        run: docker rm -f quiver-juice-shop || true

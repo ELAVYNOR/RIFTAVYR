@@ -1,0 +1,674 @@
+[
+  {
+    "source": "__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "agents/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "agents/factory.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "agents/prompt.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "bridge/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "bridge/findings.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "config/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "config/codex.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "config/loader.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "config/models.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "config/settings.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "config/tool_call_arguments.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "config/tool_call_ids.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "config/tool_call_limits.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "core/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "core/action_approval_files.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "core/action_approvals.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "core/agents.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "core/command_policy.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "core/execution.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "core/hooks.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "core/inputs.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "core/limits_guard.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "core/paths.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "core/runner.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "core/scope_guard.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "core/sessions.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "interface/cli.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/cli_args.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/completions.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/environment.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/interactive.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/main.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/resume_picker.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/scan_setup.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/terminal_text.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/tui/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "interface/tui/approval_history.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/tui/backend/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "interface/tui/backend/controller.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/tui/backend/live_view.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/tui/backend/messages.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/tui/backend/projection.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/tui/backend/protocol.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/tui/backend/server.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/tui/history.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/tui/live_view.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/tui/runtime.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/tui/sidecar.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/url_safety.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "interface/utils.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/viewer/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "interface/viewer/auth.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/viewer/cli.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/viewer/fallback_page.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/viewer/report_pdf.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/viewer/server.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "interface/viewer/transcript.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "llm/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "llm/compaction.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "llm/context_budget.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "llm/request_log.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "llm/warmup.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "report/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "report/coverage.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "report/dedupe.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "report/pricing.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "report/runs.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "report/sarif.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "report/state.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "report/usage.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "report/writer.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/backends.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/controller.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/deferred_session.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/docker_client.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/docker_connection.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/local_backend.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/proxy_handle.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/session_manager.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/status.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/workspace_cleanup.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/workspace_isolation.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "runtime/workspace_permissions.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "skills/__init__.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "skills/validate.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "specialists/ai_runner.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "specialists/api_security.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/authentication.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/authorization.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/base.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/business_logic.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/contracts.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/coordinator.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/injection.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/registry.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/reviewer.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/ssrf.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "specialists/stage_hook.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "specialists/xss.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "telemetry/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "telemetry/_common.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "telemetry/executions.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "telemetry/logging.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/agent_browser/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/agent_browser/tool.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/agents_graph/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/agents_graph/tools.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/coverage/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/coverage/tools.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/finish/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/finish/tool.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/intelligence/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/intelligence/tools.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/investigation/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/investigation/planning.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/load_skill/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/load_skill/tool.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/mcp/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/mcp/agent_tools.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/mcp/auth.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/mcp/client.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/mcp/config.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/mcp/failures.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/mcp/loader.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/mcp/naming.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/mcp/registry.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/mcp/session.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/memory/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/memory/tools.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/notes/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/notes/tools.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/nullish.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/output_store.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/proxy/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/proxy/advanced_tools.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/proxy/burp_api.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/proxy/intelligence_tools.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/proxy/tools.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/qito/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/qito/evidence.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/reporting/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/reporting/tool.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/scanner_gateway.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/source_inspection.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/test_objects/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/test_objects/tools.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/thinking/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/thinking/tool.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/threat_model/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/threat_model/tools.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/todo/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/todo/tools.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/verification/__init__.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/verification/tool.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/vulnerability_assessment.py",
+    "status": "NO_COUNTERPART"
+  },
+  {
+    "source": "tools/wait_for_user/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/wait_for_user/tool.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "tools/web_search/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "tools/web_search/tool.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "utils/__init__.py",
+    "status": "DUPLICATE_DIVERGED"
+  },
+  {
+    "source": "utils/api_spec.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "utils/resource_paths.py",
+    "status": "ALIAS_SHIM"
+  },
+  {
+    "source": "utils/secret_files.py",
+    "status": "ALIAS_SHIM"
+  }
+]

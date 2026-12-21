@@ -1,0 +1,89 @@
+{
+  "case_id": "api-bola-edg-02",
+  "category": "edge",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-639",
+        "entry_id": "api-bola-edg-02-e1",
+        "expected_stage": "stage_04",
+        "location": {
+          "endpoint": "GET /workshop/api/mechanic/mechanic_report",
+          "parameter": "json.profile.name"
+        },
+        "must_find": true,
+        "proof": "object belonging to another user was readable by id substitution",
+        "severity": "high",
+        "vuln_class": "api_bola"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "api-bola-edg-02-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.827,
+        "cwe": "CWE-639",
+        "duration_ms": 83.4,
+        "evidence": "object belonging to another user was readable by id substitution",
+        "finding_id": "api-bola-edg-02-f1",
+        "location": {
+          "endpoint": "GET /workshop/api/mechanic/mechanic_report?probe=1",
+          "parameter": "json.profile.name"
+        },
+        "owasp": "API1:2023",
+        "severity": "high",
+        "stage_id": "stage_04",
+        "vuln_class": "BOLA"
+      },
+      {
+        "confidence": 0.465,
+        "cwe": "CWE-639",
+        "duration_ms": 807.2,
+        "evidence": "object belonging to another user was readable by id substitution",
+        "finding_id": "api-bola-edg-02-f2",
+        "location": {
+          "endpoint": "GET /workshop/api/mechanic/mechanic_report?probe=1",
+          "parameter": "json.profile.name"
+        },
+        "owasp": "API1:2023",
+        "severity": "high",
+        "stage_id": "stage_04",
+        "vuln_class": "BOLA"
+      }
+    ],
+    "run_id": "api-bola-edg-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 224.8,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 165.6,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 3244.7,
+        "stage_id": "stage_04",
+        "status": "ok"
+      }
+    ],
+    "target_id": "api-bola-edg-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "api_bola"
+}

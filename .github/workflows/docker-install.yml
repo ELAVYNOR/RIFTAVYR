@@ -1,0 +1,66 @@
+name: Docker installation validation
+on:
+  workflow_dispatch:
+    inputs:
+      build_image:
+        description: "Build and smoke-test the complete existing image"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'deploy/**'
+      - 'docker-compose.yml'
+      - 'scripts/bootstrap.sh'
+      - 'scripts/docker-common.sh'
+      - 'scripts/install.sh'
+      - 'scripts/quiver-docker.sh'
+      - 'pyproject.toml'
+      - 'src/**'
+      - 'tests/test_docker_installation.py'
+      - '.dockerignore'
+      - '.github/workflows/docker-install.yml'
+permissions:
+  contents: read
+jobs:
+  configuration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML
+      - run: python tests/test_docker_installation.py
+      - name: Validate Compose
+        run: |
+          sh -c '. ./scripts/docker-common.sh; docker_prepare_config'
+          docker compose config --quiet
+          docker compose -f docker-compose.yml -f deploy/docker-compose.dev.yml config --quiet
+      - uses: docker/setup-buildx-action@v3
+      - name: Validate build definitions
+        run: |
+          docker buildx build --check -f deploy/Dockerfile .
+          docker buildx build --check -f deploy/sandbox/Dockerfile .
+  image-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.build_image
+    needs: configuration
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/amd64
+          load: true
+          tags: quiver-install-smoke:local
+          build-args: INSTALL_BROWSER=true
+      - name: Offline application and PDF check
+        run: |
+          docker run --rm --network none --entrypoint python quiver-install-smoke:local -m pip check
+          docker run --rm --network none --entrypoint python quiver-install-smoke:local -c "from weasyprint import HTML; assert HTML(string='<p>Installation smoke check</p>').write_pdf().startswith(b'%PDF')"
+      - name: Offline browser launch check
+        run: |
+          docker run --rm --network none --shm-size=512m --entrypoint python quiver-install-smoke:local -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); browser=p.chromium.launch(headless=True); page=browser.new_page(); page.set_content('<title>Ready</title>'); assert page.title() == 'Ready'; browser.close(); p.stop()"

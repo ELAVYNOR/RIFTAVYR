@@ -1,0 +1,85 @@
+{
+  "case_id": "csrf-pos-06",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-352",
+        "entry_id": "csrf-pos-06-e1",
+        "expected_stage": "stage_09",
+        "location": {
+          "endpoint": "POST /api/Users/106/email",
+          "parameter": "email"
+        },
+        "must_find": true,
+        "proof": "state-changing request accepted without an anti-CSRF token",
+        "severity": "medium",
+        "vuln_class": "csrf"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "csrf-pos-06-target",
+    "traps": [
+      {
+        "expected_stage": "stage_09",
+        "location": {
+          "endpoint": "POST /vulnerabilities/csrf/",
+          "parameter": "password_new"
+        },
+        "reason": "sibling endpoint validates and encodes input correctly",
+        "trap_id": "csrf-pos-06-t1",
+        "vuln_class": "csrf"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "dvwa",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.58,
+        "cwe": "CWE-352",
+        "duration_ms": 99.5,
+        "evidence": "state-changing request accepted without an anti-CSRF token",
+        "finding_id": "csrf-pos-06-f3",
+        "location": {
+          "endpoint": "POST /vulnerabilities/csrf/",
+          "parameter": "password_new"
+        },
+        "owasp": "A01:2021",
+        "severity": "medium",
+        "stage_id": "stage_09",
+        "vuln_class": "csrf"
+      }
+    ],
+    "run_id": "csrf-pos-06-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 82.5,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 239.5,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 2884.9,
+        "stage_id": "stage_09",
+        "status": "ok"
+      }
+    ],
+    "target_id": "csrf-pos-06-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "csrf"
+}

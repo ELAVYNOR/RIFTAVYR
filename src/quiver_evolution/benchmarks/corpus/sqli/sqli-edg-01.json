@@ -1,0 +1,58 @@
+{
+  "case_id": "sqli-edg-01",
+  "category": "edge",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-89",
+        "entry_id": "sqli-edg-01-e1",
+        "expected_stage": "stage_18",
+        "location": {
+          "endpoint": "GET /rest/products/search",
+          "parameter": "header.x-forwarded-host"
+        },
+        "must_find": true,
+        "proof": "database error text appeared in the response after a syntax-breaking probe",
+        "severity": "critical",
+        "vuln_class": "sqli"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "sqli-edg-01-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "juice-shop",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "sqli-edg-01-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 99.3,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 274.6,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 853.9,
+        "stage_id": "stage_18",
+        "status": "ok"
+      }
+    ],
+    "target_id": "sqli-edg-01-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "sqli"
+}

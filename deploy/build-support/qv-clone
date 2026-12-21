@@ -1,0 +1,17 @@
+#!/bin/sh
+# Usage: qv-clone <url> <dest-dir> [branch-or-tag]
+set -u
+url="$1"; dest="$2"; ref="${3:-}"
+n=1
+while [ "$n" -le 5 ]; do
+  rm -rf "$dest"
+  if [ -n "$ref" ]; then
+    git clone --depth 1 --branch "$ref" "$url" "$dest" && exit 0
+  else
+    git clone --depth 1 "$url" "$dest" && exit 0
+  fi
+  echo "qv-clone: attempt $n/5 failed for $url -- sleeping $((n * 10))s" >&2
+  sleep $((n * 10))
+  n=$((n + 1))
+done
+exit 1

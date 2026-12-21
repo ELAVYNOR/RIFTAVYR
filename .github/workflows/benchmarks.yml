@@ -1,0 +1,48 @@
+name: authorized lab benchmarks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 0"
+permissions:
+  contents: read
+jobs:
+  juice-shop:
+    if: ${{ vars.JUICE_SHOP_IMAGE != '' && vars.DVWA_IMAGE != '' && vars.JUICE_SHOP_MANIFEST != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      JUICE_SHOP_IMAGE: ${{ vars.JUICE_SHOP_IMAGE }}
+      DVWA_IMAGE: ${{ vars.DVWA_IMAGE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require pinned image and verified manifest
+        env:
+          MANIFEST: ${{ vars.JUICE_SHOP_MANIFEST }}
+        run: |
+          case "$JUICE_SHOP_IMAGE" in *@sha256:*) ;; *) echo "JUICE_SHOP_IMAGE must use @sha256 digest"; exit 1;; esac
+          case "$DVWA_IMAGE" in *@sha256:*) ;; *) echo "DVWA_IMAGE must use @sha256 digest"; exit 1;; esac
+          test -f "$MANIFEST"
+          python -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m.get("expected_findings") is not None; assert len(m.get("known_safe_controls", [])) >= 5' "$MANIFEST"
+      - name: Install benchmark dependencies
+        run: python -m pip install -e ".[dev,browser]"
+      - name: Start Juice Shop lab
+        run: |
+          docker compose -f benchmarks/labs/docker-compose.labs.yml up -d juice-shop
+          curl --retry 30 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:3000/ >/dev/null
+      - name: Run three offline-agent benchmark scans
+        env:
+          MANIFEST: ${{ vars.JUICE_SHOP_MANIFEST }}
+        run: scripts/benchmark_run_all.sh juice-shop http://127.0.0.1:3000 "$MANIFEST" off 3
+      - name: Upload benchmark output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-juice-shop
+          path: output/bench/
+          if-no-files-found: ignore
+      - name: Stop lab
+        if: always()
+        run: docker compose -f benchmarks/labs/docker-compose.labs.yml down -v

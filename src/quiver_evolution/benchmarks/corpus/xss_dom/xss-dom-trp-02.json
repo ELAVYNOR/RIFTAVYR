@@ -1,0 +1,55 @@
+{
+  "case_id": "xss-dom-trp-02",
+  "category": "false_positive_trap",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "xss-dom-trp-02-target",
+    "traps": [
+      {
+        "expected_stage": "stage_20",
+        "location": {
+          "endpoint": "GET /#/track-result",
+          "parameter": "id"
+        },
+        "reason": "looks vulnerable but input is validated, encoded or ignored",
+        "trap_id": "xss-dom-trp-02-t1",
+        "vuln_class": "xss_dom"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "juice-shop",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "xss-dom-trp-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 235.8,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 259.8,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 537.8,
+        "stage_id": "stage_20",
+        "status": "ok"
+      }
+    ],
+    "target_id": "xss-dom-trp-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "xss_dom"
+}

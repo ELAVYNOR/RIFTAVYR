@@ -1,0 +1,84 @@
+{
+  "case_id": "excessive-data-exposure-pos-06",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-213",
+        "entry_id": "excessive-data-exposure-pos-06-e1",
+        "expected_stage": "stage_10",
+        "location": {
+          "endpoint": "GET /workshop/api/mechanic/",
+          "parameter": ""
+        },
+        "must_find": true,
+        "proof": "response carried more fields than the client needs, including private ones",
+        "severity": "medium",
+        "vuln_class": "excessive_data_exposure"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "excessive-data-exposure-pos-06-target",
+    "traps": [
+      {
+        "expected_stage": "stage_10",
+        "location": {
+          "endpoint": "GET /community/api/v2/community/posts/recent",
+          "parameter": ""
+        },
+        "reason": "sibling endpoint validates and encodes input correctly",
+        "trap_id": "excessive-data-exposure-pos-06-t1",
+        "vuln_class": "excessive_data_exposure"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.75,
+        "cwe": "CWE-213",
+        "duration_ms": 87.4,
+        "evidence": "response carried more fields than the client needs, including private ones",
+        "finding_id": "excessive-data-exposure-pos-06-f1",
+        "location": {
+          "endpoint": "GET /workshop/api/mechanic/"
+        },
+        "owasp": "API3:2023",
+        "severity": "medium",
+        "stage_id": "stage_10",
+        "vuln_class": "excessive_data_exposure"
+      }
+    ],
+    "run_id": "excessive-data-exposure-pos-06-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 212.6,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 97.7,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 845.9,
+        "stage_id": "stage_10",
+        "status": "ok"
+      }
+    ],
+    "target_id": "excessive-data-exposure-pos-06-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "excessive_data_exposure"
+}

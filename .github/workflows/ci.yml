@@ -1,0 +1,37 @@
+name: QUIVER CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      refresh_lock:
+        description: "Regenerate and upload the maintainer uv.lock artifact instead of running the normal CI matrix"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quiver-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native:
+    if: github.event_name != 'workflow_dispatch' || inputs.refresh_lock != true
+    uses: ./.github/workflows/native-install.yml
+  refresh-lock:
+    if: github.event_name == 'workflow_dispatch' && inputs.refresh_lock == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv lock
+      - run: uv lock --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refreshed-uv-lock
+          path: uv.lock
+          if-no-files-found: error

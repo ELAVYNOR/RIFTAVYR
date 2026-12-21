@@ -1,0 +1,66 @@
+{
+  "case_id": "ssrf-neg-02",
+  "category": "negative",
+  "ground_truth": {
+    "clean_locations": [
+      {
+        "check_id": "ssrf-neg-02-c1",
+        "endpoint": "GET /fetch",
+        "expected_stage": "stage_19",
+        "vuln_class": "ssrf"
+      }
+    ],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "ssrf-neg-02-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "webgoat",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.622,
+        "cwe": "CWE-918",
+        "duration_ms": 731.9,
+        "evidence": "server issued an outbound request to a controlled collaborator host",
+        "finding_id": "ssrf-neg-02-f1",
+        "location": {
+          "endpoint": "GET /fetch?probe=1"
+        },
+        "owasp": "A10:2021",
+        "severity": "high",
+        "stage_id": "stage_19",
+        "vuln_class": "ssrf"
+      }
+    ],
+    "run_id": "ssrf-neg-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 174.0,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 270.9,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 2806.1,
+        "stage_id": "stage_19",
+        "status": "ok"
+      }
+    ],
+    "target_id": "ssrf-neg-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "ssrf"
+}

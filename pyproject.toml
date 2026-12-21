@@ -1,0 +1,214 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quiver-scanner"
+version = "0.2.0"
+description = "Quiver — Scope-enforced, evidence-driven web application security assessment pipeline"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Quiver maintainers" }]
+keywords = ["security", "web-application-security", "api-security", "vulnerability-scanner", "vulnerability-assessment", "penetration-testing", "bug-bounty", "dast", "owasp", "sarif", "devsecops", "scope-enforcement"]
+requires-python = ">=3.11"
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = [
+    "cryptography>=48.0.1,<51",
+    "PyYAML>=6.0.1",
+    "requests>=2.31.0,<2.34",
+    "httpx>=0.27",
+    "urllib3>=2.0.7,<2.7",
+    "dnspython>=2.6,<3",
+    "jinja2>=3.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/Quiver-Security/Quiver"
+Documentation = "https://github.com/Quiver-Security/Quiver/tree/main/docs"
+Source = "https://github.com/Quiver-Security/Quiver.git"
+Issues = "https://github.com/Quiver-Security/Quiver/issues"
+Changelog = "https://github.com/Quiver-Security/Quiver/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+agents = [
+    "pydantic>=2.11",
+]
+browser = [
+    "playwright>=1.48.0",
+    "pydantic>=2.11.3",
+    "pydantic-settings>=2.13.0",
+    "python-dotenv>=1.2.0",
+    "cryptography>=48.0.1,<51",
+    "keyring>=25.0.0",
+]
+ui = [
+    "textual>=0.50.0",
+]
+integrations = [
+    "mcp>=1.0.0,<2.0.0",
+]
+reporting = [
+    "reportlab>=4.0,<5.0",
+    "weasyprint>=62.0",
+]
+agent = [
+    "openai-agents[litellm]>=0.19.0,<0.20",
+    "openai>=2.45.0,<3",
+    # Exclude the compromised 1.107.0 release reported on 2026-10-21.
+    "litellm>=1.101.0,!=1.107.0",
+    "google-auth>=2.0.0",
+    "boto3>=1.28.0",
+    "pydantic>=2.11.3",
+    "pydantic-settings>=2.13.0",
+    "rich",
+    "docker>=7.1.0",
+    "cvss>=3.2",
+    "markdown-it-py>=3.0.0",
+    "reportlab>=4.0",
+    "pypdf>=5.0",
+    "cryptography>=48.0.1,<51",
+    "jinja2>=3.1",
+    "pygments>=2.17",
+    "yarl>=1.9",
+    "httpx>=0.27",
+]
+dev = [
+    "pytest>=8.0.0",
+    # central AI Agent engine runtime (imported by ai_agent.engine); required to run the AI test suites
+    "openai-agents[litellm]>=0.19.0,<0.20",
+    "pydantic>=2.11.3",
+    "httpx>=0.27",
+    "setuptools>=77.0",
+    "build>=1.2",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=5",
+    "ruff>=0.11",
+    "mypy>=1.16",
+    "bandit>=1.8",
+    "pip-audit>=2.9",
+    "types-requests",
+    "types-PyYAML",
+    "hypothesis>=6.100",
+    "yamllint>=1.35",
+    "mkdocs-material>=9.5,<10",
+    "pymdown-extensions>=10,<11",
+]
+
+[project.scripts]
+quiver = "security_analyzer.cli:main"
+attack = "security_analyzer.cli:main"
+security-analyzer = "security_analyzer.cli:main"
+quiver-audit = "quiver_audit.cli:main"
+quiver-agent = "security_analyzer.agent_engine.interface.main:main"
+quiver-browser-worker = "browser.worker:main"
+quiver-frontend = "frontend.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src", "quiver_audit" = "quiver_audit"}
+
+[tool.setuptools.package-data]
+quiver_evolution = ["**/*.json", "**/*.yml", "**/*.md", "**/*.txt"]
+security_analyzer = ["**/*.md", "**/*.jinja", "**/*.yaml", "**/*.json", "**/*.txt"]
+browser = ["py.typed"]
+frontend = ["static/*", "static/**/*"]
+
+ai_agent = [
+  "**/*.md",
+  "**/*.yaml",
+  "**/*.json",
+  "**/*.jinja",
+  "**/.gitkeep",
+  "prompts/templates/*.jinja",
+  "skills/resources/**/*.md",
+  "skills/resources/**/*.gitkeep",
+]
+
+# The synthetic demo fixtures and the mock event simulator are source-checkout test support, not production assets.
+[tool.setuptools.exclude-package-data]
+quiver_evolution = ["state/*", "state/**/*", "logs/*", "logs/**/*", "workspaces/*", "workspaces/**/*", "reports/*", "reports/**/*", "proposals/*", "proposals/**/*", "artifacts/*", "artifacts/**/*", "approvals/*", "approvals/**/*", "candidates/*", "candidates/**/*", "releases/*", "releases/**/*", "queue/*", "queue/**/*", "rollback/*", "rollback/**/*", "bin/*", "bin/**/*"]
+frontend = ["fixtures/*", "static/js/mock-stream.js"]
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = [
+    "quiver_local*", "security_analyzer*", "quiver_audit*", "qito*", "ai_agent*", "browser*", "frontend*",
+    # Evolution code and read-only resources; its runtime state directories are not shipped.
+    "quiver_evolution", "quiver_evolution.python*", "quiver_evolution.config*", "quiver_evolution.knowledge*",
+    "quiver_evolution.contracts*", "quiver_evolution.benchmarks*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers -m 'not integration and not live_network'"
+markers = [
+    "integration: needs real tools or subprocesses; run with -m integration",
+    "live_network: needs outside network access; never run by default",
+    "slow: long-running test",
+]
+
+[tool.coverage.run]
+source = ["src/security_analyzer", "src/qito", "src/ai_agent"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 0
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["archive", "build", "dist", "output"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "SIM"]
+ignore = ["S101", "E501", "S603", "S607", "S311", "B008", "SIM108", "UP035"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "BLE001"]
+"src/security_analyzer/agent_engine/**" = ["BLE001", "S110", "S112"]
+"src/security_analyzer/verification/evidence_verifier.py" = ["S110"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "archive", "build", "dist", "output"]
+skips = ["B101"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+follow_imports = "silent"
+warn_unused_ignores = true
+check_untyped_defs = true
+files = [
+  "src/security_analyzer/core",
+  "src/security_analyzer/governance",
+  "src/security_analyzer/verification",
+  "src/security_analyzer/intelligence/hypothesis_ranker.py",
+]
+
+[[tool.mypy.overrides]]
+module = [
+  "security_analyzer.intelligence.hypothesis_ranker",
+  "security_analyzer.core.recoverable",
+  "security_analyzer.governance.lab_gate",
+]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+warn_unreachable = true
+warn_return_any = true
+no_implicit_optional = true
+
+[tool.setuptools.data-files]
+"config" = ["config/permissions.yaml", "config/settings.yaml", "config/example.yaml"]
+"config/sast/rules" = ["config/sast/rules/quiver-rules.yaml"]

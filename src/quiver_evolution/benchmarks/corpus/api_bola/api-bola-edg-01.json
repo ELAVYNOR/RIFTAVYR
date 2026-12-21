@@ -1,0 +1,74 @@
+{
+  "case_id": "api-bola-edg-01",
+  "category": "edge",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-639",
+        "entry_id": "api-bola-edg-01-e1",
+        "expected_stage": "stage_04",
+        "location": {
+          "endpoint": "GET /community/api/v2/community/posts/101",
+          "parameter": "header.x-forwarded-host"
+        },
+        "must_find": true,
+        "proof": "object belonging to another user was readable by id substitution",
+        "severity": "high",
+        "vuln_class": "api_bola"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "api-bola-edg-01-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.875,
+        "cwe": "CWE-639",
+        "duration_ms": 730.8,
+        "evidence": "object belonging to another user was readable by id substitution",
+        "finding_id": "api-bola-edg-01-f1",
+        "location": {
+          "endpoint": "GET /community/api/v2/community/posts/101",
+          "parameter": "header.x-forwarded-host"
+        },
+        "owasp": "API1:2023",
+        "severity": "high",
+        "stage_id": "stage_04",
+        "vuln_class": "broken_object_level_authorization"
+      }
+    ],
+    "run_id": "api-bola-edg-01-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 206.5,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 218.4,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 3192.0,
+        "stage_id": "stage_04",
+        "status": "ok"
+      }
+    ],
+    "target_id": "api-bola-edg-01-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "api_bola"
+}

@@ -1,0 +1,69 @@
+{
+  "case_id": "broken-auth-pos-02",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-287",
+        "entry_id": "broken-auth-pos-02-e1",
+        "expected_stage": "stage_06",
+        "location": {
+          "endpoint": "POST /rest/user/reset-password",
+          "parameter": "answer"
+        },
+        "must_find": true,
+        "proof": "authentication succeeded without valid credentials",
+        "severity": "critical",
+        "vuln_class": "broken_auth"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "broken-auth-pos-02-target",
+    "traps": [
+      {
+        "expected_stage": "stage_06",
+        "location": {
+          "endpoint": "POST /api/auth/token",
+          "parameter": "token"
+        },
+        "reason": "sibling endpoint validates and encodes input correctly",
+        "trap_id": "broken-auth-pos-02-t1",
+        "vuln_class": "broken_auth"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "webgoat",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "broken-auth-pos-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 155.2,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 164.7,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 492.3,
+        "stage_id": "stage_06",
+        "status": "ok"
+      }
+    ],
+    "target_id": "broken-auth-pos-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "broken_auth"
+}

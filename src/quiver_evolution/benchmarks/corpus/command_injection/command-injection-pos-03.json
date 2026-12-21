@@ -1,0 +1,74 @@
+{
+  "case_id": "command-injection-pos-03",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-78",
+        "entry_id": "command-injection-pos-03-e1",
+        "expected_stage": "stage_08",
+        "location": {
+          "endpoint": "POST /api/diagnostics",
+          "parameter": "target"
+        },
+        "must_find": true,
+        "proof": "command output marker appeared in the response",
+        "severity": "critical",
+        "vuln_class": "command_injection"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "command-injection-pos-03-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "dvwa",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.89,
+        "cwe": "CWE-78",
+        "duration_ms": 80.6,
+        "evidence": "command output marker appeared in the response",
+        "finding_id": "command-injection-pos-03-f1",
+        "location": {
+          "endpoint": "POST /api/diagnostics?probe=1",
+          "parameter": "target"
+        },
+        "owasp": "A03:2021",
+        "severity": "critical",
+        "stage_id": "stage_08",
+        "vuln_class": "cmd_injection"
+      }
+    ],
+    "run_id": "command-injection-pos-03-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 174.7,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 121.2,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 2435.7,
+        "stage_id": "stage_08",
+        "status": "ok"
+      }
+    ],
+    "target_id": "command-injection-pos-03-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "command_injection"
+}

@@ -1,0 +1,74 @@
+{
+  "case_id": "jwt-flaws-pos-05",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-347",
+        "entry_id": "jwt-flaws-pos-05-e1",
+        "expected_stage": "stage_12",
+        "location": {
+          "endpoint": "GET /identity/api/v2/user/dashboard",
+          "parameter": "authorization"
+        },
+        "must_find": true,
+        "proof": "token accepted despite weak or missing signature verification",
+        "severity": "high",
+        "vuln_class": "jwt_flaws"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "jwt-flaws-pos-05-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.58,
+        "cwe": "CWE-347",
+        "duration_ms": 598.4,
+        "evidence": "token accepted despite weak or missing signature verification",
+        "finding_id": "jwt-flaws-pos-05-f1",
+        "location": {
+          "endpoint": "GET /identity/api/v2/user/dashboard?probe=1",
+          "parameter": "authorization"
+        },
+        "owasp": "A07:2021",
+        "severity": "high",
+        "stage_id": "stage_12",
+        "vuln_class": "jwt"
+      }
+    ],
+    "run_id": "jwt-flaws-pos-05-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 132.3,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 146.4,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 314.2,
+        "stage_id": "stage_12",
+        "status": "ok"
+      }
+    ],
+    "target_id": "jwt-flaws-pos-05-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "jwt_flaws"
+}

@@ -1,0 +1,23 @@
+name: Publish to TestPyPI
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python scripts/build_native_package.py --outdir native-dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: native-dist/
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true

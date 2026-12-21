@@ -1,0 +1,26 @@
+{
+  "capabilities": [
+    {"id": "evidence_ingestion", "modules": ["python/ingest/evidence_pipeline.py", "python/ingest/result_ingestor.py"]},
+    {"id": "ground_truth_matching", "modules": ["python/ingest/ground_truth_matcher.py"]},
+    {"id": "root_cause_rules", "modules": ["python/reasoning/root_cause_engine.py"]},
+    {"id": "hypothesis_generation", "modules": ["python/reasoning/hypothesis_builder.py"]},
+    {"id": "pattern_mining", "modules": ["python/learning/pattern_miner_v2.py"]},
+    {"id": "ai_reasoning", "modules": ["python/reasoning/ai_reasoner.py", "python/ai/router.py"]},
+    {"id": "long_term_memory", "modules": ["python/memory/store.py"]},
+    {"id": "code_understanding", "modules": ["python/context/code_index.py"]},
+    {"id": "context_assembly", "modules": ["python/context/assembler.py"]},
+    {"id": "self_assessment", "modules": ["python/reasoning/self_assessment.py"]},
+    {"id": "improvement_planning", "modules": ["python/reasoning/planner.py"]},
+    {"id": "patch_proposal", "modules": ["python/codegen/patch_proposer.py"]},
+    {"id": "artifact_mutation", "modules": ["python/optimization/artifact_mutators.py"]},
+    {"id": "benchmark_evaluation", "modules": ["python/evaluation/benchmark.py"]},
+    {"id": "intelligence_benchmarks", "modules": ["python/evaluation/intel_bench.py"]},
+    {"id": "source_intelligence", "modules": ["python/evolution/source_intel.py"]},
+    {"id": "engineering_specs", "modules": ["python/evolution/engineering.py"]},
+    {"id": "code_generation", "modules": ["python/evolution/generator.py"]},
+    {"id": "patch_application", "modules": ["python/evolution/patchset.py"]},
+    {"id": "candidate_validation", "modules": ["python/evolution/validator.py"]},
+    {"id": "evolution_memory", "modules": ["python/evolution/ledger.py"]},
+    {"id": "evolution_pipeline", "modules": ["python/evolution/pipeline.py"]}
+  ]
+}

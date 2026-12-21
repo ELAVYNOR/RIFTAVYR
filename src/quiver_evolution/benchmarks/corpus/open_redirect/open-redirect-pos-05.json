@@ -1,0 +1,74 @@
+{
+  "case_id": "open-redirect-pos-05",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-601",
+        "entry_id": "open-redirect-pos-05-e1",
+        "expected_stage": "stage_14",
+        "location": {
+          "endpoint": "GET /login",
+          "parameter": "next"
+        },
+        "must_find": true,
+        "proof": "response redirected to an attacker-controlled external host",
+        "severity": "low",
+        "vuln_class": "open_redirect"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "open-redirect-pos-05-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "juice-shop",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.849,
+        "cwe": "CWE-601",
+        "duration_ms": 622.4,
+        "evidence": "response redirected to an attacker-controlled external host",
+        "finding_id": "open-redirect-pos-05-f1",
+        "location": {
+          "endpoint": "GET /login?probe=1",
+          "parameter": "next"
+        },
+        "owasp": "A01:2021",
+        "severity": "low",
+        "stage_id": "stage_14",
+        "vuln_class": "Open Redirect"
+      }
+    ],
+    "run_id": "open-redirect-pos-05-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 228.6,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 185.1,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 446.5,
+        "stage_id": "stage_14",
+        "status": "ok"
+      }
+    ],
+    "target_id": "open-redirect-pos-05-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "open_redirect"
+}

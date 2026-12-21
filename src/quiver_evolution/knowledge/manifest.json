@@ -1,0 +1,9 @@
+{
+  "files": {
+    "payload_families.json": "4dadf718c3e3b50df3f0e788a1c54ff625c767cd0018dafd6fc448e4e7c15449",
+    "rule_library.json": "874b3d580b0e5426ef5b0bd4517e819e53fa9e7f7c9bbd0c84660111d54cc32c",
+    "vuln_knowledge.json": "bf8337aa097e04c167084c0e5085a68d84df3de85360f1048a58027586f4b5b1"
+  },
+  "schema_version": "knowledge-manifest-v1",
+  "version": "1.0.0"
+}

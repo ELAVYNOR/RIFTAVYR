@@ -1,0 +1,51 @@
+{
+  "case_id": "path-traversal-neg-02",
+  "category": "negative",
+  "ground_truth": {
+    "clean_locations": [
+      {
+        "check_id": "path-traversal-neg-02-c1",
+        "endpoint": "GET /vulnerabilities/fi/",
+        "expected_stage": "stage_15",
+        "vuln_class": "path_traversal"
+      }
+    ],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "path-traversal-neg-02-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "juice-shop",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "path-traversal-neg-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 227.9,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 114.0,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 757.0,
+        "stage_id": "stage_15",
+        "status": "ok"
+      }
+    ],
+    "target_id": "path-traversal-neg-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "path_traversal"
+}

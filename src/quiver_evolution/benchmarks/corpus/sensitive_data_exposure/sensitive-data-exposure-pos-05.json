@@ -1,0 +1,58 @@
+{
+  "case_id": "sensitive-data-exposure-pos-05",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-200",
+        "entry_id": "sensitive-data-exposure-pos-05-e1",
+        "expected_stage": "stage_17",
+        "location": {
+          "endpoint": "GET /community/api/v2/community/posts",
+          "parameter": "id"
+        },
+        "must_find": true,
+        "proof": "response contained fields that should not be public",
+        "severity": "medium",
+        "vuln_class": "sensitive_data_exposure"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "sensitive-data-exposure-pos-05-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "sensitive-data-exposure-pos-05-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 161.9,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 196.8,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 912.7,
+        "stage_id": "stage_17",
+        "status": "ok"
+      }
+    ],
+    "target_id": "sensitive-data-exposure-pos-05-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "sensitive_data_exposure"
+}

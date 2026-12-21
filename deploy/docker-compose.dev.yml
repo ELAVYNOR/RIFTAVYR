@@ -1,0 +1,19 @@
+services:
+  security-analyzer:
+    build: &quiver-dev-build
+      context: .
+      dockerfile: deploy/Dockerfile
+      args:
+        INSTALL_BROWSER: ${INSTALL_BROWSER:-true}
+    image: security-analyzer:local
+    pull_policy: missing
+
+  egress-proxy:
+    build: *quiver-dev-build
+    image: security-analyzer:local
+    pull_policy: missing
+
+  intel-egress-proxy:
+    build: *quiver-dev-build
+    image: security-analyzer:local
+    pull_policy: missing

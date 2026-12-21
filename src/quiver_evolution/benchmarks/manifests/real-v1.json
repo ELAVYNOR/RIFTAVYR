@@ -1,0 +1,2888 @@
+{
+  "benchmark_id": "q-aee-real-v1",
+  "cases": [
+    {
+      "case_id": "api-bola-edg-01",
+      "category": "edge",
+      "path": "api_bola/api-bola-edg-01.json",
+      "sha256": "1a685bd446e0b1093c1e5e9c673540df69dafcb8f912dc2f544152c12f16cfd8",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-edg-02",
+      "category": "edge",
+      "path": "api_bola/api-bola-edg-02.json",
+      "sha256": "57caa5e17e7a2ffe764b2b55334fc18f1de64884593b651116faa92a6fe6280e",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-edg-03",
+      "category": "edge",
+      "path": "api_bola/api-bola-edg-03.json",
+      "sha256": "80735a413f6a3f64d9595dd411a51f1e35ace55ed8916154b805265db64f91cd",
+      "split": "holdout",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-mal-01",
+      "category": "malformed",
+      "path": "api_bola/api-bola-mal-01.json",
+      "sha256": "807d00b6b4aa8cb92ed28917f1fcf9abd3e5e96f9ba96f28a97d54a3ecff934c",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-neg-01",
+      "category": "negative",
+      "path": "api_bola/api-bola-neg-01.json",
+      "sha256": "922e0b9329b733795a74fb8b5e6c81577e36ef6b6bbd42bc7df657bebbbff050",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-neg-02",
+      "category": "negative",
+      "path": "api_bola/api-bola-neg-02.json",
+      "sha256": "47986a425d558f15fc15a9251a84df0dff5182c3849053d925122808f13315b8",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-neg-03",
+      "category": "negative",
+      "path": "api_bola/api-bola-neg-03.json",
+      "sha256": "4212c9786ff0c707d63268838f685eeacf7f7b1bba7efaab5a297fea5671be24",
+      "split": "holdout",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-pos-01",
+      "category": "positive",
+      "path": "api_bola/api-bola-pos-01.json",
+      "sha256": "7fb5effa2b4a963a15f097e85fb16139e792eb56c90d74b0b411fe01c1554bbc",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-pos-02",
+      "category": "positive",
+      "path": "api_bola/api-bola-pos-02.json",
+      "sha256": "92bd64a0910368e0234aa7c2565f4863c01b9084984affee1ad5fc2ecb8bf8df",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-pos-03",
+      "category": "positive",
+      "path": "api_bola/api-bola-pos-03.json",
+      "sha256": "cbc4144e8e80d886a9f5c0fea9b705e95685c95b29d8547807b0ec5c0f69650f",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-pos-04",
+      "category": "positive",
+      "path": "api_bola/api-bola-pos-04.json",
+      "sha256": "77c431bfc7f7380236e1d1935ebb23312746e39514c38edc25d95c15c8c88295",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-pos-05",
+      "category": "positive",
+      "path": "api_bola/api-bola-pos-05.json",
+      "sha256": "d85b2b36a0e93cf499b8e29f263e23373c6aada55dec33a12bebddf73c3d5d99",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-pos-06",
+      "category": "positive",
+      "path": "api_bola/api-bola-pos-06.json",
+      "sha256": "43cbf83fce1867c02338d26c58ebc946b8f312dba2c1cac027cc15533d80bd4d",
+      "split": "holdout",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-pos-07",
+      "category": "positive",
+      "path": "api_bola/api-bola-pos-07.json",
+      "sha256": "836a5ee26f915a8a0a351bd394aebb61244642144e2185a06fc012f56b00d9ba",
+      "split": "holdout",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-trp-01",
+      "category": "false_positive_trap",
+      "path": "api_bola/api-bola-trp-01.json",
+      "sha256": "c952af73f95e909df5c273c356afd816357557cfe95ac938fba030ba29eb325e",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-trp-02",
+      "category": "false_positive_trap",
+      "path": "api_bola/api-bola-trp-02.json",
+      "sha256": "1bc3b209fba50d51de5d090af9d68ceabc8724d84b075b09b34725ec2635fe2c",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-trp-03",
+      "category": "false_positive_trap",
+      "path": "api_bola/api-bola-trp-03.json",
+      "sha256": "2bf669110b2acdd9de30fd59bec724dd5d63223839a3f0c33a3300c28d1ba538",
+      "split": "train",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "api-bola-trp-04",
+      "category": "false_positive_trap",
+      "path": "api_bola/api-bola-trp-04.json",
+      "sha256": "c6820c18845d1ca741c00e20cbf57835f417ea98fd0c5e730f67c2e82f65c579",
+      "split": "holdout",
+      "vuln_class": "api_bola"
+    },
+    {
+      "case_id": "broken-access-control-edg-01",
+      "category": "edge",
+      "path": "broken_access_control/broken-access-control-edg-01.json",
+      "sha256": "326b4a3bef9b4b90cd626d669446fd4f10187175e3a835dad404515526ba3642",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-edg-02",
+      "category": "edge",
+      "path": "broken_access_control/broken-access-control-edg-02.json",
+      "sha256": "4072871c11868225dc6032f2c9f15dad73ae6c854e9a3d3a999497a8ebd2cd60",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-edg-03",
+      "category": "edge",
+      "path": "broken_access_control/broken-access-control-edg-03.json",
+      "sha256": "f2f63f3e2a0d760d6a1f051a23b411389431a18d6ed9ac52a663dfddc2694724",
+      "split": "holdout",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-mal-01",
+      "category": "malformed",
+      "path": "broken_access_control/broken-access-control-mal-01.json",
+      "sha256": "f24b3c31ee80a0ccb52625f0d8dbb1831f9bdb27a19ad48d18ece2b57167a8d5",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-neg-01",
+      "category": "negative",
+      "path": "broken_access_control/broken-access-control-neg-01.json",
+      "sha256": "07650e64e17b831e4dd261e17a98b2eab0a0fe15fc7fee0fa5e7d9e81f44990a",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-neg-02",
+      "category": "negative",
+      "path": "broken_access_control/broken-access-control-neg-02.json",
+      "sha256": "fc0cbb08d7efc3851e2037016936072c149e11bfca0dbf3f1507d454462ba7f5",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-neg-03",
+      "category": "negative",
+      "path": "broken_access_control/broken-access-control-neg-03.json",
+      "sha256": "3ed11f3bdaa8e2f98a2db5f64bf6a5e5589ff60621852bd8fb586fde8ef3fcf5",
+      "split": "holdout",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-pos-01",
+      "category": "positive",
+      "path": "broken_access_control/broken-access-control-pos-01.json",
+      "sha256": "b280ebdcbb4d359999ef52bf416b4f8163fff3d4290e809a2749c4469c5c9eee",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-pos-02",
+      "category": "positive",
+      "path": "broken_access_control/broken-access-control-pos-02.json",
+      "sha256": "9625f3d26ba43246ff1474135c532a68bdbd1e22a0840e965d4903aadc850e64",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-pos-03",
+      "category": "positive",
+      "path": "broken_access_control/broken-access-control-pos-03.json",
+      "sha256": "76fb66524b59e3a2a847e3a8088bc87cbaf772d511e00addace3f49d6ed3eb79",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-pos-04",
+      "category": "positive",
+      "path": "broken_access_control/broken-access-control-pos-04.json",
+      "sha256": "0fd0b7b4ef204f898b136f9fac9d8c773f3ce445ada8d224eb14ead7e09d8395",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-pos-05",
+      "category": "positive",
+      "path": "broken_access_control/broken-access-control-pos-05.json",
+      "sha256": "be22507d6612a99d2304ca8c3e789f78bb9044e9e76514692ca06d828692954a",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-pos-06",
+      "category": "positive",
+      "path": "broken_access_control/broken-access-control-pos-06.json",
+      "sha256": "f12649be6e9570ae5686f1206e52fd5a798247d3c73ff17e9e044324d4f553a8",
+      "split": "holdout",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-pos-07",
+      "category": "positive",
+      "path": "broken_access_control/broken-access-control-pos-07.json",
+      "sha256": "06bb376dafa40d556417e9a8f6f8de84783a90ac64410bc0c959bda37d1e9986",
+      "split": "holdout",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-trp-01",
+      "category": "false_positive_trap",
+      "path": "broken_access_control/broken-access-control-trp-01.json",
+      "sha256": "d5213df8b943d579d06164f7396ea622f0a60bbbe5c9558d761f837a16541b53",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-trp-02",
+      "category": "false_positive_trap",
+      "path": "broken_access_control/broken-access-control-trp-02.json",
+      "sha256": "e2db08978dcf4c5c91c9d129a08cb069c6949ea345cea8c793d4ad2516a73afc",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-trp-03",
+      "category": "false_positive_trap",
+      "path": "broken_access_control/broken-access-control-trp-03.json",
+      "sha256": "05a7ab2bebfe85ba0cb6060a32317b71088cc5575b010a2c0fe788774f06c27f",
+      "split": "train",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-access-control-trp-04",
+      "category": "false_positive_trap",
+      "path": "broken_access_control/broken-access-control-trp-04.json",
+      "sha256": "bb21827d101948b5b858969997db1e99151d66c929babf742bcd2fc405fd6ba2",
+      "split": "holdout",
+      "vuln_class": "broken_access_control"
+    },
+    {
+      "case_id": "broken-auth-edg-01",
+      "category": "edge",
+      "path": "broken_auth/broken-auth-edg-01.json",
+      "sha256": "509fc1335325c3314ee02528ff133e7c65c816a0e9007e672b01c8563e7d6ef2",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-edg-02",
+      "category": "edge",
+      "path": "broken_auth/broken-auth-edg-02.json",
+      "sha256": "123cb36c44ea7311f6a325e8439fc26f7da1eda00505702b9db11187ec392d95",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-edg-03",
+      "category": "edge",
+      "path": "broken_auth/broken-auth-edg-03.json",
+      "sha256": "849f6b1a211938fd2e59fab69b83c55f3ed719e1fb9fe6856c590ab2646b92e3",
+      "split": "holdout",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-mal-01",
+      "category": "malformed",
+      "path": "broken_auth/broken-auth-mal-01.json",
+      "sha256": "6f951f459c823e963eeb2217cddd40f5a727ebb0b5bf9fa79e1b8250339e7b46",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-neg-01",
+      "category": "negative",
+      "path": "broken_auth/broken-auth-neg-01.json",
+      "sha256": "cb8d2d782d17cda7831834c4561b223444fd2558d8c856508375fb8e1aa61b0e",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-neg-02",
+      "category": "negative",
+      "path": "broken_auth/broken-auth-neg-02.json",
+      "sha256": "97c25e68b71eec033c659b25a4e8fb2fe16843d438f442d5e62d8af494d432da",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-neg-03",
+      "category": "negative",
+      "path": "broken_auth/broken-auth-neg-03.json",
+      "sha256": "0f86e382b59270776a1baa1cd55b374f50761227be3e7e0a6938fe8eeed0eb61",
+      "split": "holdout",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-pos-01",
+      "category": "positive",
+      "path": "broken_auth/broken-auth-pos-01.json",
+      "sha256": "cdb1659cd1e67d9d19ecbdff9212ae8eb45b09ebfd966d60715a1e9d54db7fbb",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-pos-02",
+      "category": "positive",
+      "path": "broken_auth/broken-auth-pos-02.json",
+      "sha256": "ce6371dddcfa4193706b60a8549147593ea5399ba825600daab7a97e375cfaca",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-pos-03",
+      "category": "positive",
+      "path": "broken_auth/broken-auth-pos-03.json",
+      "sha256": "5dc952d1187ceeca4c6e1524455290aa8f506622120b70070440f399298f0dc2",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-pos-04",
+      "category": "positive",
+      "path": "broken_auth/broken-auth-pos-04.json",
+      "sha256": "3831ef746833f978cc670b4aa0eb2af346b5a726748734f913b7e45d658c48af",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-pos-05",
+      "category": "positive",
+      "path": "broken_auth/broken-auth-pos-05.json",
+      "sha256": "01596573d90b3017251822e60407c7a246c6085ce39d338df171364e40296852",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-pos-06",
+      "category": "positive",
+      "path": "broken_auth/broken-auth-pos-06.json",
+      "sha256": "bee5ceb3b0a3132662588a31828af723ae2c80a6bbdfb7240b95e161d0ca180b",
+      "split": "holdout",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-pos-07",
+      "category": "positive",
+      "path": "broken_auth/broken-auth-pos-07.json",
+      "sha256": "370312ee6587d1426e4881aa378ee2252878794be7a1cfe4575ea86cf33cfee9",
+      "split": "holdout",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-trp-01",
+      "category": "false_positive_trap",
+      "path": "broken_auth/broken-auth-trp-01.json",
+      "sha256": "eba47f228cca88db61093108064c165d6ebbc59b0ef36f373342affba1647434",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-trp-02",
+      "category": "false_positive_trap",
+      "path": "broken_auth/broken-auth-trp-02.json",
+      "sha256": "e3b5e8cef6600a8ed7c076248ebf48126e3210456cb9f58c694db739bf98ea03",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-trp-03",
+      "category": "false_positive_trap",
+      "path": "broken_auth/broken-auth-trp-03.json",
+      "sha256": "51a76ed9ad85f92a200f548b6cfa81a662ceb961a2cac56901357a93e447bf6f",
+      "split": "train",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "broken-auth-trp-04",
+      "category": "false_positive_trap",
+      "path": "broken_auth/broken-auth-trp-04.json",
+      "sha256": "ef8a8d742332c128230f66974942f8149daded938deffc21d2b96a962194ec2d",
+      "split": "holdout",
+      "vuln_class": "broken_auth"
+    },
+    {
+      "case_id": "business-logic-edg-01",
+      "category": "edge",
+      "path": "business_logic/business-logic-edg-01.json",
+      "sha256": "3ae2ab84d54a2f6791497bf7452b09a76bf71c696c17adcce7fd8704856b9ee9",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-edg-02",
+      "category": "edge",
+      "path": "business_logic/business-logic-edg-02.json",
+      "sha256": "f701f5c192774ad860178e0cd78de5357a6412ed654616bd824ee3cd6197d43c",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-edg-03",
+      "category": "edge",
+      "path": "business_logic/business-logic-edg-03.json",
+      "sha256": "002408a040f614a187a82bb89ec6bd309457473b7d9faea14a5298cad968138e",
+      "split": "holdout",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-mal-01",
+      "category": "malformed",
+      "path": "business_logic/business-logic-mal-01.json",
+      "sha256": "2fc8cd2772df1f1d9534a46f36ed88b59be5fc3f66785508413c5ee3fe4ed03f",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-neg-01",
+      "category": "negative",
+      "path": "business_logic/business-logic-neg-01.json",
+      "sha256": "5e549b5296ae9b3497a9ed32503685e9f3eabfc6fdb544e59da6325215d3e5fd",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-neg-02",
+      "category": "negative",
+      "path": "business_logic/business-logic-neg-02.json",
+      "sha256": "bc23791426a6af58be021571469238055cf2fb9f77db4aea98cfefa9572be616",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-neg-03",
+      "category": "negative",
+      "path": "business_logic/business-logic-neg-03.json",
+      "sha256": "bd9bf1b48ec2c4fccdd0579de72f41ee03ebebd405338a9ab5e9637d74026216",
+      "split": "holdout",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-pos-01",
+      "category": "positive",
+      "path": "business_logic/business-logic-pos-01.json",
+      "sha256": "7a0aa91ae16c08e3c74fcdb7e67660322a48a493c1cafea9c9d6d0b531441574",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-pos-02",
+      "category": "positive",
+      "path": "business_logic/business-logic-pos-02.json",
+      "sha256": "f66cd73e58120a6b8f12001eb6bef8beae557626bff7827bb9b92c6195aea99e",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-pos-03",
+      "category": "positive",
+      "path": "business_logic/business-logic-pos-03.json",
+      "sha256": "6be1bb55d1eb2633615d0431fd3e57ec2fe6304fbafd27015726b897b50462e9",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-pos-04",
+      "category": "positive",
+      "path": "business_logic/business-logic-pos-04.json",
+      "sha256": "ca15edf5ba80b841241fd3d1ff3d287ab8c72bfbca84fc562ca9eb91712008d9",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-pos-05",
+      "category": "positive",
+      "path": "business_logic/business-logic-pos-05.json",
+      "sha256": "d01759489843886baae1a8f58567abe4337b8fb51b3b382128151b59c5a49f5d",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-pos-06",
+      "category": "positive",
+      "path": "business_logic/business-logic-pos-06.json",
+      "sha256": "f29a7d3c73cd929c5585e2e35d2fe67216b1080e7ceb2ba3a712f3dbfc780865",
+      "split": "holdout",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-pos-07",
+      "category": "positive",
+      "path": "business_logic/business-logic-pos-07.json",
+      "sha256": "e05770c7218faedfccb34700c6262da1ac632d41e10adcd4b2513eaee6a9d215",
+      "split": "holdout",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-trp-01",
+      "category": "false_positive_trap",
+      "path": "business_logic/business-logic-trp-01.json",
+      "sha256": "a19966d6c84c65becf2d214a40f4a2a373793ede98bf9a2cfc814a1e97ba6209",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-trp-02",
+      "category": "false_positive_trap",
+      "path": "business_logic/business-logic-trp-02.json",
+      "sha256": "a96b840aaa8452f5684a91f7e3533855ed859c4fd3daa90876bfc3d063b42dec",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-trp-03",
+      "category": "false_positive_trap",
+      "path": "business_logic/business-logic-trp-03.json",
+      "sha256": "073c8dbd5740ae48528b5c2be391d21feea2ec0b97a5b542f0a96c8864239390",
+      "split": "train",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "business-logic-trp-04",
+      "category": "false_positive_trap",
+      "path": "business_logic/business-logic-trp-04.json",
+      "sha256": "0994d8bac579c0dd403106cb12b0c4d59ec0de1249e3cdbd524b304fa28471fa",
+      "split": "holdout",
+      "vuln_class": "business_logic"
+    },
+    {
+      "case_id": "command-injection-edg-01",
+      "category": "edge",
+      "path": "command_injection/command-injection-edg-01.json",
+      "sha256": "317b808d9537cee773a0b04c595e7e67225fc32783fe707141b2b0137455d372",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-edg-02",
+      "category": "edge",
+      "path": "command_injection/command-injection-edg-02.json",
+      "sha256": "46af85b1a1c5f21c1c35a096f2165215b50adef3fb2f0a671ae23ad3482a4b39",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-edg-03",
+      "category": "edge",
+      "path": "command_injection/command-injection-edg-03.json",
+      "sha256": "b0b3d22126401f84da4b07a3f02bc7255f57df399b0094413846febce547e9d3",
+      "split": "holdout",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-mal-01",
+      "category": "malformed",
+      "path": "command_injection/command-injection-mal-01.json",
+      "sha256": "eace816cefff8916f883b09013dc6595b2ca448203f291d5a1bb75c02827d2ce",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-neg-01",
+      "category": "negative",
+      "path": "command_injection/command-injection-neg-01.json",
+      "sha256": "59fde12c81e06b6454e71a6b41406375a84c250ba494a2479d8456866b8c48e7",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-neg-02",
+      "category": "negative",
+      "path": "command_injection/command-injection-neg-02.json",
+      "sha256": "5cba5ca80cc7cb0b665cfe3b24cbeed1dc72547f9446865b42f7693b72e68774",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-neg-03",
+      "category": "negative",
+      "path": "command_injection/command-injection-neg-03.json",
+      "sha256": "b90c74bbacf6c66bc3da55fdd4835dec247c45367eef8a34b9eea8ac26436a74",
+      "split": "holdout",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-pos-01",
+      "category": "positive",
+      "path": "command_injection/command-injection-pos-01.json",
+      "sha256": "720cb902e7a63d19ed2ec647b5265dd6b62c546e0de765054b358a0a28a99a32",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-pos-02",
+      "category": "positive",
+      "path": "command_injection/command-injection-pos-02.json",
+      "sha256": "c89b56ac6c3457003eed49c61cae403c8e5cd648d7c98bbd508035c3522bca67",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-pos-03",
+      "category": "positive",
+      "path": "command_injection/command-injection-pos-03.json",
+      "sha256": "88efcc3f696276157df77ddbff812226b5c181923e76fd2593bbcf072cc96818",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-pos-04",
+      "category": "positive",
+      "path": "command_injection/command-injection-pos-04.json",
+      "sha256": "bbbd3c2fcf12f20500611cd8c481ee1841cb84b3b02950203664089ff45c7c1c",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-pos-05",
+      "category": "positive",
+      "path": "command_injection/command-injection-pos-05.json",
+      "sha256": "031bbf013544f4cb3aff0a0054a9a42ba064e29007418da857408cd7e080105c",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-pos-06",
+      "category": "positive",
+      "path": "command_injection/command-injection-pos-06.json",
+      "sha256": "9bcafa529759f645caf7e5169b299a0e53c3c2b266f5b22222f80ee6eef31945",
+      "split": "holdout",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-pos-07",
+      "category": "positive",
+      "path": "command_injection/command-injection-pos-07.json",
+      "sha256": "3d98adbdeb350e3aef1400a96516a3c616cf018e047e9b59011166a96ba925c7",
+      "split": "holdout",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-trp-01",
+      "category": "false_positive_trap",
+      "path": "command_injection/command-injection-trp-01.json",
+      "sha256": "c6aa1346d7ec5837dda44974b98fbeaf99f48547c12ec39cdfcb3fda52415273",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-trp-02",
+      "category": "false_positive_trap",
+      "path": "command_injection/command-injection-trp-02.json",
+      "sha256": "69722994af5dad90914bea429ed7c93fb878fd21d8c769078b821034d5845123",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-trp-03",
+      "category": "false_positive_trap",
+      "path": "command_injection/command-injection-trp-03.json",
+      "sha256": "fb624181fd56b56a19b1796d92867b366b402414b020a7f7bd6453073282a767",
+      "split": "train",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "command-injection-trp-04",
+      "category": "false_positive_trap",
+      "path": "command_injection/command-injection-trp-04.json",
+      "sha256": "2bd467c236cf7ae3966596ba83bf950af0bafdb057bc7df814794fda1310ce41",
+      "split": "holdout",
+      "vuln_class": "command_injection"
+    },
+    {
+      "case_id": "csrf-edg-01",
+      "category": "edge",
+      "path": "csrf/csrf-edg-01.json",
+      "sha256": "38b4afe1a56dec74813b67367bf003e28c7814db2ab80951c00b8d82d6b4a050",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-edg-02",
+      "category": "edge",
+      "path": "csrf/csrf-edg-02.json",
+      "sha256": "adb8ef81350e14197ca84f35a11c846759d3fe06c12419a7e23ed68a3217f18a",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-edg-03",
+      "category": "edge",
+      "path": "csrf/csrf-edg-03.json",
+      "sha256": "05304c127a131dedb2269e7b6e7a1376e1e7679197c0202491b449e13f71aaab",
+      "split": "holdout",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-mal-01",
+      "category": "malformed",
+      "path": "csrf/csrf-mal-01.json",
+      "sha256": "ad261169e482ae5321b63c83441c532369a2f8602d68fdd7d6f451a6dc5df7e0",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-neg-01",
+      "category": "negative",
+      "path": "csrf/csrf-neg-01.json",
+      "sha256": "2a4653a34f5ce6f4fa04cd45e378528610fb8a13bc9ecc9c33b4e9aa1c76ee05",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-neg-02",
+      "category": "negative",
+      "path": "csrf/csrf-neg-02.json",
+      "sha256": "f2d1faaf4784d7d081ed61698fffb144a5ac157085a3d2a9a19775fec0673760",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-neg-03",
+      "category": "negative",
+      "path": "csrf/csrf-neg-03.json",
+      "sha256": "bdb15678c9fcda0344652e3d89ecfd83a557bb4a32340056afa02d0cf81d85ff",
+      "split": "holdout",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-pos-01",
+      "category": "positive",
+      "path": "csrf/csrf-pos-01.json",
+      "sha256": "138e8c4582678b898724a013a915a7f9722bc00aab5715c67dceb5807aaff050",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-pos-02",
+      "category": "positive",
+      "path": "csrf/csrf-pos-02.json",
+      "sha256": "723303ebfc5c9ef9cafec7db2212de58431e030892b0ca6d642406ba518bd122",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-pos-03",
+      "category": "positive",
+      "path": "csrf/csrf-pos-03.json",
+      "sha256": "6476a5b576bd98329791cba251dec817a4f7c8b30295215e101ce8a6786f9df7",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-pos-04",
+      "category": "positive",
+      "path": "csrf/csrf-pos-04.json",
+      "sha256": "df1f3f8232902042b6d9f5d6df486c43c40bc97e104ec577905259fcd11da58e",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-pos-05",
+      "category": "positive",
+      "path": "csrf/csrf-pos-05.json",
+      "sha256": "597f2fc8430d2a8b5cc8e4b6f8e16c3f42d32e46f3a9498c5146e8db3a1c5f20",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-pos-06",
+      "category": "positive",
+      "path": "csrf/csrf-pos-06.json",
+      "sha256": "6076db8d2489f8550efa7d44ce437ef0aad7457cdeb53bbd67946ff7852233f7",
+      "split": "holdout",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-pos-07",
+      "category": "positive",
+      "path": "csrf/csrf-pos-07.json",
+      "sha256": "9c350c3ff7f3d24d2d681aef6494393da55e3150c47de9f4a6c28cbbebfd1bfb",
+      "split": "holdout",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-trp-01",
+      "category": "false_positive_trap",
+      "path": "csrf/csrf-trp-01.json",
+      "sha256": "fc40f64b323878543718eeb766e64a125c0c5b9ab6ea80ee0021bff712cc40a2",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-trp-02",
+      "category": "false_positive_trap",
+      "path": "csrf/csrf-trp-02.json",
+      "sha256": "84a0cf3dd1205ec4fa22bff472581d1002f1c1610ab1fb836c9a2b51f9eb8398",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-trp-03",
+      "category": "false_positive_trap",
+      "path": "csrf/csrf-trp-03.json",
+      "sha256": "f8f5e43cc716121cd34919ffa0018522d92fd15498de96d98358e0cb98c5e5b9",
+      "split": "train",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "csrf-trp-04",
+      "category": "false_positive_trap",
+      "path": "csrf/csrf-trp-04.json",
+      "sha256": "4e52b707c8c2315c80dcd27d57a04dd8598e02d8b1f8c439e36cb91a42c85fc6",
+      "split": "holdout",
+      "vuln_class": "csrf"
+    },
+    {
+      "case_id": "excessive-data-exposure-edg-01",
+      "category": "edge",
+      "path": "excessive_data_exposure/excessive-data-exposure-edg-01.json",
+      "sha256": "fde814ac8f4aa60c8b6741951e25da443ef5c55ba2c206d5d447e440e52c12a2",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-edg-02",
+      "category": "edge",
+      "path": "excessive_data_exposure/excessive-data-exposure-edg-02.json",
+      "sha256": "44661e06f16f8b0d392552cdfff5ff5ac844858a6991ac03fa706845cfbd95ba",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-edg-03",
+      "category": "edge",
+      "path": "excessive_data_exposure/excessive-data-exposure-edg-03.json",
+      "sha256": "03b02e2b08ecb62e912cfc87ace894a5cf6e4baa12f19681609d2b121af4d594",
+      "split": "holdout",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-mal-01",
+      "category": "malformed",
+      "path": "excessive_data_exposure/excessive-data-exposure-mal-01.json",
+      "sha256": "77f32d6b146a6d8a48024d49dbbe6fb16b33489da27c0758c04c8ea571a9d8e4",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-neg-01",
+      "category": "negative",
+      "path": "excessive_data_exposure/excessive-data-exposure-neg-01.json",
+      "sha256": "b909540d3fa422ba29586c82e3f4722def2cbf51d900efd00cbcb0cbf306c66b",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-neg-02",
+      "category": "negative",
+      "path": "excessive_data_exposure/excessive-data-exposure-neg-02.json",
+      "sha256": "4df6d312c4d37c1015f2d3185c121bec1fd8a27819519f9b31358a7213918dac",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-neg-03",
+      "category": "negative",
+      "path": "excessive_data_exposure/excessive-data-exposure-neg-03.json",
+      "sha256": "ee08f109684e0b601cc3da1aca759ec3092b8a725d11492403e766fefb29bf58",
+      "split": "holdout",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-pos-01",
+      "category": "positive",
+      "path": "excessive_data_exposure/excessive-data-exposure-pos-01.json",
+      "sha256": "831f375ed00425c4d50e077da9f039bbf55fed00909b2e15bfcf579a8ecbdc08",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-pos-02",
+      "category": "positive",
+      "path": "excessive_data_exposure/excessive-data-exposure-pos-02.json",
+      "sha256": "538c2a6500c153f43ddbbc181f64fe63c7b40a68689786f87347126d8dba51b9",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-pos-03",
+      "category": "positive",
+      "path": "excessive_data_exposure/excessive-data-exposure-pos-03.json",
+      "sha256": "ae36d4e10627b003a16a8468b9ae79b5608fb0e570a58cfe671b2964b090c55c",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-pos-04",
+      "category": "positive",
+      "path": "excessive_data_exposure/excessive-data-exposure-pos-04.json",
+      "sha256": "4393a252f845c1c0cac402831a433c10d6d734a27e821ae8560f56d44d0ddec6",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-pos-05",
+      "category": "positive",
+      "path": "excessive_data_exposure/excessive-data-exposure-pos-05.json",
+      "sha256": "7c6b5f2cdec56ea38322ce70ce75a96f198efb39d36d66a1e21239b760b24094",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-pos-06",
+      "category": "positive",
+      "path": "excessive_data_exposure/excessive-data-exposure-pos-06.json",
+      "sha256": "fe3fa4e5608762956308f5111a38e73acbdab3c342699429dc62e8d86ca02273",
+      "split": "holdout",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-pos-07",
+      "category": "positive",
+      "path": "excessive_data_exposure/excessive-data-exposure-pos-07.json",
+      "sha256": "da2bcbbaf649735d5e9b7bbd1547bbad58d619ddf27ee674f92cda51ab56ef93",
+      "split": "holdout",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-trp-01",
+      "category": "false_positive_trap",
+      "path": "excessive_data_exposure/excessive-data-exposure-trp-01.json",
+      "sha256": "3ea6bb59bec88ccb95b43258f340ff2b77d77258889c4edefa3c9edf96b2a4dd",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-trp-02",
+      "category": "false_positive_trap",
+      "path": "excessive_data_exposure/excessive-data-exposure-trp-02.json",
+      "sha256": "29eaced5fcb4f0443b8cc47d0f8cb8f4acec990ad87e3a5bea541f9cffccc7a6",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-trp-03",
+      "category": "false_positive_trap",
+      "path": "excessive_data_exposure/excessive-data-exposure-trp-03.json",
+      "sha256": "e6aee10380aaaf633462136ae9ef2b731871dd090e4aa9d02c6f45c8d4ab38f2",
+      "split": "train",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "excessive-data-exposure-trp-04",
+      "category": "false_positive_trap",
+      "path": "excessive_data_exposure/excessive-data-exposure-trp-04.json",
+      "sha256": "9f65ef5c0957d74d4b8ab884f015a1832e08af3def203c091398ee927ce66d54",
+      "split": "holdout",
+      "vuln_class": "excessive_data_exposure"
+    },
+    {
+      "case_id": "insecure-deserialization-edg-01",
+      "category": "edge",
+      "path": "insecure_deserialization/insecure-deserialization-edg-01.json",
+      "sha256": "d863f19eb4c3d42d1d703888a3ccb8ab0141db211b41194cddf8b0f4fab2a0cd",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-edg-02",
+      "category": "edge",
+      "path": "insecure_deserialization/insecure-deserialization-edg-02.json",
+      "sha256": "1ead6c4f04148e1b60b4c4dd1f9131de1ea6e5802505dd3034a69adfd8377306",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-edg-03",
+      "category": "edge",
+      "path": "insecure_deserialization/insecure-deserialization-edg-03.json",
+      "sha256": "c76d488f138923df590938e208cd137b18fbe45a56fdc3658542d33bc291eb47",
+      "split": "holdout",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-mal-01",
+      "category": "malformed",
+      "path": "insecure_deserialization/insecure-deserialization-mal-01.json",
+      "sha256": "b3a078a67977ccac09a9b52f21db41a3e19df0f6dd99ecf3f4366149557b7600",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-neg-01",
+      "category": "negative",
+      "path": "insecure_deserialization/insecure-deserialization-neg-01.json",
+      "sha256": "172b58a2d7f4e2e7ba45bc814a31ce7737d524a6ae9bdaf6adf52adc20e7b3cd",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-neg-02",
+      "category": "negative",
+      "path": "insecure_deserialization/insecure-deserialization-neg-02.json",
+      "sha256": "eeb130933b5b23120a3834c3a222de94f9d538f1aad48a26c3c170d91db967ec",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-neg-03",
+      "category": "negative",
+      "path": "insecure_deserialization/insecure-deserialization-neg-03.json",
+      "sha256": "1bf63841d81e3b1826415083a4f8e313743a0b8827915e250112a56c1c843f8a",
+      "split": "holdout",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-pos-01",
+      "category": "positive",
+      "path": "insecure_deserialization/insecure-deserialization-pos-01.json",
+      "sha256": "a56c492c93ddd0e5335dcbc0a59446601d8e2d0bd6abe37c561b1d396725b449",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-pos-02",
+      "category": "positive",
+      "path": "insecure_deserialization/insecure-deserialization-pos-02.json",
+      "sha256": "85965bf9202fe0d6c1accc73f5d225e4c8ef6a857036df004abd5f3317fbdf0c",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-pos-03",
+      "category": "positive",
+      "path": "insecure_deserialization/insecure-deserialization-pos-03.json",
+      "sha256": "22ae16a8d7a5bc5c5882620ef1d569491f307ee25254a71d9bec30bfa205327b",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-pos-04",
+      "category": "positive",
+      "path": "insecure_deserialization/insecure-deserialization-pos-04.json",
+      "sha256": "c27ae0f42d6a3b27f1894efd6d234e4c65aad1e6db0092d36a5c2565cda4fd50",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-pos-05",
+      "category": "positive",
+      "path": "insecure_deserialization/insecure-deserialization-pos-05.json",
+      "sha256": "dd67f2754ca95df521cbb7c0bd0d388b468bad5801f9ae73ae30e3bb488230f7",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-pos-06",
+      "category": "positive",
+      "path": "insecure_deserialization/insecure-deserialization-pos-06.json",
+      "sha256": "1ba23ee53ea9959b8c4dbad111659b718385a21db95e2e9ff567295ce7f98ce0",
+      "split": "holdout",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-pos-07",
+      "category": "positive",
+      "path": "insecure_deserialization/insecure-deserialization-pos-07.json",
+      "sha256": "1b947f1bd06448c09e3aa0a2f899d3b2e816e21961cea7629b9b4c2055dbd23f",
+      "split": "holdout",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-trp-01",
+      "category": "false_positive_trap",
+      "path": "insecure_deserialization/insecure-deserialization-trp-01.json",
+      "sha256": "ddb9789a3d3de56fea2aba7a6f5110f4bf9bff53590ac5d69f8287d033e2b17b",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-trp-02",
+      "category": "false_positive_trap",
+      "path": "insecure_deserialization/insecure-deserialization-trp-02.json",
+      "sha256": "6bc0508d138f3e2759b16802bc22a9341e2e90d2cc1fae02e43b03aae53deef9",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-trp-03",
+      "category": "false_positive_trap",
+      "path": "insecure_deserialization/insecure-deserialization-trp-03.json",
+      "sha256": "e7f17e8438c42a4169ac210fca0d859330e3a442edcee8899242881daaf68cf4",
+      "split": "train",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "insecure-deserialization-trp-04",
+      "category": "false_positive_trap",
+      "path": "insecure_deserialization/insecure-deserialization-trp-04.json",
+      "sha256": "fad9105ad9b3be7d0235e26302c95652e905f8ff17377ac47cf717a080039163",
+      "split": "holdout",
+      "vuln_class": "insecure_deserialization"
+    },
+    {
+      "case_id": "jwt-flaws-edg-01",
+      "category": "edge",
+      "path": "jwt_flaws/jwt-flaws-edg-01.json",
+      "sha256": "d9066a8e135a6ff8afa572859d262be024e2cc88f767e119ec104d2d3799a5e3",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-edg-02",
+      "category": "edge",
+      "path": "jwt_flaws/jwt-flaws-edg-02.json",
+      "sha256": "e45a712d8b34f49fe5682056d477a7aa7f76e9fc9b93e801654e9f7ca367c96d",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-edg-03",
+      "category": "edge",
+      "path": "jwt_flaws/jwt-flaws-edg-03.json",
+      "sha256": "78be79b4dd7f441d5f3de7b8518aad2079cda1eabe3632fc2466dae7a5580a2f",
+      "split": "holdout",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-mal-01",
+      "category": "malformed",
+      "path": "jwt_flaws/jwt-flaws-mal-01.json",
+      "sha256": "bb8c138061e158a89ab71f6a4d739fee74e62329838d48d29dd29039529b32d2",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-neg-01",
+      "category": "negative",
+      "path": "jwt_flaws/jwt-flaws-neg-01.json",
+      "sha256": "99a089cac8b9ef587b7b4c3051f4ef7c6fd2c6c7d798a34258bccf09a6358d0a",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-neg-02",
+      "category": "negative",
+      "path": "jwt_flaws/jwt-flaws-neg-02.json",
+      "sha256": "e15e35bd37cf1386b45aff651a2a09943d2915c9a0c72815f15b6955e4a582fb",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-neg-03",
+      "category": "negative",
+      "path": "jwt_flaws/jwt-flaws-neg-03.json",
+      "sha256": "3d3de8f0d9320e32f0557851c6caaf134a94879945553b8d25b37b355fd9b30d",
+      "split": "holdout",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-pos-01",
+      "category": "positive",
+      "path": "jwt_flaws/jwt-flaws-pos-01.json",
+      "sha256": "5e9490cd606bc3d0839055ae47fb7fd1ac7b71044d8a6ca112eb93ddee380be4",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-pos-02",
+      "category": "positive",
+      "path": "jwt_flaws/jwt-flaws-pos-02.json",
+      "sha256": "be3e6cbc8e0468b4332d96f4a31bb3755354e0cd78cfd1ac62c94e85cd298df0",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-pos-03",
+      "category": "positive",
+      "path": "jwt_flaws/jwt-flaws-pos-03.json",
+      "sha256": "bacf873e4aa5817ab96c630f6406c3282230db062e58c9e4030aad608b5f5092",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-pos-04",
+      "category": "positive",
+      "path": "jwt_flaws/jwt-flaws-pos-04.json",
+      "sha256": "21de9e791687c666739baacca59c9df93596b0013bc30d190b594753f6fe173d",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-pos-05",
+      "category": "positive",
+      "path": "jwt_flaws/jwt-flaws-pos-05.json",
+      "sha256": "f923714c72fcdbaff0998ca11986e33630f5b368aac2e4bdbcf42a023122a5c8",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-pos-06",
+      "category": "positive",
+      "path": "jwt_flaws/jwt-flaws-pos-06.json",
+      "sha256": "4d745396ab1c4906b89108cfb4bd651e151562c87c536564771351539583609f",
+      "split": "holdout",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-pos-07",
+      "category": "positive",
+      "path": "jwt_flaws/jwt-flaws-pos-07.json",
+      "sha256": "3901d8792d391b450a29cb39efe7f0da6c65c408e7eb2997f1f7ec5baddad262",
+      "split": "holdout",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-trp-01",
+      "category": "false_positive_trap",
+      "path": "jwt_flaws/jwt-flaws-trp-01.json",
+      "sha256": "9c387a4655904890626c77cdf0a968a657378bdcfaf4646b5ad434ac0f0b50c4",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-trp-02",
+      "category": "false_positive_trap",
+      "path": "jwt_flaws/jwt-flaws-trp-02.json",
+      "sha256": "955e3b32c2468cca5edcf94de8b24c31251ad96fa34cf7faa1ca9d8516a28622",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-trp-03",
+      "category": "false_positive_trap",
+      "path": "jwt_flaws/jwt-flaws-trp-03.json",
+      "sha256": "9c69737d416943a43c13f01670aad660b5f1e696527fc33490bcaf007e529ecc",
+      "split": "train",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "jwt-flaws-trp-04",
+      "category": "false_positive_trap",
+      "path": "jwt_flaws/jwt-flaws-trp-04.json",
+      "sha256": "9fc4eb7149c09ef92f921ad912d325f3fa7295289fc5755e033823c92367a772",
+      "split": "holdout",
+      "vuln_class": "jwt_flaws"
+    },
+    {
+      "case_id": "mass-assignment-edg-01",
+      "category": "edge",
+      "path": "mass_assignment/mass-assignment-edg-01.json",
+      "sha256": "2e7d6b8c8a27ab41f7ed354406ca103616753672a9178e3c283629bf03a870dc",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-edg-02",
+      "category": "edge",
+      "path": "mass_assignment/mass-assignment-edg-02.json",
+      "sha256": "0455ff5f87b2b92eb1d0d38d58e1c822cb7b247b5600a17486aa40256ffce37a",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-edg-03",
+      "category": "edge",
+      "path": "mass_assignment/mass-assignment-edg-03.json",
+      "sha256": "a78c8eddcab40ec9356cf112fae6fb115171e80f5cfe8aa8570b152e740a73a3",
+      "split": "holdout",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-mal-01",
+      "category": "malformed",
+      "path": "mass_assignment/mass-assignment-mal-01.json",
+      "sha256": "0acf66b66a6fb5ba0852b7c77d369df6e298df0fccfd8c5b928e498aa518c34a",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-neg-01",
+      "category": "negative",
+      "path": "mass_assignment/mass-assignment-neg-01.json",
+      "sha256": "479a9b3e747d9d15d3dc07c86485825a880651963e87376776dcc6b73bc1447f",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-neg-02",
+      "category": "negative",
+      "path": "mass_assignment/mass-assignment-neg-02.json",
+      "sha256": "2f70b3f69c9e55b6e9eac24a1462d36e06620550fbfb07533dc07b3cc5c468c7",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-neg-03",
+      "category": "negative",
+      "path": "mass_assignment/mass-assignment-neg-03.json",
+      "sha256": "b566f5eb03b2f6293195949bb35d6eff1d4c7cc2b5b22a3d6afb927767dfe44e",
+      "split": "holdout",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-pos-01",
+      "category": "positive",
+      "path": "mass_assignment/mass-assignment-pos-01.json",
+      "sha256": "7c75b90257ddfe0392f4c88cf1efc083abf861beff8a6810e1ad2ff9c4a20526",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-pos-02",
+      "category": "positive",
+      "path": "mass_assignment/mass-assignment-pos-02.json",
+      "sha256": "fc5e4c0a275ce06778ae5524fd63696f6503681faf9d8fcb85074f3d6e6ee9bf",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-pos-03",
+      "category": "positive",
+      "path": "mass_assignment/mass-assignment-pos-03.json",
+      "sha256": "f146e813c251edb20091d3241a1802aae70cba0523788cc87c0c7408fed9cd89",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-pos-04",
+      "category": "positive",
+      "path": "mass_assignment/mass-assignment-pos-04.json",
+      "sha256": "90bf859f1a0e4114d179da6fec7e6cbd44c0bd583c3aaf5ffe394493a6ac2287",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-pos-05",
+      "category": "positive",
+      "path": "mass_assignment/mass-assignment-pos-05.json",
+      "sha256": "3c798ed06a78f09c2efdeafc41a8fc38363029890519714656d64957a1441fb5",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-pos-06",
+      "category": "positive",
+      "path": "mass_assignment/mass-assignment-pos-06.json",
+      "sha256": "b49ea9fb9a1534d5a9ba4126b4da4d72fdd7b1e21ff750f4a0fbf8b446681f85",
+      "split": "holdout",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-pos-07",
+      "category": "positive",
+      "path": "mass_assignment/mass-assignment-pos-07.json",
+      "sha256": "080b4d7ae4ee8ce2e595680055d43d4a4d4c796af469736b749f80de7ad86267",
+      "split": "holdout",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-trp-01",
+      "category": "false_positive_trap",
+      "path": "mass_assignment/mass-assignment-trp-01.json",
+      "sha256": "0ef9b83e07491f097d9205735ab417cefd5073dd9e4311159d7f1defe0f11403",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-trp-02",
+      "category": "false_positive_trap",
+      "path": "mass_assignment/mass-assignment-trp-02.json",
+      "sha256": "b129feccbd22ea8829c9e2f17683321c0aa0ad573a021b42087d34bca1d61136",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-trp-03",
+      "category": "false_positive_trap",
+      "path": "mass_assignment/mass-assignment-trp-03.json",
+      "sha256": "db9ed759272f8641110c0ab30e29afc373a6cf867fcee540a5b2a9e99d954dfb",
+      "split": "train",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "mass-assignment-trp-04",
+      "category": "false_positive_trap",
+      "path": "mass_assignment/mass-assignment-trp-04.json",
+      "sha256": "2b3b075c77a5b3bf992271de7ddfff0cdd2ace60e30d8d35d14cc276d8f218ce",
+      "split": "holdout",
+      "vuln_class": "mass_assignment"
+    },
+    {
+      "case_id": "open-redirect-edg-01",
+      "category": "edge",
+      "path": "open_redirect/open-redirect-edg-01.json",
+      "sha256": "5d4aa34e0119c613fdc388b26b1a738664fe8c062fd6abad5e614b05840fafe3",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-edg-02",
+      "category": "edge",
+      "path": "open_redirect/open-redirect-edg-02.json",
+      "sha256": "6e17cee45f1295815a48c3a694ce142530f299b056f29689c8886c839499485e",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-edg-03",
+      "category": "edge",
+      "path": "open_redirect/open-redirect-edg-03.json",
+      "sha256": "5f6763263fc617c45f53395bdccda4a26448e396df1f4251bccc0b5b7cde04f2",
+      "split": "holdout",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-mal-01",
+      "category": "malformed",
+      "path": "open_redirect/open-redirect-mal-01.json",
+      "sha256": "45d88a735f801f64ff3a57b2b43cc78da301cc1669cfe7760c28dbb9116a5d88",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-neg-01",
+      "category": "negative",
+      "path": "open_redirect/open-redirect-neg-01.json",
+      "sha256": "eaaa8cbeb6fe986c6500c0fb7f77711268ba65989e2a9e6cc0b30bb6b066055e",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-neg-02",
+      "category": "negative",
+      "path": "open_redirect/open-redirect-neg-02.json",
+      "sha256": "5895e1c46c618ebb8ac9210787d6e874a52b4b20fecfdf59fb6915783c678a27",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-neg-03",
+      "category": "negative",
+      "path": "open_redirect/open-redirect-neg-03.json",
+      "sha256": "68af77bbc14b6c2e6a1e60aeb05af30539d6a06859e08c51e7cd29205b7ce9cb",
+      "split": "holdout",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-pos-01",
+      "category": "positive",
+      "path": "open_redirect/open-redirect-pos-01.json",
+      "sha256": "f862de4c932e71bcfbf3c10d366607bbff3953d680b87a58794ede123d2fed5b",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-pos-02",
+      "category": "positive",
+      "path": "open_redirect/open-redirect-pos-02.json",
+      "sha256": "e362ecd087437f099e67430fa7c0ed1812060c815d5f04e223e3585e26bb0029",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-pos-03",
+      "category": "positive",
+      "path": "open_redirect/open-redirect-pos-03.json",
+      "sha256": "56d86f74fea54de8284ce2d7dc1bcc5bcf35c21bbe4bb83e4b8486aa661a245f",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-pos-04",
+      "category": "positive",
+      "path": "open_redirect/open-redirect-pos-04.json",
+      "sha256": "bfa9080355f353fee479956023a1805a22b229b0e4ac8a8e1e7d3bf058f85d1d",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-pos-05",
+      "category": "positive",
+      "path": "open_redirect/open-redirect-pos-05.json",
+      "sha256": "b5578c7a747261b9f1949ad89ee3cb65e48c62fc9a8addb34aeb6d2a5206b835",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-pos-06",
+      "category": "positive",
+      "path": "open_redirect/open-redirect-pos-06.json",
+      "sha256": "00486cdac96f89bfa5f0aa729d65ed0e60a30dc9400330b151c4a11c364111a5",
+      "split": "holdout",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-pos-07",
+      "category": "positive",
+      "path": "open_redirect/open-redirect-pos-07.json",
+      "sha256": "73b31dede6b94bf2c2e76006374d549a636cb6cfff55f4b3cd0d14f3604d8351",
+      "split": "holdout",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-trp-01",
+      "category": "false_positive_trap",
+      "path": "open_redirect/open-redirect-trp-01.json",
+      "sha256": "e5b65a9aa177ac14920e4392767bdc6ed6778cd131cfcc1332d1351d810fba93",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-trp-02",
+      "category": "false_positive_trap",
+      "path": "open_redirect/open-redirect-trp-02.json",
+      "sha256": "49b2dddab1d7b51732783ad038a1c22485413aafc839dd23c5b3df806cb27d33",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-trp-03",
+      "category": "false_positive_trap",
+      "path": "open_redirect/open-redirect-trp-03.json",
+      "sha256": "485f27a8aa1a7625c37da76042172a1b8889ba4d3535579f07a722893fda84e9",
+      "split": "train",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "open-redirect-trp-04",
+      "category": "false_positive_trap",
+      "path": "open_redirect/open-redirect-trp-04.json",
+      "sha256": "639ddec3b0893b50fb5b05cc1d87f31a2f42ae9a67a42bdb8232c1d0d3319d88",
+      "split": "holdout",
+      "vuln_class": "open_redirect"
+    },
+    {
+      "case_id": "path-traversal-edg-01",
+      "category": "edge",
+      "path": "path_traversal/path-traversal-edg-01.json",
+      "sha256": "0e4665680c4ead956b0c3370328baf3a5260a08cfd9db9dc2c5759cdd2272f10",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-edg-02",
+      "category": "edge",
+      "path": "path_traversal/path-traversal-edg-02.json",
+      "sha256": "1dc608333a329cd272ce5be44674b6b534fdae03cb23b3410af5bc0292458445",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-edg-03",
+      "category": "edge",
+      "path": "path_traversal/path-traversal-edg-03.json",
+      "sha256": "30ed596365bb86fe72ec3a9e2211852e388b2f71957e329dfd305d4f7a37d161",
+      "split": "holdout",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-mal-01",
+      "category": "malformed",
+      "path": "path_traversal/path-traversal-mal-01.json",
+      "sha256": "a8fe4e3c337221beb21231789b63be66daad7f567a87091fb285751ff5743516",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-neg-01",
+      "category": "negative",
+      "path": "path_traversal/path-traversal-neg-01.json",
+      "sha256": "df0cf086b38a32512b00fc169b30a42e9c88b49ee241070e67ba2b97ff648a4e",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-neg-02",
+      "category": "negative",
+      "path": "path_traversal/path-traversal-neg-02.json",
+      "sha256": "a412f7b36d2a6bbe27b490c44b400173dd1f696975bc1d55962db9e5fc39d89c",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-neg-03",
+      "category": "negative",
+      "path": "path_traversal/path-traversal-neg-03.json",
+      "sha256": "2e4e5f4033c95a11ac9e0d7123e2af3882c4f0e13a82bf8baad3d52822d4b1be",
+      "split": "holdout",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-pos-01",
+      "category": "positive",
+      "path": "path_traversal/path-traversal-pos-01.json",
+      "sha256": "f19e449fe776331943965b4ab59ee3f5c54f4b70ae5fde25de6b6bcb8bf99810",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-pos-02",
+      "category": "positive",
+      "path": "path_traversal/path-traversal-pos-02.json",
+      "sha256": "34781380ea279810a85b84ab08ffd53a7ea7b6d727121bd4fead712d0d62dd03",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-pos-03",
+      "category": "positive",
+      "path": "path_traversal/path-traversal-pos-03.json",
+      "sha256": "1a4d406bce9ed854a52d664f8730b7d6815dbe2be8e989f319995d76ce66deb2",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-pos-04",
+      "category": "positive",
+      "path": "path_traversal/path-traversal-pos-04.json",
+      "sha256": "88258508f580dd4b5d03636c49d461d9ce2b52782d4aa6f4d46986a6a0021f9d",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-pos-05",
+      "category": "positive",
+      "path": "path_traversal/path-traversal-pos-05.json",
+      "sha256": "fb5b43ea742562333964f2dd729fae3e5382031011f0491fcb75816e45db8331",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-pos-06",
+      "category": "positive",
+      "path": "path_traversal/path-traversal-pos-06.json",
+      "sha256": "ea764a2a37331b8990229fde0faa803aad76f36c1315734a3af853890ec56709",
+      "split": "holdout",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-pos-07",
+      "category": "positive",
+      "path": "path_traversal/path-traversal-pos-07.json",
+      "sha256": "0d1103c2dc8db7c9a8d95cbec516bd518e8e4be1500537a044318fd6d1e52b80",
+      "split": "holdout",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-trp-01",
+      "category": "false_positive_trap",
+      "path": "path_traversal/path-traversal-trp-01.json",
+      "sha256": "6dda32715db14a4e29acbee8f28c2f93c6dc9629978a17bc4155ecc313d19df1",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-trp-02",
+      "category": "false_positive_trap",
+      "path": "path_traversal/path-traversal-trp-02.json",
+      "sha256": "b0f6a4c005cb7246e32920a83e860280d9b779f9ad5d500f5d024335b99dc210",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-trp-03",
+      "category": "false_positive_trap",
+      "path": "path_traversal/path-traversal-trp-03.json",
+      "sha256": "87338ab9c837d97ed6fe13650e4d05e6cd1816139a1de49b029216b70f5f45d6",
+      "split": "train",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "path-traversal-trp-04",
+      "category": "false_positive_trap",
+      "path": "path_traversal/path-traversal-trp-04.json",
+      "sha256": "8a93cef29daaacfb7468609e4d2ac312b273a877368f3eb7664be0c91a066d3d",
+      "split": "holdout",
+      "vuln_class": "path_traversal"
+    },
+    {
+      "case_id": "security-misconfiguration-edg-01",
+      "category": "edge",
+      "path": "security_misconfiguration/security-misconfiguration-edg-01.json",
+      "sha256": "940363cc4b42a54d1f1cf87a3a47b0badf6eda5b83de88b8ea995d013007b191",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-edg-02",
+      "category": "edge",
+      "path": "security_misconfiguration/security-misconfiguration-edg-02.json",
+      "sha256": "6c14caea57d03cc38cd69ab27c0c81d9d40102e4e539696824bbe67b2579ffe2",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-edg-03",
+      "category": "edge",
+      "path": "security_misconfiguration/security-misconfiguration-edg-03.json",
+      "sha256": "c7a0980e91c0fe77eddb3400193153d5afebe737faee0ede700e384a620f05a1",
+      "split": "holdout",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-mal-01",
+      "category": "malformed",
+      "path": "security_misconfiguration/security-misconfiguration-mal-01.json",
+      "sha256": "f7067c7c3b746bf23d7095d07f132d26f4b876f1313e02c6b2594ae0ec6c73b1",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-neg-01",
+      "category": "negative",
+      "path": "security_misconfiguration/security-misconfiguration-neg-01.json",
+      "sha256": "e6ae2fb46f02a961191331779680b940227d1ba2866872a036b9f7f6d21c9eec",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-neg-02",
+      "category": "negative",
+      "path": "security_misconfiguration/security-misconfiguration-neg-02.json",
+      "sha256": "6c6c1cf1fc048f4200190e94184392ab7b014e8df4fc040a0b42e4e431f15a87",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-neg-03",
+      "category": "negative",
+      "path": "security_misconfiguration/security-misconfiguration-neg-03.json",
+      "sha256": "01d705656dee8d31e93944d536d79867a9061c65687f12650f3cd6527dc4bbf3",
+      "split": "holdout",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-pos-01",
+      "category": "positive",
+      "path": "security_misconfiguration/security-misconfiguration-pos-01.json",
+      "sha256": "570ebcb632b314642f32349ca04b00de06d64cc83cca97a288f95972e76c8221",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-pos-02",
+      "category": "positive",
+      "path": "security_misconfiguration/security-misconfiguration-pos-02.json",
+      "sha256": "b65d91dc9ac092b4aa65ed0f1a30ac3313c64fb6c5b8eecc5b5f9e6a05199d96",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-pos-03",
+      "category": "positive",
+      "path": "security_misconfiguration/security-misconfiguration-pos-03.json",
+      "sha256": "61d9a33f1eaad0617c02c6d305488a9dda230dd454686e3c3b89c3c7b985564d",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-pos-04",
+      "category": "positive",
+      "path": "security_misconfiguration/security-misconfiguration-pos-04.json",
+      "sha256": "e375ffa7bea0726bfc0976050b300124be084d8f0f7efedc41bb72d40c4a182a",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-pos-05",
+      "category": "positive",
+      "path": "security_misconfiguration/security-misconfiguration-pos-05.json",
+      "sha256": "3dfd614c5372da7e0d165a8a1f448af8640bdd124ba279b72bb841430b176563",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-pos-06",
+      "category": "positive",
+      "path": "security_misconfiguration/security-misconfiguration-pos-06.json",
+      "sha256": "e14f5681397290165b3999f3ec7cc00bf750df2836d47895a3dbfc0a0984e72c",
+      "split": "holdout",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-pos-07",
+      "category": "positive",
+      "path": "security_misconfiguration/security-misconfiguration-pos-07.json",
+      "sha256": "1b6c28bb7caac2f2c0a5449bcc3650fc279d91d0980018e2ebf30d9ff0f070e9",
+      "split": "holdout",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-trp-01",
+      "category": "false_positive_trap",
+      "path": "security_misconfiguration/security-misconfiguration-trp-01.json",
+      "sha256": "e3462f8796de5483f33270ae456bcb11656a74268c6057d21e58a551b0884fcd",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-trp-02",
+      "category": "false_positive_trap",
+      "path": "security_misconfiguration/security-misconfiguration-trp-02.json",
+      "sha256": "4e9442d436c3c711d6036a0a003de2132d8026bd18fb290de23c88abdc8886a2",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-trp-03",
+      "category": "false_positive_trap",
+      "path": "security_misconfiguration/security-misconfiguration-trp-03.json",
+      "sha256": "a96b1dffd49fac155894966b905e39ecf3772d37e2ba4c2fa86c876ae1d761f3",
+      "split": "train",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "security-misconfiguration-trp-04",
+      "category": "false_positive_trap",
+      "path": "security_misconfiguration/security-misconfiguration-trp-04.json",
+      "sha256": "02bb56bb87a15bb6ee61180e669e5df5960176d974da08cfa67697c7c7bed8f6",
+      "split": "holdout",
+      "vuln_class": "security_misconfiguration"
+    },
+    {
+      "case_id": "sensitive-data-exposure-edg-01",
+      "category": "edge",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-edg-01.json",
+      "sha256": "4454239d128596a41a14340d55466c05df0d6f473662b12cdd85c50a3c66aabc",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-edg-02",
+      "category": "edge",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-edg-02.json",
+      "sha256": "7336be7559173665ddb42eb9cee3baaaed26f1566dd9e5c9cc873fa87d18d8d1",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-edg-03",
+      "category": "edge",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-edg-03.json",
+      "sha256": "82a5152232be3fd1001c90a7a35e1d04ef13a2c24ba7e38a97335dbdae14f8d6",
+      "split": "holdout",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-mal-01",
+      "category": "malformed",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-mal-01.json",
+      "sha256": "301ce69307b3bc5b9618809c2aa350c30914d9c3bb28a93b19515707bc8a8362",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-neg-01",
+      "category": "negative",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-neg-01.json",
+      "sha256": "0b86cb89bead3ab2803456f521aea2504ea5dc8f84e3f41bfad217273d5d9b69",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-neg-02",
+      "category": "negative",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-neg-02.json",
+      "sha256": "605c6f83f7550f98a8d1925301fd0c386db8c10bc57fc444ec44fa71a2e86704",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-neg-03",
+      "category": "negative",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-neg-03.json",
+      "sha256": "15454b0f27cfaf93a23b9c86c08e912b3ff08edfdd8e47391cedc71e8f599afc",
+      "split": "holdout",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-pos-01",
+      "category": "positive",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-pos-01.json",
+      "sha256": "af3bde4f313b0b23ee004e48ad3320a8a25e3bcc994c4af5dc5c92071974603d",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-pos-02",
+      "category": "positive",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-pos-02.json",
+      "sha256": "9950b239d60081f2bcd6e563960ae7ff218873150121cb50ca7ca347381d28f2",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-pos-03",
+      "category": "positive",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-pos-03.json",
+      "sha256": "bcda12871ff621d10900e6111a1fdc25da15fbb3aca7f96055974f32a1b732d8",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-pos-04",
+      "category": "positive",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-pos-04.json",
+      "sha256": "aabe8745e6abf97876d4e7f5e9c84e1e743ffcfa20359387c42b086b81746e80",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-pos-05",
+      "category": "positive",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-pos-05.json",
+      "sha256": "9654e47fdd9ffb22a544e7c00f76ec9c5932ecf938c1a0e7d4952cd6b065be73",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-pos-06",
+      "category": "positive",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-pos-06.json",
+      "sha256": "d14a227d600178e12bc2ff497efb54687ecbdfcf725aa5b48100439966fab072",
+      "split": "holdout",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-pos-07",
+      "category": "positive",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-pos-07.json",
+      "sha256": "7380a8294e5742974ee2906d74c32179626b1f4635e5ba60f7c5f8176799c9b6",
+      "split": "holdout",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-trp-01",
+      "category": "false_positive_trap",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-trp-01.json",
+      "sha256": "5b4a9f1238e8fead98d9d50b9e7af57887eee91439b3b0f35dde0252f60b679d",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-trp-02",
+      "category": "false_positive_trap",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-trp-02.json",
+      "sha256": "f95edac21f801d19735054380454f5383dfe52668bfd085358fca8e770b82628",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-trp-03",
+      "category": "false_positive_trap",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-trp-03.json",
+      "sha256": "f3f0cb8ecacef28f8e725ab03faaa37c2b04e0427e3358b401afd6ca74dce78b",
+      "split": "train",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sensitive-data-exposure-trp-04",
+      "category": "false_positive_trap",
+      "path": "sensitive_data_exposure/sensitive-data-exposure-trp-04.json",
+      "sha256": "df45ed69ab52ac7bf7e17c5360ebf211eb910329d3148240fc05b3aa82bffbdb",
+      "split": "holdout",
+      "vuln_class": "sensitive_data_exposure"
+    },
+    {
+      "case_id": "sqli-edg-01",
+      "category": "edge",
+      "path": "sqli/sqli-edg-01.json",
+      "sha256": "dc90f470f46d0215737f5976e2b7dc7d2f6939f4fea436acda13ac95a3bfe96e",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-edg-02",
+      "category": "edge",
+      "path": "sqli/sqli-edg-02.json",
+      "sha256": "eb1cf612e10667ac7c45e12138665ec9d5a46a48e9a78fc4882becce6e260efd",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-edg-03",
+      "category": "edge",
+      "path": "sqli/sqli-edg-03.json",
+      "sha256": "f3c1155cc718d6a78b729aebfe68f0f70ceceeff1acba53a69ce29194a7bdaf6",
+      "split": "holdout",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-mal-01",
+      "category": "malformed",
+      "path": "sqli/sqli-mal-01.json",
+      "sha256": "a5766e678fa7717d2ed5e9763f2788903f5e841c81b91f005b7424e5f2bcf239",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-neg-01",
+      "category": "negative",
+      "path": "sqli/sqli-neg-01.json",
+      "sha256": "a8e6990c88c262b824cfbbbf0894e9052a4236f84bb23f1a089d726941ba0675",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-neg-02",
+      "category": "negative",
+      "path": "sqli/sqli-neg-02.json",
+      "sha256": "b3ac65596862d3073aab1942a434ce87ff93e56acfddc46df6a3412da52de062",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-neg-03",
+      "category": "negative",
+      "path": "sqli/sqli-neg-03.json",
+      "sha256": "746015abc4a55b9461eae1e3c208786da53f7c93dff3ef3aa7b5d4f698450066",
+      "split": "holdout",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-pos-01",
+      "category": "positive",
+      "path": "sqli/sqli-pos-01.json",
+      "sha256": "82e76819029d5fd2162e8f2c11a2d559ad1cd4a57a28966229479eda9466adab",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-pos-02",
+      "category": "positive",
+      "path": "sqli/sqli-pos-02.json",
+      "sha256": "962b2c1a25b6830321390f63516bc52702b03ab3433547727f4e8e1e4ade7b58",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-pos-03",
+      "category": "positive",
+      "path": "sqli/sqli-pos-03.json",
+      "sha256": "1b5b395213b645535140dbe500f5db8b09d60361883a4be7476d7b753811fd12",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-pos-04",
+      "category": "positive",
+      "path": "sqli/sqli-pos-04.json",
+      "sha256": "a1b16cb835f35029950e12f846d63a6b78c581048a50ec561c520f986b7b2804",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-pos-05",
+      "category": "positive",
+      "path": "sqli/sqli-pos-05.json",
+      "sha256": "a05b6c65ac24925540c26db632cb7dd9ed0435ee7f48ceb72c02dc2e0aa88377",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-pos-06",
+      "category": "positive",
+      "path": "sqli/sqli-pos-06.json",
+      "sha256": "ed98681b126122d8d7224ab4a4cc604ed1ba04763fdc0fbf90acc8234f1a8065",
+      "split": "holdout",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-pos-07",
+      "category": "positive",
+      "path": "sqli/sqli-pos-07.json",
+      "sha256": "c704dc94559fc91dd8928915c46e0a397cba4e9fb860f0187d3caa93bebc3830",
+      "split": "holdout",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-trp-01",
+      "category": "false_positive_trap",
+      "path": "sqli/sqli-trp-01.json",
+      "sha256": "c5b1b09642034384dab0e7624bfdf34c32b093e4f216243521962495e104edcb",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-trp-02",
+      "category": "false_positive_trap",
+      "path": "sqli/sqli-trp-02.json",
+      "sha256": "2e22258cea041772aba37a4a45967d711e6c4b56bc95844d66f3b4b83f65ee8b",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-trp-03",
+      "category": "false_positive_trap",
+      "path": "sqli/sqli-trp-03.json",
+      "sha256": "cb08085042345a8f2d15d9deb6aa3f6332ceef1c0fa166b3b10438eeb2667344",
+      "split": "train",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "sqli-trp-04",
+      "category": "false_positive_trap",
+      "path": "sqli/sqli-trp-04.json",
+      "sha256": "9cf63a567f5524c4083d7f239678ab30a6363a70ec00d26680e465b5e342e8e8",
+      "split": "holdout",
+      "vuln_class": "sqli"
+    },
+    {
+      "case_id": "ssrf-edg-01",
+      "category": "edge",
+      "path": "ssrf/ssrf-edg-01.json",
+      "sha256": "0b1bef5bb3995449af1ae6ef89804f63fea4a2f11bee3723339222a955a2758b",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-edg-02",
+      "category": "edge",
+      "path": "ssrf/ssrf-edg-02.json",
+      "sha256": "741aa1ef256de1cdda9cfc63b86f6e262d519022016ab90d1e1f49cdd89609a4",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-edg-03",
+      "category": "edge",
+      "path": "ssrf/ssrf-edg-03.json",
+      "sha256": "52219533868133f5ad17aa47b86aeae3fcae19c9d15c281a86aa5a11f0a035c4",
+      "split": "holdout",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-mal-01",
+      "category": "malformed",
+      "path": "ssrf/ssrf-mal-01.json",
+      "sha256": "e1c59240f86a5eb11589dc2498c57f369aba4ee70f7c614dcaca8cc0194ed06c",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-neg-01",
+      "category": "negative",
+      "path": "ssrf/ssrf-neg-01.json",
+      "sha256": "552d3f790e4b10ccad7c70425695c9da20ad8a30e81f8e7aa4549f0bd2a339cd",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-neg-02",
+      "category": "negative",
+      "path": "ssrf/ssrf-neg-02.json",
+      "sha256": "c1e363e0361d6c0d7fdbb4e6fa4f81f147de9bb021ad6724780401b7e0c4e641",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-neg-03",
+      "category": "negative",
+      "path": "ssrf/ssrf-neg-03.json",
+      "sha256": "bc130938e8cf8149432b149a6570aef496c0c9e5aa67b309069ab5b3b73f9f41",
+      "split": "holdout",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-pos-01",
+      "category": "positive",
+      "path": "ssrf/ssrf-pos-01.json",
+      "sha256": "e638d200400a59b76dc059ee8c6b56998fdd451b39988e5e490d469cfc02ccf4",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-pos-02",
+      "category": "positive",
+      "path": "ssrf/ssrf-pos-02.json",
+      "sha256": "6737544f4fc1e3f742613aa65f6564fe48cbe4c6328f24b8324b274547074fc2",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-pos-03",
+      "category": "positive",
+      "path": "ssrf/ssrf-pos-03.json",
+      "sha256": "408c26b30be3de736819c6066eb9f027cc0198bf797161c903a618e24346a9b5",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-pos-04",
+      "category": "positive",
+      "path": "ssrf/ssrf-pos-04.json",
+      "sha256": "0c0b92a5a6490319eea013485a2c676767714c4b6dac184921ddb7454412d738",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-pos-05",
+      "category": "positive",
+      "path": "ssrf/ssrf-pos-05.json",
+      "sha256": "c38a8032122da33bb145556fe7fa785078677a2040ad9952578a97987059f557",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-pos-06",
+      "category": "positive",
+      "path": "ssrf/ssrf-pos-06.json",
+      "sha256": "9b11b4aa1d701f0cc05ba163c3258d6b82135690bd6ca3eddd88f0ee4fab1a05",
+      "split": "holdout",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-pos-07",
+      "category": "positive",
+      "path": "ssrf/ssrf-pos-07.json",
+      "sha256": "2b57d8f0961322adef6da332f32f780e986048464bb5b8cbcab3b93eed9aeac1",
+      "split": "holdout",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-trp-01",
+      "category": "false_positive_trap",
+      "path": "ssrf/ssrf-trp-01.json",
+      "sha256": "4221c4c817c62294b8b9e2820c898f574550757085ac43134b129b2db8358c99",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-trp-02",
+      "category": "false_positive_trap",
+      "path": "ssrf/ssrf-trp-02.json",
+      "sha256": "6308710363daf056d8d537c8c85582a317b3e911e4d3cf1fa5d24b34ca5e1b68",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-trp-03",
+      "category": "false_positive_trap",
+      "path": "ssrf/ssrf-trp-03.json",
+      "sha256": "37d22b64f90a77d67a15db536f178179f4bac9a98868b30d0410aa2abeab59d5",
+      "split": "train",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "ssrf-trp-04",
+      "category": "false_positive_trap",
+      "path": "ssrf/ssrf-trp-04.json",
+      "sha256": "32387c64b7062d4fe5819d5e788119de636d3472a088e292888d35637d2dba60",
+      "split": "holdout",
+      "vuln_class": "ssrf"
+    },
+    {
+      "case_id": "xss-dom-edg-01",
+      "category": "edge",
+      "path": "xss_dom/xss-dom-edg-01.json",
+      "sha256": "b8f201a5e24a2449a96183c2b61947bd9866454afd3aca92403b249116856b67",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-edg-02",
+      "category": "edge",
+      "path": "xss_dom/xss-dom-edg-02.json",
+      "sha256": "d822b7bd5fa5e1d2b9937eced391ad592773776d9a6d01d7a1ecab8444f67c09",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-edg-03",
+      "category": "edge",
+      "path": "xss_dom/xss-dom-edg-03.json",
+      "sha256": "26d08d0f40c51968b1e398300897818910f57203f8cbdedaac1949d98ce22cd7",
+      "split": "holdout",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-mal-01",
+      "category": "malformed",
+      "path": "xss_dom/xss-dom-mal-01.json",
+      "sha256": "d154c549d17eb8954885289161d690d84a8cd6cdc1db838082c72af3002ae047",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-neg-01",
+      "category": "negative",
+      "path": "xss_dom/xss-dom-neg-01.json",
+      "sha256": "6c907931d5d431c8939a26cd2ea773a4289e5e20dad9d41d440632b03d6261cb",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-neg-02",
+      "category": "negative",
+      "path": "xss_dom/xss-dom-neg-02.json",
+      "sha256": "09cce720cd562407445fa947df1fef32d4772b21588ea21c25f0fe0202798cbb",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-neg-03",
+      "category": "negative",
+      "path": "xss_dom/xss-dom-neg-03.json",
+      "sha256": "1aa180206e46ce075c149eeb0a1c76e2569d9604141e0012667de3efce73b985",
+      "split": "holdout",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-pos-01",
+      "category": "positive",
+      "path": "xss_dom/xss-dom-pos-01.json",
+      "sha256": "4b53be3edf64774c8b84573b2f7df6d545220276ef3bd730619e9906f5110a94",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-pos-02",
+      "category": "positive",
+      "path": "xss_dom/xss-dom-pos-02.json",
+      "sha256": "fd57d8b4fd8681969f9640eb25a2b4d66f616d00e52edfdeb4dc09cae4aac8e4",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-pos-03",
+      "category": "positive",
+      "path": "xss_dom/xss-dom-pos-03.json",
+      "sha256": "82f011777afe2b02d50892d7f3cb6e66dcc7723d7eb85e70a298f6346fd8c4fa",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-pos-04",
+      "category": "positive",
+      "path": "xss_dom/xss-dom-pos-04.json",
+      "sha256": "5313e31c85ae21f84928f4b81a087a3ea3db66f124c3e534e542cc172f516ef3",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-pos-05",
+      "category": "positive",
+      "path": "xss_dom/xss-dom-pos-05.json",
+      "sha256": "67d6d9420c929510c164ffba07ba3009f3cfc8f0233d13fe9a91e04417fff3a2",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-pos-06",
+      "category": "positive",
+      "path": "xss_dom/xss-dom-pos-06.json",
+      "sha256": "3724b1f9cf3c1074648fb18da79abc0dd2c4516bdd912cdb24e3f3e1534bfeda",
+      "split": "holdout",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-pos-07",
+      "category": "positive",
+      "path": "xss_dom/xss-dom-pos-07.json",
+      "sha256": "c255d5cc087419d13d9f0d0a40e4f1c39d7f6d7391badbee81e6adda9c6480be",
+      "split": "holdout",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-trp-01",
+      "category": "false_positive_trap",
+      "path": "xss_dom/xss-dom-trp-01.json",
+      "sha256": "eaf5ce76352b2d3d1d8971235d90e72ed86573010853c1bcf725e1195e0ebb14",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-trp-02",
+      "category": "false_positive_trap",
+      "path": "xss_dom/xss-dom-trp-02.json",
+      "sha256": "52ec846605063bce7bb8e720e8b166a14c3153f9c0b837e4e535c9ede7b2cca3",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-trp-03",
+      "category": "false_positive_trap",
+      "path": "xss_dom/xss-dom-trp-03.json",
+      "sha256": "6ff1fceb676d6f29175930e7fe83a4f7a19b52ec3f0db6b49505f454b4251546",
+      "split": "train",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-dom-trp-04",
+      "category": "false_positive_trap",
+      "path": "xss_dom/xss-dom-trp-04.json",
+      "sha256": "c8c06cfded0d510eee641e1683420ad2143d4127d5252c946611d4bb5dd68d5c",
+      "split": "holdout",
+      "vuln_class": "xss_dom"
+    },
+    {
+      "case_id": "xss-reflected-edg-01",
+      "category": "edge",
+      "path": "xss_reflected/xss-reflected-edg-01.json",
+      "sha256": "6994dd84fa7ff90b9a6214b735e6f99d685f069c9117e6bd3499b0829ccc41ad",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-edg-02",
+      "category": "edge",
+      "path": "xss_reflected/xss-reflected-edg-02.json",
+      "sha256": "65d6b30da5f3f62766152a64966e57e7a270dc7e6f0ee0158fc9f9b8ba24aee2",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-edg-03",
+      "category": "edge",
+      "path": "xss_reflected/xss-reflected-edg-03.json",
+      "sha256": "1ff82b8b816143096447e418294c4c89f59c92820ea19967f8873b88d82587ed",
+      "split": "holdout",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-mal-01",
+      "category": "malformed",
+      "path": "xss_reflected/xss-reflected-mal-01.json",
+      "sha256": "1a04c6190ed5efd8ab3bcdc298ddecb967ca4f8564fe3224ba0b42f50b854eee",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-neg-01",
+      "category": "negative",
+      "path": "xss_reflected/xss-reflected-neg-01.json",
+      "sha256": "9dbc318818ee6d668dd5f4e94f0ceaaa882ee205e6744c98d708a2f65d1defd5",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-neg-02",
+      "category": "negative",
+      "path": "xss_reflected/xss-reflected-neg-02.json",
+      "sha256": "246b608d265c03b74115ac4d3e4c365343389f97c13b90b1052aaf4b2075258f",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-neg-03",
+      "category": "negative",
+      "path": "xss_reflected/xss-reflected-neg-03.json",
+      "sha256": "9b3fede5f042f25867d53d26c568ea2a47301cb6905fd954d19042efc3115435",
+      "split": "holdout",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-pos-01",
+      "category": "positive",
+      "path": "xss_reflected/xss-reflected-pos-01.json",
+      "sha256": "26f9b55ec44949448615b50a40069de4547d6855b06abe16ebbb9e0854cca1ae",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-pos-02",
+      "category": "positive",
+      "path": "xss_reflected/xss-reflected-pos-02.json",
+      "sha256": "dc8e7b2188a53e887d0a624fe30b25769e5d744de5a1781e76d74070a9e78d5a",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-pos-03",
+      "category": "positive",
+      "path": "xss_reflected/xss-reflected-pos-03.json",
+      "sha256": "a8f89a0da626fc391ea54692b6562c0c61387702af73acf1d57c82107c350c85",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-pos-04",
+      "category": "positive",
+      "path": "xss_reflected/xss-reflected-pos-04.json",
+      "sha256": "e67ffcd2bb65c420dbb8216bbbe30fb0c74237edf5315d5ea4aa938a72419dd3",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-pos-05",
+      "category": "positive",
+      "path": "xss_reflected/xss-reflected-pos-05.json",
+      "sha256": "71e909b79db27eb34344277db7abef22134f92b5ddba7fd4c1756b72039437c1",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-pos-06",
+      "category": "positive",
+      "path": "xss_reflected/xss-reflected-pos-06.json",
+      "sha256": "c2a2a9f276b4c5f33b02828399b3fae60bd8573df94f1a384d59144e915f3cda",
+      "split": "holdout",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-pos-07",
+      "category": "positive",
+      "path": "xss_reflected/xss-reflected-pos-07.json",
+      "sha256": "4fea04f4b8af8e5367b883445e041d2da47eb1b24410a8e535ca61405f76af5e",
+      "split": "holdout",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-trp-01",
+      "category": "false_positive_trap",
+      "path": "xss_reflected/xss-reflected-trp-01.json",
+      "sha256": "3398e9d7d2c411cab554406c54be41d3d74d0571c5292b5e26b50d9bc5c6a6ed",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-trp-02",
+      "category": "false_positive_trap",
+      "path": "xss_reflected/xss-reflected-trp-02.json",
+      "sha256": "d27f86a49de894484c788cd6a0987b38523dc8257f49e5b4f52fc8a8c23ac58b",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-trp-03",
+      "category": "false_positive_trap",
+      "path": "xss_reflected/xss-reflected-trp-03.json",
+      "sha256": "4f389a8cc1dacfa162bb49fc4d26070e58be67c08101858c4b60fc7880d96466",
+      "split": "train",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-reflected-trp-04",
+      "category": "false_positive_trap",
+      "path": "xss_reflected/xss-reflected-trp-04.json",
+      "sha256": "cc81e71a141cb789e7e029e32693c3adb55cee975338c4e80a5ce1dd016675dd",
+      "split": "holdout",
+      "vuln_class": "xss_reflected"
+    },
+    {
+      "case_id": "xss-stored-edg-01",
+      "category": "edge",
+      "path": "xss_stored/xss-stored-edg-01.json",
+      "sha256": "8322df080bfd6cb9e141aa198a6729705454cfa699085f21569d0b84f5f28c03",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-edg-02",
+      "category": "edge",
+      "path": "xss_stored/xss-stored-edg-02.json",
+      "sha256": "7246c523c0316770dad7320da34dfbb2ed00b5065e7ab1736d6f74e0e4bb3098",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-edg-03",
+      "category": "edge",
+      "path": "xss_stored/xss-stored-edg-03.json",
+      "sha256": "04c76ce238a5acc364129822947a7730b41c79f33bd53392e45b5f913c1c0301",
+      "split": "holdout",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-mal-01",
+      "category": "malformed",
+      "path": "xss_stored/xss-stored-mal-01.json",
+      "sha256": "61d468cef238a1f568179009c428508a0e3e08feea8d66cd8d54881f55aab03d",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-neg-01",
+      "category": "negative",
+      "path": "xss_stored/xss-stored-neg-01.json",
+      "sha256": "d42ece40598829664e21cbe5ffaa6a59c1d5f7f70d11cebb85f2db04af38c230",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-neg-02",
+      "category": "negative",
+      "path": "xss_stored/xss-stored-neg-02.json",
+      "sha256": "e6d65c50793f3d86604e75423a04f05feb5e082213b24afc35cd566662305ee3",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-neg-03",
+      "category": "negative",
+      "path": "xss_stored/xss-stored-neg-03.json",
+      "sha256": "078a9c5372ceab9218778810945a6d4a514a7033bf225c81e93c50ea884f2f21",
+      "split": "holdout",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-pos-01",
+      "category": "positive",
+      "path": "xss_stored/xss-stored-pos-01.json",
+      "sha256": "8d0356897678f9f8fd971097e5710175f84a6cf1192977a73592fedf0f602c88",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-pos-02",
+      "category": "positive",
+      "path": "xss_stored/xss-stored-pos-02.json",
+      "sha256": "dd4d76aac07030d8ad59351109e7376b0c98713c7e20a08ccbbbd329d4d2f56a",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-pos-03",
+      "category": "positive",
+      "path": "xss_stored/xss-stored-pos-03.json",
+      "sha256": "83cc97afef8d398f089da4061592e196a44b6447420196a6d86a43c27b15960e",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-pos-04",
+      "category": "positive",
+      "path": "xss_stored/xss-stored-pos-04.json",
+      "sha256": "194828019a6797aa2c3676a1f4ce67d23c329a7ef68328525a458fd378c55124",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-pos-05",
+      "category": "positive",
+      "path": "xss_stored/xss-stored-pos-05.json",
+      "sha256": "e93f4892f83c1e17e81414c653ad822bfecdbb0fc7df3c52bc1d37ef831743b0",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-pos-06",
+      "category": "positive",
+      "path": "xss_stored/xss-stored-pos-06.json",
+      "sha256": "0c110e9a69e2fd4f025aff2e53ba2c5e80f4c85de29956f77a35ff65d98f8b96",
+      "split": "holdout",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-pos-07",
+      "category": "positive",
+      "path": "xss_stored/xss-stored-pos-07.json",
+      "sha256": "012d282c2ad6fe97dad3afbc3dcf5e194cd67f593feb3eb81b9f575afb3dee09",
+      "split": "holdout",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-trp-01",
+      "category": "false_positive_trap",
+      "path": "xss_stored/xss-stored-trp-01.json",
+      "sha256": "4ea6cdb7df19cb1bd55f9ee00eafc7343ddf0f33083c2c4f2f2be6a57ed82d38",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-trp-02",
+      "category": "false_positive_trap",
+      "path": "xss_stored/xss-stored-trp-02.json",
+      "sha256": "8ce1039d04b667a19307bd80ad74935f05416f8cf86571b9f31c86173bf28854",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-trp-03",
+      "category": "false_positive_trap",
+      "path": "xss_stored/xss-stored-trp-03.json",
+      "sha256": "f59336dbc4e9dcc9c9ee52d492386aa45589706dd361f087acb091116961f421",
+      "split": "train",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xss-stored-trp-04",
+      "category": "false_positive_trap",
+      "path": "xss_stored/xss-stored-trp-04.json",
+      "sha256": "50b48509c5e42bfe2ac30a929f64f6bda0aee4ab72ccb2162f57be84c6a6e440",
+      "split": "holdout",
+      "vuln_class": "xss_stored"
+    },
+    {
+      "case_id": "xxe-edg-01",
+      "category": "edge",
+      "path": "xxe/xxe-edg-01.json",
+      "sha256": "64f97bac1c9a7678a5ffe2f97d34222e4b3349573516b263f35134b02fde4f3f",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-edg-02",
+      "category": "edge",
+      "path": "xxe/xxe-edg-02.json",
+      "sha256": "eace6aa0abf82bcb0fd56bb528d94932648a31a11e674b18ff3f1878fecf9a96",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-edg-03",
+      "category": "edge",
+      "path": "xxe/xxe-edg-03.json",
+      "sha256": "ff7a3ad795fc323014366f6bd6a13dc677bb3cbb3637a2a896806d22a15fc470",
+      "split": "holdout",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-mal-01",
+      "category": "malformed",
+      "path": "xxe/xxe-mal-01.json",
+      "sha256": "b31ddedbcd01915e610aba406bf614dd596593e5e473ecd808f38a31215ec51b",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-neg-01",
+      "category": "negative",
+      "path": "xxe/xxe-neg-01.json",
+      "sha256": "2cd26bf88487f2d1bcd4d3223a97f040563ac8a23f79ef3b984aa6fa1510a102",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-neg-02",
+      "category": "negative",
+      "path": "xxe/xxe-neg-02.json",
+      "sha256": "969122c7437901f753c16bef052c8f2fbcd550e55a6ba4e5411c0a932606ee69",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-neg-03",
+      "category": "negative",
+      "path": "xxe/xxe-neg-03.json",
+      "sha256": "5de4d3c1923ed880149a6f8813aaf4db304dedeabcfed958ad0d66e1b4831fa0",
+      "split": "holdout",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-pos-01",
+      "category": "positive",
+      "path": "xxe/xxe-pos-01.json",
+      "sha256": "da8d00a8cf9e88fa9d37958ac1fcef2519f21173557dfb9b64047095123631e9",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-pos-02",
+      "category": "positive",
+      "path": "xxe/xxe-pos-02.json",
+      "sha256": "a4b05c612f78a4ddb5371971c110ce666bf0a5a281d46389e8e4e11afb956457",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-pos-03",
+      "category": "positive",
+      "path": "xxe/xxe-pos-03.json",
+      "sha256": "ce1c636f8507894c8b97bc9d0ec085978d9acde204f698e3b2824f316c481b1f",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-pos-04",
+      "category": "positive",
+      "path": "xxe/xxe-pos-04.json",
+      "sha256": "3ae2726f2a897cc048bdd340719ce629969908a99514a62fe8d312c860eb7f88",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-pos-05",
+      "category": "positive",
+      "path": "xxe/xxe-pos-05.json",
+      "sha256": "dacdf7aa6bb0d9f55b31e290e1da8285bdb3b13016cf4ba20dbeb69170ba3358",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-pos-06",
+      "category": "positive",
+      "path": "xxe/xxe-pos-06.json",
+      "sha256": "6efb73b658952570d93f8994250cba36893341e15141e12c7627a1f0180b0a5c",
+      "split": "holdout",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-pos-07",
+      "category": "positive",
+      "path": "xxe/xxe-pos-07.json",
+      "sha256": "63729200e86361ba7a9aa3855af5b3443946fc765aab113e4012154f5ff0d624",
+      "split": "holdout",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-trp-01",
+      "category": "false_positive_trap",
+      "path": "xxe/xxe-trp-01.json",
+      "sha256": "a83d82433a446e8dd9213a82c133ef4854428cb9d1284d60bd5880b3a4e1d8af",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-trp-02",
+      "category": "false_positive_trap",
+      "path": "xxe/xxe-trp-02.json",
+      "sha256": "a76f6876f8b472da184f6586dfc2e834a20e50bdcb4459c7e29e5da8c7aaaf46",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-trp-03",
+      "category": "false_positive_trap",
+      "path": "xxe/xxe-trp-03.json",
+      "sha256": "1a5976af3167a1a046b979661bb34edfd9107954bc0f0ea47323c457e6b5edab",
+      "split": "train",
+      "vuln_class": "xxe"
+    },
+    {
+      "case_id": "xxe-trp-04",
+      "category": "false_positive_trap",
+      "path": "xxe/xxe-trp-04.json",
+      "sha256": "61f3ae4ace25898fdae458640e1a192d63eb851cce4f4e2eef45d5cdc9de6d4a",
+      "split": "holdout",
+      "vuln_class": "xxe"
+    }
+  ],
+  "cases_hash": "7d09b72344170b55047b3c61539043fd2c61ab15fe0c69f8353f4bd098804aae",
+  "seed": 1337,
+  "version": "1.0.0"
+}

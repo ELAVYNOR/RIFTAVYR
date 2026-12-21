@@ -1,0 +1,73 @@
+{
+  "case_id": "security-misconfiguration-pos-03",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-16",
+        "entry_id": "security-misconfiguration-pos-03-e1",
+        "expected_stage": "stage_16",
+        "location": {
+          "endpoint": "GET /api-docs",
+          "parameter": ""
+        },
+        "must_find": true,
+        "proof": "debug or administrative endpoint exposed without protection",
+        "severity": "medium",
+        "vuln_class": "security_misconfiguration"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "security-misconfiguration-pos-03-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "juice-shop",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.861,
+        "cwe": "CWE-16",
+        "duration_ms": 816.9,
+        "evidence": "debug or administrative endpoint exposed without protection",
+        "finding_id": "security-misconfiguration-pos-03-f1",
+        "location": {
+          "endpoint": "GET /api-docs?probe=1"
+        },
+        "owasp": "A05:2021",
+        "severity": "medium",
+        "stage_id": "stage_16",
+        "vuln_class": "misconfiguration"
+      }
+    ],
+    "run_id": "security-misconfiguration-pos-03-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 106.4,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 78.4,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 1886.3,
+        "stage_id": "stage_16",
+        "status": "ok"
+      }
+    ],
+    "target_id": "security-misconfiguration-pos-03-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "security_misconfiguration"
+}

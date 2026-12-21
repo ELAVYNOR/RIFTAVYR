@@ -1,0 +1,74 @@
+{
+  "case_id": "xss-stored-pos-03",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-79",
+        "entry_id": "xss-stored-pos-03-e1",
+        "expected_stage": "stage_22",
+        "location": {
+          "endpoint": "POST /rest/products/103/reviews",
+          "parameter": "message"
+        },
+        "must_find": true,
+        "proof": "probe marker was returned unescaped on a later page load",
+        "severity": "high",
+        "vuln_class": "xss_stored"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "xss-stored-pos-03-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "dvwa",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.936,
+        "cwe": "CWE-79",
+        "duration_ms": 695.8,
+        "evidence": "probe marker was returned unescaped on a later page load",
+        "finding_id": "xss-stored-pos-03-f1",
+        "location": {
+          "endpoint": "POST /rest/products/103/reviews?probe=1",
+          "parameter": "message"
+        },
+        "owasp": "A03:2021",
+        "severity": "high",
+        "stage_id": "stage_22",
+        "vuln_class": "persistent_xss"
+      }
+    ],
+    "run_id": "xss-stored-pos-03-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 120.7,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 263.4,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 579.5,
+        "stage_id": "stage_22",
+        "status": "ok"
+      }
+    ],
+    "target_id": "xss-stored-pos-03-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "xss_stored"
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "api-bola-neg-03",
+  "category": "negative",
+  "ground_truth": {
+    "clean_locations": [
+      {
+        "check_id": "api-bola-neg-03-c1",
+        "endpoint": "GET /identity/api/v2/vehicle/103/location",
+        "expected_stage": "stage_04",
+        "vuln_class": "api_bola"
+      }
+    ],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "api-bola-neg-03-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "api-bola-neg-03-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 51.5,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 85.6,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 1268.9,
+        "stage_id": "stage_04",
+        "status": "ok"
+      }
+    ],
+    "target_id": "api-bola-neg-03-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "api_bola"
+}

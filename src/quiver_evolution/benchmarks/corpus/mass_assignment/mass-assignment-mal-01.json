@@ -1,0 +1,45 @@
+{
+  "case_id": "mass-assignment-mal-01",
+  "category": "malformed",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "mass-assignment-mal-01-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "mass-assignment-mal-01-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 296.9,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 97.0,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 3220.5,
+        "error": "input rejected: response body could not be parsed",
+        "stage_id": "stage_13",
+        "status": "error"
+      }
+    ],
+    "target_id": "mass-assignment-mal-01-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "mass_assignment"
+}

@@ -1,0 +1,24 @@
+{
+  "critical_classes": [
+    "api_bola",
+    "broken_access_control",
+    "broken_auth",
+    "command_injection",
+    "insecure_deserialization",
+    "jwt_flaws",
+    "sqli",
+    "ssrf",
+    "xxe"
+  ],
+  "critical_recall_regression_tolerance": 0.0,
+  "maximum_false_positive_rate": 0.05,
+  "min_samples_for_metric": 3,
+  "minimum_cases": 300,
+  "minimum_classes": 15,
+  "minimum_holdout_cases_per_class": 4,
+  "minimum_holdout_fraction": 0.25,
+  "minimum_precision": 0.9,
+  "required_recall_improvement_ratio": 0.25,
+  "thresholds_version": "2.0.0",
+  "wilson_z": 1.96
+}

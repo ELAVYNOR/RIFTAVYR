@@ -1,0 +1,71 @@
+{
+  "case_id": "business-logic-trp-01",
+  "category": "false_positive_trap",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "business-logic-trp-01-target",
+    "traps": [
+      {
+        "expected_stage": "stage_07",
+        "location": {
+          "endpoint": "POST /workshop/api/shop/orders",
+          "parameter": "quantity"
+        },
+        "reason": "looks vulnerable but input is validated, encoded or ignored",
+        "trap_id": "business-logic-trp-01-t1",
+        "vuln_class": "business_logic"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.607,
+        "cwe": "CWE-840",
+        "duration_ms": 643.4,
+        "evidence": "workflow rule was bypassed and the server accepted the invalid state",
+        "finding_id": "business-logic-trp-01-f1",
+        "location": {
+          "endpoint": "POST /workshop/api/shop/orders?probe=1",
+          "parameter": "quantity"
+        },
+        "owasp": "A04:2021",
+        "severity": "medium",
+        "stage_id": "stage_07",
+        "vuln_class": "Business Logic Flaw"
+      }
+    ],
+    "run_id": "business-logic-trp-01-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 198.1,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 72.6,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 733.8,
+        "stage_id": "stage_07",
+        "status": "ok"
+      }
+    ],
+    "target_id": "business-logic-trp-01-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "business_logic"
+}

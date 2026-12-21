@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "mode": "demo",
+  "label": "Demo file contents: synthetic excerpts, not real output"
+ },
+ "files": {
+  "o01": {
+   "mime": "application/json",
+   "encoding": "text",
+   "content": "{\n  \"demo\": true,\n  \"hosts_mapped\": 12,\n  \"classifications\": {\"in_scope\": 3, \"out_of_scope\": 1, \"excluded\": 1}\n}"
+  },
+  "o02": {
+   "mime": "text/markdown",
+   "encoding": "text",
+   "content": "# Demo findings\n\nSynthetic summary only.\n\n- f01 high, open\n- f04 critical, open"
+  },
+  "o03": {
+   "mime": "application/json",
+   "encoding": "text",
+   "content": "{\n  \"demo\": true,\n  \"cycle\": 4,\n  \"candidates\": 12\n}"
+  },
+  "o04": {
+   "mime": "application/json",
+   "encoding": "text",
+   "content": "{\n  \"demo\": true,\n  \"batches\": 2,\n  \"receipt\": \"written\"\n}"
+  },
+  "o05": {
+   "mime": "text/plain",
+   "encoding": "text",
+   "content": "Demo agent notes (synthetic).\nTriage queue holds 2 tasks."
+  },
+  "o06": {
+   "mime": "text/html",
+   "encoding": "text",
+   "content": "<!doctype html><html><head><meta charset=\"utf-8\"><title>Demo captured pages</title></head><body><h1>Demo captured pages (synthetic)</h1><p>Inert preview. The script, handler and link below must never run.</p><script>document.title = \"script ran\";</script><img src=\"x\" onerror=\"document.title='handler ran'\"><a href=\"javascript:void(0)\">inert link</a></body></html>"
+  },
+  "o07": {
+   "mime": "text/csv",
+   "encoding": "text",
+   "content": "host,classification,checks,note\nhost-01.example.invalid,in_scope,4,\"quoted, with comma\"\nhost-02.example.invalid,in_scope,6,\nhost-03.example.invalid,out_of_scope,0,\"says \"\"hello\"\"\"\nhost-04.example.invalid,excluded,0,synthetic"
+  },
+  "o08": {
+   "mime": "image/png",
+   "encoding": "base64",
+   "content": "iVBORw0KGgoAAAANSUhEUgAAAGAAAAAwCAIAAABhdOiYAAAAd0lEQVR4nO3QIQ7AIBBEUU5Xy/0PUE9QSGwVmCZMm5d8vdl5pfWhReX4B+EBAgQIEKDgAAECBAhQcIAAAQIEKDhAgAABAvSoXvc2QIAAAQIECBAgQID+A/TWMECAAAECBAgQIECAvgGUNiztDiBAgAABCr4DaNMENB2Zwsxh6cEAAAAASUVORK5CYII="
+  },
+  "o09": {
+   "mime": "application/json",
+   "encoding": "text",
+   "content": "{\"demo\": true, \"items\": [1, 2,"
+  },
+  "o12": {
+   "mime": "application/octet-stream",
+   "encoding": "base64",
+   "content": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw=="
+  },
+  "o13": {
+   "mime": "text/markdown",
+   "encoding": "text",
+   "content": "# Demo notes\n\nSynthetic notes. Markup below must stay inert text.\n\n<script>alert('x')</script>\n\n[not a link](javascript:alert(1))\n\n```\ncode <b>block</b>\n```\n\n- item with **bold** and `code`\n- second item"
+  }
+ }
+}

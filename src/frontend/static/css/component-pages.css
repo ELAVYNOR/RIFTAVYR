@@ -1,0 +1,6 @@
+/* Component pages (Step 03). Shared by all five component dashboards. */
+.unavail { color: var(--text-muted); font-style: italic; font-weight: 500; border-bottom: 1px dashed var(--border-strong, var(--border)); }
+.row-actions { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; justify-content: flex-end; }
+.card__subhead { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-sm); color: var(--text-muted); font-weight: 600; }
+.comp-ago { font-weight: 400; }
+.page[data-component] .callout { margin: 0; }

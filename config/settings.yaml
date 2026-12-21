@@ -1,0 +1,515 @@
+# ==============================================================================
+# QUIVER settings.yaml  (one list, read top to bottom)
+# ==============================================================================
+# * Use stage IDs from core/stage_registry.py in comments and audit output.
+#   Execution order comes from STAGE_DEFINITIONS after optional stages are selected;
+#   there is no parallel numeric stage map in this file.
+#
+# * Section order below: ALL = every stage, then sections in the order of the
+#   first stage that uses them. Each section appears once.
+# * Stages with no settings of their own just use shared sections
+#   (timeouts, limits, scanner_tools, ...); they are
+#   tagged on those lines.
+# * AI transport selection is owned by QITO and configured only in the ai block below.
+#   API key values remain outside YAML; api_key_env is a reference to a local secret.
+# ==============================================================================
+
+
+# ------------------------------------------------------------------------------
+# ALL STAGES -- global switches
+# ------------------------------------------------------------------------------
+assessment:
+  # Retained for legacy assessment-policy compatibility; scope, authorization,
+  # egress and destructive-operation controls remain independently enforced.
+  mode: inactive
+
+# Master switch for the independent SQLMap assessment stage.
+sqlmap_enabled: true
+
+output_root: "output"       # consolidated_reporting, report_export_history (+ every stage writes here)
+baseline_scan_id: ""        # consolidated_reporting, report_export_history -- previous scan id for diff; "" = none
+
+# ------------------------------------------------------------------------------
+# AI EXECUTION -- QITO is the single authority for transport selection.
+# Change only ai.transport to switch between API and authenticated browser mode.
+# Never put an API-key value in this file; api_key_env is an environment reference.
+# ------------------------------------------------------------------------------
+ai:
+  enabled: true
+  transport: api                 # api | browser
+  api:
+    provider: meta
+    model: muse-spark-1.3
+    base_url: "https://api.meta.ai/v1"
+    api_key_env: QUIVER_LLM_API_KEY
+  browser:
+    provider: chatgpt
+    profile: default
+    headless: false   # true when the machine has no display
+
+tls:
+  verify_certificates: true # assessment_preflight, online_security_checks
+
+durability:
+  strict: false             # all stages -- true: fail when checkpoint/commit metadata cannot be written
+
+
+# ------------------------------------------------------------------------------
+# Quiver Evolution -- background learning from verified scan results.
+# Runs after http_probing; writes only under "QR upgradation/". No secrets here.
+# ------------------------------------------------------------------------------
+quiver_evolution:
+  enabled: true
+  required: false                 # true: refuse to scan if Evolution cannot start
+  autonomy_mode: review           # off | review (proposals only, never auto-applied)
+  artifact_dir: "QR upgradation"
+  shutdown_wait_sec: 120          # max wait for the worker after the scan ends
+  max_cycles_per_day: 24
+  max_candidates_per_cycle: 4
+  max_disk_mb: 512
+  max_cpu_seconds: 120
+  max_memory_mb: 1024
+
+
+# ------------------------------------------------------------------------------
+# SHARED -- timeouts (seconds). Each line is tagged with its stage.
+# The first three are the SHARED DEFAULT for every HTTP stage; stages below only
+# add their own longer limits where their tool needs it.
+# ------------------------------------------------------------------------------
+timeouts:
+  http_connect_sec: 10                 # DEFAULT: shared HTTP client timeout across network stages
+  http_read_sec: 20                    # DEFAULT: shared HTTP client timeout across network stages
+  max_redirects: 5                     # DEFAULT: shared HTTP redirect cap across network stages
+  subfinder_sec: 120                   # domain_enumeration
+  assetfinder_sec: 120                 # domain_enumeration
+  amass_sec: 1200                      # domain_enumeration (20 min; _run_amass allows up to 1800)
+  bbot_sec: 1200                       # domain_enumeration
+  dns_sec: 8                           # dns_intelligence_validation
+  whois_sec: 10                        # dns_intelligence_validation
+  httpx_sec: 120                       # http_probing
+  whatweb_sec: 120                     # http_probing
+  directory_scan_sec: 900              # directory_discovery
+  directory_connect_sec: 5             # directory_discovery
+  directory_read_sec: 8                # directory_discovery
+  katana_sec: 120                      # directory_discovery
+  feroxbuster_sec: 420                 # directory_discovery
+  gau_sec: 120                         # directory_discovery
+  waybackurls_sec: 120                 # directory_discovery
+  redirect_calibration_per_origin_sec: 120  # redirect_analysis
+  tls_sec: 45                          # online_security_checks (per-origin handshake timeout)
+  tls_revalidation_sec: 240            # online_security_checks targeted testssl.sh follow-up
+  testssl_sec: 600                     # online_security_checks
+  testssl_connect_sec: 20              # online_security_checks
+  testssl_openssl_sec: 10              # online_security_checks
+  nikto_sec: 120                       # security_review (Nikto per-request timeout)
+  nikto_execution_sec: 3600            # security_review (Nikto process wall timeout)
+  wpscan_sec: 120                      # security_review (WPScan per-request timeout)
+  wpscan_execution_sec: 3600           # security_review (WPScan process wall timeout)
+  nuclei_sec: 2400                     # nuclei_assessment
+  sqlmap_sec: 1800                     # sqlmap_assessment (per-candidate execution ceiling)
+  zap_assessment_sec: 3600             # zap_assessment (per-origin assessment ceiling)
+  source_runtime_line_window: 120      # source_runtime_correlation
+
+
+# ------------------------------------------------------------------------------
+# SHARED -- limits
+# ------------------------------------------------------------------------------
+limits:
+  # Shared request/concurrency and output safeguards. Stages 01–15 bypass the
+  # cumulative request quota so eligible work is not truncated. Stages 16–30
+  # retain later-stage quotas until their roadmap steps migrate them. Per-operation timeouts, cancellation, concurrency slots,
+  # and output-byte backpressure remain enforced.
+  max_concurrent_requests: 10
+  max_total_requests: null          # unlimited cumulative request count
+  requests_per_host_per_sec: 10
+  max_response_bytes: 5242880
+  max_concurrent_processes: 3
+  max_process_output_bytes: 2097152
+  max_scan_duration_sec: 14400              # retained for Nuclei/sandbox policies; not a core ResourceGovernor deadline
+  user_agent: "Quiver/0.2.0"
+  max_urls_per_stage: 5000                    # retained for later-stage consumers; Stages 01–15 do not use it as an inventory cap
+  # Per stage
+  http_method_discovery_enabled: true         # http_probing
+  http_probe_max_failure_ratio: 0.5           # http_probing
+  directory_host_failure_threshold: 3         # directory_discovery
+  redirect_max_failure_ratio: 0.5             # redirect_analysis
+  header_review_max_failure_ratio: 0.5        # security_review failure classification threshold
+  tls_max_failure_ratio: 0.5                  # online_security_checks
+  deep_checks_max_failure_ratio: 0.5          # authorization_idor, business_logic_checks
+  max_evidence_candidates: 10000              # evidence_verification
+
+
+# ------------------------------------------------------------------------------
+# SHARED -- external scanner gateway (every stage that runs a tool)
+# Direct-network scanners are disabled by default; enable them only for
+# explicitly authorized literal-IP assessments.
+# ------------------------------------------------------------------------------
+scanner_tools:
+  enabled: true
+  max_concurrency: 3
+  max_output_bytes: 16777216
+  max_output_records: null        # unlimited normalized scanner records
+  default_timeout_sec: 120
+  max_timeout_sec: 86400
+  max_rate: 50                             # retained for tools with explicit rate options; Stage 04 Naabu uses its native rate
+  max_threads: 20
+  max_scanner_concurrency: 64
+  max_aggression: 4
+  max_calls_per_scan: null        # unlimited tool calls per scan
+  max_calls_per_agent: null       # unlimited tool calls per agent
+  max_calls_per_tool: null        # unlimited calls per tool
+  require_egress_proxy: true
+  allow_direct_network_tools: auto
+  allow_fallbacks: true
+  wordlist_path: "config/wordlists/quiver-directories.txt"   # directory_discovery
+  templates_dir: "config/nuclei-templates"                   # nuclei_assessment
+  max_subfinder_time_sec: 86400   # domain_enumeration; per-operation hang ceiling
+  max_amass_time_min: 1440        # domain_enumeration; per-operation hang ceiling
+  arjun_wordlist_path: "config/wordlists/quiver-arjun-params.txt"  # api_js_intelligence
+  allow_time_based_sqlmap: true   # sqlmap_assessment
+  tool_settings:
+    naabu:                # network_service_mapping
+      timeout_ms: 5000
+    ffuf:                 # directory_discovery
+      max_extensions: 32
+      max_rate_limit: 500
+    dirsearch:            # directory_discovery
+      max_extensions: 32
+    arjun:                # api_js_intelligence
+      max_rate_limit: 500
+      max_time_limit_sec: 300
+      default_threads: 15
+      default_rate_limit: 100
+      default_timeout_sec: 10
+      default_execution_timeout_sec: 120
+    sqlmap:               # sqlmap_assessment
+      default_risk: 1
+      default_level: 1
+      default_threads: 1
+      default_timeout_sec: 30
+    wpscan:               # nuclei_assessment
+      max_enumeration_items: 8
+      default_enumerate: ["vp", "vt", "ap", "at", "cb", "dbe", "u", "m"]
+    nikto:                # nuclei_assessment
+      default_tuning: "x6"
+
+
+# ------------------------------------------------------------------------------
+# SHARED -- isolated agent execution across agent-enabled stages.
+# Input is mounted read-only at /input; /output and /tmp are bounded ephemeral
+# writable filesystems inside each container.
+# ------------------------------------------------------------------------------
+agent_sandbox:
+  enabled: true
+  backend: docker
+  image: "quiver-sandbox:py312"
+  proxy_container: "security-analyzer-egress-proxy"
+  proxy_url: "http://security-analyzer-egress-proxy:3128"
+  require_egress_proxy: true
+  default_network_mode: "none"
+  default_timeout_sec: 60
+  max_timeout_sec: 300
+  memory_mb: 256
+  cpu_count: 1.0
+  pids_limit: 64
+  max_concurrency: 2
+  max_log_bytes: 131072
+  max_script_bytes: 65536
+  read_only_input: true
+  controlled_write_workspace: "/output"
+  cleanup_on_finish: true
+  audit_actions: true
+
+
+# ------------------------------------------------------------------------------
+# domain_enumeration domain_enumeration -- subfinder / assetfinder follow-up profile
+# ------------------------------------------------------------------------------
+command_profiles:
+  schema_version: 1
+  stages:
+    domain_enumeration:
+      subfinder:
+      - strategy: followup_subdomain
+        mode: passive
+        phase: followup
+        options:
+          max_time_sec: 86400
+          all_sources: true
+        flags:
+        - flag: -all
+      assetfinder:
+      - strategy: followup_subdomain
+        mode: passive
+        phase: followup
+        inherent_max: true
+
+
+# ------------------------------------------------------------------------------
+# network_service_mapping network_service_mapping -- read-only cloud and infrastructure assessment (opt-in)
+# ------------------------------------------------------------------------------
+cloud_assessment:
+  enabled: false
+  timeout_sec: 60
+  iac_enabled: true
+  max_iac_file_bytes: 2097152
+  # Optional local image archives only; Trivy never pulls registry images.
+  container_image_archives: []
+  max_container_image_archive_bytes: 2147483648
+
+
+# ------------------------------------------------------------------------------
+# source_intake_analysis source_intake_analysis (also feeds source_runtime_correlation source_runtime_correlation)
+# ------------------------------------------------------------------------------
+sast:
+  schema_version: 1
+  source_root: .
+  rules_root: config/sast/rules
+  timeout_sec: 900
+  git_timeout_sec: 120
+  scanners:
+  - opengrep
+  - gitleaks
+  - gitleaks_history
+  - trufflehog
+  - trivy
+  - sbom
+  - bandit
+  - govulncheck
+
+
+# ------------------------------------------------------------------------------
+# auth_session_lifecycle auth_session_lifecycle -- login-testing gates (disabled by default)
+# ------------------------------------------------------------------------------
+auth_test_authorized: false
+hydra_password_list: null
+
+
+# ------------------------------------------------------------------------------
+# browser_capture browser_capture (the agent session concurrency controls also protect ai_agent_investigation)
+# ------------------------------------------------------------------------------
+browser:
+  browser_type: "chromium"
+  headless: true
+  lab_mode: false  # set true only for loopback/private lab targets
+  navigation_timeout_ms: 45000
+  navigation_retries: 1
+  navigation_retry_backoff_ms: 750
+  settle_wait_ms: 1200
+  capture_screenshots: true
+  record_har: true
+  har_mode: "minimal"
+  max_consecutive_failures: 5      # stop an identity after N failed navigations in a row
+  block_resource_types: ["media", "font"]
+  katana_enabled: true
+  katana_timeout_sec: 300
+  katana_request_timeout_sec: 10
+  katana_concurrency: 3
+  katana_rate_limit: 3
+  # ZAP is a coverage-gap crawler here; vulnerability assessment remains Stage 17.
+  zap_crawl_enabled: true
+  zap_client_spider_enabled: true
+  zap_ajax_spider_fallback: true
+  zap_client_browser: "firefox-headless"
+  zap_api_startup_timeout_sec: 45
+  zap_timeout_sec: 900
+  viewport:
+    width: 1366
+    height: 768
+  proxy:
+    enabled: true
+    backend: auto
+    bridge_url: http://127.0.0.1:1338
+    listener: http://127.0.0.1:8080
+    upstream: http://127.0.0.1:3128
+  # ai_agent_investigation agent browser controls (also bounded by the scope/egress engine)
+  max_agent_browser_sessions: 5
+  max_agent_browser_sessions_per_agent: 2
+  agent_operation_timeout_sec: 30
+  allow_websocket: true
+
+
+# ------------------------------------------------------------------------------
+# directory_discovery directory_discovery
+# ------------------------------------------------------------------------------
+wordlists:
+  # Point this to your larger wordlist (e.g. fetched via scripts/ops.py fetch-wordlists)
+  directories: "config/wordlists/quiver-directories.txt"
+
+
+# ------------------------------------------------------------------------------
+# network_packet_analysis network_packet_analysis
+# ------------------------------------------------------------------------------
+supplied_pcap_path: null
+packet_capture:
+  enabled: true
+  interface: "any"
+  duration_sec: 40
+  allow_sudo: true      # true only if passwordless sudo for tshark is configured
+  wire_fallback: true
+
+
+# ------------------------------------------------------------------------------
+# api_js_intelligence api_js_intelligence
+# ------------------------------------------------------------------------------
+api_js_intelligence:
+  # on = policy-controlled automatic approval for Arjun baseline discovery
+  # off = require an explicit human approval for every Arjun invocation
+  arjun_auto_approve: on
+
+
+# ------------------------------------------------------------------------------
+# threat_model_planning -- scan-scoped adaptive intelligence
+# Priority scores order work; they do not remove eligible hypotheses or tasks.
+# ------------------------------------------------------------------------------
+adaptive_intelligence:
+  enabled: true
+  memory_ttl_days:
+    verified_fact: 90
+    hypothesis: 14
+    failed_test: 14
+    historical_observation: 30
+    decision: 30
+    checkpoint: 30
+
+
+# ------------------------------------------------------------------------------
+# zap_assessment + nuclei_assessment -- independent assessment engines
+# ------------------------------------------------------------------------------
+zap_assessment:
+  enabled: true
+  baseline_enabled: true
+  active_scan_enabled: true
+  active_scan_authorized: true
+nuclei:
+  # Nuclei remains an independent vulnerability-detection stage.
+  enabled: true
+  tags: ""
+  # 0 = unlimited: scan every in-scope host/endpoint.
+  # Time budget grows with host count: max(timeouts.nuclei_sec, hosts * this).
+  per_host_timeout_sec: 600
+  # true = run Nuclei without legacy path exclusions
+  allow_with_excluded_paths: true
+  rate_limit: 150
+  concurrency: 50
+  bulk_size: 50
+  severities: "info,low,medium,high,critical"
+  automatic_scan: false
+  templates_dir: ""
+  inactivity_timeout_sec: 180
+
+
+# ------------------------------------------------------------------------------
+# Stage 20 authorization_idor + Stage 21 business_logic_checks
+# ------------------------------------------------------------------------------
+deep_checks:
+  # Stage 20/21 remain read-only; state-changing workflow probes require separate explicit approval.
+  allow_state_changing_probes: false  # authorization_idor, business_logic_checks
+  # Rewrite-header checks are read-only but opt-in because they alter routing behavior.
+  enable_rewrite_header_probes: true  # authorization_idor
+  inject_pagination_probe: true
+  # Read-only GET parameter canary probes (reflection, open redirect, error leaks).
+  enable_parameter_canary: true       # business_logic_checks
+
+
+# ------------------------------------------------------------------------------
+# credential_security_audit credential_security_audit
+# ------------------------------------------------------------------------------
+approved_hash_inventory_path: null
+# Hashcat uses a dedicated credential dictionary; never reuse directory-discovery lists.
+credential_audit_wordlist_path: null
+# Hashcat requires an operator-verified mode; null keeps it disabled.
+hashcat_hash_mode: null
+# Optional John the Ripper format override; null enables its own format handling.
+john_hash_format: null
+
+
+# ------------------------------------------------------------------------------
+# evidence_verification evidence_verification -- exploitation adapter gates + shared HTTP/proxy intelligence
+# (replay stays gated by the approval system and the trusted Quiver egress proxy)
+# ------------------------------------------------------------------------------
+metasploit_enabled: true
+metasploit_non_destructive_only: true
+
+proxy_intelligence:
+  enabled: true
+  history_page_size: 50
+  max_history_results: 200
+  max_raw_exchange_bytes: 2097152
+  max_inspection_body_chars: 12000
+  max_mutation_count: 32
+  max_mutation_body_bytes: 65536
+  requests_per_host_per_sec: 2
+  duplicate_suppression_ttl_sec: 30
+  replay_timeout_sec: 30
+  replay_max_response_bytes: 131072
+  allow_cross_origin_redirect_analysis: false
+
+
+# ------------------------------------------------------------------------------
+# ai_agent_investigation ai_agent_investigation (remediation remediation also uses specialists + agent_sandbox)
+# ------------------------------------------------------------------------------
+agent_limits:
+  # Candidate inventories are complete; QITO compresses the complete prompt.
+  max_parallel_agents: 4
+  max_verify_calls: 40
+
+dynamic_planning:
+  enabled: true
+  auto_dispatch: true
+  # No dynamic-task or per-observation count quota. Active-agent concurrency,
+  # task turn limits, recursion depth, no-progress detection and cancellation remain.
+  max_active_dynamic_agents: 5
+  max_depth: 5
+  max_turns_per_task: 24
+  max_noop_observations: 20
+
+# Converging rerun loop (reruns only on newly found items until nothing new appears).
+convergence:
+  # Stages 02, 11 drain their deduplicated, ledger-backed frontiers to exhaustion.
+  # null removes workload ceilings only; scanner operation timeouts, cancellation,
+  # scope checks, and adaptive process backpressure remain enforced.
+  domain_enumeration:
+    max_rounds: null
+    max_tasks: null
+    max_tasks_per_item: null
+    max_seconds: null
+    max_items: null
+  dns_intelligence_validation:
+    max_rounds: null
+    max_tasks: null
+    max_tasks_per_item: null
+    max_seconds: null
+    max_items: null
+  http_probing:
+    max_rounds: null
+    max_tasks: null
+    max_tasks_per_item: null
+    max_seconds: null
+    max_items: null
+  directory_discovery:
+    max_rounds: null
+    max_tasks: null
+    max_tasks_per_item: null
+    max_seconds: null
+    max_items: null
+  redirect_analysis:
+    max_rounds: null
+    max_tasks: null
+    max_tasks_per_item: null
+    max_seconds: null
+    max_items: null
+  enabled: true
+  max_rounds: 3
+  max_tasks: 3000
+  max_tasks_per_item: 2
+  max_parallel: 3
+  max_seconds: 900
+  max_items: 10000
+
+specialists:
+  enabled: true
+  runner: ai            # 'ai' = governed model runner; evidence_runner is evidence-only fallback
+  max_concurrency: 4
+  global_max_concurrency: 4
+  timeout_sec: 120
+  token_budget: 2000

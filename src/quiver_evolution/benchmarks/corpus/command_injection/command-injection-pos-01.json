@@ -1,0 +1,74 @@
+{
+  "case_id": "command-injection-pos-01",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-78",
+        "entry_id": "command-injection-pos-01-e1",
+        "expected_stage": "stage_08",
+        "location": {
+          "endpoint": "POST /vulnerabilities/exec/",
+          "parameter": "ip"
+        },
+        "must_find": true,
+        "proof": "command output marker appeared in the response",
+        "severity": "critical",
+        "vuln_class": "command_injection"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "command-injection-pos-01-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "dvwa",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.596,
+        "cwe": "CWE-78",
+        "duration_ms": 363.5,
+        "evidence": "command output marker appeared in the response",
+        "finding_id": "command-injection-pos-01-f1",
+        "location": {
+          "endpoint": "POST /vulnerabilities/exec/",
+          "parameter": "ip"
+        },
+        "owasp": "A03:2021",
+        "severity": "critical",
+        "stage_id": "stage_08",
+        "vuln_class": "os_command_injection"
+      }
+    ],
+    "run_id": "command-injection-pos-01-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 242.8,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 73.8,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 382.6,
+        "stage_id": "stage_08",
+        "status": "ok"
+      }
+    ],
+    "target_id": "command-injection-pos-01-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "command_injection"
+}

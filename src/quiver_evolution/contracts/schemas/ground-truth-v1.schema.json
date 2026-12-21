@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ground-truth-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "target_id", "entries", "traps", "clean_locations"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["ground-truth-v1"]},
+    "target_id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,96}$"},
+    "entries": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["entry_id", "vuln_class", "cwe", "severity", "location", "must_find", "expected_stage", "proof"],
+        "properties": {
+          "entry_id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"},
+          "vuln_class": {"type": "string", "minLength": 1, "maxLength": 96},
+          "cwe": {"type": "string", "pattern": "^CWE-\\d{1,5}$"},
+          "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"]},
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["endpoint"],
+            "properties": {
+              "endpoint": {"type": "string", "minLength": 1, "maxLength": 512},
+              "parameter": {"type": "string", "maxLength": 128}
+            }
+          },
+          "must_find": {"type": "boolean"},
+          "expected_stage": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"},
+          "proof": {"type": "string", "maxLength": 1000}
+        }
+      }
+    },
+    "traps": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["trap_id", "vuln_class", "location", "expected_stage", "reason"],
+        "properties": {
+          "trap_id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"},
+          "vuln_class": {"type": "string", "minLength": 1, "maxLength": 96},
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["endpoint"],
+            "properties": {
+              "endpoint": {"type": "string", "minLength": 1, "maxLength": 512},
+              "parameter": {"type": "string", "maxLength": 128}
+            }
+          },
+          "expected_stage": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"},
+          "reason": {"type": "string", "maxLength": 500}
+        }
+      }
+    },
+    "clean_locations": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "vuln_class", "endpoint", "expected_stage"],
+        "properties": {
+          "check_id": {"type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,128}$"},
+          "vuln_class": {"type": "string", "minLength": 1, "maxLength": 96},
+          "endpoint": {"type": "string", "minLength": 1, "maxLength": 512},
+          "expected_stage": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"}
+        }
+      }
+    }
+  }
+}

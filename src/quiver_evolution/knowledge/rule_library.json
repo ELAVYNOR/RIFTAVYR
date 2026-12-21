@@ -1,0 +1,906 @@
+{
+  "rules": [
+    {
+      "class": "api_bola",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-API_BOLA-01",
+      "stage_id": "stage_04",
+      "version": 1
+    },
+    {
+      "class": "api_bola",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-API_BOLA-02",
+      "stage_id": "stage_04",
+      "version": 1
+    },
+    {
+      "class": "api_bola",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-API_BOLA-03",
+      "stage_id": "stage_04",
+      "version": 1
+    },
+    {
+      "class": "broken_access_control",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-BROKEN_ACCESS_CONTROL-01",
+      "stage_id": "stage_05",
+      "version": 1
+    },
+    {
+      "class": "broken_access_control",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-BROKEN_ACCESS_CONTROL-02",
+      "stage_id": "stage_05",
+      "version": 1
+    },
+    {
+      "class": "broken_access_control",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-BROKEN_ACCESS_CONTROL-03",
+      "stage_id": "stage_05",
+      "version": 1
+    },
+    {
+      "class": "broken_auth",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-BROKEN_AUTH-01",
+      "stage_id": "stage_06",
+      "version": 1
+    },
+    {
+      "class": "broken_auth",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-BROKEN_AUTH-02",
+      "stage_id": "stage_06",
+      "version": 1
+    },
+    {
+      "class": "broken_auth",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-BROKEN_AUTH-03",
+      "stage_id": "stage_06",
+      "version": 1
+    },
+    {
+      "class": "business_logic",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-BUSINESS_LOGIC-01",
+      "stage_id": "stage_07",
+      "version": 1
+    },
+    {
+      "class": "business_logic",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-BUSINESS_LOGIC-02",
+      "stage_id": "stage_07",
+      "version": 1
+    },
+    {
+      "class": "business_logic",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-BUSINESS_LOGIC-03",
+      "stage_id": "stage_07",
+      "version": 1
+    },
+    {
+      "class": "command_injection",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-COMMAND_INJECTION-01",
+      "stage_id": "stage_08",
+      "version": 1
+    },
+    {
+      "class": "command_injection",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-COMMAND_INJECTION-02",
+      "stage_id": "stage_08",
+      "version": 1
+    },
+    {
+      "class": "command_injection",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-COMMAND_INJECTION-03",
+      "stage_id": "stage_08",
+      "version": 1
+    },
+    {
+      "class": "csrf",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-CSRF-01",
+      "stage_id": "stage_09",
+      "version": 1
+    },
+    {
+      "class": "csrf",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-CSRF-02",
+      "stage_id": "stage_09",
+      "version": 1
+    },
+    {
+      "class": "csrf",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-CSRF-03",
+      "stage_id": "stage_09",
+      "version": 1
+    },
+    {
+      "class": "excessive_data_exposure",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-EXCESSIVE_DATA_EXPOSURE-01",
+      "stage_id": "stage_10",
+      "version": 1
+    },
+    {
+      "class": "excessive_data_exposure",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-EXCESSIVE_DATA_EXPOSURE-02",
+      "stage_id": "stage_10",
+      "version": 1
+    },
+    {
+      "class": "excessive_data_exposure",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-EXCESSIVE_DATA_EXPOSURE-03",
+      "stage_id": "stage_10",
+      "version": 1
+    },
+    {
+      "class": "insecure_deserialization",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-INSECURE_DESERIALIZATION-01",
+      "stage_id": "stage_11",
+      "version": 1
+    },
+    {
+      "class": "insecure_deserialization",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-INSECURE_DESERIALIZATION-02",
+      "stage_id": "stage_11",
+      "version": 1
+    },
+    {
+      "class": "insecure_deserialization",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-INSECURE_DESERIALIZATION-03",
+      "stage_id": "stage_11",
+      "version": 1
+    },
+    {
+      "class": "jwt_flaws",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-JWT_FLAWS-01",
+      "stage_id": "stage_12",
+      "version": 1
+    },
+    {
+      "class": "jwt_flaws",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-JWT_FLAWS-02",
+      "stage_id": "stage_12",
+      "version": 1
+    },
+    {
+      "class": "jwt_flaws",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-JWT_FLAWS-03",
+      "stage_id": "stage_12",
+      "version": 1
+    },
+    {
+      "class": "mass_assignment",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-MASS_ASSIGNMENT-01",
+      "stage_id": "stage_13",
+      "version": 1
+    },
+    {
+      "class": "mass_assignment",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-MASS_ASSIGNMENT-02",
+      "stage_id": "stage_13",
+      "version": 1
+    },
+    {
+      "class": "mass_assignment",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-MASS_ASSIGNMENT-03",
+      "stage_id": "stage_13",
+      "version": 1
+    },
+    {
+      "class": "open_redirect",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-OPEN_REDIRECT-01",
+      "stage_id": "stage_14",
+      "version": 1
+    },
+    {
+      "class": "open_redirect",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-OPEN_REDIRECT-02",
+      "stage_id": "stage_14",
+      "version": 1
+    },
+    {
+      "class": "open_redirect",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-OPEN_REDIRECT-03",
+      "stage_id": "stage_14",
+      "version": 1
+    },
+    {
+      "class": "path_traversal",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-PATH_TRAVERSAL-01",
+      "stage_id": "stage_15",
+      "version": 1
+    },
+    {
+      "class": "path_traversal",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-PATH_TRAVERSAL-02",
+      "stage_id": "stage_15",
+      "version": 1
+    },
+    {
+      "class": "path_traversal",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-PATH_TRAVERSAL-03",
+      "stage_id": "stage_15",
+      "version": 1
+    },
+    {
+      "class": "security_misconfiguration",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SECURITY_MISCONFIGURATION-01",
+      "stage_id": "stage_16",
+      "version": 1
+    },
+    {
+      "class": "security_misconfiguration",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SECURITY_MISCONFIGURATION-02",
+      "stage_id": "stage_16",
+      "version": 1
+    },
+    {
+      "class": "security_misconfiguration",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SECURITY_MISCONFIGURATION-03",
+      "stage_id": "stage_16",
+      "version": 1
+    },
+    {
+      "class": "sensitive_data_exposure",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SENSITIVE_DATA_EXPOSURE-01",
+      "stage_id": "stage_17",
+      "version": 1
+    },
+    {
+      "class": "sensitive_data_exposure",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SENSITIVE_DATA_EXPOSURE-02",
+      "stage_id": "stage_17",
+      "version": 1
+    },
+    {
+      "class": "sensitive_data_exposure",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SENSITIVE_DATA_EXPOSURE-03",
+      "stage_id": "stage_17",
+      "version": 1
+    },
+    {
+      "class": "sqli",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SQLI-01",
+      "stage_id": "stage_18",
+      "version": 1
+    },
+    {
+      "class": "sqli",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SQLI-02",
+      "stage_id": "stage_18",
+      "version": 1
+    },
+    {
+      "class": "sqli",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SQLI-03",
+      "stage_id": "stage_18",
+      "version": 1
+    },
+    {
+      "class": "ssrf",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SSRF-01",
+      "stage_id": "stage_19",
+      "version": 1
+    },
+    {
+      "class": "ssrf",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SSRF-02",
+      "stage_id": "stage_19",
+      "version": 1
+    },
+    {
+      "class": "ssrf",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-SSRF-03",
+      "stage_id": "stage_19",
+      "version": 1
+    },
+    {
+      "class": "xss_dom",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XSS_DOM-01",
+      "stage_id": "stage_20",
+      "version": 1
+    },
+    {
+      "class": "xss_dom",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XSS_DOM-02",
+      "stage_id": "stage_20",
+      "version": 1
+    },
+    {
+      "class": "xss_dom",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XSS_DOM-03",
+      "stage_id": "stage_20",
+      "version": 1
+    },
+    {
+      "class": "xss_reflected",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XSS_REFLECTED-01",
+      "stage_id": "stage_21",
+      "version": 1
+    },
+    {
+      "class": "xss_reflected",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XSS_REFLECTED-02",
+      "stage_id": "stage_21",
+      "version": 1
+    },
+    {
+      "class": "xss_reflected",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XSS_REFLECTED-03",
+      "stage_id": "stage_21",
+      "version": 1
+    },
+    {
+      "class": "xss_stored",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XSS_STORED-01",
+      "stage_id": "stage_22",
+      "version": 1
+    },
+    {
+      "class": "xss_stored",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XSS_STORED-02",
+      "stage_id": "stage_22",
+      "version": 1
+    },
+    {
+      "class": "xss_stored",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XSS_STORED-03",
+      "stage_id": "stage_22",
+      "version": 1
+    },
+    {
+      "class": "xxe",
+      "description": "response body matches a documented signature for the class",
+      "enabled": true,
+      "kind": "signature",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XXE-01",
+      "stage_id": "stage_23",
+      "version": 1
+    },
+    {
+      "class": "xxe",
+      "description": "paired probe responses differ consistently",
+      "enabled": true,
+      "kind": "differential",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XXE-02",
+      "stage_id": "stage_23",
+      "version": 1
+    },
+    {
+      "class": "xxe",
+      "description": "probe marker appears in an exploitable context",
+      "enabled": true,
+      "kind": "context",
+      "min_confidence": 0.5,
+      "performance": {
+        "false_positives": null,
+        "status": "unmeasured",
+        "true_positives": null
+      },
+      "rule_id": "RL-XXE-03",
+      "stage_id": "stage_23",
+      "version": 1
+    }
+  ],
+  "schema_version": "rule-library-v1",
+  "version": "1.0.0"
+}

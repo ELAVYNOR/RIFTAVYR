@@ -1,0 +1,58 @@
+{
+  "case_id": "xss-reflected-pos-07",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-79",
+        "entry_id": "xss-reflected-pos-07-e1",
+        "expected_stage": "stage_21",
+        "location": {
+          "endpoint": "GET /vulnerabilities/xss_r/",
+          "parameter": "name"
+        },
+        "must_find": true,
+        "proof": "probe marker was reflected unescaped inside an HTML context",
+        "severity": "medium",
+        "vuln_class": "xss_reflected"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "xss-reflected-pos-07-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "dvwa",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "xss-reflected-pos-07-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 172.9,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 208.0,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 1868.9,
+        "stage_id": "stage_21",
+        "status": "ok"
+      }
+    ],
+    "target_id": "xss-reflected-pos-07-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "xss_reflected"
+}

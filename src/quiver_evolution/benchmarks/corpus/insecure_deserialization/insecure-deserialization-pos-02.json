@@ -1,0 +1,85 @@
+{
+  "case_id": "insecure-deserialization-pos-02",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-502",
+        "entry_id": "insecure-deserialization-pos-02-e1",
+        "expected_stage": "stage_11",
+        "location": {
+          "endpoint": "POST /api/session/restore",
+          "parameter": "state"
+        },
+        "must_find": true,
+        "proof": "unsafe object deserialization caused observable behaviour change",
+        "severity": "critical",
+        "vuln_class": "insecure_deserialization"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "insecure-deserialization-pos-02-target",
+    "traps": [
+      {
+        "expected_stage": "stage_11",
+        "location": {
+          "endpoint": "POST /rest/state",
+          "parameter": "payload"
+        },
+        "reason": "sibling endpoint validates and encodes input correctly",
+        "trap_id": "insecure-deserialization-pos-02-t1",
+        "vuln_class": "insecure_deserialization"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "webgoat",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.581,
+        "cwe": "CWE-502",
+        "duration_ms": 136.2,
+        "evidence": "unsafe object deserialization caused observable behaviour change",
+        "finding_id": "insecure-deserialization-pos-02-f1",
+        "location": {
+          "endpoint": "POST /api/session/restore?probe=1",
+          "parameter": "state"
+        },
+        "owasp": "A08:2021",
+        "severity": "critical",
+        "stage_id": "stage_11",
+        "vuln_class": "deserialization"
+      }
+    ],
+    "run_id": "insecure-deserialization-pos-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 246.3,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 97.8,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 1286.5,
+        "stage_id": "stage_11",
+        "status": "ok"
+      }
+    ],
+    "target_id": "insecure-deserialization-pos-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "insecure_deserialization"
+}

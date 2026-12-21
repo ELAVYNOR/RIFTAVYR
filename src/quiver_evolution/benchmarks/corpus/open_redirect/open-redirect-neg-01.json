@@ -1,0 +1,51 @@
+{
+  "case_id": "open-redirect-neg-01",
+  "category": "negative",
+  "ground_truth": {
+    "clean_locations": [
+      {
+        "check_id": "open-redirect-neg-01-c1",
+        "endpoint": "GET /redirect",
+        "expected_stage": "stage_14",
+        "vuln_class": "open_redirect"
+      }
+    ],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "open-redirect-neg-01-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "juice-shop",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "open-redirect-neg-01-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 239.4,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 270.0,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 1742.8,
+        "stage_id": "stage_14",
+        "status": "ok"
+      }
+    ],
+    "target_id": "open-redirect-neg-01-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "open_redirect"
+}

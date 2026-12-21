@@ -1,0 +1,14 @@
+# LAB USE ONLY. Keep this private-network exception out of real scan scopes.
+allowed_domains:
+  - localhost
+allowed_cidrs:
+  - 127.0.0.1/32
+include_subdomains: false
+allowed_schemes:
+  - http
+allowed_ports:
+  - 3000
+  - 8081
+excluded_paths:
+  - /logout
+allow_private_ips: true

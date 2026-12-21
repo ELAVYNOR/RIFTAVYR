@@ -1,0 +1,55 @@
+{
+  "case_id": "business-logic-trp-04",
+  "category": "false_positive_trap",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "business-logic-trp-04-target",
+    "traps": [
+      {
+        "expected_stage": "stage_07",
+        "location": {
+          "endpoint": "POST /workshop/api/shop/orders",
+          "parameter": "quantity"
+        },
+        "reason": "looks vulnerable but input is validated, encoded or ignored",
+        "trap_id": "business-logic-trp-04-t1",
+        "vuln_class": "business_logic"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "business-logic-trp-04-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 115.1,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 96.2,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 3551.5,
+        "stage_id": "stage_07",
+        "status": "ok"
+      }
+    ],
+    "target_id": "business-logic-trp-04-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "business_logic"
+}

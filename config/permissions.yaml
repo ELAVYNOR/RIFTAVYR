@@ -1,0 +1,192 @@
+schema_version: 1
+default_max_risk: read_only
+deny_destructive: true
+tools:
+  read_stage_*:
+    risk: read_only
+  execute_stage_*:
+    risk: controlled_test
+  sqlmap:
+    risk: controlled_test
+    always_approve: false
+  arjun:
+    risk: controlled_test
+    always_approve: true
+  nuclei:
+    risk: controlled_test
+  nmap:
+    risk: controlled_test
+  ffuf:
+    risk: controlled_test
+  httpx:
+    risk: controlled_test
+  katana:
+    risk: controlled_test
+  subfinder:
+    risk: read_only
+  naabu:
+    risk: controlled_test
+  dirsearch:
+    risk: controlled_test
+  whatweb:
+    risk: controlled_test
+  testssl.sh:
+    risk: controlled_test
+  assetfinder:
+    risk: read_only
+  amass:
+    risk: read_only
+  bbot:
+    risk: read_only
+  crtsh:
+    risk: read_only
+  findomain:
+    risk: read_only
+  gau:
+    risk: read_only
+  waybackurls:
+    risk: read_only
+  feroxbuster:
+    risk: controlled_test
+  theharvester:
+    risk: read_only
+  dnsrecon:
+    risk: read_only
+  tcptraceroute:
+    risk: controlled_test
+  nikto:
+    risk: controlled_test
+    always_approve: false
+  wpscan:
+    risk: controlled_test
+    always_approve: false
+  hydra:
+    risk: state_changing
+    always_approve: true
+  tshark:
+    risk: read_only
+  john:
+    risk: state_changing
+    always_approve: true
+  hashcat:
+    risk: state_changing
+    always_approve: true
+  zap-baseline.py:
+    risk: controlled_test
+    always_approve: false
+  zap-full-scan.py:
+    risk: controlled_test
+    always_approve: false
+  jwt_tool:
+    risk: state_changing
+    always_approve: true
+  active_probe_*:
+    risk: active_probe
+    always_approve: true
+agents:
+  coordinator-agent:
+    max_risk: controlled_test
+    allowed_capabilities:
+    - scanner_execution
+    - assessment_preflight
+    - threat_model_planning
+  recon-agent:
+    max_risk: controlled_test
+    allowed_capabilities:
+    - scanner_execution
+    - domain_enumeration
+    - dns_intelligence_validation
+    - network_service_mapping
+    - network_packet_analysis
+    - browser_capture
+    - directory_discovery
+    - http_probing
+    - redirect_analysis
+    - sandbox_execution
+    - proxy_read
+    - proxy_replay
+    - sast_scan
+    - dependency_audit
+    - mcp_discovery
+    - mcp_call
+  api-agent:
+    # SQLMap is exposed only through the bounded sqlmap_assessment pipeline stage.
+    max_risk: state_changing
+    allowed_capabilities:
+    - scanner_execution
+    - security_review
+    - online_security_checks
+    - api_js_intelligence
+    - nuclei_assessment
+    - sandbox_execution
+    - proxy_read
+    - proxy_replay
+    - sast_scan
+    - dependency_audit
+    - mcp_discovery
+    - mcp_call
+    - source_correlation
+  authentication-agent:
+    # Hydra is the only currently registered state-changing scanner for this role;
+    # its per-invocation human approval remains mandatory below.
+    max_risk: state_changing
+    allowed_capabilities:
+    - scanner_execution
+    - auth_session_lifecycle
+    - sandbox_execution
+    - proxy_read
+    - proxy_replay
+    - sast_scan
+    - dependency_audit
+    - mcp_discovery
+    - mcp_call
+  authorization-agent:
+    max_risk: controlled_test
+    allowed_capabilities:
+    - scanner_execution
+    - authorization_idor
+    - sandbox_execution
+    - proxy_read
+    - proxy_replay
+    - sast_scan
+    - dependency_audit
+    - mcp_discovery
+    - mcp_call
+  business-logic-agent:
+    max_risk: controlled_test
+    allowed_capabilities:
+    - scanner_execution
+    - business_logic_checks
+    - sandbox_execution
+    - proxy_read
+    - proxy_replay
+    - sast_scan
+    - dependency_audit
+    - mcp_discovery
+    - mcp_call
+  verification-agent:
+    # John/Hashcat are offline-only, state-changing credential audits and always require approval.
+    max_risk: state_changing
+    allowed_capabilities:
+    - scanner_execution
+    - evidence_verification
+    - credential_security_audit
+    - proxy_read
+    - sast_scan
+    - mcp_discovery
+    - source_correlation
+  reporting-agent:
+    max_risk: read_only
+    allowed_capabilities:
+    - consolidated_reporting
+    - report_export_history
+  sast-agent:
+    max_risk: controlled_test
+    allowed_capabilities:
+    - sast_scan
+    - dependency_audit
+    - mcp_discovery
+    - mcp_call
+    - source_correlation
+    - source_intake_analysis
+    - source_runtime_correlation

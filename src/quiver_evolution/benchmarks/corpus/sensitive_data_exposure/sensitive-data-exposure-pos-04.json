@@ -1,0 +1,84 @@
+{
+  "case_id": "sensitive-data-exposure-pos-04",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-200",
+        "entry_id": "sensitive-data-exposure-pos-04-e1",
+        "expected_stage": "stage_17",
+        "location": {
+          "endpoint": "GET /identity/api/v2/user/dashboard",
+          "parameter": ""
+        },
+        "must_find": true,
+        "proof": "response contained fields that should not be public",
+        "severity": "medium",
+        "vuln_class": "sensitive_data_exposure"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "sensitive-data-exposure-pos-04-target",
+    "traps": [
+      {
+        "expected_stage": "stage_17",
+        "location": {
+          "endpoint": "GET /community/api/v2/community/posts",
+          "parameter": "id"
+        },
+        "reason": "sibling endpoint validates and encodes input correctly",
+        "trap_id": "sensitive-data-exposure-pos-04-t1",
+        "vuln_class": "sensitive_data_exposure"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.697,
+        "cwe": "CWE-200",
+        "duration_ms": 283.2,
+        "evidence": "response contained fields that should not be public",
+        "finding_id": "sensitive-data-exposure-pos-04-f1",
+        "location": {
+          "endpoint": "GET /identity/api/v2/user/dashboard"
+        },
+        "owasp": "A02:2021",
+        "severity": "medium",
+        "stage_id": "stage_17",
+        "vuln_class": "data_exposure"
+      }
+    ],
+    "run_id": "sensitive-data-exposure-pos-04-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 67.2,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 56.1,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 1196.7,
+        "stage_id": "stage_17",
+        "status": "ok"
+      }
+    ],
+    "target_id": "sensitive-data-exposure-pos-04-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "sensitive_data_exposure"
+}

@@ -1,0 +1,13 @@
+# Explicit opt-in only: grants the Quiver scanner container access to a Docker API.
+# Prefer a rootless daemon socket. Docker API access is host-administrator-equivalent.
+services:
+  security-analyzer:
+    group_add:
+      - "${QUIVER_DOCKER_SOCKET_GID:-1000}"
+    volumes:
+      - type: bind
+        source: ${QUIVER_DOCKER_SOCKET_PATH:?Set QUIVER_DOCKER_SOCKET_PATH to an authorized Docker socket}
+        target: /var/run/docker.sock
+        read_only: false
+        bind:
+          create_host_path: false

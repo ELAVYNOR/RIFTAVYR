@@ -1,0 +1,69 @@
+{
+  "case_id": "xss-dom-pos-06",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-79",
+        "entry_id": "xss-dom-pos-06-e1",
+        "expected_stage": "stage_20",
+        "location": {
+          "endpoint": "GET /#/welcome",
+          "parameter": "banner"
+        },
+        "must_find": true,
+        "proof": "client-side sink received the probe marker from a URL source",
+        "severity": "medium",
+        "vuln_class": "xss_dom"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "xss-dom-pos-06-target",
+    "traps": [
+      {
+        "expected_stage": "stage_20",
+        "location": {
+          "endpoint": "GET /#/search",
+          "parameter": "q"
+        },
+        "reason": "sibling endpoint validates and encodes input correctly",
+        "trap_id": "xss-dom-pos-06-t1",
+        "vuln_class": "xss_dom"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "juice-shop",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "xss-dom-pos-06-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 101.7,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 269.3,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 2728.5,
+        "stage_id": "stage_20",
+        "status": "ok"
+      }
+    ],
+    "target_id": "xss-dom-pos-06-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "xss_dom"
+}

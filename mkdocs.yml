@@ -1,0 +1,42 @@
+site_name: Quiver
+site_description: Review Quiver runs, evidence, reports and configuration.
+repo_name: Quiver-Security/Quiver
+repo_url: https://github.com/Quiver-Security/Quiver
+edit_uri: ""
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: teal
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+nav:
+  - Home: index.md
+  - Review a run:
+      - Local preview: quickstart.md
+      - Status and reports: usage.md
+      - Configuration: reference.md
+  - How Quiver works:
+      - Architecture: architecture.md
+      - Integrations: integrations.md
+      - Evolution: evolution.md
+  - Maintain the project:
+      - Development: development.md
+      - Implementation ledger: implementation_ledger.md
+      - Versioning: VERSIONING.md

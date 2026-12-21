@@ -1,0 +1,74 @@
+{
+  "case_id": "insecure-deserialization-edg-02",
+  "category": "edge",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-502",
+        "entry_id": "insecure-deserialization-edg-02-e1",
+        "expected_stage": "stage_11",
+        "location": {
+          "endpoint": "POST /api/session/restore",
+          "parameter": "json.profile.name"
+        },
+        "must_find": true,
+        "proof": "unsafe object deserialization caused observable behaviour change",
+        "severity": "critical",
+        "vuln_class": "insecure_deserialization"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "insecure-deserialization-edg-02-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "webgoat",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.789,
+        "cwe": "CWE-502",
+        "duration_ms": 96.7,
+        "evidence": "unsafe object deserialization caused observable behaviour change",
+        "finding_id": "insecure-deserialization-edg-02-f1",
+        "location": {
+          "endpoint": "POST /api/session/restore?probe=1",
+          "parameter": "json.profile.name"
+        },
+        "owasp": "A08:2021",
+        "severity": "critical",
+        "stage_id": "stage_11",
+        "vuln_class": "deserialization"
+      }
+    ],
+    "run_id": "insecure-deserialization-edg-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 98.2,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 226.7,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 2707.1,
+        "stage_id": "stage_11",
+        "status": "ok"
+      }
+    ],
+    "target_id": "insecure-deserialization-edg-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "insecure_deserialization"
+}

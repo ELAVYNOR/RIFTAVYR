@@ -1,0 +1,69 @@
+{
+  "case_id": "mass-assignment-pos-02",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-915",
+        "entry_id": "mass-assignment-pos-02-e1",
+        "expected_stage": "stage_13",
+        "location": {
+          "endpoint": "PUT /identity/api/v2/user/profile",
+          "parameter": "role"
+        },
+        "must_find": true,
+        "proof": "server accepted and applied a protected property supplied by the client",
+        "severity": "high",
+        "vuln_class": "mass_assignment"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "mass-assignment-pos-02-target",
+    "traps": [
+      {
+        "expected_stage": "stage_13",
+        "location": {
+          "endpoint": "POST /identity/api/auth/signup",
+          "parameter": "credit"
+        },
+        "reason": "sibling endpoint validates and encodes input correctly",
+        "trap_id": "mass-assignment-pos-02-t1",
+        "vuln_class": "mass_assignment"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "mass-assignment-pos-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 282.0,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 175.6,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 421.4,
+        "stage_id": "stage_13",
+        "status": "ok"
+      }
+    ],
+    "target_id": "mass-assignment-pos-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "mass_assignment"
+}

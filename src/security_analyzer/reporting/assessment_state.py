@@ -1,0 +1,119 @@
+"""Safe assessment export/import with path traversal and symlink defenses."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import tarfile
+import tempfile
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+
+
+def durability_status(scan_dir: str | Path) -> dict[str, Any]:
+    """Checkpoint integrity status for an exported/imported assessment."""
+    base = Path(scan_dir)
+    path = base / "runtime" / "workflow_state.json"
+    if path.is_symlink() or not path.is_file():
+        return {"checkpoint": "absent"}
+    try:
+        env = json.loads(path.read_text(encoding="utf-8"))
+        state = env["state"]
+        from security_analyzer.runtime.durability.workflow_state import canonical_digest
+        ok = env.get("checkpoint_sha256") == canonical_digest(state)
+        return {"checkpoint": "valid" if ok else "corrupted",
+                "completed": len(state.get("buckets", {}).get("completed", []))}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {"checkpoint": "corrupted"}
+
+
+class AssessmentState:
+    MANIFEST="quiver-assessment-manifest.json"
+    def export(self, scan_dir: str|Path, destination: str|Path) -> dict[str,Any]:
+        raw_source=Path(scan_dir)
+        if raw_source.is_symlink(): raise ValueError("scan directory must not be a symlink")
+        source=raw_source.resolve(); dest=Path(destination).resolve()
+        if not source.is_dir(): raise ValueError("scan directory must be a real directory")
+        try: dest.relative_to(source)
+        except ValueError: pass
+        else: raise ValueError("export archive must be outside the scan directory")
+        files=[]
+        for path in sorted(source.rglob("*")):
+            if path.is_symlink(): raise ValueError(f"symlink is not exportable: {path.relative_to(source)}")
+            if not path.is_file(): continue
+            rel=path.relative_to(source).as_posix()
+            parts={part.lower() for part in Path(rel).parts}
+            sensitive_parts={"secrets","credentials","auth_profiles","storage_state","cookies","tokens","private_keys","agent_runtime","runtime"}
+            filename_lower=Path(rel).name.lower()
+            if rel.endswith((".pem",".key")) or parts & sensitive_parts or any(term in filename_lower for term in ("secret","credential","token","auth_session","storage_state")):
+                continue
+            size=path.stat().st_size
+            if size > 200*1024*1024: raise ValueError(f"file exceeds export limit: {rel}")
+            data=path.read_bytes()
+            digest=hashlib.sha256(data).hexdigest()
+            files.append({"path":rel,"sha256":digest,"size":size})
+        manifest={"schema_version":1,"scan_id":source.name,"files":files}
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp: tmp_path=Path(tmp.name)
+        try:
+            with tarfile.open(tmp_path,"w:gz") as archive:
+                for item in files: archive.add(source/item["path"],arcname=item["path"],recursive=False)
+                info=tarfile.TarInfo(self.MANIFEST); data=json.dumps(manifest,sort_keys=True,indent=2).encode()
+                info.size=len(data); info.mode=0o600
+                import io; archive.addfile(info,io.BytesIO(data))
+            os.replace(tmp_path,dest)
+        finally:
+            if tmp_path.exists(): tmp_path.unlink()
+        return {"archive":str(dest),"scan_id":source.name,"file_count":len(files),"manifest":manifest}
+    def import_archive(self, archive_path: str|Path, destination_root: str|Path) -> dict[str,Any]:
+        root=Path(destination_root).resolve(); root.mkdir(parents=True,exist_ok=True)
+        with tarfile.open(archive_path,"r:gz") as archive:
+            members=archive.getmembers()
+            if len(members)>100000: raise ValueError("archive contains too many entries")
+            names=set()
+            total_size=0
+            for member in members:
+                normalized_name=member.name.replace("\\","/")
+                p=PurePosixPath(normalized_name)
+                total_size += max(0,member.size)
+                if (p.is_absolute() or ".." in p.parts or "\x00" in member.name
+                    or (p.parts and p.parts[0].endswith(":"))
+                    or not member.isfile() or member.issym() or member.islnk()
+                    or member.size > 200*1024*1024 or total_size > 2*1024*1024*1024):
+                    raise ValueError(f"unsafe or oversized archive member: {member.name}")
+                if member.name in names: raise ValueError("duplicate archive path")
+                names.add(member.name)
+            manifest_member=archive.extractfile(self.MANIFEST)
+            if manifest_member is None: raise ValueError("assessment manifest missing")
+            manifest=json.load(manifest_member)
+            if manifest.get("schema_version")!=1: raise ValueError("unsupported assessment manifest")
+            scan_id=str(manifest.get("scan_id") or "")
+            if (not scan_id or scan_id in {".",".."} or "/" in scan_id
+                or "\\" in scan_id or ":" in scan_id or any(ord(ch)<32 for ch in scan_id)):
+                raise ValueError("invalid scan ID")
+            expected={row["path"]:row for row in manifest.get("files",[])}
+            actual=names-{self.MANIFEST}
+            if actual!=set(expected): raise ValueError("archive contents do not match manifest")
+            target=(root/scan_id).resolve()
+            if target.parent!=root or target.exists(): raise ValueError("destination exists or escapes destination root")
+            staging=Path(tempfile.mkdtemp(prefix=".quiver-import-",dir=root))
+            try:
+                for name in sorted(actual):
+                    rel=PurePosixPath(name)
+                    out=staging.joinpath(*rel.parts)
+                    out.parent.mkdir(parents=True,exist_ok=True)
+                    stream=archive.extractfile(name)
+                    if stream is None: raise ValueError("archive member unreadable")
+                    data=stream.read()
+                    row=expected[name]
+                    if len(data)!=row["size"] or hashlib.sha256(data).hexdigest()!=row["sha256"]:
+                        raise ValueError(f"integrity check failed: {name}")
+                    out.write_bytes(data)
+                    os.chmod(out,0o600 if any(x in name.lower() for x in ("token","secret","auth")) else 0o640)
+                (staging/self.MANIFEST).write_text(json.dumps(manifest,indent=2),encoding="utf-8")
+                os.replace(staging,target)
+            finally:
+                if staging.exists():
+                    import shutil; shutil.rmtree(staging,ignore_errors=True)
+        return {"scan_id":scan_id,"destination":str(target),"file_count":len(actual),"integrity_verified":True}

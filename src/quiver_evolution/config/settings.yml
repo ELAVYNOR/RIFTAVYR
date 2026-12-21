@@ -1,0 +1,17 @@
+# Q-AEE control panel. The engine never writes this file. Any invalid value means mode "off".
+autonomy_mode: review
+executable_code_promotion: false
+allowed_directories: [artifacts, benchmarks, contracts, knowledge, logs, proposals, python, reports, state]
+allowed_tools: [python3]
+max_cycles_per_day: 24
+max_candidates_per_cycle: 4
+max_disk_mb: 512
+max_cpu_seconds: 120
+max_memory_mb: 1024
+min_recall_gain: 0.02
+precision_floor: 0.90
+max_false_positive_rate: 0.05
+regression_window: 40
+cooldown_cycles: 10
+interval_seconds: 3600
+kill_switch_file: state/KILL

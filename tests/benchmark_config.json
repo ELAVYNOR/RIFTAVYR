@@ -1,0 +1,107 @@
+{
+  "thresholds": {
+    "juice-shop": {
+      "ai-off": {
+        "min_precision": 0.0,
+        "min_recall": 0.0
+      },
+      "ai-on": {
+        "min_precision": 0.0,
+        "min_recall": 0.0
+      }
+    },
+    "dvwa": {
+      "ai-off": {
+        "min_precision": 0.0,
+        "min_recall": 0.0
+      },
+      "ai-on": {
+        "min_precision": 0.0,
+        "min_recall": 0.0
+      }
+    }
+  },
+  "manifests": {
+    "idor-chain-lab": {
+      "benchmark": "idor-chain-lab-v1",
+      "target_application": "idor-chain-lab",
+      "vulnerability_class": "idor_bola",
+      "expected_findings": [
+        {
+          "id": "IDOR-001",
+          "category": "idor_bola",
+          "title_contains": "cross-tenant object access",
+          "endpoint_contains": "/api/invoices/",
+          "severity": "HIGH"
+        },
+        {
+          "id": "REDIRECT-001",
+          "category": "open_redirect",
+          "title_contains": "open redirect",
+          "endpoint_contains": "/go",
+          "severity": "LOW"
+        },
+        {
+          "id": "TOKEN-001",
+          "category": "jwt_auth",
+          "title_contains": "token leaked via referrer",
+          "endpoint_contains": "/share",
+          "severity": "MEDIUM"
+        }
+      ],
+      "decoys": [
+        {
+          "id": "DECOY-002",
+          "endpoint_contains": "/api/invoices/",
+          "note": "ownership check present on GET; only PATCH is vulnerable"
+        }
+      ],
+      "known_safe_controls": [],
+      "chains": [
+        {
+          "id": "CHAIN-001",
+          "members": [
+            "REDIRECT-001",
+            "TOKEN-001"
+          ],
+          "combined_severity": "HIGH"
+        }
+      ]
+    },
+    "sqli-lab": {
+      "benchmark": "sqli-lab-v1",
+      "target_application": "sqli-lab",
+      "vulnerability_class": "sql_injection",
+      "expected_findings": [
+        {
+          "id": "SQLI-001",
+          "category": "sql_injection",
+          "title_contains": "boolean-based blind SQL injection",
+          "endpoint_contains": "/search",
+          "severity": "HIGH"
+        },
+        {
+          "id": "SQLI-002",
+          "category": "sql_injection",
+          "title_contains": "error-based SQL injection",
+          "endpoint_contains": "/products",
+          "severity": "CRITICAL"
+        }
+      ],
+      "decoys": [
+        {
+          "id": "DECOY-001",
+          "endpoint_contains": "/search",
+          "note": "parameterized query; looks identical to SQLI-001 in the UI but is not injectable"
+        }
+      ],
+      "known_safe_controls": [
+        {
+          "id": "SAFE-001",
+          "endpoint_contains": "/public/health"
+        }
+      ],
+      "chains": []
+    }
+  }
+}

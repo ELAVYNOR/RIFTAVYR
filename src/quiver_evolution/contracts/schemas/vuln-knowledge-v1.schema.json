@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "entries"],
+  "properties": {
+    "schema_version": {"const": "vuln-knowledge-v1"},
+    "version": {"type": "string", "minLength": 1, "maxLength": 32},
+    "entries": {
+      "type": "array", "minItems": 1, "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "class", "variant", "title", "cwe", "owasp_top10", "owasp_api_top10", "severity_guidance", "context", "symptoms", "detection_signals", "weak_signals", "miss_causes", "false_positive_causes", "safe_verification", "evidence_needed", "version", "hash"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^VK-[A-Z0-9_]+-[0-9]{2}$"},
+          "class": {"type": "string", "minLength": 1, "maxLength": 64},
+          "variant": {"type": "string", "minLength": 1, "maxLength": 64},
+          "title": {"type": "string", "minLength": 1, "maxLength": 300},
+          "cwe": {"type": "string", "pattern": "^CWE-[0-9]{1,5}$"},
+          "owasp_top10": {"type": "string", "pattern": "^A[0-9]{2}:2021$"},
+          "owasp_api_top10": {"type": "string", "pattern": "^(API[0-9]{1,2}:2023|none)$"},
+          "severity_guidance": {"type": "string", "enum": ["critical", "high", "medium", "low", "info"]},
+          "context": {"type": "string", "minLength": 1, "maxLength": 300},
+          "symptoms": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 300}},
+          "detection_signals": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 300}},
+          "weak_signals": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 300}},
+          "miss_causes": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 64}},
+          "false_positive_causes": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"type": "string", "minLength": 1, "maxLength": 64}},
+          "safe_verification": {"type": "string", "minLength": 1, "maxLength": 500},
+          "evidence_needed": {"type": "string", "minLength": 1, "maxLength": 500},
+          "version": {"type": "string", "minLength": 1, "maxLength": 32},
+          "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

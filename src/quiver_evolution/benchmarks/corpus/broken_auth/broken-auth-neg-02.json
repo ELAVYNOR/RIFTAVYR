@@ -1,0 +1,66 @@
+{
+  "case_id": "broken-auth-neg-02",
+  "category": "negative",
+  "ground_truth": {
+    "clean_locations": [
+      {
+        "check_id": "broken-auth-neg-02-c1",
+        "endpoint": "POST /rest/user/reset-password",
+        "expected_stage": "stage_06",
+        "vuln_class": "broken_auth"
+      }
+    ],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "broken-auth-neg-02-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "webgoat",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.736,
+        "cwe": "CWE-287",
+        "duration_ms": 290.6,
+        "evidence": "authentication succeeded without valid credentials",
+        "finding_id": "broken-auth-neg-02-f1",
+        "location": {
+          "endpoint": "POST /rest/user/reset-password"
+        },
+        "owasp": "A07:2021",
+        "severity": "critical",
+        "stage_id": "stage_06",
+        "vuln_class": "Authentication Bypass"
+      }
+    ],
+    "run_id": "broken-auth-neg-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 218.0,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 93.4,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 965.7,
+        "stage_id": "stage_06",
+        "status": "ok"
+      }
+    ],
+    "target_id": "broken-auth-neg-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "broken_auth"
+}

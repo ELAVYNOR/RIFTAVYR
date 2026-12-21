@@ -1,0 +1,85 @@
+{
+  "case_id": "sqli-pos-06",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-89",
+        "entry_id": "sqli-pos-06-e1",
+        "expected_stage": "stage_18",
+        "location": {
+          "endpoint": "GET /api/Products/106",
+          "parameter": "id"
+        },
+        "must_find": true,
+        "proof": "database error text appeared in the response after a syntax-breaking probe",
+        "severity": "critical",
+        "vuln_class": "sqli"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "sqli-pos-06-target",
+    "traps": [
+      {
+        "expected_stage": "stage_18",
+        "location": {
+          "endpoint": "GET /rest/products/search",
+          "parameter": "q"
+        },
+        "reason": "sibling endpoint validates and encodes input correctly",
+        "trap_id": "sqli-pos-06-t1",
+        "vuln_class": "sqli"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "juice-shop",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.839,
+        "cwe": "CWE-89",
+        "duration_ms": 454.9,
+        "evidence": "database error text appeared in the response after a syntax-breaking probe",
+        "finding_id": "sqli-pos-06-f1",
+        "location": {
+          "endpoint": "GET /api/Products/106?probe=1",
+          "parameter": "id"
+        },
+        "owasp": "A03:2021",
+        "severity": "critical",
+        "stage_id": "stage_18",
+        "vuln_class": "SQL Injection"
+      }
+    ],
+    "run_id": "sqli-pos-06-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 134.6,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 299.7,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 3052.5,
+        "stage_id": "stage_18",
+        "status": "ok"
+      }
+    ],
+    "target_id": "sqli-pos-06-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "sqli"
+}

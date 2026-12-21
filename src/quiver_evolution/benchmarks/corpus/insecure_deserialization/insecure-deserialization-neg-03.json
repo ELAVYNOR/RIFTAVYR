@@ -1,0 +1,51 @@
+{
+  "case_id": "insecure-deserialization-neg-03",
+  "category": "negative",
+  "ground_truth": {
+    "clean_locations": [
+      {
+        "check_id": "insecure-deserialization-neg-03-c1",
+        "endpoint": "POST /rest/state",
+        "expected_stage": "stage_11",
+        "vuln_class": "insecure_deserialization"
+      }
+    ],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "insecure-deserialization-neg-03-target",
+    "traps": []
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "webgoat",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "insecure-deserialization-neg-03-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 175.8,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 66.5,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 2584.8,
+        "stage_id": "stage_11",
+        "status": "ok"
+      }
+    ],
+    "target_id": "insecure-deserialization-neg-03-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "holdout",
+  "vuln_class": "insecure_deserialization"
+}

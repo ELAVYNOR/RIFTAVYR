@@ -1,0 +1,7 @@
+{
+  "analyzer_dir": "../..",
+  "scan_command": ["python3", "-m", "security_analyzer", "scan", "--ui", "off", "--target"],
+  "artifact_dir": "qaee_artifacts",
+  "evidence_dir": "QR upgradation",
+  "allowed_targets": ["http://127.0.0.1:3000"]
+}

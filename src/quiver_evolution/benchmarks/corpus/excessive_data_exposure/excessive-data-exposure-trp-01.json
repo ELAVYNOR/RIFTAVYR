@@ -1,0 +1,55 @@
+{
+  "case_id": "excessive-data-exposure-trp-01",
+  "category": "false_positive_trap",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [],
+    "schema_version": "ground-truth-v1",
+    "target_id": "excessive-data-exposure-trp-01-target",
+    "traps": [
+      {
+        "expected_stage": "stage_10",
+        "location": {
+          "endpoint": "GET /community/api/v2/community/posts/recent",
+          "parameter": ""
+        },
+        "reason": "looks vulnerable but input is validated, encoded or ignored",
+        "trap_id": "excessive-data-exposure-trp-01-t1",
+        "vuln_class": "excessive_data_exposure"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "crapi",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [],
+    "run_id": "excessive-data-exposure-trp-01-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 236.1,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 210.9,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 805.1,
+        "stage_id": "stage_10",
+        "status": "ok"
+      }
+    ],
+    "target_id": "excessive-data-exposure-trp-01-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "excessive_data_exposure"
+}

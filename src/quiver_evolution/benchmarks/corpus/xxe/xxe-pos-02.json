@@ -1,0 +1,85 @@
+{
+  "case_id": "xxe-pos-02",
+  "category": "positive",
+  "ground_truth": {
+    "clean_locations": [],
+    "entries": [
+      {
+        "cwe": "CWE-611",
+        "entry_id": "xxe-pos-02-e1",
+        "expected_stage": "stage_23",
+        "location": {
+          "endpoint": "POST /file-upload",
+          "parameter": "body"
+        },
+        "must_find": true,
+        "proof": "external entity content was resolved and reflected",
+        "severity": "high",
+        "vuln_class": "xxe"
+      }
+    ],
+    "schema_version": "ground-truth-v1",
+    "target_id": "xxe-pos-02-target",
+    "traps": [
+      {
+        "expected_stage": "stage_23",
+        "location": {
+          "endpoint": "POST /api/import",
+          "parameter": "document"
+        },
+        "reason": "sibling endpoint validates and encodes input correctly",
+        "trap_id": "xxe-pos-02-t1",
+        "vuln_class": "xxe"
+      }
+    ]
+  },
+  "provenance": {
+    "basis": "template_fixture",
+    "is_real_recording": false,
+    "modeled_on": "webgoat",
+    "recorded_by": "baseline-simulator-v1"
+  },
+  "recorded_scan_result": {
+    "analyzer_version": "baseline-simulator-v1",
+    "findings": [
+      {
+        "confidence": 0.843,
+        "cwe": "CWE-611",
+        "duration_ms": 245.7,
+        "evidence": "external entity content was resolved and reflected",
+        "finding_id": "xxe-pos-02-f1",
+        "location": {
+          "endpoint": "POST /file-upload",
+          "parameter": "body"
+        },
+        "owasp": "A05:2021",
+        "severity": "high",
+        "stage_id": "stage_23",
+        "vuln_class": "xml_external_entity"
+      }
+    ],
+    "run_id": "xxe-pos-02-run",
+    "schema_version": "scan-result-v1",
+    "stages": [
+      {
+        "duration_ms": 260.9,
+        "stage_id": "stage_01",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 205.6,
+        "stage_id": "stage_02",
+        "status": "ok"
+      },
+      {
+        "duration_ms": 657.3,
+        "stage_id": "stage_23",
+        "status": "ok"
+      }
+    ],
+    "target_id": "xxe-pos-02-target",
+    "timestamp": "2026-12-11T00:00:00Z"
+  },
+  "split": "train",
+  "vuln_class": "xxe"
+}

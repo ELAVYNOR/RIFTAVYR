@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quiver.local/schemas/experiment-v1.schema.json",
+  "title": "Q-AEE Phase 4 experiment result",
+  "type": "object",
+  "required": [
+    "candidate_id",
+    "candidate_hash",
+    "strategy_id",
+    "workspace",
+    "duration_ms",
+    "baseline",
+    "candidate",
+    "repeat",
+    "quality_gate",
+    "environment",
+    "configuration",
+    "logs",
+    "resource_metrics_source",
+    "process_resource_measurements_available",
+    "thresholds_hash",
+    "worker_implementation_hash",
+    "candidate_search_seed",
+    "candidate_search_parameters"
+  ],
+  "properties": {
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "strategy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "baseline": {
+      "$ref": "#/$defs/evaluation"
+    },
+    "candidate": {
+      "$ref": "#/$defs/evaluation"
+    },
+    "repeat": {
+      "$ref": "#/$defs/evaluation"
+    },
+    "quality_gate": {
+      "type": "object",
+      "required": [
+        "thresholds_version",
+        "passed",
+        "decision",
+        "required_tests_passed",
+        "reproducible"
+      ],
+      "properties": {
+        "thresholds_version": {
+          "type": "string"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "decision": {
+          "enum": [
+            "passed",
+            "rejected",
+            "inconclusive"
+          ]
+        },
+        "required_tests_passed": {
+          "type": "boolean"
+        },
+        "reproducible": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object"
+    },
+    "configuration": {
+      "type": "object"
+    },
+    "worker_exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "logs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "resource_metrics_source": {
+      "type": "string"
+    },
+    "process_resource_measurements_available": {
+      "type": "boolean"
+    },
+    "thresholds_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "worker_implementation_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidate_search_seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "candidate_search_parameters": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "metric": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "benchmark_id",
+        "benchmark_version",
+        "benchmark_hash",
+        "candidate_hash",
+        "candidate_artifact_hash",
+        "split",
+        "seed",
+        "metrics",
+        "cases",
+        "execution_model",
+        "python_version"
+      ],
+      "properties": {
+        "benchmark_id": {
+          "type": "string"
+        },
+        "benchmark_version": {
+          "type": "string"
+        },
+        "benchmark_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "candidate_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "candidate_artifact_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "split": {
+          "enum": [
+            "holdout"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metrics": {
+          "type": "object",
+          "required": [
+            "sample_count",
+            "completed_count",
+            "precision",
+            "recall",
+            "false_positive_rate",
+            "coverage",
+            "evidence_quality",
+            "reliability",
+            "runtime_ms",
+            "resource_units"
+          ],
+          "properties": {
+            "sample_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "completed_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "precision": {
+              "$ref": "#/$defs/metric"
+            },
+            "recall": {
+              "$ref": "#/$defs/metric"
+            },
+            "false_positive_rate": {
+              "$ref": "#/$defs/metric"
+            },
+            "coverage": {
+              "$ref": "#/$defs/metric"
+            },
+            "evidence_quality": {
+              "$ref": "#/$defs/metric"
+            },
+            "reliability": {
+              "$ref": "#/$defs/metric"
+            },
+            "runtime_ms": {
+              "type": "number",
+              "minimum": 0
+            },
+            "resource_units": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": true
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "execution_model": {
+          "const": "trusted_worker_declarative_interpreter_no_candidate_code_execution"
+        },
+        "python_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

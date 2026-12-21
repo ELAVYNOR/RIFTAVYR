@@ -1,0 +1,41 @@
+name: GitHub Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build installer bundle and checksum
+        run: |
+          python3 - <<'PYCODE'
+          import os, re
+          from pathlib import Path
+          tag = os.environ["GITHUB_REF_NAME"]
+          if not re.fullmatch(r"v[A-Za-z0-9._-]+", tag):
+              raise SystemExit("Invalid version tag")
+          installer = Path("scripts/install.sh")
+          installer.write_text(installer.read_text().replace("DEFAULT_RELEASE_TAG", tag, 1))
+          PYCODE
+          cp scripts/install.sh install.sh
+          sha256sum install.sh > install.sh.sha256
+          tar -czf quiver-bundle.tar.gz \
+            docker-compose.yml .env.example \
+            deploy/Dockerfile deploy/sandbox/Dockerfile deploy/build-support \
+            config/example.yaml config/intel-scope.yaml \
+            config/mcp_servers.example.json config/permissions.yaml \
+            config/settings.yaml config/sast/rules config/wordlists \
+            scripts/bootstrap.sh scripts/docker-common.sh scripts/quiver-docker.sh \
+            scripts/ops.py scripts/install.sh
+          sha256sum quiver-bundle.tar.gz > quiver-bundle.sha256
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            quiver-bundle.tar.gz
+            quiver-bundle.sha256
+            install.sh
+            install.sh.sha256

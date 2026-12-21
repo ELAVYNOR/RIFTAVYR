@@ -1,0 +1,17 @@
+# Compiled binaries and caches
+__pycache__/
+*.py[cod]
+*.test
+*.out
+
+# Local runtime state, SQLite databases, backups, and logs
+state/
+logs/
+workspaces/
+releases/
+rollback/
+proposals/*.md
+artifacts/
+reports/
+bin/
+proposals/

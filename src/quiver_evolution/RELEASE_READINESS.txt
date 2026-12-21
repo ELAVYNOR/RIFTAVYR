@@ -1,0 +1,18 @@
+QUIVER AUTONOMOUS EVOLUTION ENGINE — RELEASE READINESS
+Version: 0.6.0
+Generated: 2026-12-11T12:29:32.030817293Z
+Platform: linux/amd64
+Go: go1.26.8
+Python executable: python3
+Database integrity: PASS
+Promotion audit chain: PASS
+Installation instructions: PRESENT
+Python worker protocol health: PASS
+Performance profile artifact: PRESENT
+Approval policy default: fail-closed; effective auto-apply=false
+Heap allocation at check: 2706064 bytes
+Heap system memory: 12025856 bytes
+Goroutines: 4
+
+Limitations: This command does not claim that the full test suite passed. The optional synthetic profile measures the Go controller process only; Python worker resource consumption and production workload generalization are not claimed. Executable-code promotion remains disabled unless a separately verified sandbox is implemented.
+Analyzer integration: verified scan evidence can be ingested through the explicit bridge. Delegated continuous cycles use existing evidence only; target scans remain an explicit allowlisted action.

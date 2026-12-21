@@ -1,0 +1,132 @@
+name: Quiver security scan
+description: Scope-enforced web and API security assessment
+inputs:
+  target:
+    description: Authorized target URL
+    required: true
+  mode:
+    description: Scan depth (quick, standard, or deep)
+    default: quick
+  fail-on:
+    description: Confirmed-finding threshold (critical, high, medium, low, or info)
+    default: high
+  source:
+    description: Repository path to scan for source findings; use a relative path
+    default: ""
+  allow-private:
+    description: Permit private target addresses, for isolated CI service targets
+    default: "false"
+  allow-partial:
+    description: Treat partial scan status 2 as success
+    default: "false"
+  llm-api-key:
+    description: Optional model-provider key; pass a repository secret
+    required: false
+  llm-provider:
+    description: Provider used when an LLM key is supplied
+    default: openai
+  llm-model:
+    description: Model used when an LLM key is supplied
+    default: gpt-4o-mini
+outputs:
+  scan-exit-code:
+    description: Quiver scan exit code
+    value: ${{ steps.scan.outputs.exit_code }}
+runs:
+  using: composite
+  steps:
+    - name: Write target scope and ephemeral config
+      shell: bash
+      env:
+        TARGET: ${{ inputs.target }}
+        ALLOW_PRIVATE: ${{ inputs.allow-private }}
+        LLM_PROVIDER: ${{ inputs.llm-provider }}
+        LLM_MODEL: ${{ inputs.llm-model }}
+      run: |
+        set -euo pipefail
+        scope_file="$RUNNER_TEMP/quiver-ci-scope.yaml"
+        config_file="$RUNNER_TEMP/quiver-ci.yaml"
+        scope_args=()
+        if [[ "$ALLOW_PRIVATE" == "true" ]]; then scope_args+=(--allow-private); fi
+        python3 "$GITHUB_ACTION_PATH/scripts/ops.py" ci-write-scope \
+          "$TARGET" "${scope_args[@]}" --output "$scope_file"
+        python3 "$GITHUB_ACTION_PATH/scripts/ops.py" ci-write-config \
+          --provider "$LLM_PROVIDER" --model "$LLM_MODEL" --output "$config_file"
+        {
+          echo "QUIVER_CI_SCOPE_FILE=$scope_file"
+          echo "QUIVER_CI_CONFIG_FILE=$config_file"
+          echo "QUIVER_CI_SOURCE_PATH=$GITHUB_WORKSPACE"
+        } >> "$GITHUB_ENV"
+
+    - name: Start Quiver services
+      shell: bash
+      run: |
+        set -euo pipefail
+        sudo sh "$GITHUB_ACTION_PATH/scripts/bootstrap.sh prepare-storage"
+        docker compose --project-directory "$GITHUB_ACTION_PATH" \
+          -f "$GITHUB_ACTION_PATH/docker-compose.yml" \
+          -f "$GITHUB_ACTION_PATH/deploy/docker-compose.ci-source.yml" up -d
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        TARGET: ${{ inputs.target }}
+        MODE: ${{ inputs.mode }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SOURCE: ${{ inputs.source }}
+        BASE_REF: ${{ github.base_ref }}
+        ALLOW_PARTIAL: ${{ inputs.allow-partial }}
+        QUIVER_LLM_API_KEY: ${{ inputs.llm-api-key }}
+      run: |
+        set -uo pipefail
+        args=(-u "$TARGET" --mode "$MODE" -n --fail-on "$FAIL_ON")
+        if [[ -n "$SOURCE" ]]; then
+          case "$SOURCE" in
+            /*|..|../*|*/../*|*/..) echo "source must stay inside the checked-out repository" >&2; exit 1 ;;
+          esac
+          args+=(--source "/source/$SOURCE")
+          if [[ -n "$BASE_REF" ]]; then
+            args+=(--scope-mode diff --diff-base "$BASE_REF")
+          else
+            args+=(--scope-mode full)
+          fi
+        fi
+        if [[ "$ALLOW_PARTIAL" == "true" ]]; then args+=(--allow-partial); fi
+        set +e
+        docker compose --project-directory "$GITHUB_ACTION_PATH" \
+          -f "$GITHUB_ACTION_PATH/docker-compose.yml" \
+          -f "$GITHUB_ACTION_PATH/deploy/docker-compose.ci-source.yml" \
+          exec -T -e "QUIVER_LLM_API_KEY=$QUIVER_LLM_API_KEY" \
+          security-analyzer quiver "${args[@]}"
+        exit_code=$?
+        set -e
+        echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
+
+    - name: Upload reports
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: quiver-reports
+        path: ${{ github.action_path }}/output/*/reports/
+        if-no-files-found: ignore
+
+    - name: Stop Quiver services
+      if: always()
+      shell: bash
+      run: |
+        docker compose --project-directory "$GITHUB_ACTION_PATH" \
+          -f "$GITHUB_ACTION_PATH/docker-compose.yml" \
+          -f "$GITHUB_ACTION_PATH/deploy/docker-compose.ci-source.yml" down --remove-orphans || true
+
+    - name: Fail on scan result
+      if: always()
+      shell: bash
+      env:
+        EXIT_CODE: ${{ steps.scan.outputs.exit_code }}
+        ALLOW_PARTIAL: ${{ inputs.allow-partial }}
+      run: |
+        if [[ "$EXIT_CODE" == "0" ]]; then exit 0; fi
+        if [[ "$EXIT_CODE" == "2" && "$ALLOW_PARTIAL" == "true" ]]; then exit 0; fi
+        echo "Quiver scan failed with exit code ${EXIT_CODE:-unknown}" >&2
+        exit 1

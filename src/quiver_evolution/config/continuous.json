@@ -1,0 +1,12 @@
+{
+  "min_real_holdout_cases": 5,
+  "min_gain": 0.02,
+  "max_resource_ratio": 1.5,
+  "seeds": [11, 23, 37],
+  "max_cases": 400,
+  "evolve_enabled": true,
+  "evolve_every_hours": 24,
+  "max_cycles_per_day": 24,
+  "interval_seconds": 3600,
+  "scan_targets": false
+}
