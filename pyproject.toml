@@ -57,7 +57,7 @@ integrations = [
     "mcp>=1.0.0,<2.0.0",
 ]
 reporting = [
-    "reportlab>=4.0,<5.0",
+    "reportlab>=4.0,<6.0",
     "weasyprint>=62.0",
 ]
 agent = [
