@@ -54,7 +54,7 @@ ui = [
     "textual>=0.50.0",
 ]
 integrations = [
-    "mcp>=1.0.0,<2.0.0",
+    "mcp>=1.0.0,<3.0.0",
 ]
 reporting = [
     "reportlab>=4.0,<5.0",
