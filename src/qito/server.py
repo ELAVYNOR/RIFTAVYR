@@ -176,7 +176,9 @@ class _Handler(BaseHTTPRequestHandler):
             for key, value in response.getheaders():
                 if (key.lower() not in _HOP and _HEADER_NAME.fullmatch(key)
                         and _HEADER_VALUE.fullmatch(value)):
-                    self.send_header(key, value)
+                    # Serialize only values with both HTTP line delimiters removed.
+                    self.send_header(key.replace("\r", "").replace("\n", ""),
+                                     value.replace("\r", "").replace("\n", ""))
             if chunked:
                 self.send_header("Transfer-Encoding", "chunked")
             self.send_header("Connection", "close")

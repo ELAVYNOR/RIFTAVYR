@@ -45,34 +45,99 @@ class CompressionResult:
 
 
 _FENCE = re.compile(r"(?m)^[ \t]*(?:```|~~~)")
-# Only use backtracking regexes on short heuristic candidates. Long lines
-# are left intact for the existing protection and validation passes.
+# Give the heuristic a per-line budget; the original text stays untouched.
 _MAX_CODE_LINE_CHARS = 256
-_CODE_LINE = re.compile(r"""(?x)^[ \t]*(?:
-    (?:async[ \t]+)?def[ \t]+\w+[ \t]*\(.*\)[^\n]*:[ \t]*(?:\#.*)?$
-  | class[ \t]+\w+[^\n]*[:{][ \t]*$
-  | (?:from[ \t]+[\w.]+[ \t]+)?import[ \t]+[\w.*{}, \t"'()]+(?:[ \t]+as[ \t]+\w+)?(?:[ \t]+from[ \t]+["'][^"'\n]+["'])?;?[ \t]*$
-  | @\w[\w.]*(?:\(.*\))?[ \t]*$
-  | (?:export[ \t]+)?(?:default[ \t]+)?(?:async[ \t]+)?function\b[^\n]*[({]
-  | (?:export[ \t]+)?(?:const|let|var)[ \t]+[\w${}\[\], \t]+[ \t]*=
-  | func[ \t]+(?:\([^)]*\)[ \t]*)?\w+[ \t]*\(
-  | package[ \t]+[\w.]+;?[ \t]*$
-  | type[ \t]+\w+[ \t]+(?:struct|interface)\b
-  | (?:public|private|protected|internal)[ \t]+(?:(?:static|final|abstract|async|override)[ \t]+)*[\w<>\[\],.? ]+[ \t]+\w+[ \t]*[({;=]
-  | for[ \t]+[\w, ()]+[ \t]+in[ \t]+[^\n]*:[ \t]*$
-  | (?:if|elif|while)[ \t]+[^\n]*[=()<>!][^\n]*:[ \t]*$
-  | (?:if|else[ \t]+if|for|while|switch|catch)[ \t]*\(.*\)[ \t]*\{?[ \t]*$
-  | except\b[^\n]*:[ \t]*$
-  | (?:else|try|finally|do)[ \t]*[:{][ \t]*$
-  | \}[ \t]*else\b[^\n]*\{[ \t]*$
-  | \#include\b
-  | (?:return|raise|throw|yield|await)\b[^\n]*;[ \t]*$
-  | [A-Za-z_][^\n"]*\)[ \t]*\{[ \t]*$
-  | [A-Za-z_][^\n"]*[)=\]][ \t]*;[ \t]*$
-  | def[ \t]+(?:self\.)?\w+[?!]?(?:[ \t]*\(.*\))?[ \t]*$
-  | (?:end|fi|done|esac)[ \t]*$
-  | for[ \t]+\w+[ \t]+in\b[^\n]*;[ \t]*do[ \t]*$
-)""")
+_ACCESS_MODIFIERS = frozenset({"public", "private", "protected", "internal"})
+_DECL_MODIFIERS = frozenset({"static", "final", "abstract", "async", "override"})
+_CONTROL_WORDS = frozenset({"if", "elif", "else", "for", "while", "switch", "catch"})
+_END_WORDS = frozenset({"end", "fi", "done", "esac"})
+
+
+def _word_and_rest(text: str) -> tuple[str, str]:
+    end = 0
+    while end < len(text) and (text[end].isalnum() or text[end] == "_"):
+        end += 1
+    return text[:end], text[end:].lstrip(" \t")
+
+
+def _is_code_line(raw: str) -> bool:
+    """Recognize source-like lines with bounded, non-backtracking token checks."""
+    line = raw.strip(" \t")
+    if not line:
+        return False
+    if line.startswith("#include"):
+        return not (line[8:9].isalnum() or line[8:9] == "_")
+    if line.startswith("@"):
+        head, sep, tail = line[1:].partition("(")
+        return (all(part.isidentifier() for part in head.rstrip().split("."))
+                and (not sep or tail.endswith(")")))
+    if line.startswith("}"):
+        word, rest = _word_and_rest(line[1:].lstrip())
+        return word == "else" and rest.endswith("{")
+    word, rest = _word_and_rest(line)
+    if word in {"export", "default", "async"}:
+        for modifier in ("export", "default", "async"):
+            if word == modifier:
+                word, rest = _word_and_rest(rest)
+    if word == "def":
+        target = rest.split("(", 1)[0].strip().removeprefix("self.").rstrip("!?")
+        signature = rest.partition(" #")[0].rstrip()
+        return target.isidentifier() and ("(" not in signature or signature.endswith((")", ":")))
+    if word == "class":
+        return bool(_word_and_rest(rest)[0]) and rest.endswith((":", "{"))
+    if word in {"from", "import"}:
+        if word == "from":
+            parts = rest.split(None, 2)
+            if len(parts) != 3 or parts[1] != "import":
+                return False
+            module, _, rest = parts
+            if not all(c.isalnum() or c in "._" for c in module):
+                return False
+        return bool(rest) and all(c.isalnum() or c in "._*{}, \t\"'();" for c in rest)
+    if word == "function":
+        return "(" in rest or "{" in rest
+    if word in {"const", "let", "var"}:
+        target, sep, _ = rest.partition("=")
+        return bool(sep and target.strip()) and all(c.isalnum() or c in "_$}{[], \t" for c in target)
+    if word == "func":
+        if rest.startswith("("):
+            _, sep, rest = rest.partition(")")
+            if not sep:
+                return False
+            rest = rest.lstrip()
+        name, after = _word_and_rest(rest)
+        return bool(name) and after.startswith("(")
+    if word == "package":
+        name = rest.removesuffix(";").rstrip()
+        return bool(name) and all(c.isalnum() or c in "._" for c in name)
+    if word == "type":
+        name, after = _word_and_rest(rest)
+        return bool(name) and _word_and_rest(after)[0] in {"struct", "interface"}
+    if word in _ACCESS_MODIFIERS:
+        parts = rest.split()
+        declaration, _, _ = rest.partition("(")
+        return (len(parts) >= 2 and any(c in rest for c in "({;=")
+                and any(part not in _DECL_MODIFIERS for part in declaration.split()))
+    if word in _CONTROL_WORDS:
+        if rest.startswith("(") and rest.rstrip("{").rstrip().endswith(")"):
+            return True
+        if word == "for":
+            before_do, separator, tail = rest.rpartition(";")
+            return ("in" in rest.split()
+                    and (rest.endswith(":") or bool(separator and before_do and tail.strip() == "do")))
+        if word in {"if", "elif", "while"}:
+            return rest.endswith(":") and any(c in rest for c in "=()<>!")
+    if word in {"except", "else", "try", "finally", "do"}:
+        return rest.endswith(":") if word == "except" else rest in {":", "{"}
+    if word in _END_WORDS:
+        return not rest
+    if word in {"return", "raise", "throw", "yield", "await"}:
+        return rest.endswith(";")
+    return (bool(word) and (line[0].isalpha() or line[0] == "_") and '"' not in line
+            and (line.endswith("{") and line[:-1].rstrip().endswith(")")
+                 or line.endswith(";") and line[:-1].rstrip().endswith((")", "=", "]"))))
+
+
 _INDENTED_STMT = re.compile(
     r"^(?:[ \t]{2,}|\t)(?:[\w.]+(?:\[[^\]\n]*\])?[ \t]*[-+*/]?=[ \t]*\S.*|[A-Za-z_][\w.]*\(.*\)|return\b.*)$")
 _SHEBANG = re.compile(r"\A\s*#!")
@@ -91,7 +156,7 @@ def looks_like_code(text: str) -> bool:
     if len(lines) < 3:
         return False
     candidates = [ln for ln in lines if len(ln) <= _MAX_CODE_LINE_CHARS]
-    hits = sum(1 for ln in candidates if _CODE_LINE.match(ln))
+    hits = sum(1 for ln in candidates if _is_code_line(ln))
     if hits >= 3 and hits / len(lines) >= 0.05:
         return True
     # A function body pasted without its header: mostly indented statements.

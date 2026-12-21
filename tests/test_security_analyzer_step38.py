@@ -19,27 +19,40 @@ def test_relay_validates_metadata_before_emitting_headers():
         ("Connection", "keep-alive"),
         ("Invalid Header", "invalid"),
         ("X-Invalid-Value", "contains\x00control"),
+        ("X-Multiline", "not a single line\n"),
+        ("X-Request-Id", "valid-123"),
     ]
     response.read1.return_value = b""
     _Handler._relay(handler, response)
     handler.send_response_only.assert_called_once_with(200)
     assert [call.args for call in handler.send_header.call_args_list] == [
         ("Content-Type", "application/json"),
+        ("X-Request-Id", "valid-123"),
         ("Transfer-Encoding", "chunked"),
         ("Connection", "close"),
     ]
 
 
 def test_code_classifier_limits_regex_candidate_length(monkeypatch):
-    original = semantic._CODE_LINE
+    original = semantic._is_code_line
 
     def match(line):
         assert len(line) <= semantic._MAX_CODE_LINE_CHARS
-        return original.match(line)
+        return original(line)
 
-    monkeypatch.setattr(semantic, "_CODE_LINE", Mock(match=match))
+    monkeypatch.setattr(semantic, "_is_code_line", match)
     assert semantic.looks_like_code("import sys\nimport os\nimport json\n" + "a" * 10000)
     assert not semantic.looks_like_code("a" * 10000 + "\nb\nc")
+
+
+@pytest.mark.parametrize("lines", [
+    ["async def run(task):", "from\tcollections\timport Counter", "return result;"],
+    ["export default function run() {", "const result = run();", "} else {"],
+    ["package main", "func (r Receiver) Run() {", "if (ready) {"],
+    ["for item in items; do", "if (ready)", "done"],
+])
+def test_code_classifier_retains_common_language_cues(lines):
+    assert semantic.looks_like_code("\n".join(lines))
 
 
 @pytest.mark.parametrize("host", ["0.0.0.0", "::", "192.0.2.1"])
