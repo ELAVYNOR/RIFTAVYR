@@ -89,6 +89,38 @@ class Fake(Provider):
 
 
 @pytest.fixture
+def offline_reply(monkeypatch, offline_qito, request):
+    """Exercise the public API and real optimizer with a local model response."""
+    from threading import Event
+
+    import qito
+    from qito.transport import TransportReply, validated_task_package
+
+    class Reply:
+        text = '{"summary":"ok","evidence_refs":["ev:1"]}'
+        started = Event()
+        hold = False
+        calls = 0
+
+        async def generate(self, request):
+            validated_task_package(request)
+            self.calls += 1
+            self.started.set()
+            if self.hold:
+                await asyncio.Event().wait()
+            return TransportReply(self.text, 7, 3, finish_reason="stop")
+
+    reply = Reply()
+    if getattr(request, "param", None) == "priced":
+        controller = offline_qito(reply, provider="remote", model="remote-model", input_rate=0.001, output_rate=0.001)
+    else:
+        controller = offline_qito(reply, provider="fake", model="fake-model")
+    monkeypatch.setattr(qito, "shared_controller", lambda: controller)
+    yield reply
+    assert reply.calls > 0, "Expected the in-memory transport to receive a request"
+
+
+@pytest.fixture
 def _clean(tmp_path, monkeypatch):
     config = tmp_path / "project" / "config"
     config.mkdir(parents=True)
@@ -114,7 +146,7 @@ def test_project_registered_on_leased_app(tmp_path):
 
 
 @pytest.mark.usefixtures("_clean")
-def test_dispatch_uses_public_api(tmp_path, monkeypatch):
+def test_dispatch_uses_public_api(tmp_path, monkeypatch, offline_reply):
     seen = []
     original = api.execute_task
 
@@ -130,7 +162,8 @@ def test_dispatch_uses_public_api(tmp_path, monkeypatch):
 
 
 @pytest.mark.usefixtures("_clean")
-def test_free_text(tmp_path):
+def test_free_text(tmp_path, offline_reply):
+    offline_reply.text = "plain words"
     with make(tmp_path, Fake(text="plain words")) as client:
         out = client.complete_text("say something")
     assert out.ok and out.text == "plain words" and out.parsed is None
@@ -158,10 +191,12 @@ def test_legacy_call_contract_with_offline_provider(tmp_path):
 
 
 @pytest.mark.usefixtures("_clean")
-def test_schema_failure_is_reported(tmp_path):
+def test_schema_failure_is_reported(tmp_path, offline_reply):
+    offline_reply.text = '{"other": 1}'
     with make(tmp_path, Fake(text='{"other": 1}')) as client:
         out = client.generate_structured("x", SCHEMA)
-    assert not out.ok and out.schema_errors
+    assert not out.ok and out.schema_errors, out.error
+    assert any("summary" in error for error in out.schema_errors)
 
 
 @pytest.mark.usefixtures("_clean")
@@ -184,15 +219,17 @@ def test_provider_preference(tmp_path):
 
 
 @pytest.mark.usefixtures("_clean")
-def test_external_provider_path(tmp_path, monkeypatch):
+@pytest.mark.parametrize("offline_reply", ["priced"], indirect=True)
+def test_external_provider_path(tmp_path, monkeypatch, offline_reply):
     remote = Fake("remote", local=False, cost_per_1k_in=0.001, cost_per_1k_out=0.001)
     with make(tmp_path, remote) as client:
         out = client.complete_text("x")
     assert out.ok and out.cost_usd > 0
+    assert out.cost_usd == pytest.approx(0.00001)
 
 
 @pytest.mark.usefixtures("_clean")
-def test_qito_runs_exactly_once(tmp_path):
+def test_qito_runs_exactly_once(tmp_path, offline_reply):
     with make(tmp_path, Fake()) as client:
         qito = client._central().qito._qito()
         calls, original = [], qito.optimize
@@ -207,7 +244,7 @@ def test_qito_runs_exactly_once(tmp_path):
 
 
 @pytest.mark.usefixtures("_clean")
-def test_usage_identity_and_request_tracking(tmp_path, monkeypatch):
+def test_usage_identity_and_request_tracking(tmp_path, monkeypatch, offline_reply):
     monkeypatch.setenv("RIFTAVYR_SCAN_ID", "scan-42")
     with make(tmp_path, Fake()) as client:
         assert client.complete_text("x", request_id="req-1").ok
@@ -240,7 +277,7 @@ def test_unclosed_router_is_released(tmp_path):
 
 
 @pytest.mark.usefixtures("_clean")
-def test_concurrent_calls_keep_their_own_ledger(tmp_path):
+def test_concurrent_calls_keep_their_own_ledger(tmp_path, offline_reply):
     fake = Fake(delay=0.05)
     routers = []
     for i in range(2):
@@ -252,15 +289,16 @@ def test_concurrent_calls_keep_their_own_ledger(tmp_path):
         assert all(o.ok for o in pool.map(lambda i: routers[i % 2].complete_text(f"p{i}"), range(8)))
     for r in routers:
         with sqlite3.connect(r.ledger.path) as db:
-            table = db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchone()[0]
-            assert db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == 4
+            assert db.execute("SELECT COUNT(*) FROM model_calls").fetchone()[0] == 4
         r.close()
 
 
 @pytest.mark.usefixtures("_clean")
-async def test_async_does_not_block_loop_and_cancels(tmp_path):
+async def test_async_does_not_block_loop_and_cancels(tmp_path, offline_reply):
+    offline_reply.hold = True
     with make(tmp_path, Fake(delay=0.5)) as client:
         task = asyncio.create_task(client.acomplete_text("x", request_id="slow"))
+        assert await asyncio.to_thread(offline_reply.started.wait, 10), "Transport did not start"
         ticks = 0
         while ticks < 10:
             await asyncio.sleep(0.01)
@@ -269,11 +307,10 @@ async def test_async_does_not_block_loop_and_cancels(tmp_path):
         task.cancel()
         with pytest.raises(asyncio.CancelledError):
             await task
-        await asyncio.sleep(0.6)
 
 
 @pytest.mark.usefixtures("_clean")
-async def test_sync_call_inside_running_loop(tmp_path):
+async def test_sync_call_inside_running_loop(tmp_path, offline_reply):
     with make(tmp_path, Fake()) as client:
         assert client.complete_text("x").ok
 
@@ -451,10 +488,11 @@ def _make(tmp_path):
     return router
 
 
-def test_free_text_with_empty_schema_is_not_forced_into_json(tmp_path, monkeypatch):
+def test_free_text_with_empty_schema_is_not_forced_into_json(tmp_path, monkeypatch, offline_reply):
     """Regression for sync_router._ai_request: an empty ModelRequest.schema ({})
     must map to output_schema=None, not to a truthy empty-dict schema that makes
     the central verifier require a JSON object in free text."""
+    offline_reply.text = "plain words"
     config = tmp_path / "project" / "config"
     config.mkdir(parents=True)
     (config / "settings.yaml").write_text("assessment:\n  mode: inactive\n")
@@ -496,35 +534,66 @@ def test_repo_root_settings_file_has_assessment_inactive():
 
 
 def test_openai_compat_provider_uses_transport_http_post(monkeypatch):
-    """Regression for the external-provider unit test that silently hit live
-    network (MD Step 3.2): provider="openai" must resolve to the http_post
-    transport path, never litellm's acompletion, and must never make a real
-    network call in a unit test."""
-    import asyncio
+    """Verify a real QITO POST contract with an offline HTTP response."""
+    import io
+    import json
+    import urllib.request
 
+    import qito
     from ai_agent.integrations import completion
-    from ai_agent.providers import transport
+    from qito.runtime_config import AIExecutionSettings, APITransportSettings
 
     calls = []
+    base = "https://unit.invalid/v1"
 
-    class _Resp:
-        status_code = 200
+    def fake_open(request, *, timeout):
+        assert request.get_method() == "POST"
+        assert request.get_header("Authorization") == "Bearer offline-test"
+        assert json.loads(request.data)["model"] == "openai/test"
+        calls.append(request.full_url)
+        return io.BytesIO(b'{"choices":[{"message":{"content":"hi"}}],"usage":{}}')
 
-        def iter_content(self, chunk_size=1):
-            import json as _json
-            body = {"choices": [{"message": {"content": "hi"}}], "usage": {}}
-            yield _json.dumps(body).encode()
-
-        def close(self):
-            return None
-
-    def fake_http_post(url, **kwargs):
-        calls.append(url)
-        return _Resp()
-
-    monkeypatch.setattr(transport, "http_post", fake_http_post)
-    conn = completion.ConnectionSpec("openai", "openai/test", "https://api.openai.com/v1", "k")
+    monkeypatch.setattr(urllib.request, "urlopen", fake_open)
+    settings = AIExecutionSettings(
+        enabled=True,
+        transport="api",
+        api=APITransportSettings(
+            provider="openai", model="openai/test", base_url=base,
+            api_key_env="RIFTAVYR_UNIT_TEST_KEY",
+        ),
+    )
+    monkeypatch.setenv("RIFTAVYR_UNIT_TEST_KEY", "offline-test")
+    controller = qito.QITO(ai_settings=settings)
+    monkeypatch.setattr(qito, "shared_controller", lambda: controller)
+    conn = completion.ConnectionSpec("openai", "openai/test", base, "offline-test")
     result = asyncio.run(completion.complete_text(
         conn, project="security_analyzer", prompt="hi", max_tokens=8, timeout_sec=5))
     assert result.text == "hi"
-    assert calls and calls[0].startswith("https://api.openai.com/v1")
+    assert calls == [base + "/chat/completions"]
+
+
+@pytest.mark.usefixtures("_clean")
+def test_legacy_hook_cost_is_not_counted_twice(tmp_path):
+    from ai_agent.contracts.model_io import ModelRequest
+
+    request = ModelRequest(task="summarize", system="s", prompt="x", schema={}, prompt_version="1")
+    response = SimpleNamespace(
+        usage=SimpleNamespace(input_tokens=7, output_tokens=3, cost_usd=0.025, cost_known=True),
+        execution=SimpleNamespace(provider="fake", latency_ms=1.0, attempts=1),
+        text="hello",
+    )
+    with make(tmp_path, Fake()) as client:
+        client._central()
+        policy = client._lease.resources[0]
+        with client._bound(request, SimpleNamespace(request_id="ledger-test")) as recorded:
+            policy.finish(
+                client.providers["fake"],
+                policy.request("ledger-test"),
+                {
+                    "cost": 0.025, "ok": True, "text": "hello", "tokens_in": 7,
+                    "tokens_out": 3, "latency_ms": 1.0, "error": "", "schema_errors": [],
+                },
+            )
+            assert recorded.is_set()
+        client._success(request, response, recorded.is_set())
+        assert client.ledger.spent() == pytest.approx(0.025)

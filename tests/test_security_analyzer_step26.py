@@ -811,7 +811,8 @@ def test_pipeline_integrity_all_stages_topological():
     for s in STAGE_DEFINITIONS__53_full_pipeline_and_relea:
         assert all(d in seen for d in s.dependencies), f"{s.stage_id} dependency out of order"
         seen.append(s.stage_id)
-        assert len(seen) == 30 and seen[0] == "assessment_preflight" and seen[-1] == "report_export_history"
+    assert len(set(seen)) == len(seen)
+    assert len(seen) == 30 and seen[0] == "assessment_preflight" and seen[-1] == "report_export_history"
 
 
 def test_all_new_modules_import_and_are_connected():

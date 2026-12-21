@@ -491,12 +491,10 @@ def test_reference_lists_every_stage_and_counts() -> None:
     assert f"{len(STAGE_DEFINITIONS)} stages, of which {configured_default_count} run by default" in text
 
 
-@pytest.mark.xfail(strict=True, reason='generated reference docs are out of date relative to the code (gen-docs --check)')
 def test_committed_reference_is_current() -> None:
     assert gen.OUT.read_text(encoding="utf-8") == gen.render()
 
 
-@pytest.mark.xfail(strict=True, reason='generated reference docs are out of date relative to the code (gen-docs --check)')
 def test_check_flag_passes_on_committed_file() -> None:
     subprocess.run([sys.executable, str(ROOT / "scripts/checks.py"), "gen-docs", "--check"], cwd=ROOT, check=True)
 

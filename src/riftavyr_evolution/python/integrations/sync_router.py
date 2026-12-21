@@ -109,7 +109,7 @@ class EvolutionPolicy(SyncPolicy):
     """Evolution-owned budget, schema, grounding and legacy usage policy."""
 
     def __init__(self) -> None:
-        self.inflight: dict[str, tuple[ModelRequest, "EvolutionModelRouter"]] = {}
+        self.inflight: dict[str, tuple[ModelRequest, "EvolutionModelRouter", threading.Event]] = {}
 
     def request(self, request_id: str) -> ModelRequest | None:
         entry = self.inflight.get(request_id)
@@ -120,7 +120,7 @@ class EvolutionPolicy(SyncPolicy):
         return entry[0] if entry is not None else None
 
     def router_for(self, request: ModelRequest) -> "EvolutionModelRouter":
-        for original, router in self.inflight.values():
+        for original, router, _ in tuple(self.inflight.values()):
             if original is request:
                 return router
         raise ProviderError("no Evolution request context for provider completion", False)
@@ -178,6 +178,11 @@ class EvolutionPolicy(SyncPolicy):
             )["supported"]
 
         router.ledger.record(response, params, grounded)
+        if response.ok:
+            for original, owner, recorded in tuple(self.inflight.values()):
+                if original is request and owner is router:
+                    recorded.set()
+                    break
 
 
 class EvolutionModelRouter:
@@ -486,7 +491,7 @@ class EvolutionModelRouter:
             preference,
             request_id,
         )
-        with self._bound(request, ai_request):
+        with self._bound(request, ai_request) as recorded:
             try:
                 response = api.execute_task_sync(
                     ai_request,
@@ -494,7 +499,7 @@ class EvolutionModelRouter:
                 )
             except AIAgentError as exc:
                 return self._failure(request, exc)
-        return self._success(request, response)
+        return self._success(request, response, recorded.is_set())
 
     async def acall(
         self,
@@ -509,7 +514,7 @@ class EvolutionModelRouter:
             preference,
             request_id,
         )
-        with self._bound(request, ai_request):
+        with self._bound(request, ai_request) as recorded:
             future = default_bridge().submit(
                 api.execute_task(ai_request, app=app)
             )
@@ -517,7 +522,7 @@ class EvolutionModelRouter:
                 response = await asyncio.wrap_future(future)
             except AIAgentError as exc:
                 return self._failure(request, exc)
-        return self._success(request, response)
+        return await asyncio.to_thread(self._success, request, response, recorded.is_set())
 
     def _prepare(
         self,
@@ -539,7 +544,7 @@ class EvolutionModelRouter:
         self,
         request: ModelRequest,
         ai_request: AIRequest,
-    ) -> Iterator[None]:
+    ) -> Iterator[threading.Event]:
         assert self._lease is not None
         inflight = self._lease.resources[0].inflight
         if ai_request.request_id in inflight:
@@ -547,9 +552,11 @@ class EvolutionModelRouter:
                 f"request {ai_request.request_id!r} is already in flight"
             )
 
-        inflight[ai_request.request_id] = (request, self)
+        recorded = threading.Event()
+        # Each invocation gets a distinct identity even when a request is reused.
+        inflight[ai_request.request_id] = (dataclasses.replace(request), self, recorded)
         try:
-            yield
+            yield recorded
         finally:
             inflight.pop(ai_request.request_id, None)
 
@@ -563,11 +570,9 @@ class EvolutionModelRouter:
                 raise exc.__cause__ from exc
             raise exc
 
-        errors = (
-            [str(item) for item in exc.details.get("errors", [])][:5]
-            if isinstance(exc, InvalidModelOutputError)
-            else []
-        )
+        field = "errors" if isinstance(exc, InvalidModelOutputError) else "schema_errors"
+        details = exc.details.get(field, ())
+        errors = [str(item) for item in details[:5]] if isinstance(details, (tuple, list)) else []
         return ModelResponse(
             ok=False,
             task=request.task,
@@ -581,6 +586,7 @@ class EvolutionModelRouter:
         self,
         request: ModelRequest,
         response: AIResponse,
+        recorded: bool,
     ) -> ModelResponse:
         provider = self.providers[response.execution.provider]
         parsed = None
@@ -594,7 +600,7 @@ class EvolutionModelRouter:
                 ),
             }
 
-        return ModelResponse(
+        result = ModelResponse(
             ok=True,
             task=request.task,
             provider=provider.name,
@@ -610,6 +616,17 @@ class EvolutionModelRouter:
             cost_usd=response.usage.cost_usd,
             attempts=response.execution.attempts,
         )
+        # QITO may return usage without going through the legacy provider hook.
+        if not recorded:
+            params = {
+                "temperature": request.temperature,
+                "max_tokens": request.max_tokens,
+                "timeout": float(self.cfg["timeout_seconds"]),
+                "cost_source": "qito" if response.usage.cost_known else "unknown",
+            }
+            grounded = parsed["_grounding"]["supported"] if parsed is not None else None
+            self.ledger.record(result, params, grounded)
+        return result
 
 
 ModelRouter = EvolutionModelRouter

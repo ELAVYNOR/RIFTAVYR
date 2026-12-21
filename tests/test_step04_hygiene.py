@@ -195,5 +195,30 @@ class PackagingTests(unittest.TestCase):
             self.assertEqual(leftovers, [])
 
 
+class ReportArtifactTests(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("bash"), "GitHub Actions report step uses Bash")
+    def test_report_path_handles_local_and_installed_action(self):
+        import yaml
+
+        steps = yaml.safe_load((ROOT / "action.yml").read_text(encoding="utf-8"))["runs"]["steps"]
+        resolve = next(step for step in steps if step.get("id") == "report_directory")
+        upload = next(step for step in steps if step.get("name") == "Upload reports")
+        self.assertEqual(resolve["shell"], "bash")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve() / "checkout with spaces"
+            reports = root / "output" / "example" / "reports"
+            reports.mkdir(parents=True)
+            for suffix in ("/.//", "/"):
+                output = Path(tmp) / "step-output"
+                output.write_text("", encoding="utf-8")
+                env = {**os.environ, "GITHUB_OUTPUT": str(output), "GITHUB_ACTION_PATH": str(root) + suffix}
+                subprocess.run(["bash", "-c", resolve["run"]], env=env, cwd=tmp, check=True)
+                self.assertEqual(output.read_text(encoding="utf-8"), f"root={root}\n")
+                self.assertEqual(
+                    upload["with"]["path"],
+                    "${{ steps.report_directory.outputs.root }}/output/*/reports/",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

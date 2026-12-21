@@ -388,17 +388,19 @@ async def test_failed_start_releases_lock(tmp_path: Path, monkeypatch) -> None:
 # ---- Gateway Auth ----
 
 async def test_gateway_reports_auth_state_without_secret_store(tmp_path: Path) -> None:
-    settings = BrowserSettings(_env_file=None, browser_data_dir=tmp_path)
+    settings = BrowserSettings(_env_file=None, browser_data_dir=tmp_path, browser_headless=True)
     gateway = BrowserGateway(settings)
     await gateway.initialize()
-    status = await gateway.get_provider_status("gemini")
-    assert status["auth"] == "integration_not_available"
-    chatgpt = await gateway.get_provider_status("chatgpt")
-    assert chatgpt["auth"] == "not_connected"
-    assert chatgpt["integration"]["configured"] is True
-    assert chatgpt["integration"]["authenticated"] is False
-    await gateway.disconnect("chatgpt")
-    await gateway.shutdown()
+    try:
+        status = await gateway.get_provider_status("gemini")
+        assert status["auth"] == "integration_not_available"
+        chatgpt = await gateway.get_provider_status("chatgpt")
+        assert chatgpt["auth"] == "not_connected"
+        assert chatgpt["integration"]["configured"] is True
+        assert chatgpt["integration"]["authenticated"] is False
+        await gateway.disconnect("chatgpt")
+    finally:
+        await gateway.shutdown()
 
 
 # ---- Gateway Stream Worker ----

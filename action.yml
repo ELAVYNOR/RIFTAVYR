@@ -103,12 +103,21 @@ runs:
         set -e
         echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
 
-    - name: Upload reports
+    - name: Resolve report directory
+      id: report_directory
       if: always()
+      shell: bash
+      run: |
+        set -euo pipefail
+        cd -- "$GITHUB_ACTION_PATH"
+        printf 'root=%s\n' "$(pwd -P)" >> "$GITHUB_OUTPUT"
+
+    - name: Upload reports
+      if: always() && steps.report_directory.outcome == 'success'
       uses: actions/upload-artifact@v4
       with:
         name: riftavyr-reports
-        path: ${{ github.action_path }}/output/*/reports/
+        path: ${{ steps.report_directory.outputs.root }}/output/*/reports/
         if-no-files-found: ignore
 
     - name: Stop RIFTAVYR services

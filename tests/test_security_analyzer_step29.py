@@ -762,14 +762,15 @@ def test_approval_binding_is_mode_specific():
     )
     active = ApprovalManager.binding(
         invocation=invocation, agent_id="api-agent", role="api_security",
-        scope_fingerprint="scope-v1", assessment_mode="active",
+        target_fingerprint="target-v1", assessment_mode="active",
     )
     inactive = ApprovalManager.binding(
         invocation=invocation, agent_id="api-agent", role="api_security",
-        scope_fingerprint="scope-v1", assessment_mode="inactive",
+        target_fingerprint="target-v1", assessment_mode="inactive",
     )
     assert active["assessment_mode"] == "active"
     assert inactive["assessment_mode"] == "inactive"
+    assert active["target_fingerprint"] == inactive["target_fingerprint"] == "target-v1"
     assert active != inactive
 
 

@@ -444,6 +444,7 @@ class QitoExecutor:
                 route.model, route.provider).count_request_tokens(final_package[0].messages)
             usage_details["dispatched_input_estimate_scope"] = "messages_only"
         conversation_id = stable_conversation_id(req, req.request.metadata, request_id)
+        checking_schema = False
         try:
             if not isinstance(text, str) or not text.strip():
                 raise ValueError("completed response text must be a non-empty string")
@@ -460,7 +461,9 @@ class QitoExecutor:
                 if structured_error:
                     raise ValueError(structured_error)
                 if schema:
+                    checking_schema = True
                     validate_structured_output(structured, schema)
+                    checking_schema = False
             normalized = normalize_output(
                 text=text, request_id=request_id, conversation_id=conversation_id,
                 correlation_id=req.correlation_id or request_id, provider=route.provider,
@@ -477,7 +480,10 @@ class QitoExecutor:
                 await self._record(req, event_id=request_id, cost=cost, tin=tin, tout=tout,
                                    route=route, status="invalid_response", response_sha256=processed_digest,
                                    cached=cached, cost_source=cost_source, attempt=attempt)
-            raise QitoExecutionError("transport_failed", f"provider response validation failed: {exc}") from exc
+            details = {"schema_errors": [str(exc)]} if checking_schema else {}
+            raise QitoExecutionError(
+                "transport_failed", f"provider response validation failed: {exc}", details=details
+            ) from exc
         error = "" if delegated else await self._record(
             req, event_id=request_id, cost=cost, tin=tin, tout=tout, route=route, status="ok",
             response_sha256=processed_digest, cached=cached, cost_source=cost_source, attempt=attempt)

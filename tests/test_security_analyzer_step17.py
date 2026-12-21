@@ -789,7 +789,7 @@ def test_approval_request_contains_safe_human_review_preview(tmp_path):
     })
     request = manager.request(
         invocation=invocation, agent_id="recon-agent",
-        role=AgentRole.RECON, scope_fingerprint="scope-v1",
+        role=AgentRole.RECON, target_fingerprint="target-v1",
     )
     review = request["review"]
     serialized = json.dumps(review)

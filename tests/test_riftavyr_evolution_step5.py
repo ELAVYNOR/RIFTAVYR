@@ -107,6 +107,31 @@ def local_runner(workspace, script, timeout):
     }
 
 
+@pytest.fixture
+def local_pricing(request, monkeypatch, offline_qito):
+    """Return usage from the test provider through the configured transport."""
+    import qito
+    from qito.transport import TransportReply, validated_task_package
+
+    def connect(provider):
+        class LocalPricing:
+            async def generate(self, message):
+                validated_task_package(message)
+                data = provider.complete(message, message.timeout_sec)
+                return TransportReply(
+                    text=data["text"],
+                    input_tokens=data["tokens_in"],
+                    output_tokens=data["tokens_out"],
+                    cost_usd=data.get("cost_usd"),
+                    finish_reason="stop",
+                )
+
+        controller = offline_qito(LocalPricing(), provider=provider.name, model=provider.model)
+        monkeypatch.setattr(qito, "shared_controller", lambda: controller)
+
+    monkeypatch.setattr(request.instance, "connect_pricing", connect, raising=False)
+
+
 class Step5Test(unittest.TestCase):
     def test_probe_transport_reads_result_file(self):
         tree = Path(tempfile.mkdtemp())
@@ -260,6 +285,7 @@ class Step5Test(unittest.TestCase):
                 selected = router.select("summarize", "low")
         self.assertIs(selected[0], shared)
 
+    @pytest.mark.usefixtures("local_pricing")
     def test_unpriced_shared_provider_executes_and_is_reported_without_cost(self):
         class UnpricedProvider(providers.Provider):
             def complete(self, request, timeout):
@@ -282,12 +308,15 @@ class Step5Test(unittest.TestCase):
                 schema={},
                 prompt_version="1",
             )
+            self.addCleanup(router.close)
+            self.connect_pricing(router.providers["security_analyzer"])
             response = router.call(request)
             self.assertTrue(response.ok, response.error)
             self.assertEqual(response.cost_usd, 0.0)
             self.assertFalse(provider.cost_unavailable)
             self.assertEqual(router.select("summarize", "low"), [provider])
 
+    @pytest.mark.usefixtures("local_pricing")
     def test_shared_provider_reported_cost_is_used_by_router(self):
         class PricedProvider(providers.Provider):
             def complete(self, request, timeout):
@@ -316,6 +345,8 @@ class Step5Test(unittest.TestCase):
                 schema={},
                 prompt_version="1",
             )
+            self.addCleanup(router.close)
+            self.connect_pricing(router.providers["security_analyzer"])
             response = router.call(request)
             self.assertTrue(response.ok)
             self.assertEqual(response.cost_usd, 0.025)

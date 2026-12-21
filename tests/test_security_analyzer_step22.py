@@ -535,8 +535,9 @@ def test_dotenv_rejects_symlinked_secret_file(tmp_path: Path) -> None:
     secret.write_text("RIFTAVYR_LLM_API_KEY=secret\n", encoding="utf-8")
     link = tmp_path / ".env"
     link.symlink_to(secret)
-    with pytest.raises(ValueError, match="non-symlink"):
+    with pytest.raises(ValueError, match=r"^Refusing a linked \.env$"):
         load_env_file(tmp_path)
+    assert "RIFTAVYR_LLM_API_KEY" not in os.environ
 
 
 def test_dotenv_can_select_the_authoritative_riftavyr_config_file(tmp_path: Path) -> None:

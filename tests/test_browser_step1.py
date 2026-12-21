@@ -340,10 +340,12 @@ def test_every_package_is_listed_for_install() -> None:
 
 
 async def test_startup_and_shutdown(tmp_path: Path) -> None:
-    gateway = BrowserGateway(_settings(tmp_path))
+    gateway = BrowserGateway(_settings(tmp_path, browser_headless=True))
     await gateway.initialize()
-    assert (await gateway.health_check())["selected_provider"] == "chatgpt"
-    await gateway.shutdown()
+    try:
+        assert (await gateway.health_check())["selected_provider"] == "chatgpt"
+    finally:
+        await gateway.shutdown()
 
 
 async def test_initialize_fails_closed_without_encryption_key(
