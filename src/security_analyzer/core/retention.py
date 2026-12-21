@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import time
 from datetime import UTC, datetime
@@ -17,12 +18,14 @@ def _utc_now() -> str:
 
 def _write_audit(audit_path: Path, record: dict[str, Any]) -> None:
     audit_path.parent.mkdir(parents=True, exist_ok=True)
-    with audit_path.open("a", encoding="utf-8") as handle:
+    def open_private(path: str, flags: int) -> int:
+        return os.open(path, flags | getattr(os, "O_NOFOLLOW", 0), 0o600)
+
+    with open(audit_path, "a", encoding="utf-8", opener=open_private) as handle:
+        # Restrict pre-existing records before appending as well.
+        if hasattr(os, "fchmod"):
+            os.fchmod(handle.fileno(), 0o600)
         handle.write(json.dumps(record, sort_keys=True) + "\n")
-    try:
-        audit_path.chmod(0o600)
-    except OSError:
-        pass
 
 
 def _is_inside(child: Path, parent: Path) -> bool:
@@ -73,11 +76,13 @@ def cleanup_expired(
             targets.append(secret_dir)
 
         for target in targets:
-            allowed_root = output_root if target == scan_dir else secrets_root
+            is_output = target == scan_dir
+            allowed_root = output_root if is_output else secrets_root
+            area = "output" if is_output else "secrets"
             if not _is_inside(target, allowed_root):
                 _write_audit(audit_file, {
                     "time": _utc_now(), "action": "refused_outside_root",
-                    "scan_id": scan_id, "path": str(target),
+                    "scan_id": scan_id, "area": area,
                 })
                 continue
             if execute:
@@ -86,7 +91,7 @@ def cleanup_expired(
                 "time": _utc_now(),
                 "action": "deleted" if execute else "dry_run_candidate",
                 "scan_id": scan_id,
-                "path": str(target),
+                "area": area,
                 "max_age_days": max_age_days,
             })
             affected.append(str(target))

@@ -8,6 +8,7 @@ import argparse
 import http.client
 import json
 import os
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import urlsplit
@@ -22,6 +23,9 @@ _ROUTES = {"/v1/chat/completions": "openai", "/v1/responses": "openai",
 _HOP = frozenset({"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "proxy-connection",
                   "te", "trailer", "transfer-encoding", "upgrade", "host", "content-length",
                   "accept-encoding", "expect"})
+
+_HEADER_NAME = re.compile(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+")
+_HEADER_VALUE = re.compile(r"[\t\x20-\x7e\x80-\xff]*")
 
 
 def _redact_text(content: Any) -> Any:
@@ -167,9 +171,11 @@ class _Handler(BaseHTTPRequestHandler):
         self.close_connection = True
         chunked = self.request_version == "HTTP/1.1"
         try:
-            self.send_response_only(response.status, response.reason)
+            # Use the local reason phrase; upstream status text is untrusted.
+            self.send_response_only(response.status)
             for key, value in response.getheaders():
-                if key.lower() not in _HOP:
+                if (key.lower() not in _HOP and _HEADER_NAME.fullmatch(key)
+                        and _HEADER_VALUE.fullmatch(value)):
                     self.send_header(key, value)
             if chunked:
                 self.send_header("Transfer-Encoding", "chunked")

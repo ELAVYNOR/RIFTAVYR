@@ -45,6 +45,9 @@ class CompressionResult:
 
 
 _FENCE = re.compile(r"(?m)^[ \t]*(?:```|~~~)")
+# Only use backtracking regexes on short heuristic candidates. Long lines
+# are left intact for the existing protection and validation passes.
+_MAX_CODE_LINE_CHARS = 256
 _CODE_LINE = re.compile(r"""(?x)^[ \t]*(?:
     (?:async[ \t]+)?def[ \t]+\w+[ \t]*\(.*\)[^\n]*:[ \t]*(?:\#.*)?$
   | class[ \t]+\w+[^\n]*[:{][ \t]*$
@@ -87,11 +90,12 @@ def looks_like_code(text: str) -> bool:
     lines = [ln for ln in text.splitlines() if ln.strip()]
     if len(lines) < 3:
         return False
-    hits = sum(1 for ln in lines if _CODE_LINE.match(ln))
+    candidates = [ln for ln in lines if len(ln) <= _MAX_CODE_LINE_CHARS]
+    hits = sum(1 for ln in candidates if _CODE_LINE.match(ln))
     if hits >= 3 and hits / len(lines) >= 0.05:
         return True
     # A function body pasted without its header: mostly indented statements.
-    indented = sum(1 for ln in lines if _INDENTED_STMT.match(ln))
+    indented = sum(1 for ln in candidates if _INDENTED_STMT.match(ln))
     return indented >= 3 and indented / len(lines) >= 0.5
 
 

@@ -1321,7 +1321,13 @@ def main(argv: list[str] | None = None) -> int:
                 args.older_than_days,
                 execute=args.execute,
             )
-            print(json.dumps(summary, indent=2, sort_keys=True))
+            # CLI output can land in shared logs. Keep filesystem paths internal.
+            print(json.dumps({
+                "executed": summary["executed"],
+                "max_age_days": summary["max_age_days"],
+                "candidate_count": len(summary["candidate_scans"]),
+                "affected_count": len(summary["affected_paths"]),
+            }, indent=2, sort_keys=True))
             return 0
 
         if args.command == "stages":
