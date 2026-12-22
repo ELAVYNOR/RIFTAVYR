@@ -243,10 +243,13 @@ MESSAGES = (BrowserMessage(role="user", content="hi"),)
 
 
 def make_gateway(tmp_path: Path) -> BrowserGateway:
+    from cryptography.fernet import Fernet as _Fernet
+
     settings = BrowserSettings(
         _env_file=None,
         browser_application="gemini",
         browser_data_dir=tmp_path,
+        browser_secret_store_key=SecretStr(_Fernet.generate_key().decode()),
     )
     return BrowserGateway(settings)
 

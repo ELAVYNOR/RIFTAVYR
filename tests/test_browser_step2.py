@@ -379,8 +379,16 @@ async def test_failed_start_releases_lock(tmp_path: Path, monkeypatch) -> None:
 
 # ---- Gateway Auth ----
 
-async def test_gateway_reports_auth_state_without_secret_store(tmp_path: Path) -> None:
-    settings = BrowserSettings(_env_file=None, browser_data_dir=tmp_path, browser_headless=True)
+async def test_gateway_reports_auth_state_without_secret_store(tmp_path: Path) -> None:  # noqa: S101
+    from cryptography.fernet import Fernet as _Fernet
+    from pydantic import SecretStr as _SecretStr
+
+    settings = BrowserSettings(
+        _env_file=None,
+        browser_data_dir=tmp_path,
+        browser_headless=True,
+        browser_secret_store_key=_SecretStr(_Fernet.generate_key().decode()),
+    )
     gateway = BrowserGateway(settings)
     await gateway.initialize()
     try:
