@@ -456,11 +456,13 @@ def test_active_mode_does_not_allow_modified_graphql_post_payload():
 
 def test_nuclei_tags_follow_assessment_mode():
     configured = {"tags": "exposure,misconfig,takeover,cve"}
-    assert nuclei_tags_for_mode(configured, "active") == ("exposure", "misconfig")
+    assert nuclei_tags_for_mode(configured, "active") == (
+        "cve", "exposure", "misconfig", "takeover",
+    )
     assert nuclei_tags_for_mode(configured, "inactive") == (
         "cve", "exposure", "misconfig", "takeover",
     )
-    assert nuclei_tags_for_mode({}, "active") == ("exposure", "misconfig")
+    assert nuclei_tags_for_mode({}, "active") == ()
     assert nuclei_tags_for_mode({}, "inactive") == ()
 
 
@@ -493,7 +495,6 @@ def test_threat_model_records_assessment_mode_separately_from_scan_profile(tmp_p
     assert result.status.value in {"SUCCESS", "PARTIAL"}
     assert artifact["mode"] == "quick"
     assert artifact["assessment_mode"] == "inactive"
-    assert artifact["safe_mode"] is False
 
 
 
@@ -556,10 +557,10 @@ def test_nuclei_stage_applies_mode_specific_tags_to_direct_subprocess(tmp_path, 
     assert result.status.value == "SUCCESS"
     assert governor.command is not None
     tag_index = governor.command.index("-tags")
-    assert governor.command[tag_index + 1] == "exposure,misconfig"
+    assert governor.command[tag_index + 1] == "cve,exposure,misconfig,takeover"
     artifact = workspace.read_json("analysis/nuclei_findings.json")
     assert artifact["assessment_mode"] == "active"
-    assert artifact["effective_tags"] == ["exposure", "misconfig"]
+    assert artifact["effective_tags"] == ["cve", "exposure", "misconfig", "takeover"]
 
 
 # ============================================================================

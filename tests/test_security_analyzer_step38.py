@@ -63,6 +63,12 @@ def test_port_allocator_rejects_non_loopback(host):
 
 @pytest.mark.parametrize("host", ["localhost", "127.0.0.1", "127.0.0.2", "::1"])
 def test_port_allocator_accepts_loopback_addresses(host):
+    if host == "::1":
+        import socket
+        try:
+            socket.socket(socket.AF_INET6, socket.SOCK_STREAM).close()
+        except OSError:
+            pytest.skip("IPv6 is not supported in this environment")
     assert 0 < pick_free_loopback_port(host) < 65536
 
 

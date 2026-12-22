@@ -201,7 +201,7 @@ def test_corrupted_checkpoint_rejected(tmp_path):
 def test_changed_scope_rejected(tmp_path):
     env = Env(tmp_path)
     env.orch().run()
-    env.scope = ("lab.example.test", "other.example.test")
+    env.scope = ("other.example.test",)
     with pytest.raises(StageExecutionError, match="scope changed"):
         env.orch().run(resume=True)
 

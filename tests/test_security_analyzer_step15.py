@@ -1223,13 +1223,13 @@ def test_policy_enforcer_rejects_network_without_scope_and_stale_scope(tmp_path)
     scope = Scope()
     assert policy.authorize_network(
         target="https://authorized.example/path", scope_engine=scope,
-        scope_fingerprint="scope-v1", network_mode="scoped_proxy",
+        target_fingerprint="scope-v1", network_mode="scoped_proxy",
     ) == "scoped_proxy"
     assert scope.checked == [("https://authorized.example/path", True)]
     with pytest__32_sandbox_governance_qual.raises(PolicyViolation):
         policy.authorize_network(
             target="https://authorized.example", scope_engine=scope,
-            scope_fingerprint="stale", network_mode="scoped_proxy",
+            target_fingerprint="stale", network_mode="scoped_proxy",
         )
 
 

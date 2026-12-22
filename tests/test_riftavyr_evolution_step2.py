@@ -482,6 +482,45 @@ class AITest(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.tmpdir = Path(self.tmp.name)
 
+    def _enable_offline_qito(self):
+        from unittest import mock
+
+        import qito
+        from qito import QITO, configured_transport
+        from qito.runtime_config import AIExecutionSettings, APITransportSettings
+        from qito.transport import TransportReply
+
+        class _Transport:
+            async def generate(self, request):
+                text = json.dumps({
+                    "classification": "root_cause", "cause": "timing_too_short",
+                    "confidence": 0.88, "supporting_refs": ["ev:1"],
+                    "contradicting_refs": [], "alternatives": [],
+                    "falsification_test": "A holdout case without the failure would contradict this.",
+                    "reasoning": "restated from the deterministic rule diagnosis",
+                }, sort_keys=True)
+                return TransportReply(text, 7, 3, finish_reason="stop")
+
+        settings = AIExecutionSettings(
+            enabled=True, transport="api",
+            api=APITransportSettings(
+                provider="offline", model="o", base_url="https://offline.invalid/v1",
+                api_key_env="RIFTAVYR_UNIT_TEST_KEY",
+            ),
+        )
+        patches = [
+            mock.patch.object(configured_transport, "OpenAICompatibleTransport",
+                              lambda config, credentials: _Transport()),
+            mock.patch.dict(os.environ, {"RIFTAVYR_UNIT_TEST_KEY": "k"}),
+        ]
+        for patch in patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+        controller = QITO(ai_settings=settings)
+        shared = mock.patch.object(qito, "shared_controller", lambda: controller)
+        shared.start()
+        self.addCleanup(shared.stop)
+
     def router(self):
         r = ModelRouter(ROOT__step2, usage_db=self.tmpdir / "u.db",
                         providers={"offline": OfflineProvider("offline", {"kind": "offline", "model": "o", "local": True, "quality": 1})})
@@ -492,6 +531,7 @@ class AITest(unittest.TestCase):
         self.assertIn("offline", load_ai_config(ROOT__step2)["providers"])
 
     def test_router_validates_and_grounds(self):
+        self._enable_offline_qito()
         ctx = {"evidence_ids": ["ev:1"], "items": [], "rule_diagnosis": {"cause": "timing_too_short", "confidence": 0.88}, "repeat_count": 2}
         resp = self.router().call(build_request("root_cause", ctx, "diagnose"))
         self.assertTrue(resp.ok)

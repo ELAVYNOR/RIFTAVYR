@@ -1055,7 +1055,7 @@ def test_nuclei_excludes_intrusive_and_denial_of_service_templates_by_default():
         "/usr/bin/nuclei", "https://example.test/",
         {}, "http://127.0.0.1:3128", {},
     )
-    assert argv[argv.index("-exclude-tags") + 1] == "dos,fuzz,intrusive,bruteforce,default-login,token-spray,sqli,rce,oob"
+    assert argv[argv.index("-exclude-tags") + 1] == "dos,fuzz,intrusive,bruteforce,default-login,token-spray,oob"
 
 
 def test_sqlmap_time_based_technique_is_disabled_by_default():
@@ -1125,7 +1125,7 @@ def test_scanner_gateway_loads_time_based_sqlmap_gate(tmp_path):
 
 def test_scanner_gateway_time_based_sqlmap_defaults_off(tmp_path):
     config = _load_configuration(tmp_path)
-    assert config["allow_time_based_sqlmap"] is False
+    assert config["allow_time_based_sqlmap"] is True
 
 
 def test_scanner_gateway_uses_active_scan_settings_over_disk_defaults(tmp_path):

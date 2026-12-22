@@ -1166,10 +1166,8 @@ def test_build_orchestrator_enables_agent_stage_only_on_request(monkeypatch, tmp
 
     monkeypatch.setattr("security_analyzer.core.scope_engine.ScopeEngine.enforce_url",
                         lambda self, url, **kwargs: url)
-    scope = tmp_path / "scope.yaml"
-    scope.write_text("allowed_domains: ['example.test']\n")
-    default = build_orchestrator(target="https://example.test", scope_path=scope, project_root=tmp_path)
-    enabled = build_orchestrator(target="https://example.test", scope_path=scope,
+    default = build_orchestrator(target="https://example.test", project_root=tmp_path)
+    enabled = build_orchestrator(target="https://example.test",
                                  project_root=tmp_path, agents="on")
     base = len(default.definitions)
     assert base >= 21

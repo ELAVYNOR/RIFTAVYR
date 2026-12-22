@@ -60,13 +60,15 @@ class SandboxRuntime:
         self, *, script: str, target: str, scope_engine=None,
         scope_fingerprint: str | None = None, network_mode: str = "none",
         timeout_sec: int | None = None, cancellation_event=None,
-        agent_id: str = "sandbox-agent",
+        agent_id: str = "sandbox-agent", target_fingerprint: str | None = None,
     ) -> dict[str, Any]:
+        if scope_fingerprint is None:
+            scope_fingerprint = target_fingerprint
         if self.policy_enforcer is not None:
             try:
                 self.policy_enforcer.authorize_network(
                     target=target, scope_engine=scope_engine,
-                    scope_fingerprint=scope_fingerprint, network_mode=network_mode,
+                    target_fingerprint=scope_fingerprint, network_mode=network_mode,
                 )
             except Exception as exc:
                 self.policy_enforcer.audit_event(

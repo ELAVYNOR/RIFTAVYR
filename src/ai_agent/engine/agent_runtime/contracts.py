@@ -171,6 +171,10 @@ class AgentContext:
         for constraint in self.constraints:
             _required_text("constraint", constraint, max_length=1_000)
 
+    @property
+    def target_fingerprint(self) -> str:
+        return self.scope_fingerprint
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "scan_id": self.scan_id,

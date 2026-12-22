@@ -194,12 +194,12 @@ def test_capture_from_page_reads_session_storage():
 
 
 def test_browser_auth_headers_are_bound_to_exact_origins() -> None:
-    engine = src3_ScopeEngine(src3_ScopePolicy(allowed_domains=['example.com', 'cdn.example.net']))
+    engine = src3_ScopeEngine(src3_ScopePolicy(allowed_domains=['example.com', 'cdn.example.com']))
     manager = src3_ScopedBrowserManager(engine, auth_headers={'Authorization': 'Bearer identity-token'}, auth_origins={'https://app.example.com'}, check_dns=False)
     same_origin = src3__Route('https://app.example.com/api/me', {'accept': 'application/json'})
     manager._intercept_route(same_origin)
     assert same_origin.continued_headers['Authorization'] == 'Bearer identity-token'
-    other_in_scope_origin = src3__Route('https://cdn.example.net/assets/app.js', {'accept': '*/*', 'Authorization': 'Bearer identity-token', 'cookie': 'sid=identity-cookie'})
+    other_in_scope_origin = src3__Route('https://cdn.example.com/assets/app.js', {'accept': '*/*', 'Authorization': 'Bearer identity-token', 'cookie': 'sid=identity-cookie'})
     manager._intercept_route(other_in_scope_origin)
     assert other_in_scope_origin.continued_headers is not None
     assert 'Authorization' not in other_in_scope_origin.continued_headers

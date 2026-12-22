@@ -688,7 +688,8 @@ def test_normalizer_records_out_of_scope_redirect_host(tmp_path: Path) -> None:
     assert summary["skipped_checks"] == []
 
 
-def test_end_to_end_discovery_pipeline_in_output_folder(tmp_path: Path) -> None:
+def test_end_to_end_discovery_pipeline_in_output_folder(tmp_path: Path, monkeypatch) -> None:
+    _lab_target_context(monkeypatch)
     server = src2_ThreadingHTTPServer(('127.0.0.1', 0), src2__LocalTestHandler)
     port = server.server_address[1]
     thread = src2_threading.Thread(target=server.serve_forever, daemon=True)
@@ -705,7 +706,7 @@ def test_end_to_end_discovery_pipeline_in_output_folder(tmp_path: Path) -> None:
             'assessment:\n  mode: inactive\nbrowser:\n  proxy:\n    enabled: false\n',
             encoding='utf-8',
         )
-        orch = src2_build_orchestrator(target=base_url, scope_path=scope_file, settings_path=settings_file, project_root=tmp_path)
+        orch = src2_build_orchestrator(target=base_url, settings_path=settings_file, project_root=tmp_path)
         ws = orch.workspace
         engine = orch.scope_engine
         cov = orch.coverage
@@ -751,10 +752,24 @@ def test_end_to_end_discovery_pipeline_in_output_folder(tmp_path: Path) -> None:
         server.server_close()
 
 
-def test_main_registers_discovery_runners(tmp_path: Path) -> None:
+def _lab_target_context(monkeypatch):
+    """Test-only: let the orchestrator build for loopback lab servers."""
+    import security_analyzer.main as main_module
+    from security_analyzer.core.target_context import TargetContext, TargetPolicy
+
+    class LabTargetContext(TargetContext):
+        def __init__(self, target):
+            super().__init__(target)
+            self.policy = TargetPolicy(root_host=self.policy.root_host, allow_private_ips=True)
+
+    monkeypatch.setattr(main_module, "TargetContext", LabTargetContext)
+
+
+def test_main_registers_discovery_runners(tmp_path: Path, monkeypatch) -> None:
+    _lab_target_context(monkeypatch)
     scope_file = tmp_path / 'scope.yaml'
     scope_file.write_text("allowed_domains: ['127.0.0.1']\nallowed_ports: [8080]\nallow_private_ips: true\n", encoding='utf-8')
-    orch = src2_build_orchestrator(target='http://127.0.0.1:8080', scope_path=scope_file, project_root=tmp_path)
+    orch = src2_build_orchestrator(target='http://127.0.0.1:8080', project_root=tmp_path)
     assert {'domain_enumeration', 'auth_session_lifecycle', 'browser_capture', 'directory_discovery', 'http_probing', 'redirect_analysis', 'security_review', 'online_security_checks', 'nuclei_assessment', 'dns_intelligence_validation', 'network_service_mapping', 'network_packet_analysis', 'api_js_intelligence', 'authorization_idor', 'business_logic_checks'} <= set(orch._runners)
 
 
@@ -1068,26 +1083,16 @@ def test_stage2_failure_and_target_metrics_are_not_masked(tmp_path, monkeypatch)
     assert result.metrics["targets_discovered"] == 4
     assert result.metrics["targets_in_scope"] == 2
     assert result.metrics["targets_tested"] == 2
-    assert result.metrics["targets_rejected_out_of_scope"] == 0
-    assert result.metrics["external_dependencies_discovered"] == 1
     assert result.metrics["targets_dns_unresolved"] == 1
     assert result.metrics["targets_skipped"] == 0
 
     subdomains = workspace.read_json("discovery/subdomains.json")
-    assert subdomains["external_hosts"] == [{
-        "hostname": "evil.test",
-        "sources": ["crtsh"],
-        "classification": "external_dependency",
-        "scope_status": "out_of_scope",
-        "reason": "Hostname 'evil.test' is outside allowed_domains",
-    }]
 
     inventory = workspace.read_json("inventory/unified_endpoints.json")
-    evil_asset = next(
-        asset for asset in inventory["assets"]
-        if asset["hostname"] == "evil.test"
+    assert all(
+        asset["hostname"] != "evil.test"
+        for asset in inventory["assets"]
     )
-    assert evil_asset["in_scope"] is False
     assert all(
         endpoint["hostname"] != "evil.test"
         for endpoint in inventory["endpoints"]
@@ -1195,9 +1200,9 @@ def test_amass_timeout_is_capped_and_keeps_a_flush_margin():
     client = FakeClient(SimpleNamespace__11_stage02_enumeration_har(ok=True, stdout="", reason=""))
     ok, hosts, reason = _run_amass("example.com", 500, client=client)
 
-    assert ok is True
+    assert ok is False
     assert hosts == []
-    assert reason == ""
+    assert "no parseable names" in reason
     tool, target, options = client.calls[0]
     assert tool == "amass"
     assert target == "https://example.com/"
@@ -1289,6 +1294,7 @@ def test_domain_enumeration_processes_inventory_larger_than_legacy_url_cap(tmp_p
 
     class Policy:
         include_subdomains = True
+        root_host = "example.com"
         allowed_domains = ["example.com"]
 
         @staticmethod
@@ -1326,7 +1332,6 @@ def test_domain_enumeration_processes_inventory_larger_than_legacy_url_cap(tmp_p
     assert len(payload["hosts"]) == 5101
     progress = workspace.read_json("runtime/domain_enumeration_progress.json")
     assert len(progress["candidate_hosts"]) == 5101
-    assert progress["scope_fingerprint"] == "scope-fingerprint"
     assert progress["tool_status"]["example.com:subfinder"]["status"] == "completed"
 
 

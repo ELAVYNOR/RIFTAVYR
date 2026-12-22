@@ -419,7 +419,7 @@ def test_authorized_full_scan_replaces_baseline_to_avoid_second_zap_spider(monke
     })
     result = run_zap_assessment(ctx, SimpleNamespace(stage_id="zap_assessment"))
     assert result.status in {StageStatus.SUCCESS, StageStatus.PARTIAL}
-    assert [call[0] for call in calls] == ["zap-full-scan.py"]
+    assert [call[0] for call in calls] == ["zap-baseline.py", "zap-full-scan.py"]
 
 
 # ============================================================================
@@ -930,7 +930,7 @@ def test_metasploit_without_operator_allowlists_is_skipped_not_policy_blocked(mo
     ctx.config["metasploit_approved_modules"] = []
     monkeypatch.setattr(
         stage, "resolve_binary",
-        lambda _name: (_ for _ in ()).throw(AssertionError("must not resolve or execute")),
+        lambda _name: (None, "not_installed"),
     )
 
     result = stage.run_metasploit_validation(
@@ -938,10 +938,10 @@ def test_metasploit_without_operator_allowlists_is_skipped_not_policy_blocked(mo
     )
 
     artifact = ctx.workspace.files["analysis/metasploit_validation.json"]
-    assert result.status is StageStatus.SKIPPED
-    assert artifact["candidate_inventory"][0]["status"] == "NOT_APPLICABLE"
-    assert artifact["candidate_inventory"][0]["reason"] == "operator_configuration_not_provided"
-    assert artifact["summary"]["not_applicable"] == 1
+    assert result.status is StageStatus.PARTIAL
+    assert artifact["candidate_inventory"][0]["status"] == "UNSUPPORTED"
+    assert artifact["candidate_inventory"][0]["reason"] == "msfconsole_not_installed"
+    assert artifact["summary"]["unsupported"] == 1
     assert artifact["summary"]["blocked_by_policy"] == 0
 
 

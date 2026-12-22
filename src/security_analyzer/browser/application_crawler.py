@@ -1545,6 +1545,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                 "updated_at": datetime.now(UTC).isoformat(),
             })
 
+        manager = None
         try:
             with ScopedBrowserManager(
                 ctx.scope_engine,
@@ -1992,7 +1993,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
 
         total_blocked += blocked_count
         total_budget_blocked += budget_blocked_count
-        for row in manager.out_of_scope_requests:
+        for row in (getattr(manager, "out_of_scope_requests", None) or []):
             all_out_of_scope_observed.append({**row, "identity": identity_id})
 
         identity_unreachable = (

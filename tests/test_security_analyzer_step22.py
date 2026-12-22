@@ -437,7 +437,7 @@ def test_preflight_reports_daemon_not_cli_as_agent_requirement(monkeypatch: pyte
     monkeypatch.setenv("RIFTAVYR_AGENT_RUNTIME_BACKEND", "docker")  # forced: no local fallback
     monkeypatch.setattr(runtime_mode, "docker_status",
                         lambda *a, **k: (False, "Docker daemon is not reachable"))
-    problems = check_environment(scope_path=scope, agents="on", config={"ai": {"api_key": "test-key"}})
+    problems = check_environment(agents="on", config={"ai": {"api_key": "test-key"}})
     runtime_mode.clear_cache()
     assert any("Docker daemon is not reachable" in problem.what for problem in problems)
     assert not any("Docker is not installed" in problem.what for problem in problems)
@@ -956,8 +956,8 @@ def _packet_ctx(tmp_path, packet_cfg=None):
     ws = WorkspaceManager(project_root=tmp_path)
     ws.init_scan("https://a.test/")
     ws.write_json_atomic("discovery/subdomains.json", {"hosts": [
-        {"hostname": "a.test", "url": "https://a.test/"}, {"hostname": "b.test", "url": "https://b.test/"}]})
-    engine = ScopeEngine(ScopePolicy(allowed_domains=["a.test", "b.test"], allowed_ports=[443], allowed_schemes=["https"]))
+        {"hostname": "a.test", "url": "https://a.test/"}, {"hostname": "www.a.test", "url": "https://www.a.test/"}]})
+    engine = ScopeEngine(ScopePolicy(allowed_domains=["a.test"], allowed_ports=[443], allowed_schemes=["https"]))
     cov = CoverageTracker(ws)
     cfg = {"scope": {"check_dns": False}}
     if packet_cfg is not None:
@@ -989,7 +989,7 @@ def _fake_wire(monkeypatch, *, a_ok=True, b_ok=True):
             pass
 
         def get(self, url, **kw):
-            if ("a.test" in url and not a_ok) or ("b.test" in url and not b_ok):
+            if ("://a.test" in url and not a_ok) or ("www.a.test" in url and not b_ok):
                 raise requests.ConnectionError("x")
             r = requests.Response()
             r.status_code, r._content = 200, b"ok"
@@ -1024,7 +1024,7 @@ def test_unreachable_host_in_wire_mode_is_listed_not_blocking(tmp_path, monkeypa
     before = cov.snapshot()
     res = packet_analysis.run_network_packet_analysis(ctx, PACKET)
     assert res.status == StageStatus.PARTIAL and res.metrics["targets_unreachable"] == 1
-    assert ws.read_json("analysis/network_packet_analysis.json")["unreachable_targets"][0]["url"] == "https://b.test/"
+    assert ws.read_json("analysis/network_packet_analysis.json")["unreachable_targets"][0]["url"] == "https://www.a.test/"
     issues = _eval_packet(ws, cov, res, before, tmp_path)
     unexpected = [
         i for i in issues

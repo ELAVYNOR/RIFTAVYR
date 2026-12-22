@@ -313,6 +313,7 @@ def _context(tmp_path: Path):
     output = tmp_path / "output"
     (output / "scan" / "logs").mkdir(parents=True)
     return SimpleNamespace(
+        target="https://example.test/",
         workspace=SimpleNamespace(
             project_root=tmp_path,
             output_root=output,
@@ -352,7 +353,7 @@ def test_native_proxy_starts_without_privileged_dns_listener(tmp_path, monkeypat
     assert log_handle is not None
     assert error == ""
     assert "--disable-dns" in captured["command"]
-    assert "--scope" in captured["command"]
+    assert "--target" in captured["command"]
     assert captured["kwargs"]["cwd"] == str(tmp_path)
     _stop_native_scope_proxy(started, log_handle)
     assert process.terminated
@@ -848,12 +849,16 @@ class _FakeCoverage:
     def __init__(self):
         self.tested = []
         self.rejected = []
+        self.skipped = []
 
     def record_target_tested(self, stage_id, url):
         self.tested.append((stage_id, url))
 
     def record_out_of_scope(self, stage_id, url, reason):
         self.rejected.append((stage_id, url, reason))
+
+    def record_skipped_check(self, stage_id, check_name, reason):
+        self.skipped.append((stage_id, check_name, reason))
 
 
 @pytest.fixture
@@ -917,7 +922,7 @@ def test_zap_spider_and_client_spider_are_proxy_pinned_and_scope_filtered(zap_ru
     assert metadata["proxy_mode"] == "riftavyr_scope_proxy"
     assert any("connection.proxyChain.host=127.0.0.1" in arg for arg in processes[0].command)
     assert any("connection.proxyChain.port=3128" in arg for arg in processes[0].command)
-    assert len(coverage.rejected) == 1
+    assert len(coverage.skipped) == 1
     assert processes[0].terminated
     assert session.closed
 

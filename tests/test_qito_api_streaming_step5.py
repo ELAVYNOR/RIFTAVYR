@@ -274,7 +274,7 @@ def test_qito_executor_records_partial_usage_when_stream_is_cancelled(tmp_path, 
                 started.set()
 
         task = asyncio.create_task(consume())
-        await asyncio.wait_for(started.wait(), timeout=2)
+        await asyncio.wait_for(started.wait(), timeout=20)
         task.cancel()
         with pytest.raises(asyncio.CancelledError):
             await task

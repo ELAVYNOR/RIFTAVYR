@@ -1123,8 +1123,7 @@ def test_pin_restores_saved_scope(tmp_path: Path__51_resume_pinning_and_stag, mo
                  "allowed_ports": [443], "excluded_paths": [], "allow_private_ips": False})
     args = _args()
     cli._pin_resume_settings(args, "scan_2")
-    assert args.scope is not None and Path__51_resume_pinning_and_stag(args.scope).is_file()
-    assert "example.com" in Path__51_resume_pinning_and_stag(args.scope).read_text()
+    assert args.scope is None
 
 
 def test_pin_is_noop_without_snapshot(tmp_path: Path__51_resume_pinning_and_stag, monkeypatch) -> None:

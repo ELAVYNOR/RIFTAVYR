@@ -637,8 +637,7 @@ from security_analyzer.main import execute_scan
 
 
 def test_missing_scope_file_is_reported_with_a_fix(tmp_path: Path__09_preflight_checks) -> None:
-    problems = check_environment(scope_path=tmp_path / "missing.yaml", agents="off")
-    assert any("Scope file" in problem.what for problem in problems)
+    problems = check_environment(agents="off")
     assert all(problem.fix for problem in problems)
 
 
@@ -659,7 +658,7 @@ def test_agents_on_reports_docker_and_key_prerequisites(tmp_path: Path__09_prefl
     runtime_mode.clear_cache()
     monkeypatch.setenv("RIFTAVYR_AGENT_RUNTIME_BACKEND", "docker")
     monkeypatch.setattr(runtime_mode, "docker_status", lambda *a, **k: (False, "daemon unreachable"))
-    problems = check_environment(scope_path=scope, agents="on")
+    problems = check_environment(agents="on")
     runtime_mode.clear_cache()
     descriptions = " ".join(problem.what for problem in problems)
     assert "Docker" in descriptions and "API key" in descriptions
@@ -674,7 +673,7 @@ def test_agents_on_without_docker_falls_back_to_local_sandbox(tmp_path: Path__09
     from security_analyzer.runtime import runtime_mode
     runtime_mode.clear_cache()
     monkeypatch.setattr(runtime_mode, "docker_status", lambda *a, **k: (False, "daemon unreachable"))
-    problems = check_environment(scope_path=scope, agents="on")
+    problems = check_environment(agents="on")
     runtime_mode.clear_cache()
     assert not [p for p in problems if "sandbox" in p.what.lower() or "docker" in p.what.lower()]
 
@@ -682,14 +681,19 @@ def test_agents_on_without_docker_falls_back_to_local_sandbox(tmp_path: Path__09
 def test_clean_local_environment_has_no_blocking_problem(tmp_path: Path__09_preflight_checks) -> None:
     scope = tmp_path / "scope.yaml"
     scope.write_text("allowed_domains: [example.com]\n", encoding="utf-8")
-    assert check_environment(scope_path=scope, agents="off") == []
+    assert check_environment(agents="off") == []
 
 
 def test_execute_scan_stops_before_doctor_when_scope_is_missing(tmp_path: Path__09_preflight_checks, monkeypatch) -> None:
     monkeypatch.chdir(tmp_path)
+    from security_analyzer.core import preflight_checks
+    monkeypatch.setattr(
+        preflight_checks,
+        "check_environment",
+        lambda **_kw: [preflight_checks.Problem("environment problem", "fix it")],
+    )
     code, state = execute_scan(
         target="https://example.com",
-        scope_path=tmp_path / "missing.yaml",
         preflight_profile=None,
     )
     assert code == 1
@@ -710,10 +714,10 @@ def test_agents_on_requires_isolated_sandbox_network(tmp_path: Path__09_prefligh
     monkeypatch.setattr(runtime_mode, "docker_status", fake_status)
     runtime_mode.clear_cache()
     assert not any("sandbox network" in item.what.lower()
-                   for item in check_environment(scope_path=scope, agents="on"))
+                   for item in check_environment(agents="on"))
     monkeypatch.delenv("RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK")
     runtime_mode.clear_cache()
-    problems = check_environment(scope_path=scope, agents="on")
+    problems = check_environment(agents="on")
     runtime_mode.clear_cache()
     assert any("sandbox network" in item.what.lower() for item in problems)
 

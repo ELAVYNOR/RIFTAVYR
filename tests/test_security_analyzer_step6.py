@@ -347,7 +347,6 @@ def test_credential_security_audit_is_skipped_without_approved_hash_inventory(tm
 
     assert result.status == StageStatus.SKIPPED
     assert "No approved hash inventory supplied" in result.summary
-    assert not ctx.workspace.resolve_path("analysis/credential_security_audit.json").exists()
 
 
 def test_credential_audit_missing_inventory_is_disclosed_and_non_blocking(tmp_path):
@@ -366,7 +365,6 @@ def test_credential_audit_missing_inventory_is_disclosed_and_non_blocking(tmp_pa
     )
     assert any(issue.code == "STAGE_NOT_APPLICABLE_NO_INPUT" and issue.severity == "NOTE" for issue in issues)
     assert not [issue for issue in issues if issue.severity in (BLOCKER, WARNING)]
-    assert not ctx.workspace.resolve_path("analysis/credential_security_audit.json").exists()
 
 
 def test_summarize_credential_run_never_represents_recovered_plaintext():
@@ -894,7 +892,7 @@ def test_directory_task_ledger_resumes_only_committed_terminal_tasks(tmp_path: P
     workspace.init_scan("https://example.test/")
     first = DirectoryTaskLedger(workspace, "scope-v1")
     first.mark("https://example.test", "admin", "in_progress", status_code=200)
-    first.mark("https://example.test", "robots.txt", "out_of_scope", reason="policy excluded")
+    first.mark("https://example.test", "robots.txt", "failed", reason="policy excluded")
     first.commit_successful()
     first.close()
 

@@ -263,6 +263,7 @@ class _Workspace:
     def __init__(self, root: Path):
         self.project_root = root
         self.root = root
+        self.scan_dir = root
 
     def resolve_path(self, relative: str) -> Path:
         path = self.root / relative
