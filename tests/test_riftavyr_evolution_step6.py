@@ -44,14 +44,14 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import asyncio
-import gc
-import sqlite3
-import time
-from concurrent.futures import ThreadPoolExecutor
-from types import SimpleNamespace
-import yaml
+import asyncio  # noqa: E402
+import gc  # noqa: E402
+import sqlite3  # noqa: E402
+import time  # noqa: E402
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
+import yaml  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/migrated_step1/test_evolution_public_api.py
@@ -349,10 +349,11 @@ for entry__step3_end_to_end in (str(SRC), str(SRC / "riftavyr_evolution" / "pyth
 
 from ai.providers import Provider as Provider__step3_end_to_end  # noqa: E402
 from integrations.ai_agent_client import EvolutionAIClient  # noqa: E402
+from security_analyzer.ai.gateway import StructuredAIClient  # noqa: E402
 
 from ai_agent.providers import transport  # noqa: E402
 from security_analyzer.ai import gateway as ai_agent_client  # noqa: E402
-from security_analyzer.ai.gateway import StructuredAIClient  # noqa: E402
+
 CONN = {"litellm_id": "openai/test", "model": "test", "provider": "openai", "api_key": "k"}
 SCHEMA__step3_end_to_end = {"type": "object", "required": ["a"], "properties": {"a": {"type": "integer"}}}
 

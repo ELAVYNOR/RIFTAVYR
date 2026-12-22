@@ -1,6 +1,6 @@
 from __future__ import annotations
-import logging
 
+import logging
 import re
 from datetime import UTC, datetime
 from typing import Any
@@ -19,10 +19,10 @@ from security_analyzer.deep_checks.authorization_idor import (
     _get_or_init_auth_manager,
 )
 from security_analyzer.deep_checks.parameter_canary import run_parameter_canary_checks
-from security_analyzer.deep_checks.workflow_state import normalize_action, race_plan, validate_sequence
 from security_analyzer.deep_checks.response_diff import (
     ResponseFingerprint,
 )
+from security_analyzer.deep_checks.workflow_state import normalize_action, race_plan, validate_sequence
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
 from security_analyzer.intelligence.openapi_analyzer import is_oversize_error
 from security_analyzer.models.asset import make_asset_id
@@ -197,7 +197,7 @@ def _build_workflow_models(
         present = {item["action"] for item in actions}
         ordered = [action for action in WORKFLOW_ACTION_ORDER if action in present]
         transitions = []
-        for before, after in zip(ordered, ordered[1:]):
+        for before, after in zip(ordered, ordered[1:], strict=False):
             before_ops = [item for item in actions if item["action"] == before]
             after_ops = [item for item in actions if item["action"] == after]
             transitions.append({
@@ -306,7 +306,7 @@ def _least_privileged_identity(auth_mgr: Any) -> str:
             continue
         try:
             identity = auth_mgr.get_context(identity_id)
-        except Exception:
+        except Exception:  # noqa: BLE001,S112
             continue
         if not (identity.authenticated and identity.session_valid):
             continue
@@ -449,7 +449,7 @@ def run_business_logic_checks(
     for id_name in auth_mgr.list_identities():
         try:
             id_ctx = auth_mgr.get_context(id_name)
-        except Exception:
+        except Exception:  # noqa: BLE001,S112
             continue
         for jwt_finding in audit_identity_tokens(id_ctx, target_url=ctx.target):
             if not any(

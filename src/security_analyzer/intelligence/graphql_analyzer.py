@@ -17,11 +17,10 @@ COMMON_GRAPHQL_PATHS: tuple[str, ...] = (
     "/graphql/api",
 )
 
-from security_analyzer.utils.request_safety import (
+from security_analyzer.utils.request_safety import (  # noqa: E402
     GRAPHQL_BOUNDED_INTROSPECTION_QUERY,
     GRAPHQL_TYPENAME_QUERY,
 )
-
 
 TYPENAME_QUERY = GRAPHQL_TYPENAME_QUERY
 BOUNDED_INTROSPECTION_QUERY = GRAPHQL_BOUNDED_INTROSPECTION_QUERY
@@ -215,7 +214,7 @@ class GraphQlAnalyzer:
                     self.oversize_skipped += 1
                 else:
                     self.budget_exhausted = True
-            except Exception:
+            except Exception:  # noqa: BLE001
                 introspection_enabled = False
 
             parsed_path = urlsplit(gql_url).path or "/graphql"

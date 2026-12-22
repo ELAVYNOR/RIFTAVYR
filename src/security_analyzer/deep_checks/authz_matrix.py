@@ -25,7 +25,6 @@ def _policy(identity: dict[str, Any], resource: dict[str, Any]) -> tuple[bool | 
     owner_id = str(resource.get("owner_id") or "")
     identity_tenant = str(identity.get("tenant") or "")
     resource_tenant = str(resource.get("tenant") or "")
-    reasons: list[str] = []
 
     # Tenant isolation is an independent deny boundary and takes precedence over role.
     tenant_required = bool(resource.get("tenant_required"))

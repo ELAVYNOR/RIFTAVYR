@@ -3,8 +3,8 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import sys
-from types import SimpleNamespace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -12,13 +12,13 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from qito.api import QITO
-from qito.browser_transport import BrowserGatewayTransport
-from qito.executor import ExecutionRequest, ExecutionRoute
-from qito.runtime_config import AIExecutionSettings, BrowserTransportSettings
-from qito.contracts import QitoRequest
-from qito.transport import TransportError, TransportRequest
-from qito.task_package import build_task_package, serialize_json
+from qito.api import QITO  # noqa: E402
+from qito.browser_transport import BrowserGatewayTransport  # noqa: E402
+from qito.contracts import QitoRequest  # noqa: E402
+from qito.executor import ExecutionRequest, ExecutionRoute  # noqa: E402
+from qito.runtime_config import AIExecutionSettings, BrowserTransportSettings  # noqa: E402
+from qito.task_package import build_task_package, serialize_json  # noqa: E402
+from qito.transport import TransportError, TransportRequest  # noqa: E402
 
 
 def _settings() -> AIExecutionSettings:

@@ -11,9 +11,9 @@ from agents import RunContextWrapper, function_tool
 
 from security_analyzer.agent_engine.core.scope_guard import current_scope_engine
 from security_analyzer.agent_engine.tools.proxy.tools import _backend, repeat_request
+from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.integrations.proxy.http_models import HTTPRequest, HTTPResponse
 from security_analyzer.integrations.proxy.request_mutator import RequestMutator
-from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.integrations.proxy.response_analyzer import ResponseAnalyzer
 
 
@@ -63,7 +63,6 @@ async def analyze_burp_exchange(
         response = _parse_response(item)
         if response is None:
             raise ValueError("Raw response is unavailable for this proxy entry")
-        from urllib.parse import urlsplit
         method = "GET"
         raw_req = _raw_message(item.get("request_raw_b64"))
         if raw_req:
@@ -277,7 +276,7 @@ async def execute_proxy_sequence(
         if any(not isinstance(item, dict) for item in mods):
             raise ValueError("each modification entry must be an object")
         results = []
-        for index, (request_id, change) in enumerate(zip(request_ids, mods)):
+        for index, (request_id, change) in enumerate(zip(request_ids, mods, strict=False)):
             raw_result = await repeat_request.on_invoke_tool(
                 ctx,
                 json.dumps({"request_id": request_id, "modifications": change,

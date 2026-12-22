@@ -41,18 +41,17 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import importlib
-import re
-from ai_agent.providers import transport
-import unittest
-from unittest import mock
-from ai_agent.config.loader import parse_config
-from ai_agent.contracts.model_io import ModelRequest
-from ai_agent.contracts.providers import ModelSpec, ProviderResult
-from ai_agent.core.errors import ProviderError
-from ai_agent.models.routing import rank
-from ai_agent.providers import sync
+import importlib  # noqa: E402
+import re  # noqa: E402
+import unittest  # noqa: E402
+from unittest import mock  # noqa: E402
 
+from ai_agent.config.loader import parse_config  # noqa: E402
+from ai_agent.contracts.model_io import ModelRequest  # noqa: E402
+from ai_agent.contracts.providers import ModelSpec, ProviderResult  # noqa: E402
+from ai_agent.core.errors import ProviderError  # noqa: E402
+from ai_agent.models.routing import rank  # noqa: E402
+from ai_agent.providers import sync, transport  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/ai_agent/test_step2.py
@@ -158,7 +157,7 @@ class Step2Tests(unittest.IsolatedAsyncioTestCase):
         })
         self.assertEqual(cfg.routing.pinned, ("a",))
         for pinned in (["missing"], ["a", "a"]):
-            with self.assertRaises(Exception):
+            with self.assertRaises(Exception):  # noqa: B017
                 parse_config({"providers": [{"name": "a", "kind": "fake"}],
                               "routing": {"pinned": pinned}})
 
@@ -170,6 +169,7 @@ class Step2Tests(unittest.IsolatedAsyncioTestCase):
 
     def test_model_spec_rejects_nonfinite_price(self):
         import math
+
         from ai_agent.core.errors import ContractValidationError
 
         with self.assertRaises(ContractValidationError):
@@ -183,15 +183,16 @@ class Step2Tests(unittest.IsolatedAsyncioTestCase):
 
     def test_sync_error_classification(self):
         for status, retryable in ((503, True), (401, False)):
-            with mock.patch.object(transport, "http_post", return_value=Response(status, {})):
+            with mock.patch.object(transport, "http_post", return_value=Response(status, {})):  # noqa: SIM117
                 with self.assertRaises(sync.ProviderError) as ctx:
                     provider().complete(request(), 5)
             self.assertEqual((ctx.exception.retryable, ctx.exception.request_started), (retryable, True))
 
     def test_rank(self):
         items = [("a", 1, 3.0), ("b", 9, 9.0)]
-        order = lambda c: [i[0] for i in rank(items, complexity=c, quality=lambda i: i[1], cost=lambda i: i[2],
-                                              local=lambda i: False)]
+        def order(c):
+            return [i[0] for i in rank(items, complexity=c, quality=lambda i: i[1], cost=lambda i: i[2],
+                                                      local=lambda i: False)]
         self.assertEqual((order("low"), order("high")), (["a", "b"], ["b", "a"]))
 
 

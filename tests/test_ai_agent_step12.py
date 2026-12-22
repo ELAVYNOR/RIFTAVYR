@@ -39,12 +39,19 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-from ai_agent.planning.specialist_profiles import (
-    SpecialistProfile, get_specialist_profile, infer_specialist_profile, normalize_label,
-    profile_skills, resolve_specialist_profile, specialist_profiles,
+from ai_agent.planning.specialist_profiles import (  # noqa: E402
+    SpecialistProfile,
+    get_specialist_profile,
+    infer_specialist_profile,
+    normalize_label,
+    profile_skills,
+    resolve_specialist_profile,
+    specialist_profiles,
 )
-from ai_agent.planning.task_decomposer import (
-    SpecialistTask, decompose_investigation, specialist_task_key,
+from ai_agent.planning.task_decomposer import (  # noqa: E402
+    SpecialistTask,
+    decompose_investigation,
+    specialist_task_key,
 )
 
 URL = "https://app.example.test/api/items"

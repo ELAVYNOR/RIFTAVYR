@@ -31,16 +31,15 @@ import os
 import platform
 import shutil
 import socket
-import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
+from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.core.config_paths import config_file
 from security_analyzer.core.dependency_manager import DependencyManager
-from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.core.exceptions import SecurityAnalyzerError
 from security_analyzer.core.stage_registry import (
     StageDefinition,
@@ -259,7 +258,7 @@ def _burp_health() -> dict[str, Any]:
             **health.to_dict(), "enabled": True,
             "endpoint": config.burp_url,
         }
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         # Burp is optional: expose a capability diagnostic, never fail preflight.
         return {"enabled": True, "state": "UNAVAILABLE",
                 "error": type(exc).__name__}
@@ -373,7 +372,7 @@ def run_assessment_preflight(ctx, stage_def: StageDefinition) -> StageResult:
     root = Path(ctx.workspace.project_root)
     try:
         target_fp = ctx.scope_engine.policy.fingerprint()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return StageResult(stage_def.stage_id, StageStatus.FAILED,
                            "Target fingerprint could not be computed", error=type(exc).__name__)
     if not target_fp:
@@ -388,7 +387,7 @@ def run_assessment_preflight(ctx, stage_def: StageDefinition) -> StageResult:
     except SecurityAnalyzerError as exc:
         return StageResult(stage_def.stage_id, StageStatus.FAILED,
                            "Target could not be validated", error=type(exc).__name__)
-    except Exception as exc:  # malformed target must fail cleanly, not crash the run
+    except Exception as exc:  # malformed target must fail cleanly, not crash the run  # noqa: BLE001
         return StageResult(stage_def.stage_id, StageStatus.FAILED,
                            "Assessment target could not be validated", error=type(exc).__name__)
 
@@ -430,7 +429,7 @@ def run_assessment_preflight(ctx, stage_def: StageDefinition) -> StageResult:
 
     try:
         report = DependencyManager().inspect_all(profile="core-only")
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         report = {"tools": [], "missing_required": [], "missing_optional": [],
                   "health_error": type(exc).__name__}
     proxy_health = _egress_proxy_health()

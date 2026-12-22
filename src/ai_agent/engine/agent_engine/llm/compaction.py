@@ -10,8 +10,6 @@ pairing so the trimmed history is still valid provider input.
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-
 import logging
 from functools import cache
 from typing import TYPE_CHECKING, Any
@@ -20,11 +18,14 @@ from agents.model_settings import ModelSettings
 from agents.models.interface import ModelTracing
 from openai.types.responses import ResponseOutputMessage, ResponseOutputText
 
+from ai_agent.engine import host as _engine_host
+
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
-from ai_agent.engine.agent_engine.config.models import RiftavyrAgentProvider
-from ai_agent.engine.agent_engine.core.inputs import make_model_settings
-from ai_agent.engine.agent_engine.core.sessions import replace_session_items, session_write_lock
-from ai_agent.engine.agent_engine.llm.context_budget import context_window, count_tokens, output_limit
+from ai_agent.engine.agent_engine.config.models import RiftavyrAgentProvider  # noqa: E402
+from ai_agent.engine.agent_engine.core.inputs import make_model_settings  # noqa: E402
+from ai_agent.engine.agent_engine.core.sessions import replace_session_items, session_write_lock  # noqa: E402
+from ai_agent.engine.agent_engine.llm.context_budget import context_window, count_tokens, output_limit  # noqa: E402
+
 redact_evidence = _engine_host.load("verification.unified_evidence", "redact_evidence")
 
 if TYPE_CHECKING:
@@ -96,7 +97,7 @@ def is_context_overflow(exc: BaseException) -> bool:
     return False
 
 
-from ai_agent.prompts.texts import COMPACTION_SUMMARY as _SUMMARY_INSTRUCTIONS
+from ai_agent.prompts.texts import COMPACTION_SUMMARY as _SUMMARY_INSTRUCTIONS  # noqa: E402
 
 
 def _content_text(content: Any) -> str:

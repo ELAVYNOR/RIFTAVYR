@@ -118,7 +118,7 @@ def _same_json(left: Any, right: Any) -> bool:
     if isinstance(left, dict) and isinstance(right, dict):
         return left.keys() == right.keys() and all(_same_json(v, right[k]) for k, v in left.items())
     if isinstance(left, list) and isinstance(right, list):
-        return len(left) == len(right) and all(_same_json(a, b) for a, b in zip(left, right))
+        return len(left) == len(right) and all(_same_json(a, b) for a, b in zip(left, right, strict=False))
     return left == right
 
 

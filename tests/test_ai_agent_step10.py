@@ -76,18 +76,20 @@ def _isolate_approval_history(monkeypatch, tmp_path_factory, _hermetic_environme
 # ============================================================================
 # merged from helpers.py
 # ============================================================================
-import types
-from typing import Any
-from agents import ModelSettings
-from agents.mcp import MCPServer
-from mcp.types import CallToolResult, TextContent
-from mcp.types import Tool as MCPTool
-import security_analyzer.agent_engine.tools.notes.tools as notes_tools
-import security_analyzer.agent_engine.tools.todo.tools as todo_tools
-from security_analyzer.agent_engine.config.settings import ActionApprovalSettings, RuntimeSettings
-from security_analyzer.agent_engine.core import runner
-from security_analyzer.agent_engine.runtime import session_manager
-from security_analyzer.agent_engine.tools.mcp import client as mcp_client
+import types  # noqa: E402
+from typing import Any  # noqa: E402
+
+import security_analyzer.agent_engine.tools.notes.tools as notes_tools  # noqa: E402
+import security_analyzer.agent_engine.tools.todo.tools as todo_tools  # noqa: E402
+from agents import ModelSettings  # noqa: E402
+from agents.mcp import MCPServer  # noqa: E402
+from mcp.types import CallToolResult, TextContent  # noqa: E402
+from mcp.types import Tool as MCPTool  # noqa: E402
+from security_analyzer.agent_engine.config.settings import ActionApprovalSettings, RuntimeSettings  # noqa: E402
+from security_analyzer.agent_engine.tools.mcp import client as mcp_client  # noqa: E402
+
+from security_analyzer.agent_engine.core import runner  # noqa: E402
+from security_analyzer.agent_engine.runtime import session_manager  # noqa: E402
 
 
 # ============================================================================
@@ -221,19 +223,16 @@ def _stop_error() -> Exception:
 # ============================================================================
 # merged from test_todo__tool_calls.py
 # ============================================================================
-import pytest as _merge_pytest
-
-
 # ============================================================================
 # merged from test_todo.py
 # ============================================================================
-import json
+import json  # noqa: E402
 
-import pytest
-from agents.tool_context import ToolContext
-
-from security_analyzer.agent_engine.tools.todo import tools
-from security_analyzer.agent_engine.tools.todo.tools import _coerce_priority, create_todo
+import pytest  # noqa: E402
+import pytest as _merge_pytest  # noqa: E402
+from agents.tool_context import ToolContext  # noqa: E402
+from security_analyzer.agent_engine.tools.todo import tools  # noqa: E402
+from security_analyzer.agent_engine.tools.todo.tools import _coerce_priority, create_todo  # noqa: E402
 
 
 @pytest.fixture(autouse=False)
@@ -342,21 +341,20 @@ async def test_non_string_priority_does_not_fail_the_batch() -> None:
 # ============================================================================
 """Combined tests from: test_tool_call_arguments.py, test_tool_call_ids.py, test_tool_call_limits.py."""
 
-import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from typing import TYPE_CHECKING
+import threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler, HTTPServer  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
 
-from agents import Agent, Runner, function_tool
-from agents.models.interface import Model, ModelProvider
-from agents.models.openai_chatcompletions import OpenAIChatCompletionsModel
-from agents.run import RunConfig
-from openai import AsyncOpenAI, BadRequestError
-from openai.types.responses import ResponseFunctionToolCall
-
-from security_analyzer.agent_engine.config import loader
-from security_analyzer.agent_engine.config.loader import load_settings
-from security_analyzer.agent_engine.config.models import RiftavyrAgentProvider, _NonStreamingModel, _TurnGuardModel
-from security_analyzer.agent_engine.config.tool_call_arguments import (
+from agents import Agent, Runner, function_tool  # noqa: E402
+from agents.models.interface import Model, ModelProvider  # noqa: E402
+from agents.models.openai_chatcompletions import OpenAIChatCompletionsModel  # noqa: E402
+from agents.run import RunConfig  # noqa: E402
+from openai import AsyncOpenAI, BadRequestError  # noqa: E402
+from openai.types.responses import ResponseFunctionToolCall  # noqa: E402
+from security_analyzer.agent_engine.config import loader  # noqa: E402
+from security_analyzer.agent_engine.config.loader import load_settings  # noqa: E402
+from security_analyzer.agent_engine.config.models import RiftavyrAgentProvider, _NonStreamingModel, _TurnGuardModel  # noqa: E402
+from security_analyzer.agent_engine.config.tool_call_arguments import (  # noqa: E402
     MALFORMED_ARGUMENTS_KEY,
     _loads_strict,
     describe_malformed_arguments,
@@ -364,7 +362,7 @@ from security_analyzer.agent_engine.config.tool_call_arguments import (
     repair_history_arguments,
     repair_input,
 )
-from security_analyzer.agent_engine.config.tool_call_ids import TurnCallIdRewriter, dedupe_history_call_ids
+from security_analyzer.agent_engine.config.tool_call_ids import TurnCallIdRewriter, dedupe_history_call_ids  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -1186,13 +1184,16 @@ def test_cap_is_configurable(monkeypatch: pytest.MonkeyPatch, _reset_settings: N
 # ============================================================================
 # merged from test_agent_scope_guard.py
 # ============================================================================
-import pytest
+import pytest  # noqa: E402
 
 pytest.importorskip("agents")
 
 from security_analyzer.agent_engine.core.scope_guard import (  # noqa: E402
-    require_in_scope, reset_scope_engine, set_scope_engine,
+    require_in_scope,
+    reset_scope_engine,
+    set_scope_engine,
 )
+
 from security_analyzer.core.exceptions import ScopeViolationError  # noqa: E402
 from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
 
@@ -1215,8 +1216,7 @@ def test_refuses_when_scope_is_not_bound() -> None:
 # ============================================================================
 # merged from test_verify_candidate_tool.py
 # ============================================================================
-import json
-
+import json  # noqa: E402
 
 pytest.importorskip("agents")
 
@@ -1286,8 +1286,7 @@ async def test_agent_claim_without_replayable_proof_can_never_be_confirmed() -> 
 # ============================================================================
 # merged from test_budget_pause_policy__config_loader.py
 # ============================================================================
-import pytest as _merge_pytest
-
+import pytest as _merge_pytest  # noqa: E402
 
 # ============================================================================
 # merged from test_budget_pause_policy.py
@@ -1295,20 +1294,20 @@ import pytest as _merge_pytest
 """``budget_policy="pause"``: agents park before a paid call and never hear about budgets."""
 
 
-import asyncio
-from typing import TYPE_CHECKING
-from unittest.mock import MagicMock, patch
+import asyncio  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
+from unittest.mock import MagicMock, patch  # noqa: E402
 
-import pytest
-
-from security_analyzer.agent_engine.core import execution
-from security_analyzer.agent_engine.core.agents import AgentCoordinator
-from security_analyzer.agent_engine.core.execution import _start_child_runner, run_agent_loop
-from security_analyzer.agent_engine.core.hooks import (
+import pytest  # noqa: E402
+from security_analyzer.agent_engine.core.agents import AgentCoordinator  # noqa: E402
+from security_analyzer.agent_engine.core.execution import _start_child_runner, run_agent_loop  # noqa: E402
+from security_analyzer.agent_engine.core.hooks import (  # noqa: E402
     BudgetPausedError,
     ReportUsageHooks,
 )
-from security_analyzer.agent_engine.core.sessions import open_agent_session
+from security_analyzer.agent_engine.core.sessions import open_agent_session  # noqa: E402
+
+from security_analyzer.agent_engine.core import execution  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Awaitable, Callable
@@ -1747,12 +1746,11 @@ async def test_snapshot_and_reset_keep_an_operator_pause() -> None:
 """Tests for security_analyzer.agent_engine.config.loader: JSON overrides, alias resolution, persistence."""
 
 
-import json
+import json  # noqa: E402
 
-from pydantic import AliasChoices, Field, ValidationError
-from pydantic.fields import FieldInfo
-
-from security_analyzer.agent_engine.config.settings import ContextSettings
+from pydantic import AliasChoices, Field, ValidationError  # noqa: E402
+from pydantic.fields import FieldInfo  # noqa: E402
+from security_analyzer.agent_engine.config.settings import ContextSettings  # noqa: E402
 
 if TYPE_CHECKING:
     from pathlib import Path as Path__m2
@@ -2259,8 +2257,7 @@ def test_persist_current_sets_0600_mode(tmp_path: Path__m2, monkeypatch: pytest.
 # ============================================================================
 # merged from test_mcp_resilience__runner__threat_model_tool.py
 # ============================================================================
-import pytest as _merge_pytest
-
+import pytest as _merge_pytest  # noqa: E402
 
 # ============================================================================
 # merged from test_mcp_resilience.py
@@ -2268,17 +2265,16 @@ import pytest as _merge_pytest
 """Fast regression tests for MCP failure handling and lifecycle resilience."""
 
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta  # noqa: E402
 
-import httpx
-import pytest
-from agents.exceptions import UserError
-from mcp.shared.exceptions import McpError
-from mcp.types import ErrorData
-
-from security_analyzer.agent_engine.tools.mcp import BearerAuth, McpConnectionConfig
-from security_analyzer.agent_engine.tools.mcp import session as mcp_session
-from security_analyzer.agent_engine.tools.mcp.failures import FailureInfo, HttpStatusRecorder, classify
+import httpx  # noqa: E402
+import pytest  # noqa: E402
+from agents.exceptions import UserError  # noqa: E402
+from mcp.shared.exceptions import McpError  # noqa: E402
+from mcp.types import ErrorData  # noqa: E402
+from security_analyzer.agent_engine.tools.mcp import BearerAuth, McpConnectionConfig  # noqa: E402
+from security_analyzer.agent_engine.tools.mcp import session as mcp_session  # noqa: E402
+from security_analyzer.agent_engine.tools.mcp.failures import FailureInfo, HttpStatusRecorder, classify  # noqa: E402
 
 
 def _built_server(server: Any) -> Any:
@@ -2997,13 +2993,12 @@ async def test_missing_finish_is_logged_only_when_root_did_not_complete(
 """Tests for the run-scoped threat model store."""
 
 
-import subprocess
-from typing import TYPE_CHECKING
+import subprocess  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
 
-
-from ai_agent.engine.agent_engine.agents.factory import _BASE_TOOLS
-from security_analyzer.agent_engine.tools.threat_model import tools as threat_model_tools
-from security_analyzer.agent_engine.tools.threat_model.tools import (
+from ai_agent.engine.agent_engine.agents.factory import _BASE_TOOLS  # noqa: E402
+from security_analyzer.agent_engine.tools.threat_model import tools as threat_model_tools  # noqa: E402
+from security_analyzer.agent_engine.tools.threat_model.tools import (  # noqa: E402
     _amend_impl,
     _get_impl,
     _save_impl,
@@ -3392,14 +3387,14 @@ def test_different_repositories_on_one_host_stay_separate(tmp_path: Path) -> Non
 # ============================================================================
 # merged from test_web_search.py
 # ============================================================================
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING  # noqa: E402
 
-import pytest
-import requests
+import pytest  # noqa: E402
+import requests  # noqa: E402
+from security_analyzer.agent_engine.config.settings import IntegrationSettings  # noqa: E402
+from security_analyzer.agent_engine.tools.web_search import tool  # noqa: E402
 
-from security_analyzer.agent_engine.config.settings import IntegrationSettings
-from security_analyzer.agent_engine.interface.environment import _missing_web_search_vars
-from security_analyzer.agent_engine.tools.web_search import tool
+from security_analyzer.agent_engine.interface.environment import _missing_web_search_vars  # noqa: E402
 
 if TYPE_CHECKING:
     from typing import Self

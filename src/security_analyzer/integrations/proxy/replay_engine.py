@@ -5,10 +5,10 @@ import hashlib
 import time
 from typing import Any
 
+from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.integrations.proxy.http_models import HTTPRequest, HTTPResponse
 from security_analyzer.integrations.proxy.request_engine import RequestEngine
 from security_analyzer.integrations.proxy.response_analyzer import ResponseAnalyzer
-from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.utils.request_safety import is_destructive_request
 
 

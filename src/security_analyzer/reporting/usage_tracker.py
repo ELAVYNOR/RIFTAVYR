@@ -149,7 +149,7 @@ class UsageTracker:
                 lambda: {"calls": 0, "tokens": 0, "known_cost_usd": 0.0}
             )
             with path.open("rb") as stream:
-                for line_no in range(1, self.MAX_LINES + 1):
+                for _line_no in range(1, self.MAX_LINES + 1):
                     remaining = self.MAX_FILE_BYTES - stream.tell()
                     if remaining <= 0:
                         totals["truncated"] = True

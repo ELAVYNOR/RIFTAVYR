@@ -79,7 +79,7 @@ class TaskPackageStore:
                     child.unlink(missing_ok=True)
             self.root.rmdir()
 
-    def __enter__(self) -> "TaskPackageStore":
+    def __enter__(self) -> TaskPackageStore:
         return self
 
     def __exit__(self, *_: object) -> None:

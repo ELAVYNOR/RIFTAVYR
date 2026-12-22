@@ -74,8 +74,7 @@ def deduplicate_with_stats(messages: list[dict[str, Any]],
             seen_norm.setdefault(norm, ident)
             out.append(msg)
             continue
-        if (role in ("system", "developer") or msg.get("tool_calls") or msg.get("function_call")
-                or i == last or i == latest_user):
+        if (role in ("system", "developer") or msg.get("tool_calls") or msg.get("function_call") or i in (last, latest_user)):
             out.append(msg)
             continue
         key = (str(role), content)

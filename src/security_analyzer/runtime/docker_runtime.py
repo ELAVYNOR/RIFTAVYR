@@ -122,9 +122,9 @@ class DockerRuntimeBackend:
             "--user", "10001:10001",
             "--cap-drop", "ALL",
             "--security-opt", "no-new-privileges:true",
-            "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001",
+            "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=32m,uid=10001,gid=10001",  # noqa: S108
             "--tmpfs", "/output:rw,noexec,nosuid,nodev,size=16m,uid=10001,gid=10001",
-            "--tmpfs", "/dev/shm:rw,noexec,nosuid,nodev,size=16m,uid=10001,gid=10001",
+            "--tmpfs", "/dev/shm:rw,noexec,nosuid,nodev,size=16m,uid=10001,gid=10001",  # noqa: S108
             "--mount", f"type=bind,src={script_path},dst=/input/entrypoint.py,readonly",
             "--env", "PYTHONDONTWRITEBYTECODE=1",
             "--env", "PYTHONUNBUFFERED=1",
@@ -188,7 +188,7 @@ class DockerRuntimeBackend:
                 "error": bool(state.get("Error")),
             }
         except (ValueError, KeyError, IndexError, TypeError):
-            raise RuntimeExecutionError("Docker returned malformed container state")
+            raise RuntimeExecutionError("Docker returned malformed container state")  # noqa: B904
 
     def remove(self, container_id: str) -> None:
         result = self._run([

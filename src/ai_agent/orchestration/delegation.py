@@ -12,7 +12,6 @@ import hashlib
 import threading
 from typing import Any, Callable, Mapping
 
-
 DEFAULT_MAX_ACTIVE_PER_SPECIALIST = 3
 _TERMINAL = {"completed", "failed", "cancelled"}
 _VALID = {"pending", "queued", "running", *_TERMINAL}
@@ -57,7 +56,7 @@ class DelegationScheduler:
             spec = default_registry().for_category(category)
             if spec is not None:
                 return str(getattr(spec, "agent_id", category))
-        except Exception:  # noqa: BLE001 - registry can be absent in minimal installs
+        except Exception:  # noqa: BLE001, S110
             pass
         return self.category_worker.get(category, "miscellaneous")
 
@@ -222,7 +221,7 @@ class DelegationScheduler:
         cls, snap: dict[str, Any], *,
         scan_id: str | None = None,
         on_change: Callable[[dict[str, Any]], None] | None = None,
-    ) -> "DelegationScheduler":
+    ) -> DelegationScheduler:
         if not isinstance(snap, dict) or not isinstance(snap.get("tasks", {}), dict):
             raise DelegationError("invalid delegation snapshot")
         saved_scan = str(snap.get("scan_id") or "")

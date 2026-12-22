@@ -98,7 +98,7 @@ def estimate_usage_cost(
             )
             if isinstance(cost, int | float) and cost >= 0:
                 return round(float(cost), 10)
-        except Exception:  # noqa: BLE001 - missing prices fall back to explicit overrides
+        except Exception:  # noqa: BLE001, S110
             pass
 
     override = lookup_override_price(model)
@@ -119,6 +119,6 @@ def has_known_price(model: str) -> bool:
             row = litellm.model_cost.get(resolved, {})
             if row.get("input_cost_per_token") is not None or row.get("output_cost_per_token") is not None:
                 return True
-        except Exception:  # noqa: BLE001 - unavailable metadata is not a known price
+        except Exception:  # noqa: BLE001, S110
             pass
     return lookup_override_price(model) is not None

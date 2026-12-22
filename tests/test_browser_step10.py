@@ -1,43 +1,36 @@
 """Browser regression tests: consolidated step 10."""
 
-from datetime import UTC
-from datetime import datetime
+import hashlib
+import json
+import sqlite3
+from datetime import UTC, datetime
+
 import pytest
+from cryptography.fernet import Fernet
+from pydantic import ValidationError
+
 from browser.browser_gateway import BrowserGateway
 from browser.browser_methods.input_delivery import BrowserSubmissionReceipt
 from browser.config.settings import BrowserSettings
-from browser.contracts.capabilities import CapabilitySupport
+from browser.config.validation import validate_selection
+from browser.contracts.capabilities import CAPABILITY_NAMES, CapabilitySupport
 from browser.contracts.errors import ConfigurationError
-from browser.contracts.requests import BrowserMessage
-from browser.contracts.requests import BrowserRequest
+from browser.contracts.providers import ApplicationDescriptor
+from browser.contracts.requests import BrowserMessage, BrowserRequest
 from browser.contracts.responses import BrowserResponse
-from browser.contracts.states import ExecutionStatus
+from browser.contracts.states import ConnectionStatus, ExecutionStatus
+from browser.conversation_manager.conversation_mapping import load_mappings, save_mapping
+from browser.conversation_manager.conversation_store import ConversationStore
+from browser.provider_adapters import register_builtin_applications
+from browser.provider_adapters.chatgpt.adapter import ChatGPTAdapter
 from browser.provider_adapters.chatgpt.browser_adapter import BrowserChatGPTAdapter
-from browser.contracts.capabilities import CAPABILITY_NAMES
-from browser.contracts.states import ConnectionStatus
-import sqlite3
-from browser.conversation_manager.conversation_mapping import load_mappings
-from browser.conversation_manager.conversation_mapping import save_mapping
+from browser.registry import CapabilityRegistry
+from browser.registry.application_registry import ApplicationRegistry
+from browser.request_handler.idempotency import claim, fingerprint
+from browser.security.field_cipher import FieldCipher
 from browser.storage.database import Database
 from browser.storage.migrations import MIGRATIONS
 from browser.storage.retention import RetentionManager
-from browser.provider_adapters.chatgpt.adapter import ChatGPTAdapter
-from cryptography.fernet import Fernet
-from browser.conversation_manager.conversation_store import ConversationStore
-from browser.request_handler.idempotency import claim
-from browser.security.field_cipher import FieldCipher
-from browser.contracts.providers import ApplicationDescriptor
-from browser.registry.application_registry import ApplicationRegistry
-import hashlib
-import json
-from pydantic import ValidationError
-from browser.request_handler.idempotency import fingerprint
-from browser.config.validation import validate_selection
-from browser.provider_adapters import register_builtin_applications
-from browser.registry import CapabilityRegistry
-from test_browser_step1 import isolated_secret_store, settings
-
-
 
 # ---- Browser Mode Gateway ----
 

@@ -93,7 +93,7 @@ def _same_value(left: Any, right: Any) -> bool:
     if isinstance(left, dict):
         return left.keys() == right.keys() and all(_same_value(left[k], right[k]) for k in left)
     if isinstance(left, list):
-        return len(left) == len(right) and all(_same_value(a, b) for a, b in zip(left, right))
+        return len(left) == len(right) and all(_same_value(a, b) for a, b in zip(left, right, strict=False))
     return left == right
 
 
@@ -114,7 +114,7 @@ def _quality(case: BenchmarkCase, out: Any, vault: Any) -> dict[str, Any]:
     framing_ok = len(original_messages) == len(messages) and all(
         {k: v for k, v in original.items() if k != "content"}
         == {k: v for k, v in result.items() if k not in {"content", "_qito_optimized"}}
-        for original, result in zip(original_messages, messages)
+        for original, result in zip(original_messages, messages, strict=False)
     )
     newest_user = next((i for i in range(len(original_messages) - 1, -1, -1)
                         if original_messages[i].get("role") == "user"), None)
@@ -125,7 +125,7 @@ def _quality(case: BenchmarkCase, out: Any, vault: Any) -> dict[str, Any]:
         original_messages[i].get("content") == messages[i].get("content") for i in protected
     )
     history_visible = history_recoverable = 0
-    for original, result in zip(original_messages, messages):
+    for original, result in zip(original_messages, messages, strict=False):
         old_content, new_content = original.get("content"), result.get("content")
         exact = old_content == new_content
         recovered = False
@@ -210,7 +210,7 @@ def benchmark_cases(cases: Iterable[BenchmarkCase], *, model: str = "gpt-4o", pr
                        optimizer_count_source=getattr(out, "token_count_source", "legacy_estimate"),
                        integrity_ok=out.integrity_ok, fallbacks=out.fallbacks,
                        quality=_quality(case, out, engine.vault), error=None)
-        except Exception as exc:  # benchmark errors are reported, never treated as successful optimization
+        except Exception as exc:  # benchmark errors are reported, never treated as successful optimization  # noqa: BLE001
             row.update(after=None, saved=None, growth=None, integrity_ok=None, quality=None,
                        error=type(exc).__name__)
         row["latency_ms"] = round((time.perf_counter() - t0) * 1000, 3)
@@ -332,7 +332,7 @@ def benchmark(texts: Iterable[str], *, model: str = "gpt-4o", provider: str = ""
             if before_cost is not None and after_cost is not None:
                 estimated_cost_saved = max(0.0, before_cost - after_cost)
                 pricing_source = "litellm_model_price_table"
-        except Exception:
+        except Exception:  # noqa: BLE001,S110
             pass
     return {"requests": len(rows), "input_tokens_before": before, "input_tokens_after": after,
             "output_tokens": 0, "cached_tokens": 0, "provider_calls": 0,

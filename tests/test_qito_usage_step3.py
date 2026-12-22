@@ -12,7 +12,7 @@ import httpx
 from qito.api import QITO
 from qito.config import QitoSettings
 from qito.configured_transport import OpenAICompatibleTransport
-from qito.contracts import QitoRequest, QitoMode
+from qito.contracts import QitoMode, QitoRequest
 from qito.credentials import CredentialResolver
 from qito.engine import QitoEngine
 from qito.executor import ExecutionRequest, ExecutionResult, NativeCall, NativeUsage
@@ -240,7 +240,7 @@ class ExecutionTests(unittest.IsolatedAsyncioTestCase):
 
         driver = Transport()
         qito = self.controller(driver)
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception):  # noqa: B017
             await qito.execute(self.request(scan="a", content="first request", conversation="first"))
         reply = await qito.execute(self.request(scan="b", content="second request", conversation="second"))
         self.assertEqual(driver.calls[0].task_package.conversation_id, "first")
@@ -278,7 +278,7 @@ class ExecutionTests(unittest.IsolatedAsyncioTestCase):
         qito = self.controller(Transport())
         stream = qito.stream(self.request(max_retries=1))
         got = []
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception):  # noqa: B017
             async for chunk in stream:
                 got.append(chunk.text)
         self.assertEqual(got, ["partial"])

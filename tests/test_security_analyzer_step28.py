@@ -46,26 +46,28 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-from security_analyzer.runtime.tool_schemas import (
+from types import SimpleNamespace  # noqa: E402
+
+import yaml  # noqa: E402
+from security_analyzer.agent_engine.core.paths import run_dir_for, runs_base_dir  # noqa: E402
+from security_analyzer.governance.risk_classifier import RiskClassifier  # noqa: E402
+from security_analyzer.runtime.tool_schemas import (  # noqa: E402
     _tool_integer,
     _tool_list_limit,
     default_tool_specs,
 )
-from types import SimpleNamespace
-from security_analyzer.core.config_validation import validate_settings
-import yaml
-from security_analyzer.agent_engine.core.paths import run_dir_for, runs_base_dir
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS
-from security_analyzer.agent_runtime.contracts import ToolRisk
-from security_analyzer.governance import action_policy
-from security_analyzer.governance.risk_classifier import RiskClassifier
-from security_analyzer.verification.verification_toolbox import (
+
+from security_analyzer.agent_runtime.contracts import ToolRisk  # noqa: E402
+from security_analyzer.core.config_validation import validate_settings  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.governance import action_policy  # noqa: E402
+from security_analyzer.verification.replay_methods.injection_and_misc import replay_csrf  # noqa: E402
+from security_analyzer.verification.verification_toolbox import (  # noqa: E402
     VerificationResult,
     differential_test,
     state_change_with_rollback,
     timing_oracle,
 )
-from security_analyzer.verification.replay_methods.injection_and_misc import replay_csrf
 
 
 # ============================================================================
@@ -231,9 +233,10 @@ def test_sqlmap_post_query_candidate_uses_explicit_method_without_body_guessing(
 
 
 def test_sqlmap_timeout_and_strategy_bounds_are_validated():
+    import pytest
+
     from security_analyzer.core.config_validation import validate_settings
     from security_analyzer.core.exceptions import ConfigurationError
-    import pytest
 
     valid = validate_settings({
         "timeouts": {"sqlmap_sec": 1800},
@@ -657,8 +660,8 @@ def test_mobile_scanner_timeout_uses_executor_ceiling(monkeypatch, tmp_path):
 
 
 def test_ai_triage_operator_limits_accept_expanded_timeout_and_batch_capacity():
-    from security_analyzer.core.config_validation import validate_settings
     from security_analyzer.ai.triage import OptionalAiTriage
+    from security_analyzer.core.config_validation import validate_settings
 
     settings = validate_settings({
         "ai_triage": {
@@ -734,6 +737,7 @@ def test_sandbox_config_accepts_operator_timeout_above_one_hour():
 
 def test_approval_input_fingerprint_streams_files_above_legacy_64_mib_cap(tmp_path):
     import hashlib
+
     from security_analyzer.runtime.stage_tool_client import _fingerprint_approval_file
 
     large_file = tmp_path / "large-wordlist.txt"
@@ -810,6 +814,7 @@ def test_tshark_builder_uses_configured_pcap_size_ceiling(tmp_path):
 
 def test_packet_analysis_has_no_arbitrary_pcap_size_parameter():
     import inspect
+
     from security_analyzer.core.stages.packet_analysis import _private_copy
 
     assert "max_bytes" not in inspect.signature(_private_copy).parameters

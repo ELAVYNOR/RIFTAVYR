@@ -43,19 +43,21 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-from types import SimpleNamespace
-import json
-import tempfile
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus
-from security_analyzer.tools.adapters.zap import (
+import json  # noqa: E402
+import re  # noqa: E402
+import tempfile  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+from security_analyzer.runtime.tool_executor import ProcessResult  # noqa: E402
+from security_analyzer.tools.factory import build_stage_adapters  # noqa: E402
+
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus  # noqa: E402
+from security_analyzer.tools.adapters.zap import (  # noqa: E402
     _collect_candidates,
     _report_alerts,
     _sanitize_alert,
     run_zap_assessment,
 )
-import re
-from security_analyzer.runtime.tool_executor import ProcessResult
-from security_analyzer.tools.factory import build_stage_adapters
 
 
 # ============================================================================
@@ -249,8 +251,10 @@ def test_active_scan_runs_only_after_explicit_authorization(monkeypatch):
 
 def test_pipeline_policy_auto_authorizes_baseline_without_human_prompt():
     import asyncio
-    from security_analyzer.agent_runtime.contracts import AgentRole
+
     from security_analyzer.runtime.stage_tool_client import StageToolClient
+
+    from security_analyzer.agent_runtime.contracts import AgentRole
 
     audit_rows = []
 
@@ -340,6 +344,7 @@ def test_zap_threshold_exit_codes_are_success_when_report_is_valid():
 
 def test_zap_burp_traffic_uses_scope_checked_redacted_exchange(monkeypatch):
     import asyncio
+
     from security_analyzer.tools.adapters import zap as module
 
     class Backend:
@@ -682,8 +687,8 @@ def test_metasploit_stage_matches_cve_and_writes_provenance(monkeypatch, tmp_pat
 
 
 def test_step2_zap_findings_are_consumed_by_normalized_finding_pipeline():
+    from security_analyzer.verification.evidence_adapters import _COLLECTION_KEYS, _STAGE19_ARTIFACTS
     from security_analyzer.verification.finding_deduplicator import FindingDeduplicator
-    from security_analyzer.verification.evidence_adapters import _STAGE19_ARTIFACTS, _COLLECTION_KEYS
 
     findings = FindingDeduplicator().collect_and_deduplicate({
         "analysis/zap_findings.json": {

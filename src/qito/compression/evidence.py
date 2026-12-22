@@ -167,10 +167,10 @@ class EvidenceVault:
                     os.link(temporary, target)
                 except FileExistsError:
                     if target.is_symlink() or not target.is_file():
-                        raise OSError("QITO evidence object is not a regular file")
+                        raise OSError("QITO evidence object is not a regular file")  # noqa: B904
                     existing = target.read_bytes().decode("utf-8")
                     if _key(existing) != key or existing != text:
-                        raise OSError("QITO evidence digest collision or modified object")
+                        raise OSError("QITO evidence digest collision or modified object")  # noqa: B904
             except (OSError, UnicodeError):
                 logger.exception("QITO evidence persistence failed")
                 raise

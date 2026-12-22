@@ -13,7 +13,6 @@ from typing import TYPE_CHECKING, Any
 
 from ai_agent.engine.agent_engine.config import load_settings
 from ai_agent.engine.agent_engine.config.settings import DEFAULT_MAX_TURNS
-from security_analyzer.agent_engine.interface.tui.backend.live_view import TuiLiveView
 from ai_agent.engine.agent_engine.interface.tui.backend.projection import (
     MAX_TERMINAL_EVENTS,
     MAX_TERMINAL_VULNERABILITIES,
@@ -24,6 +23,7 @@ from ai_agent.engine.agent_engine.interface.tui.backend.projection import (
     sanitize_terminal_text,
     terminal_projection,
 )
+from security_analyzer.agent_engine.interface.tui.backend.live_view import TuiLiveView
 from security_analyzer.agent_engine.interface.utils import is_subscription_run
 
 if TYPE_CHECKING:

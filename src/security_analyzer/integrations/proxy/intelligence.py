@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-import asyncio
 import base64
 import binascii
 import hashlib
 import json
 import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 
@@ -62,7 +61,7 @@ def _safe_url(url: str) -> str:
 def _parse_time(value: str) -> float:
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=timezone.utc)
+        parsed = parsed.replace(tzinfo=UTC)
     return parsed.timestamp()
 
 
@@ -232,7 +231,7 @@ async def inspect_exchange(backend: Any, request_id: str, scope_engine: Any,
             try:
                 scope_engine.enforce_url(redirect_url, check_dns=True)
                 safe_redirect = _safe_url(redirect_url)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 safe_redirect = "[OUT_OF_SCOPE]"
         response = {
             "start_line": resp["start_line"],
@@ -289,9 +288,7 @@ def _matches(row: dict, exchange: dict | None, filters: HistoryFilters):
 
     if exchange is None:
         summary_type = str(row.get("content_type") or "")
-        if filters.content_type and summary_type and filters.content_type.casefold() not in summary_type.casefold():
-            return False
-        return True
+        return not (filters.content_type and summary_type and filters.content_type.casefold() not in summary_type.casefold())
 
     req, resp = exchange.get("request") or {}, exchange.get("response") or {}
     types = str(req.get("content_type") or "") + " " + str(resp.get("content_type") or "")
@@ -318,17 +315,15 @@ def _matches(row: dict, exchange: dict | None, filters: HistoryFilters):
         "request": req.get("headers", {}),
         "response": resp.get("headers", {}),
     }).casefold()
-    if filters.header_contains and filters.header_contains.casefold() not in headers:
-        return False
-    return True
+    return not (filters.header_contains and filters.header_contains.casefold() not in headers)
 
 
 async def search_history(backend: Any, scope_engine: Any, filters: HistoryFilters,
                          page_size: int = 50, max_results: int = 200,
                          max_inspections: int = 200):
-    if type(page_size) is not int or not 1 <= page_size <= 100: raise ValueError("page_size must be 1-100")
-    if type(max_results) is not int or not 1 <= max_results <= 1000: raise ValueError("max_results must be 1-1000")
-    if type(max_inspections) is not int or not 1 <= max_inspections <= 1000: raise ValueError("max_inspections must be 1-1000")
+    if type(page_size) is not int or not 1 <= page_size <= 100: raise ValueError("page_size must be 1-100")  # noqa: E701
+    if type(max_results) is not int or not 1 <= max_results <= 1000: raise ValueError("max_results must be 1-1000")  # noqa: E701
+    if type(max_inspections) is not int or not 1 <= max_inspections <= 1000: raise ValueError("max_inspections must be 1-1000")  # noqa: E701
     page_method = getattr(backend, "list_requests_page", None)
     paginated = callable(page_method)
     offset, cursor, pages, inspected, has_more = 0, None, 0, 0, False
@@ -343,19 +338,19 @@ async def search_history(backend: Any, scope_engine: Any, filters: HistoryFilter
             cursor = page.get("next_cursor") if isinstance(page, dict) else None
             has_more = bool(page.get("has_more")) if isinstance(page, dict) else False
         else:
-            if pages > 1: break
+            if pages > 1: break  # noqa: E701
             rows = await backend.list_requests(limit=page_size, filter_query=None)
             has_more = False
-        if not isinstance(rows, list) or len(rows) > page_size: raise ValueError("Invalid history page")
-        if not rows: break
+        if not isinstance(rows, list) or len(rows) > page_size: raise ValueError("Invalid history page")  # noqa: E701
+        if not rows: break  # noqa: E701
         for row in rows:
-            if not isinstance(row, dict): continue
+            if not isinstance(row, dict): continue  # noqa: E701
             rid, url = str(row.get("id") or row.get("request_id") or ""), str(row.get("url") or "")
-            if not rid or rid in seen or not url: continue
+            if not rid or rid in seen or not url: continue  # noqa: E701
             seen.add(rid)
-            try: scope_engine.enforce_url(url, check_dns=True)
-            except Exception: continue
-            if not _matches(row, None, filters): continue
+            try: scope_engine.enforce_url(url, check_dns=True)  # noqa: E701
+            except Exception: continue  # noqa: BLE001,E701,S112
+            if not _matches(row, None, filters): continue  # noqa: E701
             needs_exchange = any((
                 filters.content_type, filters.request_contains,
                 filters.parameter_contains, filters.response_contains, filters.header_contains,
@@ -371,12 +366,12 @@ async def search_history(backend: Any, scope_engine: Any, filters: HistoryFilter
                                 "response": {"content_type": rs.get("content_type", ""),
                                              "body_text": (rs.get("body") or {}).get("text", ""),
                                              "headers": rs.get("headers", {})}}
-                except Exception: continue
-            if not _matches(row, exchange, filters): continue
+                except Exception: continue  # noqa: BLE001,E701,S112
+            if not _matches(row, exchange, filters): continue  # noqa: E701
             matched.append({"id": rid, "method": str(row.get("method") or "GET").upper(),
                             "url": _safe_url(url), "status": row.get("status"),
                             "length": row.get("length"), "time": row.get("time")})
-            if len(matched) >= max_results: break
+            if len(matched) >= max_results: break  # noqa: E701
         if not paginated or not has_more:
             break
         if cursor:

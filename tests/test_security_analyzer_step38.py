@@ -55,7 +55,7 @@ def test_code_classifier_retains_common_language_cues(lines):
     assert semantic.looks_like_code("\n".join(lines))
 
 
-@pytest.mark.parametrize("host", ["0.0.0.0", "::", "192.0.2.1"])
+@pytest.mark.parametrize("host", ["0.0.0.0", "::", "192.0.2.1"])  # noqa: S104
 def test_port_allocator_rejects_non_loopback(host):
     with pytest.raises(ValueError, match="loopback"):
         pick_free_loopback_port(host)

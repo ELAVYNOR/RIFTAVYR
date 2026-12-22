@@ -32,13 +32,13 @@ def classification_metrics(
     if any(x < 0 for x in runtime_ms + resource_units):
         raise ValueError("runtime and resource measurements must be non-negative")
 
-    tp = sum(t and p and c for t, p, c in zip(truth, predictions, completed))
-    fp = sum((not t) and p and c for t, p, c in zip(truth, predictions, completed))
-    fn = sum(t and (not p or not c) for t, p, c in zip(truth, predictions, completed))
-    tn = sum((not t) and not p and c for t, p, c in zip(truth, predictions, completed))
+    tp = sum(t and p and c for t, p, c in zip(truth, predictions, completed, strict=False))
+    fp = sum((not t) and p and c for t, p, c in zip(truth, predictions, completed, strict=False))
+    fn = sum(t and (not p or not c) for t, p, c in zip(truth, predictions, completed, strict=False))
+    tn = sum((not t) and not p and c for t, p, c in zip(truth, predictions, completed, strict=False))
     attempted = len(truth)
     finished = sum(completed)
-    detected = [e for t, p, e, c in zip(truth, predictions, evidence_scores, completed) if t and p and c]
+    detected = [e for t, p, e, c in zip(truth, predictions, evidence_scores, completed, strict=False) if t and p and c]
 
     return {
         "sample_count": attempted,

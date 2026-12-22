@@ -7,7 +7,7 @@ from agents.model_settings import ModelSettings
 
 from ai_agent.engine.agent_engine.config.models import _TurnGuardModel
 from ai_agent.engine.agent_engine.config.qito_model import QitoBackedModel
-from qito import ExecutionRequest, QITO, QitoRequest
+from qito import QITO, ExecutionRequest, QitoRequest
 from qito.runtime_config import AIExecutionSettings, APITransportSettings
 from qito.transport import TransportReply
 

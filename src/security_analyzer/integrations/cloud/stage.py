@@ -7,19 +7,16 @@ from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-import yaml
-
+from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.core.stage_registry import StageResult, StageStatus
-from security_analyzer.models.asset import make_asset_id
-from security_analyzer.models.finding import FindingRecord, Severity, Verdict
 from security_analyzer.integrations.cloud.assessor import assess_aws, assess_azure, assess_gcp
 from security_analyzer.integrations.cloud.cli import ReadOnlyCli
 from security_analyzer.integrations.cloud.iac import analyze_iac
 from security_analyzer.integrations.cloud.orchestration import assess_docker, assess_kubernetes
 from security_analyzer.integrations.cloud.scope import CloudScope
+from security_analyzer.models.asset import make_asset_id
+from security_analyzer.models.finding import FindingRecord, Severity, Verdict
 from security_analyzer.scanners.dns_infrastructure_scanner import run_server_dns_checks
-from security_analyzer.core.assessment_mode import get_assessment_mode
-
 
 _ARTIFACT = "analysis/cloud_assessment.json"
 
@@ -35,7 +32,7 @@ def _provider_result(name: str, cfg: dict[str, Any], fn, cli):
     try:
         assets, findings, status = fn(cli, cfg)
         return assets, findings, status
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return [], [], {"status": "FAILED", "error": type(exc).__name__}
 
 
@@ -177,7 +174,7 @@ def run_cloud_assessment(ctx, stage_id: str) -> dict[str, Any]:
 
     try:
         cloud_scope, scope_error = _load_scope(ctx)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         payload["errors"].append({"component": "scope", "error": type(exc).__name__})
         cloud_scope, scope_error = None, "cloud_scope_invalid"
     if cloud_scope is None:
@@ -196,11 +193,7 @@ def run_cloud_assessment(ctx, stage_id: str) -> dict[str, Any]:
             if not isinstance(provider_cfg, dict) or not provider_cfg.get("enabled"):
                 payload["providers"][name] = {"status": "DISABLED"}
                 continue
-            if name == "aws":
-                assets, findings, result = _provider_result(name, provider_cfg, function, cli)
-            elif name == "azure":
-                assets, findings, result = _provider_result(name, provider_cfg, function, cli)
-            elif name == "gcp":
+            if name == "aws" or name == "azure" or name == "gcp":
                 assets, findings, result = _provider_result(name, provider_cfg, function, cli)
             else:
                 assets, findings, result = _provider_result(name, provider_cfg, function, cli)
@@ -223,7 +216,7 @@ def run_cloud_assessment(ctx, stage_id: str) -> dict[str, Any]:
             payload["iac"] = {"status": "SUCCESS", **iac_result}
             payload["assets"].extend(iac_result.get("assets", []))
             payload["findings"].extend(iac_result.get("findings", []))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             payload["iac"] = {"status": "FAILED", "files_scanned": 0, "parse_errors": []}
             payload["errors"].append({"component": "iac", "error": type(exc).__name__})
     else:
@@ -289,7 +282,7 @@ def run_cloud_assessment(ctx, stage_id: str) -> dict[str, Any]:
                 )
                 finding["evidence_ids"] = [envelope.evidence_id] + ([related] if related else [])
                 payload["evidence"]["ingested"] += 1
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         payload["evidence"]["errors"].append(type(exc).__name__)
 
     statuses = [str(value.get("status", "")) for value in payload["providers"].values()]
@@ -327,7 +320,7 @@ def run_server_dns_checks_with_cloud(ctx, stage_def):
     base = run_server_dns_checks(ctx, stage_def)
     try:
         cloud = run_cloud_assessment(ctx, stage_def.stage_id)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         cloud = {
             "schema_version": "1.0", "scan_id": ctx.workspace.scan_id,
             "stage_id": stage_def.stage_id, "assessment_status": "FAILED",
@@ -447,7 +440,7 @@ def _passive_port_observations(ctx) -> list[dict[str, Any]]:
                             continue
                         try:
                             ctx.scope_engine.enforce_url(f"https://{host}/", check_dns=False)
-                        except Exception:  # noqa: BLE001 - hostname not authorized: ignore
+                        except Exception:  # noqa: BLE001, S112
                             continue
                         resolved = [str(a) for a in (event.get("resolved_hosts") or []) if a]
                         observations.setdefault((host, port), {
@@ -722,7 +715,7 @@ def run_network_service_mapping(ctx, stage_def):
     ctx.workspace.write_json_atomic("analysis/network_service_map.json", network_map)
     try:
         cloud = run_cloud_assessment(ctx, stage_def.stage_id)
-    except Exception:
+    except Exception:  # noqa: BLE001
         cloud = {
             "schema_version": "1.0", "scan_id": ctx.workspace.scan_id,
             "stage_id": stage_def.stage_id, "assessment_status": "FAILED",

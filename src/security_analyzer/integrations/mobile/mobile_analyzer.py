@@ -1,12 +1,12 @@
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Any
 
 from security_analyzer.integrations.mobile.apktool_adapter import run_apktool
 from security_analyzer.integrations.mobile.jadx_adapter import run_jadx
 from security_analyzer.runtime.artifact_bus import ArtifactBus
 from security_analyzer.runtime.tool_envelope import build_tool_envelope
-from datetime import UTC, datetime
 
 
 def run_mobile_analysis(apk_path: str | None, *, workspace, executor=None) -> dict[str, dict[str, Any]]:

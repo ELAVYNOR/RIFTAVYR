@@ -2,14 +2,15 @@
 """Build the JSON payloads the viewer SPA consumes from a run directory."""
 
 from __future__ import annotations
-from ai_agent.engine import host as _engine_host
 
 import json
 import logging
 from typing import TYPE_CHECKING, Any
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.core.paths import run_record_path
 from ai_agent.engine.agent_engine.interface.tui.approval_history import read_approval_history
+
 TuiLiveView = _engine_host.load("agent_engine.interface.tui.live_view", "TuiLiveView")
 
 if TYPE_CHECKING:

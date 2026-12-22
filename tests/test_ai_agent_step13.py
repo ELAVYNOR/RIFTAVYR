@@ -39,9 +39,9 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import hashlib
+import hashlib  # noqa: E402
 
-from ai_agent.orchestration.delegation import DelegationError, DelegationScheduler
+from ai_agent.orchestration.delegation import DelegationError, DelegationScheduler  # noqa: E402
 
 DIGEST = hashlib.sha256(b"result").hexdigest()
 
@@ -182,7 +182,7 @@ class TestDelegationScheduler:
         mismatch = {**snap, "tasks": {"dt_other": snap["tasks"][t["task_id"]]}}
         with pytest.raises(DelegationError, match="record"):
             DelegationScheduler.restore(mismatch)
-        small = {**snap, "budget": 1, "tasks": {**snap["tasks"]}}
+        {**snap, "budget": 1, "tasks": {**snap["tasks"]}}
         propose(sched, ep="/2")
         two = sched.snapshot()
         with pytest.raises(DelegationError, match="budget"):

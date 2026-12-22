@@ -21,7 +21,7 @@ _SECRET_ASSIGNMENT_RE = re.compile(
 
 EMAIL_MASK = "[REDACTED_EMAIL]"
 PHONE_MASK = "[REDACTED_PHONE]"
-TOKEN_MASK = "[REDACTED_TOKEN]"
+TOKEN_MASK = "[REDACTED_TOKEN]"  # noqa: S105
 
 
 def scrub_text(value: str) -> str:

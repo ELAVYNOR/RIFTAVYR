@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+import contextlib
 import hashlib
 import ipaddress
 import json
@@ -17,19 +19,19 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import requests
 
-from security_analyzer.core.egress import is_trusted_scope_proxy
-from security_analyzer.core.finding_classifier import classify_all
 from security_analyzer.core.assessment_mode import get_assessment_mode, safe_mode_enabled
+from security_analyzer.core.egress import is_trusted_scope_proxy
 from security_analyzer.core.exceptions import ScopeViolationError
+from security_analyzer.core.finding_classifier import classify_all
 from security_analyzer.core.orchestrator import ExecutionContext
 from security_analyzer.core.resource_governor import ResourceLimitExceeded
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
 from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
 from security_analyzer.runtime.binary_resolver import scanner_binary
+from security_analyzer.runtime.result_merge import make_item
 from security_analyzer.utils.http_client import ScopedHttpClient
 from security_analyzer.utils.request_safety import is_destructive_request, is_safe_read_method
-from security_analyzer.runtime.result_merge import make_item
 
 TITLE_PATTERN = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 
@@ -115,7 +117,7 @@ def _is_projectdiscovery_httpx(binary: str, governor) -> bool:
         return True
     try:
         proc = governor.run_process([binary, "-version"], timeout_sec=10)
-    except Exception:
+    except Exception:  # noqa: BLE001
         return False
     text = f"{proc.stdout}\n{proc.stderr}".lower()
     return "projectdiscovery" in text or "current version" in text
@@ -372,18 +374,16 @@ def _probe_one(client, ep, method: str, stage_id: str, deadline: float, stop: th
             if workspace is not None:
                 private_dir = workspace.resolve_path("secrets/http_response_bodies")
                 private_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
-                try:
+                with contextlib.suppress(OSError):
                     private_dir.chmod(0o700)
-                except OSError:
-                    pass
                 fd, body_temp_path = tempfile.mkstemp(prefix=".response-", suffix=".tmp", dir=str(private_dir))
                 os.fchmod(fd, 0o600)
                 body_stream = os.fdopen(fd, "wb")
 
                 def response_chunk_callback(chunk: bytes) -> None:
                     nonlocal body_bytes
-                    body_stream.write(chunk)
-                    body_digest.update(chunk)
+                    body_stream.write(chunk)  # noqa: B023
+                    body_digest.update(chunk)  # noqa: B023
                     body_bytes += len(chunk)
             try:
                 resp = client.request(
@@ -402,10 +402,8 @@ def _probe_one(client, ep, method: str, stage_id: str, deadline: float, stop: th
                             os.unlink(body_temp_path)
                         else:
                             os.replace(body_temp_path, final_path)
-                            try:
+                            with contextlib.suppress(OSError):
                                 final_path.chmod(0o600)
-                            except OSError:
-                                pass
                     else:
                         os.unlink(body_temp_path)
                     resp._riftavyr_body_evidence_ref = body_rel
@@ -643,9 +641,9 @@ def run_http_probing(ctx: ExecutionContext, stage_def: StageDefinition) -> Stage
             index = futures[future]
             try:
                 outcomes_by_index[index] = future.result()
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 outcomes_by_index[index] = ("error", exc, 0.0)
-            completed_futures += 1
+            completed_futures += 1  # noqa: SIM113
             emit_progress(
                 completed_futures,
                 len(plan),

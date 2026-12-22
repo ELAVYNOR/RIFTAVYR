@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import json
 import math
 import os
@@ -83,10 +84,8 @@ class EvidenceStore:
         self.workspace = workspace
         self.path = workspace.resolve_path(self.RELATIVE_PATH)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        try:
+        with contextlib.suppress(OSError):
             os.chmod(self.path.parent, 0o700)
-        except OSError:
-            pass
         self._lock = threading.RLock()
         self._connection = sqlite3.connect(
             str(self.path),
@@ -359,7 +358,7 @@ class EvidenceStore:
                 "reason": "verified",
                 "observed_sha256": observed,
             }
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return {
                 "valid": False,
                 "reason": f"verification_error:{type(exc).__name__}",
@@ -683,17 +682,13 @@ class EvidenceStore:
             backup_connection.commit()
         except Exception:
             backup_connection.close()
-            try:
+            with contextlib.suppress(OSError):
                 destination_path.unlink(missing_ok=True)
-            except OSError:
-                pass
             raise
         else:
             backup_connection.close()
-        try:
+        with contextlib.suppress(OSError):
             os.chmod(destination_path, 0o600)
-        except OSError:
-            pass
         return destination_path
 
     @staticmethod
@@ -736,19 +731,15 @@ class EvidenceStore:
         except Exception:
             destination_connection.close()
             source_connection.close()
-            try:
+            with contextlib.suppress(OSError):
                 destination_path.unlink(missing_ok=True)
-            except OSError:
-                pass
             raise
         else:
             destination_connection.close()
             source_connection.close()
 
-        try:
+        with contextlib.suppress(OSError):
             os.chmod(destination_path, 0o600)
-        except OSError:
-            pass
         return destination_path
 
     def record_replay(self, outcome: dict[str, Any]) -> None:

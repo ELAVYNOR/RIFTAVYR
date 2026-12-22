@@ -1,43 +1,37 @@
 """Browser regression tests: consolidated step 6."""
 
-from datetime import UTC
-from datetime import datetime
-from datetime import timedelta
-from urllib.parse import parse_qs
-from urllib.parse import urlsplit
-import httpx
-import pytest
-from browser.authentication.auth_manager import AuthManager
-from browser.authentication.auth_status import AuthState
-from browser.authentication.oauth_client import OAuthConfig
-from browser.contracts.errors import AuthenticationRequired
-from browser.contracts.errors import ConfigurationError
-from browser.contracts.errors import InsufficientScope
-from browser.contracts.errors import IntegrationNotAvailable
-from browser.contracts.errors import OAuthValidationError
-from browser.security.secret_manager import SecretManager
-from test_browser_step3 import MemoryBackend
-from pydantic import SecretStr
-from browser.contracts.errors import SecretStoreError
-from browser.security.secret_manager import TokenSet
 import asyncio
 import json
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from browser.security.file_lock import exclusive_file_lock
-from browser.authentication.oauth_client import OAuthClient
-from browser.authentication.oauth_client import make_code_challenge
-from browser.authentication.oauth_client import validate_claims
-from browser.contracts.errors import AuthorizationDenied
-from browser.contracts.errors import ProviderUnavailable
-from browser.contracts.errors import RateLimited
+from urllib.parse import parse_qs, urlsplit
+
+import httpx
+import pytest
+from pydantic import SecretStr
+from test_browser_step3 import MemoryBackend
+
+from browser.authentication.auth_manager import AuthManager
+from browser.authentication.auth_status import AuthState
+from browser.authentication.interactive_login import InteractiveLogin
+from browser.authentication.oauth_client import OAuthClient, OAuthConfig, make_code_challenge, validate_claims
+from browser.browser_manager.engine import BrowserEngine
 from browser.config.settings import BrowserSettings
+from browser.contracts.errors import (
+    AuthenticationRequired,
+    AuthorizationDenied,
+    ConfigurationError,
+    InsufficientScope,
+    IntegrationNotAvailable,
+    OAuthValidationError,
+    ProviderUnavailable,
+    RateLimited,
+    SecretStoreError,
+)
 from browser.provider_adapters.chatgpt.auth import ChatGPTAuthStrategy
 from browser.provider_adapters.gemini.auth import GeminiAuthStrategy
-from browser.authentication.interactive_login import InteractiveLogin
-from browser.browser_manager.engine import BrowserEngine
-from test_browser_step1 import isolated_secret_store, settings
-
-
+from browser.security.file_lock import exclusive_file_lock
+from browser.security.secret_manager import SecretManager, TokenSet
 
 # ---- Auth Manager ----
 
@@ -363,9 +357,8 @@ async def test_provider_error_bodies_and_tokens_never_reach_exceptions_or_logs(c
     body = {"error": "server_error", "error_description": "fake-leak-token", "access_token": "x"}
     manager, _ = make(lambda r: httpx.Response(400, json=body))
     request = manager.begin("app")
-    with caplog.at_level("DEBUG"):
-        with pytest.raises(OAuthValidationError) as info:
-            await manager.complete("app", request, {"state": _state(request), "code": "fake-code"})
+    with caplog.at_level("DEBUG"), pytest.raises(OAuthValidationError) as info:
+        await manager.complete("app", request, {"state": _state(request), "code": "fake-code"})
     assert "fake-leak-token" not in str(info.value)
     assert "fake-leak-token" not in caplog.text and "fake-code" not in caplog.text
 

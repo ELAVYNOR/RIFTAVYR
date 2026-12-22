@@ -8,7 +8,8 @@ from typing import Any
 from agents import RunContextWrapper, function_tool
 
 from security_analyzer.source_access import (
-    list_readonly_source_roots, read_readonly_source_file,
+    list_readonly_source_roots,
+    read_readonly_source_file,
 )
 
 

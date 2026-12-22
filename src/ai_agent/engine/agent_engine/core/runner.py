@@ -3,8 +3,6 @@
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-
 import asyncio
 import contextlib
 import io
@@ -21,13 +19,17 @@ from agents import RunConfig
 from agents.sandbox import SandboxRunConfig
 from openai import RateLimitError
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.agents.factory import (
-    build_riftavyr_agent_agent, make_child_factory, register_agent_tools,
+    build_riftavyr_agent_agent,
+    make_child_factory,
+    register_agent_tools,
 )
 from ai_agent.engine.agent_engine.agents.prompt import render_scope_prompt, render_system_prompt
 from ai_agent.engine.agent_engine.config import codex
+
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
-from ai_agent.engine.agent_engine.config.models import (
+from ai_agent.engine.agent_engine.config.models import (  # noqa: E402
     RiftavyrAgentProvider,
     configure_sdk_api_route,
     configure_sdk_model_defaults,
@@ -35,38 +37,40 @@ from ai_agent.engine.agent_engine.config.models import (
     supports_strict_tool_schemas,
     uses_chat_completions_tool_schema,
 )
-from ai_agent.engine.agent_engine.config.settings import DEFAULT_MAX_TURNS, ActionApprovalSettings
-from ai_agent.engine.agent_engine.core.action_approvals import (
+from ai_agent.engine.agent_engine.config.settings import DEFAULT_MAX_TURNS, ActionApprovalSettings  # noqa: E402
+from ai_agent.engine.agent_engine.core.action_approvals import (  # noqa: E402
     ActionApprovalGuard,
     ApprovalEventSink,
     build_execution_facts,
 )
-from ai_agent.engine.agent_engine.core.agents import AgentCoordinator, BudgetPolicy
-from ai_agent.engine.agent_engine.core.execution import (
+from ai_agent.engine.agent_engine.core.agents import AgentCoordinator, BudgetPolicy  # noqa: E402
+from ai_agent.engine.agent_engine.core.execution import (  # noqa: E402
     respawn_subagents,
     run_agent_loop,
 )
-from ai_agent.engine.agent_engine.core.execution import (
+from ai_agent.engine.agent_engine.core.execution import (  # noqa: E402
     spawn_child_agent as start_child_agent,
 )
-from ai_agent.engine.agent_engine.core.hooks import (
+from ai_agent.engine.agent_engine.core.hooks import (  # noqa: E402
     SUBAGENT_TURN_LIMITS_KEY,
     BudgetExceededError,
     ReportUsageHooks,
 )
-from ai_agent.engine.agent_engine.core.inputs import (
+from ai_agent.engine.agent_engine.core.inputs import (  # noqa: E402
     build_root_task,
     build_scan_targets,
     build_scope_context,
     make_model_settings,
 )
+
 run_dir_for = _engine_host.load("agent_engine.core.paths", "run_dir_for")
 runtime_state_dir = _engine_host.load("agent_engine.core.paths", "runtime_state_dir")
 reset_assessment_mode = _engine_host.load("agent_engine.core.scope_guard", "reset_assessment_mode")
 reset_scope_engine = _engine_host.load("agent_engine.core.scope_guard", "reset_scope_engine")
 set_assessment_mode = _engine_host.load("agent_engine.core.scope_guard", "set_assessment_mode")
 set_scope_engine = _engine_host.load("agent_engine.core.scope_guard", "set_scope_engine")
-from ai_agent.engine.agent_engine.core.sessions import open_agent_session
+from ai_agent.engine.agent_engine.core.sessions import open_agent_session  # noqa: E402
+
 get_global_report_state = _engine_host.load("agent_engine.report.state", "get_global_report_state")
 session_manager = _engine_host.load("agent_engine.runtime", "session_manager")
 set_scan_phase = _engine_host.load("agent_engine.telemetry", "set_scan_phase")

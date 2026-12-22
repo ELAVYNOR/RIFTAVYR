@@ -18,6 +18,14 @@ from typing import TYPE_CHECKING, Any
 
 from ai_agent.engine.agent_engine.config import Settings, codex, load_settings
 from ai_agent.engine.agent_engine.core.paths import run_dir_for
+from ai_agent.engine.agent_engine.utils.api_spec import (
+    SpecParseError,
+    fetch_postman_collection,
+    fetch_postman_environment,
+    load_spec,
+    spec_base_urls,
+    spec_title,
+)
 from security_analyzer.agent_engine.interface.utils import (
     assign_workspace_subdirs,
     clone_repository,
@@ -31,14 +39,6 @@ from security_analyzer.agent_engine.interface.utils import (
     rewrite_localhost_targets,
     stage_api_specs,
     write_fetched_collection,
-)
-from ai_agent.engine.agent_engine.utils.api_spec import (
-    SpecParseError,
-    fetch_postman_collection,
-    fetch_postman_environment,
-    load_spec,
-    spec_base_urls,
-    spec_title,
 )
 
 if TYPE_CHECKING:

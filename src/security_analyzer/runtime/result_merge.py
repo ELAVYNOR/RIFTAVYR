@@ -244,7 +244,7 @@ def parse_subdomains(stdout: str) -> ParseResult:
         if line.startswith("{"):
             obj = _json_line(line)
             if obj is None:
-                _bad(res, line, "invalid json"); continue
+                _bad(res, line, "invalid json"); continue  # noqa: E702
             if "type" in obj:
                 if str(obj["type"]).upper() != "DNS_NAME":
                     continue  # other BBOT events are not subdomains; not an error
@@ -306,8 +306,8 @@ def parse_urls(stdout: str, kind: str = "directory") -> ParseResult:
             for row in obj["results"]:
                 url = row.get("url") if isinstance(row, dict) else None
                 item = make_item(kind, {"url": url, "status": row.get("status") if isinstance(row, dict) else None})
-                if item: res.items.append(item)
-                else: _bad(res, json.dumps(row)[:200], "missing/invalid url")
+                if item: res.items.append(item)  # noqa: E701
+                else: _bad(res, json.dumps(row)[:200], "missing/invalid url")  # noqa: E701
             return res
     for raw in text.splitlines():
         line = raw.strip()
@@ -317,7 +317,7 @@ def parse_urls(stdout: str, kind: str = "directory") -> ParseResult:
         if line.startswith("{"):
             obj = _json_line(line)
             if obj is None:
-                _bad(res, line, "invalid json"); continue
+                _bad(res, line, "invalid json"); continue  # noqa: E702
             req = obj.get("request") if isinstance(obj.get("request"), dict) else {}
             data = {"url": obj.get("url") or obj.get("endpoint") or req.get("endpoint"),
                     "status": obj.get("status") or obj.get("status_code")}
@@ -325,7 +325,7 @@ def parse_urls(stdout: str, kind: str = "directory") -> ParseResult:
             m = re.search(r"https?://\S+", line)
             data = {"url": m.group(0) if m else None}
             st = re.match(r"^(\d{3})\b", line)
-            if st: data["status"] = int(st.group(1))
+            if st: data["status"] = int(st.group(1))  # noqa: E701
         item = make_item(kind, data)
         if item is None:
             _bad(res, line, "not a valid http(s) URL")
@@ -342,12 +342,12 @@ def parse_httpx(stdout: str) -> ParseResult:
             continue
         obj = _json_line(line)
         if obj is None:
-            _bad(res, line, "invalid json"); continue
+            _bad(res, line, "invalid json"); continue  # noqa: E702
         data = {"url": obj.get("url"), "status": obj.get("status_code"), "title": obj.get("title"),
                 "tech": sorted(obj.get("tech") or []), "webserver": obj.get("webserver")}
         item = make_item("http_probe", data)
-        if item is None: _bad(res, line, "missing/invalid url")
-        else: res.items.append(item)
+        if item is None: _bad(res, line, "missing/invalid url")  # noqa: E701
+        else: res.items.append(item)  # noqa: E701
     return res
 
 
@@ -360,14 +360,14 @@ def parse_nuclei(stdout: str) -> ParseResult:
             continue
         obj = _json_line(line)
         if obj is None:
-            _bad(res, line, "invalid json"); continue
+            _bad(res, line, "invalid json"); continue  # noqa: E702
         info = obj.get("info") if isinstance(obj.get("info"), dict) else {}
         data = {"template_id": obj.get("template-id") or obj.get("template_id"),
                 "matched_at": obj.get("matched-at") or obj.get("matched_at") or obj.get("host"),
                 "severity": info.get("severity"), "name": info.get("name")}
         item = make_item("nuclei", data)
-        if item is None: _bad(res, line, "missing template id or target")
-        else: res.items.append(item)
+        if item is None: _bad(res, line, "missing template id or target")  # noqa: E701
+        else: res.items.append(item)  # noqa: E701
     return res
 
 
@@ -404,7 +404,7 @@ def parse_nmap(stdout: str) -> ParseResult:
     if not (stdout or "").strip():
         return res
     try:
-        root = ET.fromstring(stdout)
+        root = ET.fromstring(stdout)  # noqa: S314
     except ET.ParseError as exc:
         _bad(res, (stdout or "")[:200], f"invalid nmap xml: {exc}")
         return res
@@ -883,7 +883,7 @@ class CumulativeStore:
         workspace.write_json_atomic(relative_path, self.snapshot())
 
     @classmethod
-    def load(cls, workspace: Any, relative_path: str) -> "CumulativeStore":
+    def load(cls, workspace: Any, relative_path: str) -> CumulativeStore:
         data = json.loads(workspace.resolve_path(relative_path).read_text(encoding="utf-8"))
         if not isinstance(data, dict) or data.get("schema_version") != SCHEMA_VERSION:
             raise ValueError("unsupported cumulative-store schema")

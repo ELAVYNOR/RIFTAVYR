@@ -89,7 +89,7 @@ def run_agent_dashboard(service, *, title: str = "RIFTAVYR Agent Dashboard") -> 
             try:
                 service.reconcile_runtime_sessions()
                 self.query_one("#runtime", Static).update("Runtime sessions reconciled.")
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 self.query_one("#runtime", Static).update(
                     f"Runtime reconciliation unavailable: {type(exc).__name__}"
                 )

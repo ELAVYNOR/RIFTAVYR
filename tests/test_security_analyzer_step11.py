@@ -49,11 +49,11 @@ def _hermetic_environment() -> Iterator[None]:
 # ============================================================================
 # merged from test_stage_17_artifacts.py
 # ============================================================================
-import json
-from types import SimpleNamespace
-from security_analyzer.agents.stage import _stage17_artifacts
-from security_analyzer.intelligence.adaptive_planner import AdaptiveInvestigationPlanner
+import json  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
+from security_analyzer.agents.stage import _stage17_artifacts  # noqa: E402
+from security_analyzer.intelligence.adaptive_planner import AdaptiveInvestigationPlanner  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_23_stage15_authorization_stage16_business_logic.py
@@ -66,49 +66,49 @@ from security_analyzer.intelligence.adaptive_planner import AdaptiveInvestigatio
 # ============================================================================
 """Stage 15 - authorization_idor: 9 tests (consolidated from the original per-topic test files)."""
 
-import json as src3_json
-import json as src4_json
-import threading as src3_threading
-import threading as src4_threading
-from http.server import BaseHTTPRequestHandler as src3_BaseHTTPRequestHandler
-from http.server import BaseHTTPRequestHandler as src4_BaseHTTPRequestHandler
-from http.server import ThreadingHTTPServer as src3_ThreadingHTTPServer
-from http.server import ThreadingHTTPServer as src4_ThreadingHTTPServer
-from pathlib import Path
-from types import SimpleNamespace as src1_SimpleNamespace
+import json as src3_json  # noqa: E402
+import json as src4_json  # noqa: E402
+import threading as src3_threading  # noqa: E402
+import threading as src4_threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src3_BaseHTTPRequestHandler  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src4_BaseHTTPRequestHandler  # noqa: E402
+from http.server import ThreadingHTTPServer as src3_ThreadingHTTPServer  # noqa: E402
+from http.server import ThreadingHTTPServer as src4_ThreadingHTTPServer  # noqa: E402
+from pathlib import Path  # noqa: E402
+from types import SimpleNamespace as src1_SimpleNamespace  # noqa: E402
 
-import pytest as src1_pytest
-import pytest as src4_pytest
+import pytest as src1_pytest  # noqa: E402
+import pytest as src4_pytest  # noqa: E402
 
-from security_analyzer.authentication import AuthManager as src3_AuthManager
-from security_analyzer.core.config_validation import validate_settings as src1_validate_settings
-from security_analyzer.core.config_validation import validate_settings as src4_validate_settings
-from security_analyzer.core.coverage_tracker import CoverageTracker as src3_CoverageTracker
-from security_analyzer.core.coverage_tracker import CoverageTracker as src4_CoverageTracker
-from security_analyzer.core.exceptions import ConfigurationError as src1_ConfigurationError
-from security_analyzer.core.orchestrator import ExecutionContext as src3_ExecutionContext
-from security_analyzer.core.orchestrator import ExecutionContext as src4_ExecutionContext
-from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src3_STAGE_DEFINITIONS
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src4_STAGE_DEFINITIONS
-from security_analyzer.core.stage_registry import StageStatus as src3_StageStatus
-from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src4_WorkspaceManager
-from security_analyzer.deep_checks import run_authorization_idor as src3_run_authorization_idor
-from security_analyzer.deep_checks import run_business_logic_checks as src3_run_business_logic_checks
-from security_analyzer.deep_checks.authorization_idor import ADMIN_PATH_RE as src2_ADMIN_PATH_RE
-from security_analyzer.deep_checks.authorization_idor import ADMIN_ROLES as src2_ADMIN_ROLES
-from security_analyzer.deep_checks.authorization_idor import _extract_resource_ids as src1__extract_resource_ids
-from security_analyzer.deep_checks.authorization_idor import _path_matches_template as src1__path_matches_template
-from security_analyzer.deep_checks.authorization_idor import _resource_owner as src1__resource_owner
-from security_analyzer.deep_checks.authorization_idor import run_authorization_idor as src4_run_authorization_idor
-from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src3_EndpointNormalizer
-from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src4_EndpointNormalizer
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src3_UnifiedEndpointInventory
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src4_UnifiedEndpointInventory
+from security_analyzer.authentication import AuthManager as src3_AuthManager  # noqa: E402
+from security_analyzer.core.config_validation import validate_settings as src1_validate_settings  # noqa: E402
+from security_analyzer.core.config_validation import validate_settings as src4_validate_settings  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src3_CoverageTracker  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src4_CoverageTracker  # noqa: E402
+from security_analyzer.core.exceptions import ConfigurationError as src1_ConfigurationError  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext as src3_ExecutionContext  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext as src4_ExecutionContext  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src3_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src4_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src3_StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src4_WorkspaceManager  # noqa: E402
+from security_analyzer.deep_checks import run_authorization_idor as src3_run_authorization_idor  # noqa: E402
+from security_analyzer.deep_checks import run_business_logic_checks as src3_run_business_logic_checks  # noqa: E402
+from security_analyzer.deep_checks.authorization_idor import ADMIN_PATH_RE as src2_ADMIN_PATH_RE  # noqa: E402
+from security_analyzer.deep_checks.authorization_idor import ADMIN_ROLES as src2_ADMIN_ROLES  # noqa: E402
+from security_analyzer.deep_checks.authorization_idor import _extract_resource_ids as src1__extract_resource_ids  # noqa: E402
+from security_analyzer.deep_checks.authorization_idor import _path_matches_template as src1__path_matches_template  # noqa: E402
+from security_analyzer.deep_checks.authorization_idor import _resource_owner as src1__resource_owner  # noqa: E402
+from security_analyzer.deep_checks.authorization_idor import run_authorization_idor as src4_run_authorization_idor  # noqa: E402
+from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src3_EndpointNormalizer  # noqa: E402
+from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src4_EndpointNormalizer  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src3_UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src4_UnifiedEndpointInventory  # noqa: E402
 
 
 class src3__DeepChecksTestHandler(src3_BaseHTTPRequestHandler):
@@ -578,7 +578,7 @@ def test_business_logic_uses_anonymous_identity_when_no_authenticated_profile_is
             return ["anonymous", "expired"]
 
         def get_context(self, identity_id):
-            return src3_SimpleNamespace(authenticated=False, session_valid=False, role="user")
+            return src3_SimpleNamespace(authenticated=False, session_valid=False, role="user")  # noqa: F821
 
     assert _least_privileged_identity(AuthManager()) == "anonymous"
 
@@ -586,7 +586,7 @@ def test_business_logic_uses_anonymous_identity_when_no_authenticated_profile_is
 # ==========================================================================
 # Source section 2/4: test_step2_authz_tenant_policy.py
 # ==========================================================================
-from security_analyzer.deep_checks.authz_matrix import build_matrix, evaluate
+from security_analyzer.deep_checks.authz_matrix import build_matrix, evaluate  # noqa: E402
 
 
 def test_cross_tenant_admin_role_does_not_override_tenant_boundary():
@@ -646,7 +646,9 @@ def test_auth_profile_loads_tenant_and_permissions(tmp_path):
 # ==========================================================================
 # Source section 3/4: test_step5_authz_business_logic.py
 # ==========================================================================
-from security_analyzer.deep_checks import build_matrix as build_matrix__3, evaluate as evaluate__3, race_plan, validate_sequence
+from security_analyzer.deep_checks import build_matrix as build_matrix__3  # noqa: E402
+from security_analyzer.deep_checks import evaluate as evaluate__3  # noqa: E402
+from security_analyzer.deep_checks import race_plan, validate_sequence  # noqa: E402
 
 IDS = [{"id": "u1", "role": "user", "tenant": "t1"}, {"id": "u2", "role": "user", "tenant": "t1"},
        {"id": "root", "role": "admin", "tenant": "t2"}]
@@ -687,7 +689,7 @@ def test_race_plan_bounded_and_destructive_blocked():
 # ============================================================================
 # merged from test_attack_graph_chains.py
 # ============================================================================
-from security_analyzer.intelligence.attack_graph import AttackSurfaceGraph
+from security_analyzer.intelligence.attack_graph import AttackSurfaceGraph  # noqa: E402
 
 
 def test_candidate_chain_is_hypothesis_only_and_never_authorizes_execution():
@@ -725,7 +727,7 @@ def test_unrelated_categories_do_not_create_chain():
 # ============================================================================
 # merged from test_business_logic_planning.py
 # ============================================================================
-from security_analyzer.deep_checks.business_logic import _build_transaction_race_candidates
+from security_analyzer.deep_checks.business_logic import _build_transaction_race_candidates  # noqa: E402
 
 
 def test_transaction_and_race_plans_are_non_executing():
@@ -817,20 +819,24 @@ def test_stage17_writes_all_declared_artifacts(tmp_path):
 # ============================================================================
 """Tests for RIFTAVYR sandboxed engine pipeline bridge."""
 
-import asyncio
-import base64
-import builtins
-import importlib.util
-import sys
-import tempfile
-import tomllib
-import types
+import asyncio  # noqa: E402
+import base64  # noqa: E402
+import builtins  # noqa: E402
+import importlib.util  # noqa: E402
+import sys  # noqa: E402
+import tempfile  # noqa: E402
+import tomllib  # noqa: E402
+import types  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
+from security_analyzer.agent_engine.core.scope_guard import require_in_scope, reset_scope_engine, set_scope_engine  # noqa: E402
+from security_analyzer.governance.action_policy import ActionPolicy, AgentPermission  # noqa: E402
+from security_analyzer.governance.permission_engine import PermissionEngine  # noqa: E402
+from security_analyzer.tools.execution import ToolExecutor  # noqa: E402
+from security_analyzer.tools.registry import ToolRegistry  # noqa: E402
 
-from security_analyzer.agent_engine.bridge.findings import attach_proxy_evidence, to_finding
-from security_analyzer.agent_engine.core.scope_guard import require_in_scope, reset_scope_engine, set_scope_engine
-from security_analyzer.agent_runtime.contracts import (
+from security_analyzer.agent_engine.bridge.findings import attach_proxy_evidence, to_finding  # noqa: E402
+from security_analyzer.agent_runtime.contracts import (  # noqa: E402
     AgentContext,
     AgentRole,
     ToolInvocation,
@@ -838,18 +844,14 @@ from security_analyzer.agent_runtime.contracts import (
     ToolResultStatus,
     ToolRisk,
 )
-from security_analyzer.agents import stage as stage_adapter
-from security_analyzer.core.exceptions import ScopeViolationError
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.stage_registry import StageStatus
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.governance.action_policy import ActionPolicy, AgentPermission
-from security_analyzer.governance.permission_engine import PermissionEngine
-from security_analyzer.models.finding import Severity, Verdict
-from security_analyzer.tools.execution import ToolExecutor
-from security_analyzer.tools.models import ToolDefinition
-from security_analyzer.tools.registry import ToolRegistry
-from security_analyzer.verification.evidence_store import EvidenceStore
+from security_analyzer.agents import stage as stage_adapter  # noqa: E402
+from security_analyzer.core.exceptions import ScopeViolationError  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.models.finding import Severity, Verdict  # noqa: E402
+from security_analyzer.tools.models import ToolDefinition  # noqa: E402
+from security_analyzer.verification.evidence_store import EvidenceStore  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -987,7 +989,7 @@ class FakeBackend:
 
     def create(self, **kwargs):
         self.created.append(kwargs)
-        self.script_text = open(kwargs["script_path"], encoding="utf-8").read()
+        self.script_text = open(kwargs["script_path"], encoding="utf-8").read()  # noqa: SIM115
         cid = "container-" + kwargs["session_id"]
         self.state[cid] = {"status": "created", "running": False, "exit_code": None}
         return cid

@@ -8,11 +8,10 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
+from .environment import riftavyr_bin_dir
 from .go_tools import GoToolInstaller
 from .models import DependencySpec, InstallResult, InstallStatus
 from .package_manager import AptPackageManager, PackageManagerError
-from .environment import riftavyr_bin_dir
-
 
 # Package name -> executable candidates. Packages are installed only when APT has a
 # real candidate; unsupported package names are reported rather than guessed.

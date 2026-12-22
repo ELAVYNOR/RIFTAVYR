@@ -585,7 +585,8 @@ class SourceAnalysisEngine:
     def run_sbom(self, *, paths: list[Path] | None = None) -> SourceScanResult:
         """Generate a normalized CycloneDX SBOM and dependency graph using local Trivy data."""
         from security_analyzer.integrations.sast.supply_chain import (
-            build_dependency_graph, normalize_sbom,
+            build_dependency_graph,
+            normalize_sbom,
         )
 
         targets = self._dependency_targets(paths) if paths is not None else [self.source_root]

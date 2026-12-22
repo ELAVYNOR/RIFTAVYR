@@ -34,7 +34,7 @@ class StageAdapter:
         for relative, key in self.count_keys.items():
             try:
                 payload = workspace.read_json(relative)
-            except Exception:
+            except Exception:  # noqa: BLE001,S112
                 continue
             value = payload.get(key)
             counts[key] = len(value) if isinstance(value, (list, dict)) else 0

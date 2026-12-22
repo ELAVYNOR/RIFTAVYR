@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from qito import ExecutionRequest, QITO, QitoRequest
+from qito import QITO, ExecutionRequest, QitoRequest
 from qito.runtime_config import AIExecutionSettings, APITransportSettings, BrowserTransportSettings
 from qito.transport import TransportChunk, TransportReply, TransportRequest
 

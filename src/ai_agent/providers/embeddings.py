@@ -17,7 +17,7 @@ __all__ = ["ollama_embed"]
 def ollama_embed(base_url: str, model: str, text: str, *, timeout: float) -> list[float]:
     if not base_url.startswith(("http://", "https://")):
         raise ValueError("embedding base_url must use http or https")
-    request = urllib.request.Request(
+    request = urllib.request.Request(  # noqa: S310
         base_url.rstrip("/") + "/api/embeddings",
         data=json.dumps({"model": model, "prompt": redact_secrets(text)}).encode("utf-8"),
         headers={"Content-Type": "application/json"},

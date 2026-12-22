@@ -1,7 +1,6 @@
 # Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 """Agent-facing tools for evidence-triggered follow-up planning."""
 from __future__ import annotations
-from ai_agent.engine import host as _engine_host
 
 import json
 import logging
@@ -9,6 +8,8 @@ import re
 from typing import Any
 
 from agents import RunContextWrapper, function_tool
+
+from ai_agent.engine import host as _engine_host
 
 current_assessment_mode = _engine_host.load("agent_engine.core.scope_guard", "current_assessment_mode")
 require_in_scope = _engine_host.load("agent_engine.core.scope_guard", "require_in_scope")
@@ -33,7 +34,7 @@ def _planner(workspace: Any) -> AdaptiveInvestigationPlanner:
 async def _active_child_count(coordinator: Any, current_agent_id: str) -> int:
     try:
         parents, statuses, _, _ = await coordinator.graph_snapshot()
-    except Exception:
+    except Exception:  # noqa: BLE001
         return 0
     return sum(
         1 for agent_id, status in statuses.items()
@@ -289,7 +290,7 @@ async def record_investigation_discovery(
                 "tool permissions; `evidence_verification` remains the verification authority."
             ),
         }, ensure_ascii=False, default=str)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         logger.info("Adaptive discovery rejected: %s", type(exc).__name__)
         return json.dumps({
             "success": False,

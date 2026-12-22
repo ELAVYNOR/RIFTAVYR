@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import json
+
 from agents import RunContextWrapper, function_tool
 
 from security_analyzer.agent_engine.core.scope_guard import current_scope_engine
 from security_analyzer.agent_engine.tools.proxy.tools import _backend
 from security_analyzer.integrations.proxy.intelligence import (
-    HistoryFilters, inspect_exchange, search_history,
+    HistoryFilters,
+    inspect_exchange,
+    search_history,
 )
 
 

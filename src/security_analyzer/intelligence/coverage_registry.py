@@ -91,7 +91,7 @@ _HIGH_RISK_PATH = re.compile(
 )
 _IDENTIFIER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$")
 _CACHE_LOCK = threading.RLock()
-_REGISTRY_CACHE: weakref.WeakValueDictionary[str, "EndpointCoverageRegistry"] = weakref.WeakValueDictionary()
+_REGISTRY_CACHE: weakref.WeakValueDictionary[str, EndpointCoverageRegistry] = weakref.WeakValueDictionary()
 
 
 def _now() -> str:

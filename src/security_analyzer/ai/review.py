@@ -8,12 +8,17 @@ import os
 import re
 from dataclasses import dataclass
 from typing import Any
-from ai_agent.prompts.projects.security_analyzer import (
-    SECOND_OPINION_SCHEMA as _SECOND_OPINION_SCHEMA,
-    SECOND_OPINION_SYSTEM as _DISPROVE_SYSTEM_PROMPT,
-    THREAT_REASONER_SYSTEM as _SYSTEM_PROMPT,
-)
+
+from ai_agent.prompts.projects.security_analyzer import SECOND_OPINION_SCHEMA as _SECOND_OPINION_SCHEMA
+from ai_agent.prompts.projects.security_analyzer import SECOND_OPINION_SYSTEM as _DISPROVE_SYSTEM_PROMPT
+from ai_agent.prompts.projects.security_analyzer import THREAT_REASONER_SYSTEM as _SYSTEM_PROMPT
 from security_analyzer.agent_runtime.contracts import AgentRole
+from security_analyzer.ai.triage import (
+    OptionalAiTriage,
+    _sanitize_location,
+    _sanitize_text,
+    sanitize_for_llm,
+)
 from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
 from security_analyzer.intelligence.context_budget import estimate_tokens
@@ -27,12 +32,6 @@ from security_analyzer.runtime.async_bridge import run_coro_sync
 from security_analyzer.runtime.investigation_ledger import InvestigationLedger
 from security_analyzer.runtime.tool_gateway import ScannerToolGateway, finding_locations
 from security_analyzer.utils.redaction import scrub_text
-from security_analyzer.ai.triage import (
-    OptionalAiTriage,
-    _sanitize_location,
-    _sanitize_text,
-    sanitize_for_llm,
-)
 from security_analyzer.verification.confidence_scorer import ConfidenceScorer
 from security_analyzer.verification.poc_replayer import ReplayOutcome
 from security_analyzer.verification.severity_assessor import SeverityAssessor
@@ -534,7 +533,7 @@ def _critic_evidence_records(
                 contract = contract if isinstance(contract, dict) else {}
                 try:
                     intact = bool(store.verify(envelope.evidence_id).get("valid"))
-                except Exception:  # An unverifiable item cannot support publication.
+                except Exception:  # An unverifiable item cannot support publication.  # noqa: BLE001
                     intact = False
                 records.append({
                     "evidence_id": envelope.evidence_id,
@@ -551,7 +550,7 @@ def _critic_evidence_records(
                     "confidence": metadata.get("confidence", fallback_confidence),
                 })
         return records
-    except Exception:  # Missing or unreadable evidence is handled by the critic.
+    except Exception:  # Missing or unreadable evidence is handled by the critic.  # noqa: BLE001
         return []
 
 
@@ -733,7 +732,7 @@ def _run_final_review(ctx, stage_def, *, gateway_factory=None) -> StageResult:
             model_calls += 1
             _record_ai_decision(workspace, triage, prompt=prompt, decision=first_decision,
                                 rows=rows, purpose="final_review_initial")
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             logger.warning("Step 5 initial decision failed: %s", type(exc).__name__)
             stage_status = StageStatus.PARTIAL
             stage_state = "model_error"
@@ -761,7 +760,7 @@ def _run_final_review(ctx, stage_def, *, gateway_factory=None) -> StageResult:
                 progress=lambda i, n: _rp(
                     ctx, 58 + 14 * i / max(1, n), f"verification re-run {i + 1}/{n}"),
             ))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             logger.warning("Step 5 rerun gateway failed: %s", type(exc).__name__)
             for request in rerun_requests:
                 if request.get("outcome") is None:
@@ -805,7 +804,7 @@ def _run_final_review(ctx, stage_def, *, gateway_factory=None) -> StageResult:
             rows = final_rows
             for rejected in final_decision.get("rejected_requests", []):
                 _audit_rejected(workspace, rejected)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             logger.warning("Step 5 post-rerun final decision failed: %s", type(exc).__name__)
             stage_status = StageStatus.PARTIAL
             stage_state = "final_model_error"
@@ -1015,13 +1014,13 @@ def _application_map_summary(ctx) -> dict[str, Any]:
              "authenticated": bool(r.get("authenticated"))}
             for r in rows if isinstance(r, dict)
         ]
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001, S110
         pass
     try:
         api_intel = ctx.workspace.read_json("inventory/api_intelligence.json")
         summary["auth_roles"] = [redact_secrets(str(x)) for x in api_intel.get("roles", [])] if isinstance(api_intel, dict) and isinstance(api_intel.get("roles"), list) else []
         summary["tech_stack"] = [redact_secrets(str(x)) for x in api_intel.get("tech_stack", [])] if isinstance(api_intel, dict) and isinstance(api_intel.get("tech_stack"), list) else []
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001, S110
         pass
     return summary
 

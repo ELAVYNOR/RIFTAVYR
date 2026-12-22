@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from qito.compression.deduplication import deduplicate_with_stats
-from qito.compression.evidence import EvidenceVault, REF_RE
+from qito.compression.evidence import REF_RE, EvidenceVault
 from qito.compression.semantic import compress_checked
 from qito.compression.structured import MARK, expand_tables, strict_loads
 from qito.context.tokens import estimate_tokens

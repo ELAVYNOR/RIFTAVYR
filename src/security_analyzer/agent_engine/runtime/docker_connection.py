@@ -1,7 +1,7 @@
 # Modified by RIFTAVYR contributors from the upstream Apache-2.0 source named in NOTICE.
 from __future__ import annotations
-import logging
 
+import logging
 import os
 from dataclasses import dataclass
 from typing import Any

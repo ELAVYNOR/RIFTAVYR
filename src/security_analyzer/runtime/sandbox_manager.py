@@ -39,7 +39,9 @@ class SandboxManager:
         if sandbox.get("enabled", True) is not True:
             raise RuntimeError("Agent sandbox is disabled by config/settings.yaml")
         from security_analyzer.runtime.runtime_mode import (
-            ENV_BACKEND, requested_backend, resolve_runtime_mode,
+            ENV_BACKEND,
+            requested_backend,
+            resolve_runtime_mode,
         )
         # Env var wins over settings.yaml; both accept auto | docker | local.
         requested = requested_backend(os.environ.get(ENV_BACKEND) or str(sandbox.get("backend", "auto")))

@@ -6,19 +6,20 @@ import logging
 import math
 import re
 import time
-from typing import Any, Mapping, Callable
+from typing import Any, Callable, Mapping
 from urllib.parse import urlsplit, urlunsplit
+
 from ai_agent.api import ConnectionSpec, TaskType, base_url_from_endpoint, complete_text_sync
 from ai_agent.config.connection import ConnectionConfigError, resolve_triage_api_key, validate_endpoint
 from ai_agent.engine.agent_engine.specialists.contracts import VERDICTS, validate_output
+from ai_agent.prompts.projects.security_analyzer import BATCH_SCHEMA as _BATCH_SCHEMA
+from ai_agent.prompts.projects.security_analyzer import DECISION_SCHEMA as _DECISION_SCHEMA
+from ai_agent.prompts.projects.security_analyzer import TRIAGE_SCHEMA as _TRIAGE_SCHEMA
 from ai_agent.prompts.projects.security_analyzer import (
-    BATCH_SCHEMA as _BATCH_SCHEMA,
-    DECISION_SCHEMA as _DECISION_SCHEMA,
-    TRIAGE_SCHEMA as _TRIAGE_SCHEMA,
     build_batch_triage_prompt,
-    build_decision_prompt as _central_build_decision_prompt,
     build_triage_prompt,
 )
+from ai_agent.prompts.projects.security_analyzer import build_decision_prompt as _central_build_decision_prompt
 from ai_agent.providers import wire
 from security_analyzer.ai.gateway import (
     PROJECT,
@@ -127,7 +128,7 @@ def _live_response(triage: Any, endpoint: str, started: float, *, ok: bool,
             output_tokens=output_tokens,
             duration_ms=int((time.monotonic() - started) * 1000), error=error,
         )
-    except Exception:  # noqa: BLE001 - display only
+    except Exception:  # noqa: BLE001, S110
         pass
 
 
@@ -370,9 +371,8 @@ class OptionalAiTriage:
             and reported_cost >= 0
         ):
             cost = float(reported_cost)
-        if usage and self.input_price is not None and self.output_price is not None:
-            if cost is None:
-                cost = (tokens_in * float(self.input_price) + tokens_out * float(self.output_price)) / 1_000_000
+        if usage and self.input_price is not None and self.output_price is not None and cost is None:
+            cost = (tokens_in * float(self.input_price) + tokens_out * float(self.output_price)) / 1_000_000
         if cost is None and tokens_in + tokens_out > 0:
             from ai_agent.engine.agent_engine.report.pricing import estimate_usage_cost
 
@@ -408,13 +408,13 @@ class OptionalAiTriage:
             self._log_call(workspace, "error", started, exc)
             try:
                 endpoint = self._endpoint()
-            except Exception:
+            except Exception:  # noqa: BLE001
                 endpoint = ""
             _live_response(self, endpoint, started, ok=False, error=type(exc).__name__)
             raise
         try:
             endpoint = self._endpoint()
-        except Exception:
+        except Exception:  # noqa: BLE001
             endpoint = ""
         _live_response(self, endpoint, started, ok=True, usage=self._last_usage)
         if workspace is not None and len(batch) > 1:
@@ -496,7 +496,7 @@ class OptionalAiTriage:
             try:
                 results = self._request_batch(api_key, batch, workspace)
                 failure = "MissingResult"
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 results, failure = {}, type(exc).__name__
             missing = []
             for finding in batch:

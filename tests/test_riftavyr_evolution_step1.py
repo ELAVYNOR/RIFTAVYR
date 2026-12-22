@@ -43,12 +43,11 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import json
-import shutil
-import tempfile
-import unittest
-from unittest import mock
-
+import json  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
+import unittest  # noqa: E402
+from unittest import mock  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_step1_foundation.py
@@ -58,11 +57,11 @@ PROJECT_PYTHON = ROOT / "python"
 if str(PROJECT_PYTHON) not in sys.path:
     sys.path.insert(0, str(PROJECT_PYTHON))
 
-from evaluation import corpus_loader, metrics_v2, run_baseline
-from ingest.ground_truth_matcher import match_case
-from ingest.result_ingestor import IngestError, load_strict_json, normalize_ground_truth, normalize_scan_result
-from ingest.schema_validator import validate
-from ingest.taxonomy import CLASSES, CRITICAL_CLASSES, canonical_class, normalize_endpoint
+from evaluation import corpus_loader, metrics_v2, run_baseline  # noqa: E402
+from ingest.ground_truth_matcher import match_case  # noqa: E402
+from ingest.result_ingestor import IngestError, load_strict_json, normalize_ground_truth, normalize_scan_result  # noqa: E402
+from ingest.schema_validator import validate  # noqa: E402
+from ingest.taxonomy import CLASSES, CRITICAL_CLASSES, canonical_class, normalize_endpoint  # noqa: E402
 
 
 def scan_doc(findings=None, stages=None):

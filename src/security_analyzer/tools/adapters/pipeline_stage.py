@@ -90,7 +90,7 @@ def build_pipeline_stage_tools(orchestrator, *, enabled: bool = False) -> tuple[
             except asyncio.CancelledError:
                 orchestrator.cancel()
                 raise
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 return ToolResult(
                     invocation_id=context.invocation_id, status=ToolResultStatus.FAILED,
                     summary="Pipeline stage execution failed",

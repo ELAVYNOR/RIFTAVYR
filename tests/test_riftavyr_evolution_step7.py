@@ -43,14 +43,16 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import json
-import tempfile
-import unittest
-import riftavyr_evolution  # noqa: F401 - installs the Evolution Python source path
-from ai_agent.providers.sync import Provider
-from ai.contracts import ModelRequest
-from integrations.sync_router import EvolutionModelRouter
-import importlib
+import importlib  # noqa: E402
+import json  # noqa: E402
+import tempfile  # noqa: E402
+import unittest  # noqa: E402
+
+from ai.contracts import ModelRequest  # noqa: E402
+from integrations.sync_router import EvolutionModelRouter  # noqa: E402
+
+import riftavyr_evolution  # noqa: E402, F401
+from ai_agent.providers.sync import Provider  # noqa: E402
 
 
 # ============================================================================
@@ -334,6 +336,7 @@ class EvolutionProviderRegistrationTests(unittest.TestCase):
     def test_configured_provider_kinds_construct_without_global_registration(self):
         from ai.providers import build_evolution_provider
         from integrations.sync_router import load_ai_config
+
         from ai_agent.providers.sync import KINDS
 
         before = set(KINDS)

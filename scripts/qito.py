@@ -832,7 +832,7 @@ def _run_python(command: str, args: list[str]) -> int:
             if Path(item or ".").resolve() not in {ROOT / "src", ROOT, ROOT / "scripts"}
         ]]
         sys.argv = [f"{virtual_path} {command}", *args]
-        exec(compile(source, str(virtual_path), "exec"), namespace, namespace)
+        exec(compile(source, str(virtual_path), "exec"), namespace, namespace)  # noqa: S102
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else (0 if exc.code is None else 1)
     finally:

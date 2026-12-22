@@ -1,54 +1,49 @@
 """Browser regression tests: consolidated step 7."""
 
 import asyncio
-from pathlib import Path
-import pytest
-from browser.contracts.errors import ConversationIsolationError
-from browser.contracts.errors import DuplicateRequest
-from browser.contracts.errors import ExecutionCancelled
-from browser.contracts.errors import ExecutionTimeout
-from browser.contracts.errors import InvalidRequest
-from browser.contracts.errors import RateLimited
-from browser.contracts.errors import ResponseIncomplete
-from browser.contracts.errors import ResponseInvalid
-from browser.contracts.providers import ProviderHealth
-from browser.contracts.requests import BrowserMessage
-from browser.contracts.requests import BrowserRequest
-from browser.contracts.responses import BrowserResponse
-from browser.contracts.states import ConnectionStatus
-from browser.contracts.states import ExecutionStatus
-from browser.contracts.states import can_transition
-from browser.conversation_manager.conversation_store import ConversationStore
-from browser.request_handler.dispatcher import Dispatcher
-from browser.storage.database import Database
-from cryptography.fernet import Fernet
-from browser.background_worker import BackgroundJobStatus
-from browser.background_worker import BackgroundWorker
-from browser.contracts.errors import AuthenticationRequired
-from browser.security.field_cipher import FieldCipher
-from browser.contracts.capabilities import CapabilityDeclaration
-from browser.contracts.capabilities import CapabilitySupport
-from browser.contracts.errors import ConfigurationError
-from browser.contracts.errors import UnsupportedCapability
-from browser.registry.capability_registry import CapabilityRegistry
 import contextlib
 import json
 import logging
 import sqlite3
+from pathlib import Path
+
 import httpx
+import pytest
+from cryptography.fernet import Fernet
 from pydantic import SecretStr
-from browser.contracts.errors import ProviderUnavailable
-from browser.contracts.errors import StorageError
+
+from browser.background_worker import BackgroundJobStatus, BackgroundWorker
+from browser.contracts.capabilities import CapabilityDeclaration, CapabilitySupport
+from browser.contracts.errors import (
+    AuthenticationRequired,
+    ConfigurationError,
+    ConversationIsolationError,
+    DuplicateRequest,
+    ExecutionCancelled,
+    ExecutionTimeout,
+    InvalidRequest,
+    ProviderUnavailable,
+    RateLimited,
+    ResponseIncomplete,
+    ResponseInvalid,
+    StorageError,
+    UnsupportedCapability,
+)
+from browser.contracts.providers import ProviderHealth
+from browser.contracts.requests import BrowserMessage, BrowserRequest
+from browser.contracts.responses import BrowserResponse
+from browser.contracts.states import ConnectionStatus, ExecutionStatus, can_transition
 from browser.contracts.streaming import BrowserStreamEvent
-from browser.observability import classify_failure
-from browser.observability import configure_logging
+from browser.conversation_manager.conversation_store import ConversationStore
+from browser.observability import classify_failure, configure_logging
 from browser.provider_adapters.chatgpt import transport
+from browser.registry.capability_registry import CapabilityRegistry
+from browser.request_handler.dispatcher import Dispatcher
 from browser.request_handler.idempotency import claim
 from browser.security.audit import AuditLog
+from browser.security.field_cipher import FieldCipher
+from browser.storage.database import Database
 from browser.storage.retention import RetentionManager
-from test_browser_step1 import isolated_secret_store, settings
-
-
 
 # ---- Dispatch ----
 

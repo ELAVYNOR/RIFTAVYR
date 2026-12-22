@@ -85,9 +85,8 @@ class CleanupScriptTests(unittest.TestCase):
         self.assertTrue(any("secrets" in item for item in result["refused"]))
 
     def test_refuses_a_directory_that_is_not_a_checkout(self):
-        with tempfile.TemporaryDirectory() as other:
-            with self.assertRaises(ValueError):
-                self.cleaner.clean(Path(other), apply=True)
+        with tempfile.TemporaryDirectory() as other, self.assertRaises(ValueError):
+            self.cleaner.clean(Path(other), apply=True)
 
 
 class SecretsLocationTests(unittest.TestCase):

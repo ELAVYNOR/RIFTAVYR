@@ -117,7 +117,7 @@ class BrowserEngine:
             raise
 
     async def create_context(self, mode: ProfileMode = ProfileMode.EPHEMERAL) -> ManagedContext:
-        if mode is ProfileMode.PERSISTENT and self._process is not None:
+        if mode is ProfileMode.PERSISTENT and self._process is not None:  # noqa: SIM102
             if self._process.persistent_context is None:
                 if self.contexts.active_count:
                     raise BrowserProcessError(
@@ -202,14 +202,14 @@ class BrowserEngine:
         pending = self.contexts.take_all_cleanup_paths()
         try:
             await self.contexts.close_all()
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             errors.append(exc)
         for path in pending:
             self.profiles.remove_temporary(path)
         if self._process is not None:
             try:
                 await self._process.close()
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 errors.append(exc)
             self._process = None
         try:
@@ -221,10 +221,8 @@ class BrowserEngine:
 
     async def _cleanup_after_start_failure(self) -> None:
         if self._process is not None:
-            try:
+            with contextlib.suppress(Exception):
                 await self._process.close()
-            except Exception:
-                pass
             self._process = None
         await self._stop_playwright()
         self._release_profile_lock()
@@ -238,7 +236,7 @@ class BrowserEngine:
                     await playwright.stop()
                 else:
                     await context.__aexit__(None, None, None)
-            except Exception:
+            except Exception:  # noqa: BLE001,S110
                 pass
 
     def _release_profile_lock(self) -> None:

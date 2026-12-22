@@ -13,10 +13,10 @@ from rich.live import Live
 from rich.panel import Panel
 from rich.text import Text
 
+from ai_agent.api import run_interactive
 from ai_agent.engine.agent_engine.config import load_settings
 from ai_agent.engine.agent_engine.config.settings import DEFAULT_MAX_TURNS
 from ai_agent.engine.agent_engine.core.paths import RUNS_DIR_NAME
-from ai_agent.api import run_interactive
 from security_analyzer.agent_engine.report.state import ReportState, set_global_report_state
 from security_analyzer.agent_engine.runtime import session_manager
 

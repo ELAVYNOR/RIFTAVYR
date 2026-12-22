@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
-import re
 from typing import Any
 
 from security_analyzer.integrations.cloud.cli import ReadOnlyCli
@@ -146,7 +144,7 @@ def assess_aws(cli: ReadOnlyCli, cfg: dict[str, Any]) -> tuple[list, list, dict]
                     public = bool((policy_status_data or {}).get("PolicyStatus", {}).get("IsPublic"))
                     grants = (acl_data or {}).get("Grants") or []
                     public_acl = any(
-                        str(((grant.get("Grantee") or {}).get("URI") or "")).endswith((
+                        str((grant.get("Grantee") or {}).get("URI") or "").endswith((
                             "/AllUsers", "/AuthenticatedUsers"
                         ))
                         for grant in grants if isinstance(grant, dict)
@@ -255,7 +253,7 @@ def assess_azure(cli: ReadOnlyCli, cfg: dict[str, Any]) -> tuple[list, list, dic
                 continue
             for item in data:
                 rid = str(item.get("id") or item.get("name") or "")
-                kind = operation[:-1] if operation.endswith("s") else operation
+                operation[:-1] if operation.endswith("s") else operation
                 if operation == "role_assignments":
                     principal = str(item.get("principalName") or item.get("principalId") or "")
                     role = str(item.get("roleDefinitionName") or "")

@@ -13,10 +13,10 @@ from typing import Any, AsyncIterator
 
 import httpx
 
-from .usage import parse_compatible_usage
 from .credentials import CredentialResolver
 from .runtime_config import AIExecutionSettings
 from .transport import TransportChunk, TransportError, TransportReply, TransportRequest, validated_task_package
+from .usage import parse_compatible_usage
 
 
 class OpenAICompatibleTransport:
@@ -56,14 +56,14 @@ class OpenAICompatibleTransport:
         if request.json_schema is not None:
             body["response_format"] = {"type": "json_object"}
         data = json.dumps(body, separators=(",", ":")).encode("utf-8")
-        http_request = urllib.request.Request(
+        http_request = urllib.request.Request(  # noqa: S310
             f"{self._base_url}/chat/completions",
             data=data,
             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
             method="POST",
         )
         try:
-            with urllib.request.urlopen(http_request, timeout=float(request.timeout_sec or 60.0)) as response:
+            with urllib.request.urlopen(http_request, timeout=float(request.timeout_sec or 60.0)) as response:  # noqa: S310
                 payload = json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             # Never include response bodies or request headers; they may contain secrets.
@@ -124,83 +124,82 @@ class OpenAICompatibleTransport:
         saw_done = False
         response_model = ""
         try:
-            async with httpx.AsyncClient(**client_kwargs) as client:
-                async with client.stream(
-                    "POST",
-                    f"{self._base_url}/chat/completions",
-                    headers={
-                        "Authorization": f"Bearer {key}",
-                        "Content-Type": "application/json",
-                        "Accept": "text/event-stream",
-                    },
-                    json=body,
-                ) as response:
-                    if response.status_code < 200 or response.status_code >= 300:
-                        # Read only to release the response; never expose provider
-                        # bodies because they can echo prompts or sensitive data.
-                        await response.aread()
-                        raise TransportError(
-                            f"provider returned HTTP {response.status_code}",
-                            retryable=response.status_code == 429 or response.status_code >= 500,
+            async with httpx.AsyncClient(**client_kwargs) as client, client.stream(
+                "POST",
+                f"{self._base_url}/chat/completions",
+                headers={
+                    "Authorization": f"Bearer {key}",
+                    "Content-Type": "application/json",
+                    "Accept": "text/event-stream",
+                },
+                json=body,
+            ) as response:
+                if response.status_code < 200 or response.status_code >= 300:
+                    # Read only to release the response; never expose provider
+                    # bodies because they can echo prompts or sensitive data.
+                    await response.aread()
+                    raise TransportError(
+                        f"provider returned HTTP {response.status_code}",
+                        retryable=response.status_code == 429 or response.status_code >= 500,
+                    )
+
+                async for data in _iter_sse_data(response):
+                    if data == "[DONE]":
+                        saw_done = True
+                        break
+                    try:
+                        event = json.loads(data)
+                    except (TypeError, ValueError) as exc:
+                        raise TransportError("provider returned malformed streaming JSON") from exc
+                    if not isinstance(event, dict):
+                        raise TransportError("provider returned an invalid streaming event")
+
+                    usage = parse_compatible_usage(event.get("usage"), self._provider)
+                    if isinstance(event.get("model"), str) and event["model"].strip():
+                        response_model = event["model"]
+                    choices = event.get("choices")
+                    if choices is None:
+                        choices = []
+                    if not isinstance(choices, list):
+                        raise TransportError("provider returned an invalid streaming choices field")
+
+                    delta_text = ""
+                    finish_reason = ""
+                    for choice in choices:
+                        if not isinstance(choice, dict):
+                            raise TransportError("provider returned an invalid streaming choice")
+                        delta = choice.get("delta") or {}
+                        if not isinstance(delta, dict):
+                            raise TransportError("provider returned an invalid streaming delta")
+                        content = delta.get("content")
+                        if isinstance(content, str):
+                            delta_text += content
+                        elif isinstance(content, list):
+                            for part in content:
+                                if isinstance(part, dict) and isinstance(part.get("text"), str):
+                                    delta_text += part["text"]
+                        elif content is not None:
+                            raise TransportError("provider returned a non-text streaming delta")
+                        refusal = delta.get("refusal")
+                        if isinstance(refusal, str):
+                            delta_text += refusal
+                        reason = choice.get("finish_reason")
+                        if reason is not None:
+                            if not isinstance(reason, str):
+                                raise TransportError("provider returned an invalid finish reason")
+                            finish_reason = reason
+
+                    if (delta_text or finish_reason or any(value is not None for value in (
+                            usage.input_tokens, usage.output_tokens, usage.cached_input_tokens, usage.cost_usd))):
+                        yield TransportChunk(
+                            text=delta_text,
+                            input_tokens=usage.input_tokens,
+                            output_tokens=usage.output_tokens,
+                            cached_input_tokens=usage.cached_input_tokens,
+                            cost_usd=usage.cost_usd,
+                            model=response_model,
+                            finish_reason=finish_reason,
                         )
-
-                    async for data in _iter_sse_data(response):
-                        if data == "[DONE]":
-                            saw_done = True
-                            break
-                        try:
-                            event = json.loads(data)
-                        except (TypeError, ValueError) as exc:
-                            raise TransportError("provider returned malformed streaming JSON") from exc
-                        if not isinstance(event, dict):
-                            raise TransportError("provider returned an invalid streaming event")
-
-                        usage = parse_compatible_usage(event.get("usage"), self._provider)
-                        if isinstance(event.get("model"), str) and event["model"].strip():
-                            response_model = event["model"]
-                        choices = event.get("choices")
-                        if choices is None:
-                            choices = []
-                        if not isinstance(choices, list):
-                            raise TransportError("provider returned an invalid streaming choices field")
-
-                        delta_text = ""
-                        finish_reason = ""
-                        for choice in choices:
-                            if not isinstance(choice, dict):
-                                raise TransportError("provider returned an invalid streaming choice")
-                            delta = choice.get("delta") or {}
-                            if not isinstance(delta, dict):
-                                raise TransportError("provider returned an invalid streaming delta")
-                            content = delta.get("content")
-                            if isinstance(content, str):
-                                delta_text += content
-                            elif isinstance(content, list):
-                                for part in content:
-                                    if isinstance(part, dict) and isinstance(part.get("text"), str):
-                                        delta_text += part["text"]
-                            elif content is not None:
-                                raise TransportError("provider returned a non-text streaming delta")
-                            refusal = delta.get("refusal")
-                            if isinstance(refusal, str):
-                                delta_text += refusal
-                            reason = choice.get("finish_reason")
-                            if reason is not None:
-                                if not isinstance(reason, str):
-                                    raise TransportError("provider returned an invalid finish reason")
-                                finish_reason = reason
-
-                        if (delta_text or finish_reason or any(value is not None for value in (
-                                usage.input_tokens, usage.output_tokens, usage.cached_input_tokens, usage.cost_usd))):
-                            yield TransportChunk(
-                                text=delta_text,
-                                input_tokens=usage.input_tokens,
-                                output_tokens=usage.output_tokens,
-                                cached_input_tokens=usage.cached_input_tokens,
-                                cost_usd=usage.cost_usd,
-                                model=response_model,
-                                finish_reason=finish_reason,
-                            )
 
         except asyncio.CancelledError:
             # Exiting both async contexts closes the response and its socket.

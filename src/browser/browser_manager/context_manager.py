@@ -161,7 +161,7 @@ class BrowserContextManager:
         try:
             if not managed.closed:
                 await asyncio.shield(managed.context.close())
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             failure = exc
         finally:
             managed.closed = True
@@ -184,7 +184,7 @@ class BrowserContextManager:
         for context_id in tuple(self._contexts):
             try:
                 await self.close(context_id)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 failures += 1
         if failures:
             raise BrowserContextError(f"{failures} browser context(s) failed to close")

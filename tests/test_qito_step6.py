@@ -39,14 +39,14 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-from qito.compression import deduplication as dd
-from qito.compression import evidence as ev
-from qito.compression import integrity as ig
-from qito.compression import structured as st
-from qito.context import relevance as rl
-from qito.context import tokens
-from qito.contracts import QitoMode
-from qito.policies import QitoConfig, escalation, policy_for
+from qito.compression import deduplication as dd  # noqa: E402
+from qito.compression import evidence as ev  # noqa: E402
+from qito.compression import integrity as ig  # noqa: E402
+from qito.compression import structured as st  # noqa: E402
+from qito.context import relevance as rl  # noqa: E402
+from qito.context import tokens  # noqa: E402
+from qito.contracts import QitoMode  # noqa: E402
+from qito.policies import QitoConfig, escalation, policy_for  # noqa: E402
 
 
 # --- structured data transformation ---------------------------------------------------------

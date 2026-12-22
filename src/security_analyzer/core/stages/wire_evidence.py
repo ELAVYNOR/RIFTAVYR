@@ -16,6 +16,7 @@ The artifact is clearly labelled mode="wire_metadata" so reports never confuse i
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import socket
 import ssl
@@ -112,10 +113,8 @@ def probe_tls(ip: str, host: str, port: int, timeout: float) -> dict[str, Any]:
                 result["error"] = f"tls:{type(exc).__name__}"
                 return result
     finally:
-        try:
+        with contextlib.suppress(OSError):
             raw.close()
-        except OSError:
-            pass
     return result
 
 
@@ -177,7 +176,7 @@ def collect_wire_metadata(ctx, stage_def, cfg: dict[str, Any], *, reason: str = 
         row: dict[str, Any] = {"hostname": host, "url": decision.normalized_url, "scheme": scheme,
                                "port": port, "ips": ips, "endpoints": [], "http": None}
 
-        for ip_index, ip in enumerate(ips):
+        for _ip_index, ip in enumerate(ips):
             try:
                 if governor is not None:
                     governor.acquire_request(decision.normalized_url, timeout=connect_to)

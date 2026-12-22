@@ -47,13 +47,10 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/4: test_specialist_agents.py
 # ==========================================================================
-import contextlib
-import threading
-import time
-from security_analyzer.agent_engine.specialists import SpecialistCoordinator, default_registry
-from security_analyzer.agent_engine.specialists.base import ToolView
-from security_analyzer.agent_engine.specialists.contracts import ClassificationError
-from security_analyzer.agent_engine.specialists.registry import SpecialistRegistry
+import contextlib  # noqa: E402
+import threading  # noqa: E402
+import time  # noqa: E402
+
 # ==========================================================================
 # Source section 1/2: test_vulnerability_engine_context__methodologies__triage.py
 # ==========================================================================
@@ -63,13 +60,19 @@ from security_analyzer.agent_engine.specialists.registry import SpecialistRegist
 # ============================================================================
 # merged from test_vulnerability_engine_context.py
 # ============================================================================
-import pytest
-from security_analyzer.vulnerability_engine.context import AssessmentContext
+import pytest  # noqa: E402
+from security_analyzer.agent_engine.specialists.base import ToolView  # noqa: E402
+from security_analyzer.agent_engine.specialists.contracts import ClassificationError  # noqa: E402
+from security_analyzer.agent_engine.specialists.registry import SpecialistRegistry  # noqa: E402
+
+from security_analyzer.agent_engine.specialists import SpecialistCoordinator, default_registry  # noqa: E402
+
 # ==========================================================================
 # Source section 1/5: test_step4_exploit_chains.py
 # ==========================================================================
-from security_analyzer.intelligence.exploit_chains import build_chains, check_prerequisites, validate_chain
-from security_analyzer.intelligence.exploit_chains.graph_adapter import from_attack_graph
+from security_analyzer.intelligence.exploit_chains import build_chains, check_prerequisites, validate_chain  # noqa: E402
+from security_analyzer.intelligence.exploit_chains.graph_adapter import from_attack_graph  # noqa: E402
+from security_analyzer.vulnerability_engine.context import AssessmentContext  # noqa: E402
 
 
 # ============================================================================
@@ -218,15 +221,15 @@ def test_run_specialists_publishes_and_feeds_reconciliation(tmp_path):
 # ==========================================================================
 # Source section 2/4: test_specialist_pipeline_integration.py
 # ==========================================================================
-import json
-from pathlib import Path
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.agent_engine.specialists.stage_hook import maybe_run_specialists
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.final_audit import audits
-from security_analyzer.reconciliation import reconcile_workspace
+from security_analyzer.agent_engine.specialists.stage_hook import maybe_run_specialists  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.final_audit import audits  # noqa: E402
+from security_analyzer.reconciliation import reconcile_workspace  # noqa: E402
 
 
 class Scope__2:
@@ -288,7 +291,7 @@ def test_final_audit_a5_now_passes():
 # merged from test_response_differential.py
 # ============================================================================
 
-from security_analyzer.deep_checks.response_diff import (
+from security_analyzer.deep_checks.response_diff import (  # noqa: E402
     ResponseFingerprint,
     compare_response_fingerprints,
 )
@@ -330,9 +333,12 @@ def test_response_differential_recognizes_same_successful_representation():
 # ============================================================================
 # merged from test_specialist_profiles.py
 # ============================================================================
-from security_analyzer.intelligence.specialist_profiles import (
-    get_specialist_profile, infer_specialist_profile, profile_skills,
-    resolve_specialist_profile, specialist_profiles,
+from security_analyzer.intelligence.specialist_profiles import (  # noqa: E402
+    get_specialist_profile,
+    infer_specialist_profile,
+    profile_skills,
+    resolve_specialist_profile,
+    specialist_profiles,
 )
 
 
@@ -402,10 +408,10 @@ def test_step_one_agent_role_profiles_resolve_and_use_existing_skills():
 # ==========================================================================
 # Source section 4/4: test_step6_delegation.py
 # ==========================================================================
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.intelligence.delegation import DelegationError, DelegationScheduler
-from security_analyzer.intelligence.threat_model import ThreatModel
+from security_analyzer.intelligence.delegation import DelegationError, DelegationScheduler  # noqa: E402
+from security_analyzer.intelligence.threat_model import ThreatModel  # noqa: E402
 
 
 def test_delegation_dedup_prereq_and_priority():
@@ -446,7 +452,7 @@ class _WS:
 
 
 def test_threat_model_amendment_requires_provenance():
-    ws = _WS(); tm = ThreatModel(ws)
+    ws = _WS(); tm = ThreatModel(ws)  # noqa: E702
     tm.generate(target="https://t", assets=[], entrypoints=[])
     m = tm.amend("unresolved_hypotheses", {"question": "idor on /api/1"}, source="recon_agent", confidence=0.6)
     e = m["unresolved_hypotheses"][0]
@@ -480,8 +486,11 @@ def test_context_accepts_in_scope_http_target():
 # ============================================================================
 # merged from test_vulnerability_engine_methodologies.py
 # ============================================================================
-from security_analyzer.vulnerability_engine.methodologies import (
-    build_safe_canary_plan, extract_parameter_names, matching_parameters, technology_signals,
+from security_analyzer.vulnerability_engine.methodologies import (  # noqa: E402
+    build_safe_canary_plan,
+    extract_parameter_names,
+    matching_parameters,
+    technology_signals,
 )
 
 
@@ -513,7 +522,7 @@ def test_canary_plans_do_not_claim_to_send_requests():
 # merged from test_vulnerability_engine_triage.py
 # ============================================================================
 
-from security_analyzer.vulnerability_engine.verifiers import triage_scanner_output
+from security_analyzer.vulnerability_engine.verifiers import triage_scanner_output  # noqa: E402
 
 
 def test_nuclei_jsonl_becomes_unverified_candidates():
@@ -554,11 +563,11 @@ def test_sqlmap_positive_signal_is_still_unverified():
 # ============================================================================
 # merged from test_vulnerability_engine_profiles.py
 # ============================================================================
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.vulnerability_engine.base import AssessmentMode, AssessmentRequest, CandidateStatus
-from security_analyzer.vulnerability_engine.dispatcher import VulnerabilityDispatcher
-from security_analyzer.vulnerability_engine.profiles import methodology_profiles
+from security_analyzer.vulnerability_engine.base import AssessmentMode, AssessmentRequest, CandidateStatus  # noqa: E402
+from security_analyzer.vulnerability_engine.dispatcher import VulnerabilityDispatcher  # noqa: E402
+from security_analyzer.vulnerability_engine.profiles import methodology_profiles  # noqa: E402
 
 
 def test_methodology_catalog_has_all_roadmap_categories():
@@ -669,8 +678,12 @@ def test_requested_technique_must_belong_to_profile():
 # ============================================================================
 # merged from test_vulnerability_engine_response_analysis.py
 # ============================================================================
-from security_analyzer.deep_checks.response_diff import ResponseFingerprint as ResponseFingerprint__42_vulnerability_engine
-from security_analyzer.vulnerability_engine.methodologies import compare_response_fingerprints as compare_response_fingerprints__42_vulnerability_engine
+from security_analyzer.deep_checks.response_diff import (  # noqa: E402
+    ResponseFingerprint as ResponseFingerprint__42_vulnerability_engine,
+)
+from security_analyzer.vulnerability_engine.methodologies import (  # noqa: E402
+    compare_response_fingerprints as compare_response_fingerprints__42_vulnerability_engine,
+)
 
 
 def _fingerprint(*, status=200, body_hash="a", length=10, content_type="application/json", redirect=""):
@@ -783,13 +796,7 @@ def test_graph_adapter_requires_real_finding_mapping_and_scope():
 # ==========================================================================
 # Source section 2/5: test_step1_exploit_chain_production_integration.py
 # ==========================================================================
-from security_analyzer.intelligence.exploit_chains.integration import integrate_exploit_chains
-
-
-
-
-
-
+from security_analyzer.intelligence.exploit_chains.integration import integrate_exploit_chains  # noqa: E402
 
 
 class Workspace:
@@ -833,11 +840,11 @@ def test_chain_integration_persists_candidates_and_planner_context():
 # ==========================================================================
 # Source section 3/5: test_step2_exploitation_proof.py
 # ==========================================================================
-import pytest as pytest__43_exploit_chains_and_expl
+import pytest as pytest__43_exploit_chains_and_expl  # noqa: E402
+from security_analyzer.exploitation.task_builder import build_tasks  # noqa: E402
 
-from security_analyzer.exploitation.proof import ProofLevel, classify
-from security_analyzer.exploitation.queue_manager import InvalidTransition, QueueManager
-from security_analyzer.exploitation.task_builder import build_tasks
+from security_analyzer.exploitation.proof import ProofLevel, classify  # noqa: E402
+from security_analyzer.exploitation.queue_manager import InvalidTransition, QueueManager  # noqa: E402
 
 EV = {"sha256": "a" * 64, "invocation_id": "inv1", "artifact_sha256": "b" * 64}
 TASK = {"category": "sql_injection", "target_url": "https://t/x?id=1", "proof_requirement": "response_differential", "risk": "low"}
@@ -912,8 +919,9 @@ def test_queue_blocks_until_prerequisites_completed():
 # ==========================================================================
 # Source section 4/5: test_exploitation_collector.py
 # ==========================================================================
-from security_analyzer.exploitation.collector import ExploitationCollector
-from security_analyzer.exploitation.policy import ExploitationPolicy
+from security_analyzer.exploitation.policy import ExploitationPolicy  # noqa: E402
+
+from security_analyzer.exploitation.collector import ExploitationCollector  # noqa: E402
 
 REC = [{"finding_id": "rf_1", "reconciliation_id": "rec_1", "category": "sql_injection", "severity": "HIGH",
         "endpoint": "https://a.test/s?q=", "method": "GET", "parameter": "q", "evidence_ids": ["e1"],
@@ -984,10 +992,10 @@ def test_policy_blocks_out_of_scope_and_state_changing():
 # Source section 5/5: test_application_intelligence_graph.py
 # ==========================================================================
 
-from security_analyzer.agent_engine.specialists import run_specialists
-from security_analyzer.integrations.sast.agentic import run_agentic_analysis
-from security_analyzer.integrations.sast.agentic.graph_query import view_for
-from security_analyzer.integrations.sast.agentic.graph_validator import validate_graph
+from security_analyzer.agent_engine.specialists import run_specialists  # noqa: E402
+from security_analyzer.integrations.sast.agentic import run_agentic_analysis  # noqa: E402
+from security_analyzer.integrations.sast.agentic.graph_query import view_for  # noqa: E402
+from security_analyzer.integrations.sast.agentic.graph_validator import validate_graph  # noqa: E402
 
 APP = '''
 from flask import Flask, request

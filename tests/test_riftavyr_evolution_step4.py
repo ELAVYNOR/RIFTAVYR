@@ -44,12 +44,11 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import json
-import sqlite3
-import subprocess
-import tempfile
-import unittest
-
+import json  # noqa: E402
+import sqlite3  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+import unittest  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_phase2_analytics.py
@@ -391,11 +390,10 @@ PROJECT_PYTHON = Path(__file__).resolve().parents[1] / "src" / "riftavyr_evoluti
 if str(PROJECT_PYTHON) not in sys.path:
     sys.path.insert(0, str(PROJECT_PYTHON))
 
-from evaluation.benchmark import evaluate_manifest
-from evaluation.metrics import classification_metrics
-from optimization.strategy_schema import compute_candidate_hash
-from discovery.pattern_miner import assign_data_split as assign_data_split__phase4_evaluation
-
+from discovery.pattern_miner import assign_data_split as assign_data_split__phase4_evaluation  # noqa: E402
+from evaluation.benchmark import evaluate_manifest  # noqa: E402
+from evaluation.metrics import classification_metrics  # noqa: E402
+from optimization.strategy_schema import compute_candidate_hash  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "src" / "riftavyr_evolution"
 

@@ -1,10 +1,9 @@
 from __future__ import annotations
-import logging
 
-from security_analyzer.runtime.binary_resolver import scanner_binary
-
+import contextlib
 import hashlib
 import json
+import logging
 import os
 import re
 import signal
@@ -37,6 +36,7 @@ from security_analyzer.core.resource_governor import ResourceLimitExceeded
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
 from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
+from security_analyzer.runtime.binary_resolver import scanner_binary
 from security_analyzer.utils.redaction import scrub_text
 
 
@@ -346,10 +346,8 @@ def _run_katana(
         return "failed", [], f"Katana execution error: {type(exc).__name__}"
     finally:
         if seed_file_path:
-            try:
+            with contextlib.suppress(OSError):
                 os.unlink(seed_file_path)
-            except OSError:
-                pass
 
 
 def _zap_api_request(
@@ -509,7 +507,7 @@ def _run_zap_crawlers(
             "-config", f"connection.proxyChain.port={proxy_port}",
         ])
 
-    log_handle = tempfile.TemporaryFile(mode="w+b")
+    log_handle = tempfile.TemporaryFile(mode="w+b")  # noqa: SIM115
     process = None
     session = None
     records: list[dict[str, Any]] = []
@@ -537,7 +535,7 @@ def _run_zap_crawlers(
                     session, api_base, api_key, "core", "view", "version", timeout=2.0
                 )
                 break
-            except Exception:
+            except Exception:  # noqa: BLE001
                 time.sleep(0.5)
         else:
             raise TimeoutError("ZAP API did not become ready before its startup deadline")
@@ -679,19 +677,17 @@ def _run_zap_crawlers(
         metadata["urls_accepted"] = len(records)
         metadata["status"] = "success"
         status = "success"
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         message = f"{type(exc).__name__}: {str(exc)[:240]}"
         metadata["status"] = "failed"
         status = "failed"
     finally:
         if session is not None:
-            try:
+            with contextlib.suppress(Exception):
                 _zap_api_request(
                     session, api_base, api_key, "context", "action", "removeContext",
                     {"contextName": context_name}, timeout=3.0,
                 )
-            except Exception:
-                pass
             session.close()
         if process is not None:
             try:
@@ -701,14 +697,14 @@ def _run_zap_crawlers(
                     else:
                         process.terminate()
                     process.wait(timeout=5)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 try:
                     if os.name == "posix" and getattr(process, "pid", None):
                         os.killpg(process.pid, signal.SIGKILL)
                     else:
                         process.kill()
                     process.wait(timeout=3)
-                except Exception:
+                except Exception:  # noqa: BLE001,S110
                     pass
         log_handle.close()
     return status, records, message, metadata
@@ -1023,11 +1019,11 @@ def _start_native_scope_proxy(ctx: ExecutionContext, browser_cfg: dict[str, Any]
     try:
         process.terminate()
         process.wait(timeout=2)
-    except Exception:
+    except Exception:  # noqa: BLE001
         try:
             process.kill()
             process.wait(timeout=2)
-        except Exception:
+        except Exception:  # noqa: BLE001,S110
             pass
     log_handle.close()
     return None, None, None, "native scope proxy did not become healthy within 5 seconds"
@@ -1040,17 +1036,15 @@ def _stop_native_scope_proxy(process, log_handle) -> None:
             if process.poll() is None:
                 process.terminate()
                 process.wait(timeout=3)
-        except Exception:
+        except Exception:  # noqa: BLE001
             try:
                 process.kill()
                 process.wait(timeout=2)
-            except Exception:
+            except Exception:  # noqa: BLE001,S110
                 pass
     if log_handle is not None:
-        try:
+        with contextlib.suppress(OSError):
             log_handle.close()
-        except OSError:
-            pass
 
 
 def run_browser_capture(ctx: ExecutionContext, stage_def: StageDefinition) -> StageResult:
@@ -1090,7 +1084,7 @@ def run_browser_capture(ctx: ExecutionContext, stage_def: StageDefinition) -> St
                 # into a dead proxy (or skipping the stage).
                 raise ConnectionError("burp_listener_unreachable")
             active_server = server
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             burp_error = type(exc).__name__
             if proxy_config.required and burp_requested:
                 ctx.coverage.record_skipped_check(stage_def.stage_id, "burp", burp_error)
@@ -1110,7 +1104,7 @@ def run_browser_capture(ctx: ExecutionContext, stage_def: StageDefinition) -> St
                 bridge_available = True
             else:
                 bridge_error = "burp_bridge_not_configured"
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             bridge_error = type(exc).__name__
             if proxy_config.required and burp_requested:
                 ctx.coverage.record_skipped_check(stage_def.stage_id, "burp_bridge", bridge_error)
@@ -1175,7 +1169,7 @@ def run_browser_capture(ctx: ExecutionContext, stage_def: StageDefinition) -> St
         feed_summary = feed_inventory_from_history(
             ctx, stage_def.stage_id, inventory=UnifiedEndpointInventory(ctx.workspace),
         )
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         export_error = type(exc).__name__
         if proxy_config.required and burp_requested:
             ctx.coverage.record_skipped_check(stage_def.stage_id, "burp_history_export", export_error)
@@ -1225,10 +1219,8 @@ def run_browser_capture(ctx: ExecutionContext, stage_def: StageDefinition) -> St
 def _browser_frontier_checkpoint_path(ctx: ExecutionContext, identity_key: str) -> Path:
     directory = ctx.workspace.resolve_path("secrets/browser_frontier")
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-    try:
+    with contextlib.suppress(OSError):
         directory.chmod(0o700)
-    except OSError:
-        pass
     return directory / f"{identity_key}.json"
 
 
@@ -1242,10 +1234,8 @@ def _write_browser_frontier_checkpoint(path: Path, payload: dict[str, Any]) -> N
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, path)
-        try:
+        with contextlib.suppress(OSError):
             path.chmod(0o600)
-        except OSError:
-            pass
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
@@ -1532,16 +1522,16 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                         enqueued.add(raw_url)
 
         def persist_frontier(state: str, *, pending: list[tuple[str, int]] | None = None) -> None:
-            frontier = list(queue) if pending is None else pending
-            _write_browser_frontier_checkpoint(checkpoint_path, {
+            frontier = list(queue) if pending is None else pending  # noqa: B023
+            _write_browser_frontier_checkpoint(checkpoint_path, {  # noqa: B023
                 "schema_version": 1,
                 "scan_id": ctx.workspace.scan_id,
-                "identity_id": identity_id,
+                "identity_id": identity_id,  # noqa: B023
                 "state": state,
                 "pending_frontier": [{"url": url, "depth": depth} for url, depth in frontier],
-                "visited_pages": visited_pages,
-                "visited_urls": sorted(visited_urls),
-                "navigation_errors": navigation_errors,
+                "visited_pages": visited_pages,  # noqa: B023
+                "visited_urls": sorted(visited_urls),  # noqa: B023
+                "navigation_errors": navigation_errors,  # noqa: B023
                 "updated_at": datetime.now(UTC).isoformat(),
             })
 
@@ -1633,7 +1623,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                                 page.wait_for_timeout(min(settle_wait_ms, remaining_after_nav_ms))
                             navigation_failure = None
                             break
-                        except Exception as exc:
+                        except Exception as exc:  # noqa: BLE001
                             err_msg = f"{type(exc).__name__}: {exc}"
                             failure = classify_navigation_failure(err_msg)
                             retryable = failure["category"] in {
@@ -1647,9 +1637,9 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                                 # Chromium can retain a failed/interrupted document after
                                 # a navigation error. Replace the page and reattach all
                                 # evidence listeners before retrying the same in-scope URL.
-                                try:
+                                try:  # noqa: SIM105
                                     page.close()
-                                except Exception:  # noqa: BLE001 - best-effort cleanup
+                                except Exception:  # noqa: BLE001, S110
                                     pass
                                 try:
                                     page = manager.new_page(timeout_ms=nav_timeout_ms)
@@ -1700,15 +1690,15 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                             })
                         # Leave a clean page for the next queue item. Evidence listeners
                         # are attached to every replacement page, not only the first.
-                        try:
+                        try:  # noqa: SIM105
                             page.close()
-                        except Exception:  # noqa: BLE001 - best-effort cleanup
+                        except Exception:  # noqa: BLE001, S110
                             pass
                         try:
                             page = manager.new_page(timeout_ms=nav_timeout_ms)
                             net_capture.attach(page)
                             console_monitor.attach(page)
-                        except Exception:  # noqa: BLE001 - next goto records the failure
+                        except Exception:  # noqa: BLE001, S110
                             pass
                         persist_frontier("running")
                         continue
@@ -1755,7 +1745,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                     status_code = int(response.status) if response is not None else None
                     try:
                         page_title = str(page.title() or "")[:200]
-                    except Exception:
+                    except Exception:  # noqa: BLE001
                         page_title = ""
 
                     # Extract links/forms BEFORE the screenshot: the PII-masking script rewrites
@@ -1767,7 +1757,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                             page,
                             final_decision.normalized_url,
                         )
-                    except Exception as exc:
+                    except Exception as exc:  # noqa: BLE001
                         extract_error = f"dom_extract:{type(exc).__name__}"
 
                     screenshot_ref = ""
@@ -1785,7 +1775,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                                         "identity_id": identity_id,
                                     }
                                 )
-                        except Exception as exc:
+                        except Exception as exc:  # noqa: BLE001
                             # Evidence capture failure must not silently produce
                             # an unmasked screenshot or fail route discovery.
                             navigation_errors.append(
@@ -1894,8 +1884,8 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                 blocked_count = len(manager.blocked_requests)
                 budget_blocked_count = manager.budget_blocked_requests
 
-        except Exception as exc:
-            if "target_url" in locals() and "depth" in locals():
+        except Exception as exc:  # noqa: BLE001
+            if "target_url" in locals() and "depth" in locals():  # noqa: SIM102
                 if all(url != target_url for url, _ in queue):
                     queue.appendleft((target_url, depth))
             browser_error = (
@@ -1912,7 +1902,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
             if record_har:
                 try:
                     har_summaries[identity_id] = har_recorder.summarize()
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     har_summaries[identity_id] = {
                         "recorded": False,
                         "relative_path": har_path,
@@ -1921,16 +1911,14 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
             try:
                 console_payload = console_monitor.save(stage_id=stage_def.stage_id)
                 total_console_events += int(console_payload["total_events"])
-            except Exception:
+            except Exception:  # noqa: BLE001
                 console_payload = {"total_events": 0}
 
         if queue:
             persist_frontier("pending")
         else:
-            try:
+            with contextlib.suppress(OSError):
                 checkpoint_path.unlink(missing_ok=True)
-            except OSError:
-                pass
 
         auth_store = getattr(ctx.auth_manager, "store", None)
         if captured_session_storage and auth_store is not None:
@@ -1938,7 +1926,7 @@ def _run_browser_capture_impl(ctx: ExecutionContext, stage_def: StageDefinition,
                 SessionStorageBridge(auth_store).save_for_identity(
                     identity_key, captured_session_storage
                 )
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 ctx.coverage.record_skipped_check(
                     stage_def.stage_id,
                     f"session_storage:{identity_id}",

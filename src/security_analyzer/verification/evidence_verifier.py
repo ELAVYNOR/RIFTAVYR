@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import logging
 from datetime import UTC, datetime
 from typing import Any
@@ -520,7 +521,10 @@ def run_evidence_verification(
         }
         if verified_candidates:
             payload["candidates"] = verified_candidates
-        from security_analyzer.core.stage_quality import attach_quality, build_verification_quality  # stage-quality hook
+        from security_analyzer.core.stage_quality import (  # stage-quality hook
+            attach_quality,
+            build_verification_quality,
+        )
         attach_quality(payload, build_verification_quality)  # stage-quality hook
         ctx.workspace.write_json_atomic(
             "verification/verified_findings.json",
@@ -528,10 +532,8 @@ def run_evidence_verification(
         )
         registry = getattr(ctx, "endpoint_coverage", None)
         if registry is not None:
-            try:
+            with contextlib.suppress(IO_ERRORS):
                 registry.flush()
-            except IO_ERRORS:
-                pass
     finally:
         store.close()
         if unified_store is not None:

@@ -39,9 +39,7 @@ class RouteDiscovery:
             return False
         if STATIC_ASSET_EXT_RE.search(parsed.path or ""):
             return False
-        if safe_mode and is_destructive_request(url, method="GET", label_hint=label_hint):
-            return False
-        return True
+        return not (safe_mode and is_destructive_request(url, method="GET", label_hint=label_hint))
 
     def extract_from_page(self, page: Any, current_url: str) -> dict[str, Any]:
         dom_snapshot = page.evaluate(

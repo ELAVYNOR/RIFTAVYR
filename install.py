@@ -11,8 +11,6 @@ from pathlib import Path
 def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(prog="python install.py")
-    if sys.version_info < (3, 11):
-        parser.error("Python 3.11 or later is required.")
     # Load the same installer package without importing the application's runtime
     # before its third-party Python dependencies have been installed.
     module_dir = root / "src" / "security_analyzer" / "core" / "installer"

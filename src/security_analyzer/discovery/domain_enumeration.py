@@ -14,9 +14,12 @@ from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
 from security_analyzer.models.asset import AssetRecord, make_asset_id
 from security_analyzer.runtime.command_planner import CommandPlanner, PlannedTask
 from security_analyzer.runtime.convergence import (
-    CONVERGED, ConvergenceLoop, Limits, ToolRun, subdomain_items,
+    CONVERGED,
+    ConvergenceLoop,
+    Limits,
+    ToolRun,
+    subdomain_items,
 )
-from security_analyzer.runtime.final_commit import commit_final
 from security_analyzer.runtime.investigation_ledger import InvestigationLedger
 from security_analyzer.runtime.result_merge import CumulativeStore
 from security_analyzer.runtime.stage_tool_client import StageToolClient

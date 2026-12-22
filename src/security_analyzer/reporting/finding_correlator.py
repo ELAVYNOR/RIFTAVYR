@@ -1,7 +1,6 @@
 """Deterministic finding-to-root-cause and attack-path correlation."""
 from __future__ import annotations
 
-import hashlib
 from collections import defaultdict
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit

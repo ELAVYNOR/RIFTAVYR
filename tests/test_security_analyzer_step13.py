@@ -56,27 +56,27 @@ def _hermetic_environment() -> Iterator[None]:
 # ============================================================================
 """Stage 20 - consolidated_reporting: 9 tests (consolidated from the original per-topic test files)."""
 
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-import pytest
-import pytest as src1_pytest
+import pytest  # noqa: E402
+import pytest as src1_pytest  # noqa: E402
 
-from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker
-from security_analyzer.core.orchestrator import ExecutionContext as src1_ExecutionContext
-from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src1_STAGE_DEFINITIONS
-from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus
-from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager
-from security_analyzer.reporting import run_consolidated_reporting as src1_run_consolidated_reporting
-from security_analyzer.reporting.coverage_analytics import CoverageAnalytics
-from security_analyzer.reporting.html_renderer import HtmlRenderer
-from security_analyzer.reporting.html_renderer import HtmlRenderer as src3_HtmlRenderer
-from security_analyzer.reporting.markdown_renderer import MarkdownRenderer as src3_MarkdownRenderer
-from security_analyzer.reporting.markdown_renderer import render_markdown_report
-from security_analyzer.reporting.sarif_renderer import SarifRenderer
-from security_analyzer.reporting.source_navigation import SourceNavigator
-from security_analyzer.utils.redaction import scrub_text as src3_scrub_text
+from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext as src1_ExecutionContext  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src1_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager  # noqa: E402
+from security_analyzer.reporting import run_consolidated_reporting as src1_run_consolidated_reporting  # noqa: E402
+from security_analyzer.reporting.coverage_analytics import CoverageAnalytics  # noqa: E402
+from security_analyzer.reporting.html_renderer import HtmlRenderer  # noqa: E402
+from security_analyzer.reporting.html_renderer import HtmlRenderer as src3_HtmlRenderer  # noqa: E402
+from security_analyzer.reporting.markdown_renderer import MarkdownRenderer as src3_MarkdownRenderer  # noqa: E402
+from security_analyzer.reporting.markdown_renderer import render_markdown_report  # noqa: E402
+from security_analyzer.reporting.sarif_renderer import SarifRenderer  # noqa: E402
+from security_analyzer.reporting.source_navigation import SourceNavigator  # noqa: E402
+from security_analyzer.utils.redaction import scrub_text as src3_scrub_text  # noqa: E402
 
 
 def test_scrub_text_masks_email_phone_and_tokens():
@@ -183,8 +183,8 @@ def test_coverage_does_not_count_partial_as_success():
 
 
 def test_source_navigator_blocks_escape(tmp_path):
-    root=tmp_path/"repo"; root.mkdir()
-    outside=tmp_path/"secret.py"; outside.write_text("secret")
+    root=tmp_path/"repo"; root.mkdir()  # noqa: E702
+    outside=tmp_path/"secret.py"; outside.write_text("secret")  # noqa: E702
     nav=SourceNavigator(root)
     result=nav.resolve({"metadata":{"source_path":str(outside)}})
     assert result["available"] is False
@@ -236,64 +236,65 @@ def test_candidate_rows_are_labeled_unverified_and_escaped():
 # ============================================================================
 """Stage 21 - report_export_history: 56 tests (consolidated from the original per-topic test files)."""
 
-import ast
-import io
-import json
-import json as src1_json
-import json as src2_json
-import json as src3_json
-import os as src3_os
-import re
-import time as src3_time
-from http.server import BaseHTTPRequestHandler as src1_BaseHTTPRequestHandler
-from pathlib import Path as src1_Path
-from pathlib import Path as src2_Path
-from pathlib import Path as src3_Path
+import ast  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+import json as src1_json  # noqa: E402
+import json as src2_json  # noqa: E402
+import json as src3_json  # noqa: E402
+import os as src3_os  # noqa: E402
+import re  # noqa: E402
+import time as src3_time  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src1_BaseHTTPRequestHandler  # noqa: E402
+from pathlib import Path as src1_Path  # noqa: E402
+from pathlib import Path as src2_Path  # noqa: E402
+from pathlib import Path as src3_Path  # noqa: E402
 
-import pytest as src2_pytest
-import pytest as src3_pytest
+import pytest as src2_pytest  # noqa: E402
+import pytest as src3_pytest  # noqa: E402
 
-from riftavyr_audit.project_verifier import ProjectVerifier
-from scripts.benchmarks import benchmark_lab
+from riftavyr_audit.project_verifier import ProjectVerifier  # noqa: E402
+from scripts.benchmarks import benchmark_lab  # noqa: E402
+
 src3_benchmark_score = benchmark_lab.score
-from security_analyzer.cli import main as src2_main
-from security_analyzer.cli import main as src3_main
-from security_analyzer.core.coverage_tracker import CoverageTracker as src2_CoverageTracker
-from security_analyzer.core.coverage_tracker import CoverageTracker as src3_CoverageTracker
-from security_analyzer.core.exceptions import ArtifactValidationError as src1_ArtifactValidationError
-from security_analyzer.core.exceptions import ArtifactValidationError as src3_ArtifactValidationError
-from security_analyzer.core.exceptions import StageExecutionError as src2_StageExecutionError
-from security_analyzer.core.exceptions import StageExecutionError as src3_StageExecutionError
-from security_analyzer.core.orchestrator import PipelineOrchestrator as src1_PipelineOrchestrator
-from security_analyzer.core.orchestrator import PipelineOrchestrator as src2_PipelineOrchestrator
-from security_analyzer.core.orchestrator import PipelineOrchestrator as src3_PipelineOrchestrator
-from security_analyzer.core.orchestrator import _strip_volatile_fields as src3__strip_volatile_fields
-from security_analyzer.core.retention import cleanup_expired as src3_cleanup_expired
-from security_analyzer.core.retention import find_expired_scans as src3_find_expired_scans
-from security_analyzer.core.scope_engine import ScopeEngine as src2_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy
-from security_analyzer.core.stage_registry import ArtifactSpec as src1_ArtifactSpec
-from security_analyzer.core.stage_registry import ArtifactSpec as src2_ArtifactSpec
-from security_analyzer.core.stage_registry import ArtifactSpec as src3_ArtifactSpec
-from security_analyzer.core.stage_registry import StageDefinition as src1_StageDefinition
-from security_analyzer.core.stage_registry import StageDefinition as src2_StageDefinition
-from security_analyzer.core.stage_registry import StageDefinition as src3_StageDefinition
-from security_analyzer.core.stage_registry import StageResult as src1_StageResult
-from security_analyzer.core.stage_registry import StageResult as src2_StageResult
-from security_analyzer.core.stage_registry import StageResult as src3_StageResult
-from security_analyzer.core.stage_registry import StageStatus as src2_StageStatus
-from security_analyzer.core.stage_registry import StageStatus as src3_StageStatus
-from security_analyzer.core.stage_registry import compute_overall_status as src1_compute_overall_status
-from security_analyzer.core.stage_registry import load_validated_stage_artifact as src3_load_validated_stage_artifact
-from security_analyzer.core.stage_registry import validate_stage_artifacts as src1_validate_stage_artifacts
-from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager
-from security_analyzer.reporting.assessment_state import AssessmentState
-from security_analyzer.reporting.run_comparison import RunComparison
-from security_analyzer.ui.events import describe_artifact, fmt_duration, fmt_size, preview_file, status_symbol
-from security_analyzer.ui.plain import PlainProgress
+from security_analyzer.cli import main as src2_main  # noqa: E402
+from security_analyzer.cli import main as src3_main  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src2_CoverageTracker  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src3_CoverageTracker  # noqa: E402
+from security_analyzer.core.exceptions import ArtifactValidationError as src1_ArtifactValidationError  # noqa: E402
+from security_analyzer.core.exceptions import ArtifactValidationError as src3_ArtifactValidationError  # noqa: E402
+from security_analyzer.core.exceptions import StageExecutionError as src2_StageExecutionError  # noqa: E402
+from security_analyzer.core.exceptions import StageExecutionError as src3_StageExecutionError  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator as src1_PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator as src2_PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator as src3_PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.orchestrator import _strip_volatile_fields as src3__strip_volatile_fields  # noqa: E402
+from security_analyzer.core.retention import cleanup_expired as src3_cleanup_expired  # noqa: E402
+from security_analyzer.core.retention import find_expired_scans as src3_find_expired_scans  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src2_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import ArtifactSpec as src1_ArtifactSpec  # noqa: E402
+from security_analyzer.core.stage_registry import ArtifactSpec as src2_ArtifactSpec  # noqa: E402
+from security_analyzer.core.stage_registry import ArtifactSpec as src3_ArtifactSpec  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition as src1_StageDefinition  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition as src2_StageDefinition  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition as src3_StageDefinition  # noqa: E402
+from security_analyzer.core.stage_registry import StageResult as src1_StageResult  # noqa: E402
+from security_analyzer.core.stage_registry import StageResult as src2_StageResult  # noqa: E402
+from security_analyzer.core.stage_registry import StageResult as src3_StageResult  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src2_StageStatus  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src3_StageStatus  # noqa: E402
+from security_analyzer.core.stage_registry import compute_overall_status as src1_compute_overall_status  # noqa: E402
+from security_analyzer.core.stage_registry import load_validated_stage_artifact as src3_load_validated_stage_artifact  # noqa: E402
+from security_analyzer.core.stage_registry import validate_stage_artifacts as src1_validate_stage_artifacts  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager  # noqa: E402
+from security_analyzer.reporting.assessment_state import AssessmentState  # noqa: E402
+from security_analyzer.reporting.run_comparison import RunComparison  # noqa: E402
+from security_analyzer.ui.events import describe_artifact, fmt_duration, fmt_size, preview_file, status_symbol  # noqa: E402
+from security_analyzer.ui.plain import PlainProgress  # noqa: E402
 
 src3_REPO_ROOT = src3_Path(__file__).resolve().parents[1]
 
@@ -1088,7 +1089,7 @@ def test_run_comparison_detects_added_resolved_changed():
 
 
 def test_assessment_export_import_integrity(tmp_path):
-    source=tmp_path/"scanA"; source.mkdir()
+    source=tmp_path/"scanA"; source.mkdir()  # noqa: E702
     (source/"scan_state.json").write_text(json.dumps({"scan_id":"scanA"}))
     (source/"reports").mkdir()
     (source/"reports/report.md").write_text("report")
@@ -1106,9 +1107,9 @@ def test_assessment_import_rejects_path_traversal(tmp_path):
     archive=tmp_path/"evil.tar.gz"
     manifest={"schema_version":1,"scan_id":"evil","files":[{"path":"../escape","sha256":"0"*64,"size":0}]}
     with tarfile.open(archive,"w:gz") as tar:
-        data=json.dumps(manifest).encode(); info=tarfile.TarInfo(AssessmentState.MANIFEST); info.size=len(data); tar.addfile(info,io.BytesIO(data))
-        info=tarfile.TarInfo("../escape"); info.size=0; tar.addfile(info,io.BytesIO(b""))
-    with pytest.raises(ValueError): AssessmentState().import_archive(archive,tmp_path/"out")
+        data=json.dumps(manifest).encode(); info=tarfile.TarInfo(AssessmentState.MANIFEST); info.size=len(data); tar.addfile(info,io.BytesIO(data))  # noqa: E702
+        info=tarfile.TarInfo("../escape"); info.size=0; tar.addfile(info,io.BytesIO(b""))  # noqa: E702
+    with pytest.raises(ValueError): AssessmentState().import_archive(archive,tmp_path/"out")  # noqa: E701
 
 
 def test_project_verifier_reports_ast_errors(tmp_path):

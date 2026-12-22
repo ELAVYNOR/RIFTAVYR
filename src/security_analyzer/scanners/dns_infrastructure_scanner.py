@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import ipaddress
 import json
 import math
@@ -9,14 +10,14 @@ from datetime import UTC, datetime
 from typing import Any
 from urllib.parse import urlsplit
 
+from security_analyzer.core.finding_classifier import classify_all
 from security_analyzer.core.orchestrator import ExecutionContext
 from security_analyzer.core.resource_governor import ResourceLimitExceeded
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
-from security_analyzer.core.finding_classifier import classify_all
-from security_analyzer.runtime.result_merge import make_item
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
 from security_analyzer.models.asset import make_asset_id
 from security_analyzer.models.finding import FindingRecord, Severity, Verdict
+from security_analyzer.runtime.result_merge import make_item
 
 _DOMAIN_RE = re.compile(
     r"(?i)^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*\.?$"
@@ -178,7 +179,7 @@ def _resolve_scoped_host(hostname: str, scope_engine=None) -> tuple[list[str], s
                         continue
         except dns.resolver.NoAnswer:
             continue
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             errors.append(f"{record_type}: {type(exc).__name__}")
 
     if addresses:
@@ -300,7 +301,7 @@ def _load_http_probe_snippets(workspace) -> dict[str, str]:
         return snippets
     try:
         payload = workspace.read_json("discovery/http_probes.json")
-    except Exception:
+    except Exception:  # noqa: BLE001
         return snippets
     for entry in payload.get("probes") or []:
         if not isinstance(entry, dict):
@@ -403,7 +404,7 @@ def run_server_dns_checks(
         str(asset.hostname).strip().lower().rstrip("."): asset
         for asset in assets if getattr(asset, "hostname", None)
     }
-    eligible_hosts = set(eligible_assets)
+    set(eligible_assets)
     records_by_host: dict[str, dict[str, Any]] = {}
     progress_path = ctx.workspace.resolve_path(progress_artifact)
     if progress_path.is_file():
@@ -490,10 +491,8 @@ def run_server_dns_checks(
             continue
         if previous:
             for previous_finding in previous.get("findings") or []:
-                try:
+                with contextlib.suppress(ValueError):
                     findings.remove(previous_finding)
-                except ValueError:
-                    pass
         host_finding_start = len(findings)
         ips, resolve_error = _resolve_scoped_host(host, ctx.scope_engine)
         if resolve_error:
@@ -810,7 +809,7 @@ def run_server_dns_checks(
             if extra.get("dnssec") == "unsigned":
                 findings.append({"title": "DNSSEC not enabled", "category": "dnssec_not_enabled", "severity": "LOW",
                                  "metadata": {"hostname": target_domain, "dnssec": "unsigned"}})
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             extra = {"status": "unavailable", "reason": type(exc).__name__}
             degraded = True
             notes.append(f"Supplementary DNS checks unavailable: {type(exc).__name__}")

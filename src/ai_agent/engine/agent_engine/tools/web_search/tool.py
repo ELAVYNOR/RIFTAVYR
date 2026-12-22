@@ -2,8 +2,6 @@
 """Security-focused web research tools (Exa or Perplexity)."""
 
 from __future__ import annotations
-from ai_agent.engine import host as _engine_host
-from ai_agent.integrations.qito import messages as _qito_messages
 
 import asyncio
 import json
@@ -12,10 +10,11 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from urllib.parse import urlsplit, urlunsplit
 
 import requests
-
-from ai_agent.providers import transport
-from ai_agent.providers import wire
 from agents import RunContextWrapper, function_tool
+
+from ai_agent.engine import host as _engine_host
+from ai_agent.integrations.qito import messages as _qito_messages
+from ai_agent.providers import transport, wire
 from qito import NativeCall, NativeUsage, dispatch_native_sync
 
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
@@ -28,8 +27,8 @@ logger = logging.getLogger(__name__)
 T = TypeVar("T")
 
 
-from ai_agent.prompts.texts import WEB_SEARCH_SYSTEM as _SYSTEM_PROMPT
-from qito.compression.integrity import redact_secrets
+from ai_agent.prompts.texts import WEB_SEARCH_SYSTEM as _SYSTEM_PROMPT  # noqa: E402
+from qito.compression.integrity import redact_secrets  # noqa: E402
 
 
 def _perplexity_content(api_key: str, query: str, workspace: Any = None) -> str:
@@ -106,7 +105,7 @@ def _perplexity_content(api_key: str, query: str, workspace: Any = None) -> str:
 
 _EXA_PAGE_MAX_CHARS = 20000
 _EXA_MAX_CONTENT_URLS = 10
-from ai_agent.prompts.texts import WEB_SEARCH_EXA_SUMMARY as _EXA_SUMMARY_PROMPT
+from ai_agent.prompts.texts import WEB_SEARCH_EXA_SUMMARY as _EXA_SUMMARY_PROMPT  # noqa: E402
 
 
 def _exa_result_block(result: dict[str, Any]) -> str | None:

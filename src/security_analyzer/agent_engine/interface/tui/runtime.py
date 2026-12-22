@@ -13,16 +13,16 @@ from copy import deepcopy
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, TextIO
 
+from ai_agent.api import run_interactive
 from ai_agent.engine.agent_engine.config import load_settings, persist_current
 from ai_agent.engine.agent_engine.core.agents import AgentCoordinator
 from ai_agent.engine.agent_engine.core.hooks import BudgetExceededError
-from ai_agent.api import run_interactive
+from ai_agent.engine.agent_engine.interface.tui.approval_history import record_approval_history
 from security_analyzer.agent_engine.interface.scan_setup import (
     build_targets_info,
     preflight_model_connection,
     prepare_run,
 )
-from ai_agent.engine.agent_engine.interface.tui.approval_history import record_approval_history
 from security_analyzer.agent_engine.interface.tui.backend import TuiBackendServer, TuiController
 from security_analyzer.agent_engine.interface.tui.backend.live_view import TuiLiveView
 from security_analyzer.agent_engine.interface.tui.sidecar import (

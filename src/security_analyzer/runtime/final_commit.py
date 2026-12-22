@@ -10,7 +10,6 @@ from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable, Sequence
 
-
 DISPOSABLE_PREFIXES = (("tmp",), ("agent_runtime", "tmp"))
 
 
@@ -286,7 +285,7 @@ def commit_stage_artifacts(
     for item in cleanup_paths:
         try:
             _cleanup_disposable(workspace, item)
-        except Exception as exc:  # canonical artifact is already committed and verified
+        except Exception as exc:  # canonical artifact is already committed and verified  # noqa: BLE001
             cleanup_errors.append({"path": item, "error": f"{type(exc).__name__}: {str(exc)[:200]}"})
     cleanup_status = "failed" if cleanup_errors else ("cleaned" if cleanup_paths else "not_required")
     stage_receipt = _write_receipt(
@@ -300,7 +299,7 @@ def commit_stage_artifacts(
     if hasattr(workspace, "clear_disposable_paths") and not cleanup_errors:
         try:
             workspace.clear_disposable_paths(stage_id)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             cleanup_errors.append({
                 "path": "meta/disposable_paths.json",
                 "error": f"manifest_clear_failed: {type(exc).__name__}: {str(exc)[:160]}",

@@ -219,7 +219,7 @@ def resolve_browser_egress(config: dict[str, Any], policy: TargetPolicy) -> Brow
         str(browser_proxy.get("upstream") or "").strip()
         if isinstance(browser_proxy, dict) else ""
     )
-    if not proxy_url and is_trusted_scope_proxy(configured_upstream):
+    if not proxy_url and is_trusted_scope_proxy(configured_upstream):  # noqa: SIM102
         if _scope_proxy_healthcheck(configured_upstream):
             return BrowserEgress(
                 "proxy",

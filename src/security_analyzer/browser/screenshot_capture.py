@@ -1,7 +1,6 @@
 # src/security_analyzer/browser/screenshot_capture.py
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any
 
 from security_analyzer.core.workspace import WorkspaceManager

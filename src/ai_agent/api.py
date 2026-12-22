@@ -5,14 +5,27 @@ import asyncio
 import threading
 from typing import Any, Callable, Mapping
 
-from ai_agent.contracts.common import (AIRequest, AIResponse, Budget, ContextRef, ModelPreference, ProjectIdentity,
-                                       StatusRecord, TaskType)
+from ai_agent.contracts.common import (
+    AIRequest,
+    AIResponse,
+    Budget,
+    ContextRef,
+    ModelPreference,
+    ProjectIdentity,
+    StatusRecord,
+    TaskType,
+)
 from ai_agent.contracts.project import ProjectRegistration
 from ai_agent.core.errors import *  # noqa: F401,F403
 from ai_agent.core.errors import LifecycleError
 from ai_agent.integrations.backends import AGENTS_SDK, backend_names, dispatch_backend, register_backend
-from ai_agent.integrations.completion import (ConnectionSpec, TextCompletion, base_url_from_endpoint, complete_text,
-                                              complete_text_sync)
+from ai_agent.integrations.completion import (
+    ConnectionSpec,
+    TextCompletion,
+    base_url_from_endpoint,
+    complete_text,
+    complete_text_sync,
+)
 from ai_agent.integrations.connection import complete_with_connection
 from ai_agent.integrations.sync_bridge import default_bridge, run_sync
 from ai_agent.main import AIAgentApp

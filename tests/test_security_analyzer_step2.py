@@ -47,11 +47,11 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/3: test_config_integrity__easy_config.py
 # ==========================================================================
-import pytest as _merge_pytest
-from pathlib import Path as Path__06_scope_and_example_confi
-import pytest as pytest__06_scope_and_example_confi
-import yaml
+from pathlib import Path as Path__06_scope_and_example_confi  # noqa: E402
 
+import pytest as _merge_pytest  # noqa: E402
+import pytest as pytest__06_scope_and_example_confi  # noqa: E402
+import yaml  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_05_config_easy_config_and_scope_cli.py
@@ -61,13 +61,14 @@ import yaml
 # ============================================================================
 """Config source-of-truth, parseability, secret patterns, and safe defaults."""
 
-import json
-import re
-from pathlib import Path
-from types import SimpleNamespace
+import json  # noqa: E402
+import re  # noqa: E402
+from pathlib import Path  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
-import pytest
-from security_analyzer.core.env_loader import resolve_flag
+import pytest  # noqa: E402
+
+from security_analyzer.core.env_loader import resolve_flag  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / "config"
@@ -162,7 +163,7 @@ def test_settings_reject_spend_pause_policy() -> None:
 # ============================================================================
 
 
-from security_analyzer.core import easy_config as ec
+from security_analyzer.core import easy_config as ec  # noqa: E402
 
 AI_ENV = [
     "RIFTAVYR_LLM_API_KEY", "LLM_API_KEY", "LLM_API_BASE", "RIFTAVYR_AGENT_LLM",
@@ -426,7 +427,8 @@ def test_key_file_permission_warning(tmp_path):
 # ==========================================================================
 # Source section 2/3: test_scope_cli_yaml_union.py
 # ==========================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
+
 
 def test_cli_target_context_is_created_without_scope_yaml():
     from security_analyzer.core.target_context import TargetContext
@@ -452,11 +454,9 @@ def test_scope_yaml_loader_is_not_used_by_cli_target_context():
 # ============================================================================
 # merged from test_step1_step2_automation.py
 # ============================================================================
-import subprocess
-import sys
-from pathlib import Path
-
-
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 
 def _load_script(name: str):
@@ -533,7 +533,7 @@ def test_folder2_parity_check_fails_on_missing_skill_or_tool(tmp_path, monkeypat
 # merged from test_step2_ease_of_use.py
 # ============================================================================
 
-import pytest
+import pytest  # noqa: E402
 
 
 def _load_init_module():
@@ -685,9 +685,10 @@ def test_auth_profiles_example_uses_env_placeholders_only() -> None:
 # ============================================================================
 """Repeated DNS checks must reject private answers and expose public IP pins."""
 
-import socket
+import socket  # noqa: E402
 
-from security_analyzer.core.scope_engine import ScopeEngine as ScopeEngine__07_scope_engine_dns_rebind, ScopePolicy as ScopePolicy__07_scope_engine_dns_rebind
+from security_analyzer.core.scope_engine import ScopeEngine as ScopeEngine__07_scope_engine_dns_rebind  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as ScopePolicy__07_scope_engine_dns_rebind  # noqa: E402
 
 
 def _engine() -> ScopeEngine__07_scope_engine_dns_rebind:
@@ -723,7 +724,8 @@ def test_allowed_decision_exposes_resolved_ips_for_pinning(monkeypatch) -> None:
 # ============================================================================
 """Property and attack-shape checks for scope decisions."""
 
-import pytest
+import pytest  # noqa: E402
+
 try:
     from hypothesis import given
     from hypothesis import strategies as st

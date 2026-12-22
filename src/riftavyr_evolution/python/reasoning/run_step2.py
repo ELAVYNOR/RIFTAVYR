@@ -6,12 +6,10 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from runtime_paths import project_paths, runtime_file  # noqa: E402
-
 from evaluation.corpus_loader import iter_cases, load_manifest  # noqa: E402
 from ingest.ground_truth_matcher import match_case  # noqa: E402
 from ingest.result_ingestor import normalize_ground_truth, normalize_scan_result  # noqa: E402
@@ -20,6 +18,7 @@ from learning.pattern_miner_v2 import mine  # noqa: E402
 from reasoning.confidence_calibrator import build_correction_map, ece_after, reliability  # noqa: E402
 from reasoning.hypothesis_builder import build_hypotheses  # noqa: E402
 from reasoning.root_cause_engine import coverage, diagnose_all  # noqa: E402
+from runtime_paths import project_paths, runtime_file  # noqa: E402
 
 
 def run(root: Path) -> dict:
@@ -32,7 +31,7 @@ def run(root: Path) -> dict:
         result = match_case(scan, normalize_ground_truth(case["ground_truth"]))
         outcomes[case["split"]].extend(result["outcomes"])
         diagnoses.extend(diagnose_all(result["outcomes"], store, {**scan, "duplicates_removed": result["duplicates_removed"]}))
-    all_outcomes = outcomes["train"] + outcomes["holdout"]
+    outcomes["train"] + outcomes["holdout"]
     correction = build_correction_map(outcomes["train"])
     cause_counts: dict[str, int] = {}
     for d in diagnoses:
@@ -52,7 +51,7 @@ def run(root: Path) -> dict:
         },
         "patterns": mine(outcomes["train"], outcomes["holdout"]),
         "diagnoses": diagnoses,
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
 

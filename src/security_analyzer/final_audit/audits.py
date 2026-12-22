@@ -277,9 +277,9 @@ def security_audit() -> dict[str, Any]:
         import threading
         import time as _time
 
-        from ai_agent.engine.agent_engine.specialists.registry import default_registry
         from ai_agent.engine.agent_engine.specialists.base import ToolView
         from ai_agent.engine.agent_engine.specialists.contracts import TOOL_CAPABILITIES
+        from ai_agent.engine.agent_engine.specialists.registry import default_registry
         rows = default_registry().all()
         denied, leaked = 0, []
         for item in rows:

@@ -50,36 +50,39 @@ def _hermetic_environment() -> Iterator[None]:
 # ============================================================================
 # merged from test_step3_token_compression.py
 # ============================================================================
-import asyncio
-import json
-from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.governance.approval_manager import ApprovalManager
-from security_analyzer.intelligence.context_budget import estimate_tokens
-from security_analyzer.intelligence.context_manager import build_scan_digest
-from security_analyzer.reporting.usage_tracker import UsageTracker
-from security_analyzer.runtime.artifact_bus import ArtifactBus
-from security_analyzer.runtime.tool_gateway import (
+import asyncio  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
+
+from security_analyzer.governance.approval_manager import ApprovalManager  # noqa: E402
+from security_analyzer.runtime.tool_gateway import (  # noqa: E402
     ScannerToolDenied,
     ScannerToolGateway,
     _diff_normalized_results,
 )
-from security_analyzer.runtime.tool_registry import ScannerToolRegistry
-from security_analyzer.runtime.tool_schemas import ScannerToolSpec
-from security_analyzer.ai.triage import OptionalAiTriage
+from security_analyzer.runtime.tool_registry import ScannerToolRegistry  # noqa: E402
+from security_analyzer.runtime.tool_schemas import ScannerToolSpec  # noqa: E402
+
+from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk  # noqa: E402
+from security_analyzer.ai.triage import OptionalAiTriage  # noqa: E402
+
 # ==========================================================================
 # Source section 1/1: test_step4_browser_intelligence__step5_ai_final_review.py
 # ==========================================================================
 # ============================================================================
 # merged from test_step4_browser_intelligence.py
 # ============================================================================
-from security_analyzer.browser.browser_manager import ScopedBrowserManager
-from security_analyzer.browser.network_capture import _body_schema
-from security_analyzer.intelligence.js_bundle_analyzer import JsBundleAnalyzer
-import io
-import re
-from security_analyzer.ui.ai_live import BUS, AiLive, render_frame, snapshot_line
-from security_analyzer.ui.plain import PlainProgress
+from security_analyzer.browser.browser_manager import ScopedBrowserManager  # noqa: E402
+from security_analyzer.browser.network_capture import _body_schema  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.intelligence.context_budget import estimate_tokens  # noqa: E402
+from security_analyzer.intelligence.context_manager import build_scan_digest  # noqa: E402
+from security_analyzer.intelligence.js_bundle_analyzer import JsBundleAnalyzer  # noqa: E402
+from security_analyzer.reporting.usage_tracker import UsageTracker  # noqa: E402
+from security_analyzer.runtime.artifact_bus import ArtifactBus  # noqa: E402
+from security_analyzer.ui.ai_live import BUS, AiLive, render_frame, snapshot_line  # noqa: E402
+from security_analyzer.ui.plain import PlainProgress  # noqa: E402
 
 
 # ============================================================================
@@ -225,13 +228,13 @@ def test_governed_subprocess_raw_output_reaches_bus(ws):
 # ============================================================================
 # merged from test_step4_ai_triage.py
 # ============================================================================
-from types import SimpleNamespace
+from types import SimpleNamespace  # noqa: E402
 
+from security_analyzer.runtime.tool_gateway import rerun_target_error  # noqa: E402
 
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus, active_stage_ids
-from security_analyzer.runtime.tool_gateway import rerun_target_error
-from security_analyzer.ai.review import run_ai_triage_decision
-from security_analyzer.ai.triage import parse_decision
+from security_analyzer.ai.review import run_ai_triage_decision  # noqa: E402
+from security_analyzer.ai.triage import parse_decision  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus, active_stage_ids  # noqa: E402
 
 STAGE = next(definition for definition in STAGE_DEFINITIONS if definition.stage_id == "ai_triage")
 CONFIG = {"ai_triage": {"enabled": True, "provider": "local"}}
@@ -306,7 +309,8 @@ def test_rerun_request_execution_preserves_options_and_async_sync_bridge():
 
     from security_analyzer.agent_runtime.contracts import AgentRole
     from security_analyzer.ai.review import (
-        _run_requests, run_coro_sync,
+        _run_requests,
+        run_coro_sync,
     )
 
     calls = []
@@ -499,18 +503,24 @@ def test_js_bundle_analyzer_discovers_scoped_service_worker_routes():
 # ============================================================================
 
 
-from security_analyzer.core.stage_registry import (
-    ArtifactSpec, StageDefinition, StageResult, active_stage_ids as active_stage_ids__38_ai_final_review_browser, definitions_for_config,
+from security_analyzer.runtime.tool_gateway import ScannerToolGateway as ScannerToolGateway__38_ai_final_review_browser  # noqa: E402
+from security_analyzer.runtime.tool_policy import ScannerToolDenied as ScannerToolDenied__38_ai_final_review_browser  # noqa: E402
+
+from security_analyzer.ai.review import (  # noqa: E402
+    _build_final_findings,
+    run_ai_final_review,
 )
-from security_analyzer.core.coverage_tracker import CoverageTracker
-from security_analyzer.core.orchestrator import PipelineOrchestrator
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.ai.review import (
-    _build_final_findings, run_ai_final_review,
+from security_analyzer.core.coverage_tracker import CoverageTracker  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import (  # noqa: E402
+    ArtifactSpec,
+    StageDefinition,
+    StageResult,
+    definitions_for_config,
 )
-from security_analyzer.reporting.finding_correlator import correlate_findings
-from security_analyzer.runtime.tool_gateway import ScannerToolGateway as ScannerToolGateway__38_ai_final_review_browser
-from security_analyzer.runtime.tool_policy import ScannerToolDenied as ScannerToolDenied__38_ai_final_review_browser
+from security_analyzer.core.stage_registry import active_stage_ids as active_stage_ids__38_ai_final_review_browser  # noqa: E402
+from security_analyzer.reporting.finding_correlator import correlate_findings  # noqa: E402
 
 CONFIG__38_ai_final_review_browser = {"ai_triage": {"enabled": True, "provider": "local",
                          "decision_input_tokens": 4000, "max_findings": 100}}
@@ -565,6 +575,7 @@ def test_coordination_skills_are_loadable():
 
 def test_telemetry_error_hook_is_noop():
     import inspect
+
     from security_analyzer.agent_engine.telemetry import report_error
     source = inspect.getsource(report_error)
     assert "return None" in source and "requests" not in source and "http" not in source
@@ -900,6 +911,7 @@ def test_dashboard_is_inline_no_alt_screen_no_clear_and_logs_go_above():
 @pytest.mark.asyncio
 async def test_model_layer_hook_counts_agent_engine_calls_without_sink(monkeypatch):
     from types import SimpleNamespace
+
     from security_analyzer.agent_engine.llm import request_log as rl
 
 
@@ -932,7 +944,9 @@ async def test_model_layer_hook_counts_agent_engine_calls_without_sink(monkeypat
 
 @pytest.mark.usefixtures("_bus")
 def test_resumed_scan_does_not_inherit_expired_runtime_deadline(tmp_path):
-    import json, time
+    import json
+    import time
+
     from security_analyzer.agent_engine.runtime.controller import RuntimeController
     st = tmp_path / "rc.json"
     st.write_text(json.dumps({"scan_id": "s1", "scan_started_at": time.time() - 10 * 3600, "agents": {}}))

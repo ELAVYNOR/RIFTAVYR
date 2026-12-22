@@ -4,7 +4,12 @@ from __future__ import annotations
 from typing import Any
 
 from security_analyzer.integrations.sast.agentic.graph_schema import (
-    ANALYSIS_STATUSES, EDGE_TYPES, GRAPH_SCHEMA_VERSION, NODE_TYPES, PROVENANCE_SOURCES)
+    ANALYSIS_STATUSES,
+    EDGE_TYPES,
+    GRAPH_SCHEMA_VERSION,
+    NODE_TYPES,
+    PROVENANCE_SOURCES,
+)
 
 
 def _common(row: dict[str, Any], kind: str, errs: list[str]) -> None:

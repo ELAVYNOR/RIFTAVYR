@@ -20,9 +20,9 @@ def build_sast_tools(engine):
             raise ValueError("Unsupported source scan type")
         results = []
         for kind in requested:
-            if kind == "sast": result = await asyncio.to_thread(engine.run_sast)
-            elif kind == "secrets": result = await asyncio.to_thread(engine.run_secret_scan)
-            else: result = await asyncio.to_thread(engine.run_iac_scan)
+            if kind == "sast": result = await asyncio.to_thread(engine.run_sast)  # noqa: E701
+            elif kind == "secrets": result = await asyncio.to_thread(engine.run_secret_scan)  # noqa: E701
+            else: result = await asyncio.to_thread(engine.run_iac_scan)  # noqa: E701
             results.append(result.to_dict())
         artifact_paths = tuple(r["artifact_path"] for r in results if r.get("artifact_path"))
         total = sum(len(r["findings"]) for r in results)

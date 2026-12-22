@@ -75,7 +75,7 @@ async def connect_bounded(
                 return ProviderHealth(state, provider, attempt, type(exc).__name__)
             if attempt < max_attempts:
                 await asyncio.sleep(0.2 * (2 ** (attempt - 1)))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             last_error = exc
             if attempt < max_attempts:
                 await asyncio.sleep(0.2 * (2 ** (attempt - 1)))

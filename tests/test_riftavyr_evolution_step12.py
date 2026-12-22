@@ -39,11 +39,11 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import json
+import json  # noqa: E402
 
-import worker
-from evaluation import metrics
-from ingest import result_ingestor as ri
+import worker  # noqa: E402
+from evaluation import metrics  # noqa: E402
+from ingest import result_ingestor as ri  # noqa: E402
 
 REQ = {"version": "1.0", "request_id": "r1", "operation": "health_check", "payload": {}}
 

@@ -46,16 +46,17 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/3: test_stage2_enumeration_hardening.py
 # ==========================================================================
-import json
-from types import SimpleNamespace as SimpleNamespace__11_stage02_enumeration_har
-from security_analyzer.discovery.domain_enumeration import (
+import json  # noqa: E402
+from types import SimpleNamespace as SimpleNamespace__11_stage02_enumeration_har  # noqa: E402
+
+from security_analyzer.runtime.tool_schemas import default_tool_specs  # noqa: E402
+
+from security_analyzer.discovery.domain_enumeration import (  # noqa: E402
     _REQUIRED_ENUMERATORS,
     _enumeration_tools_complete,
     _run_crtsh,
     _run_theharvester,
 )
-from security_analyzer.runtime.tool_schemas import default_tool_specs
-
 
 # ============================================================================
 # Merged from legacy tests/test_10_stage01_preflight_stage02_domain_enumeration.py
@@ -68,71 +69,71 @@ from security_analyzer.runtime.tool_schemas import default_tool_specs
 # ============================================================================
 """Stage 01 - preflight_scope_lock: 35 tests (consolidated from the original per-topic test files)."""
 
-import socket
-import socket as src1_socket
-import socket as src2_socket
-import socket as src3_socket
-import stat as src2_stat
-import sys as src1_sys
-import sys as src6_sys
-import threading as src2_threading
-from http.server import BaseHTTPRequestHandler as src2_BaseHTTPRequestHandler
-from http.server import ThreadingHTTPServer as src2_ThreadingHTTPServer
-from pathlib import Path
-from types import SimpleNamespace
-from unittest.mock import patch
-from unittest.mock import patch as src1_patch
-from unittest.mock import patch as src2_patch
-from unittest.mock import patch as src3_patch
+import socket  # noqa: E402
+import socket as src1_socket  # noqa: E402
+import socket as src2_socket  # noqa: E402
+import socket as src3_socket  # noqa: E402
+import stat as src2_stat  # noqa: E402
+import sys as src1_sys  # noqa: E402
+import sys as src6_sys  # noqa: E402
+import threading as src2_threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src2_BaseHTTPRequestHandler  # noqa: E402
+from http.server import ThreadingHTTPServer as src2_ThreadingHTTPServer  # noqa: E402
+from pathlib import Path  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+from unittest.mock import patch  # noqa: E402
+from unittest.mock import patch as src1_patch  # noqa: E402
+from unittest.mock import patch as src2_patch  # noqa: E402
+from unittest.mock import patch as src3_patch  # noqa: E402
 
-import pytest as src1_pytest
-import pytest as src4_pytest
-import pytest as src6_pytest
-import requests as src2_requests
+import pytest as src1_pytest  # noqa: E402
+import pytest as src4_pytest  # noqa: E402
+import pytest as src6_pytest  # noqa: E402
+import requests as src2_requests  # noqa: E402
+from security_analyzer.authentication.identity_context import IdentityContext as src1_IdentityContext  # noqa: E402
+from security_analyzer.authentication.identity_context import IdentityProfile as src1_IdentityProfile  # noqa: E402
+from security_analyzer.utils.http_client import ScopedHttpClient as src1_ScopedHttpClient  # noqa: E402
 
-from security_analyzer.authentication.identity_context import IdentityContext as src1_IdentityContext
-from security_analyzer.authentication.identity_context import IdentityProfile as src1_IdentityProfile
-from security_analyzer.core.config_validation import validate_settings as src4_validate_settings
-from security_analyzer.core.config_validation import validate_settings as src6_validate_settings
-from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker
-from security_analyzer.core.coverage_tracker import CoverageTracker as src4_CoverageTracker
-from security_analyzer.core.dependency_manager import DependencyManager as src2_DependencyManager
-from security_analyzer.core.dependency_manager import DependencyManager as src6_DependencyManager
-from security_analyzer.core.exceptions import ConfigurationError as src4_ConfigurationError
-from security_analyzer.core.exceptions import ConfigurationError as src6_ConfigurationError
-from security_analyzer.core.exceptions import ScopeViolationError as src1_ScopeViolationError
-from security_analyzer.core.exceptions import WorkspaceBoundaryError as src1_WorkspaceBoundaryError
-from security_analyzer.core.orchestrator import ExecutionContext as src1_ExecutionContext
-from security_analyzer.core.orchestrator import ExecutionContext as src4_ExecutionContext
-from security_analyzer.core.preflight import run_preflight_scope_lock
-from security_analyzer.core.resource_governor import ResourceGovernor as src1_ResourceGovernor
-from security_analyzer.core.resource_governor import ResourceGovernor as src6_ResourceGovernor
-from security_analyzer.core.resource_governor import ResourceLimitExceeded as src6_ResourceLimitExceeded
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src2_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy
-from security_analyzer.core.stage_registry import DEFAULT_STAGE_DEFINITIONS
-from security_analyzer.core.stage_registry import StageDefinition as src1_StageDefinition
-from security_analyzer.core.stage_registry import StageDefinition as src4_StageDefinition
-from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus
-from security_analyzer.core.stage_registry import StageStatus as src4_StageStatus
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src4_WorkspaceManager
-from security_analyzer.discovery.domain_enumeration import run_domain_enumeration as src1_run_domain_enumeration
-from security_analyzer.egress_proxy import ScopedProxyHandler as src2_ScopedProxyHandler
-from security_analyzer.egress_proxy import ScopedProxyServer as src2_ScopedProxyServer
-from security_analyzer.scanners.nuclei_runner import run_nuclei_assessment as src1_run_nuclei_assessment
-from security_analyzer.scanners.nuclei_runner import run_nuclei_assessment as src4_run_nuclei_assessment
-from security_analyzer.scanners.tls_posture_scanner import _inspect_tls_endpoint as src1__inspect_tls_endpoint
-from security_analyzer.utils.http_client import ScopedHttpClient as src1_ScopedHttpClient
-from security_analyzer.utils.redaction import scrub_text
+from security_analyzer.core.config_validation import validate_settings as src4_validate_settings  # noqa: E402
+from security_analyzer.core.config_validation import validate_settings as src6_validate_settings  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src4_CoverageTracker  # noqa: E402
+from security_analyzer.core.dependency_manager import DependencyManager as src2_DependencyManager  # noqa: E402
+from security_analyzer.core.dependency_manager import DependencyManager as src6_DependencyManager  # noqa: E402
+from security_analyzer.core.exceptions import ConfigurationError as src4_ConfigurationError  # noqa: E402
+from security_analyzer.core.exceptions import ConfigurationError as src6_ConfigurationError  # noqa: E402
+from security_analyzer.core.exceptions import ScopeViolationError as src1_ScopeViolationError  # noqa: E402
+from security_analyzer.core.exceptions import WorkspaceBoundaryError as src1_WorkspaceBoundaryError  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext as src1_ExecutionContext  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext as src4_ExecutionContext  # noqa: E402
+from security_analyzer.core.preflight import run_preflight_scope_lock  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceGovernor as src1_ResourceGovernor  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceGovernor as src6_ResourceGovernor  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceLimitExceeded as src6_ResourceLimitExceeded  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src2_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import DEFAULT_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition as src1_StageDefinition  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition as src4_StageDefinition  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src4_StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src4_WorkspaceManager  # noqa: E402
+from security_analyzer.discovery.domain_enumeration import run_domain_enumeration as src1_run_domain_enumeration  # noqa: E402
+from security_analyzer.egress_proxy import ScopedProxyHandler as src2_ScopedProxyHandler  # noqa: E402
+from security_analyzer.egress_proxy import ScopedProxyServer as src2_ScopedProxyServer  # noqa: E402
+from security_analyzer.scanners.nuclei_runner import run_nuclei_assessment as src1_run_nuclei_assessment  # noqa: E402
+from security_analyzer.scanners.nuclei_runner import run_nuclei_assessment as src4_run_nuclei_assessment  # noqa: E402
+from security_analyzer.scanners.tls_posture_scanner import _inspect_tls_endpoint as src1__inspect_tls_endpoint  # noqa: E402
+from security_analyzer.utils.redaction import scrub_text  # noqa: E402
 
 
 class src2__OriginHandler(src2_BaseHTTPRequestHandler):
@@ -208,7 +209,7 @@ def test_scope_hardening_credentials_and_path_boundaries() -> None:
 
 def test_private_multicast_reserved_and_dns_blocking_across_all_paths(tmp_path: Path) -> None:
     private_ok_engine = src1_ScopeEngine(src1_ScopePolicy(allowed_domains=['lab.example'], allow_private_ips=True))
-    for bad_ip in ('224.0.0.1', '0.0.0.0', '240.0.0.1'):
+    for bad_ip in ('224.0.0.1', '0.0.0.0', '240.0.0.1'):  # noqa: S104
         with src1_patch('socket.getaddrinfo', return_value=[(src1_socket.AF_INET, src1_socket.SOCK_STREAM, 6, '', (bad_ip, 443))]):
             dec = private_ok_engine.evaluate_url('https://lab.example/', check_dns=True)
             assert dec.allowed is False
@@ -246,7 +247,7 @@ def test_workspace_enforces_single_output_folder(tmp_path: Path) -> None:
 def test_enforce_url_requires_dns_and_blocks_ipv4_mapped_loopback() -> None:
     engine = src1_ScopeEngine(src1_ScopePolicy(allowed_domains=['target.example'], allow_private_ips=False))
     assert engine.evaluate_url('https://target.example/').allowed is True
-    with src1_patch('socket.getaddrinfo', return_value=[(src1_socket.AF_INET, src1_socket.SOCK_STREAM, 6, '', ('127.0.0.1', 443))]):
+    with src1_patch('socket.getaddrinfo', return_value=[(src1_socket.AF_INET, src1_socket.SOCK_STREAM, 6, '', ('127.0.0.1', 443))]):  # noqa: SIM117
         with src1_pytest.raises(src1_ScopeViolationError):
             engine.enforce_url('https://target.example/')
     mapped = src1_ScopeEngine(src1_ScopePolicy(allowed_domains=['::ffff:127.0.0.1'], allow_private_ips=False))
@@ -297,7 +298,7 @@ def test_hostname_resolving_to_private_ip_is_blocked_when_dns_check_on():
 
 def test_special_addresses_blocked_even_when_private_ips_allowed():
     engine = src3_ScopeEngine(src3_ScopePolicy(allowed_domains=['lab.example'], allow_private_ips=True))
-    for ip in ('0.0.0.0', '224.0.0.1', '240.0.0.1'):
+    for ip in ('0.0.0.0', '224.0.0.1', '240.0.0.1'):  # noqa: S104
         with src3_patch('socket.getaddrinfo', return_value=src3__resolve_to(ip)):
             assert engine.evaluate_url('https://lab.example/', check_dns=True).allowed is False
 
@@ -564,28 +565,28 @@ def test_optional_scanner_inventory_includes_step3_integrations():
 
 
 
-from security_analyzer.authentication import run_auth_session_lifecycle as src2_run_auth_session_lifecycle
-from security_analyzer.core.coverage_tracker import CoverageTracker as src5_CoverageTracker
-from security_analyzer.core.exceptions import ArtifactValidationError as src4_ArtifactValidationError
-from security_analyzer.core.orchestrator import PipelineOrchestrator as src2_PipelineOrchestrator
-from security_analyzer.core.scope_engine import ScopeEngine as src5_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src5_ScopePolicy
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src2_STAGE_DEFINITIONS
-from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src5_WorkspaceManager
-from security_analyzer.discovery import EndpointNormalizer as src2_EndpointNormalizer
-from security_analyzer.discovery import UnifiedEndpointInventory as src2_UnifiedEndpointInventory
-from security_analyzer.discovery import run_directory_discovery as src2_run_directory_discovery
-from security_analyzer.discovery import run_domain_enumeration as src2_run_domain_enumeration
-from security_analyzer.discovery import run_http_probing as src2_run_http_probing
-from security_analyzer.discovery import run_redirect_analysis as src2_run_redirect_analysis
-from security_analyzer.discovery.domain_enumeration import _run_subfinder as src4__run_subfinder
-from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src4_EndpointNormalizer
-from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src5_EndpointNormalizer
-from security_analyzer.discovery.endpoint_normalizer import normalize_endpoint as src4_normalize_endpoint
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src4_UnifiedEndpointInventory
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src5_UnifiedEndpointInventory
-from security_analyzer.main import build_orchestrator as src2_build_orchestrator
+from security_analyzer.authentication import run_auth_session_lifecycle as src2_run_auth_session_lifecycle  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src5_CoverageTracker  # noqa: E402
+from security_analyzer.core.exceptions import ArtifactValidationError as src4_ArtifactValidationError  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator as src2_PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src5_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src5_ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src2_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src5_WorkspaceManager  # noqa: E402
+from security_analyzer.discovery import EndpointNormalizer as src2_EndpointNormalizer  # noqa: E402
+from security_analyzer.discovery import UnifiedEndpointInventory as src2_UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.discovery import run_directory_discovery as src2_run_directory_discovery  # noqa: E402
+from security_analyzer.discovery import run_domain_enumeration as src2_run_domain_enumeration  # noqa: E402
+from security_analyzer.discovery import run_http_probing as src2_run_http_probing  # noqa: E402
+from security_analyzer.discovery import run_redirect_analysis as src2_run_redirect_analysis  # noqa: E402
+from security_analyzer.discovery.domain_enumeration import _run_subfinder as src4__run_subfinder  # noqa: E402
+from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src4_EndpointNormalizer  # noqa: E402
+from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src5_EndpointNormalizer  # noqa: E402
+from security_analyzer.discovery.endpoint_normalizer import normalize_endpoint as src4_normalize_endpoint  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src4_UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src5_UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.main import build_orchestrator as src2_build_orchestrator  # noqa: E402
 
 
 class src2__LocalTestHandler(src2_BaseHTTPRequestHandler):
@@ -721,10 +722,8 @@ def test_end_to_end_discovery_pipeline_in_output_folder(tmp_path: Path, monkeypa
         from security_analyzer.core.preflight import run_preflight_scope_lock
         orch.register_runner('assessment_preflight', run_preflight_scope_lock)
         orch.register_runner('domain_enumeration', src2_run_domain_enumeration)
-        from security_analyzer.integrations.cloud import (
-            run_dns_intelligence_validation as _run_dns_val,
-            run_network_service_mapping as _run_net_map,
-        )
+        from security_analyzer.integrations.cloud import run_dns_intelligence_validation as _run_dns_val
+        from security_analyzer.integrations.cloud import run_network_service_mapping as _run_net_map
         orch.register_runner('dns_intelligence_validation', _run_dns_val)
         orch.register_runner('network_service_mapping', _run_net_map)
         orch.register_runner('auth_session_lifecycle', src2_run_auth_session_lifecycle)
@@ -1086,7 +1085,7 @@ def test_stage2_failure_and_target_metrics_are_not_masked(tmp_path, monkeypatch)
     assert result.metrics["targets_dns_unresolved"] == 1
     assert result.metrics["targets_skipped"] == 0
 
-    subdomains = workspace.read_json("discovery/subdomains.json")
+    workspace.read_json("discovery/subdomains.json")
 
     inventory = workspace.read_json("inventory/unified_endpoints.json")
     assert all(
@@ -1228,7 +1227,7 @@ def test_bbot_builder_disables_slow_active_dns_bruteforce_and_bounds_resolvers()
 # Source section 2/3: test_domain_enumeration_followups.py
 # ==========================================================================
 
-from security_analyzer.discovery.domain_enumeration import _followup_tasks
+from security_analyzer.discovery.domain_enumeration import _followup_tasks  # noqa: E402
 
 
 class FakeCatalog:
@@ -1254,8 +1253,8 @@ def test_followups_do_not_repeat_root_domain_only_enumerators():
 # ==========================================================================
 # Source section 3/3: test_step2_step1_carryover.py
 # ==========================================================================
-from security_analyzer.intelligence.exploit_chains.contracts import ChainPlan, ChainStep
-from security_analyzer.intelligence.exploit_chains.validation_engine import validate_chain
+from security_analyzer.intelligence.exploit_chains.contracts import ChainPlan, ChainStep  # noqa: E402
+from security_analyzer.intelligence.exploit_chains.validation_engine import validate_chain  # noqa: E402
 
 
 def test_chain_without_independent_impact_verifier_stays_unverified():
@@ -1275,6 +1274,7 @@ def test_chain_without_independent_impact_verifier_stays_unverified():
 
 def test_production_exploitation_processor_keeps_proof_and_chain_hooks():
     from pathlib import Path
+
     import security_analyzer.exploitation.result_processor as module
 
     source = Path(module.__file__).read_text(encoding="utf-8")

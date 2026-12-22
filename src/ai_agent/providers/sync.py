@@ -12,7 +12,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from abc import ABC, abstractmethod
-from pathlib import Path
 from typing import Any
 
 from ai_agent.contracts.model_io import ModelRequest
@@ -110,7 +109,7 @@ class OpenAICompatProvider(Provider):
 
     def _probe(self) -> bool:
         try:
-            request = urllib.request.Request(f"{self.base}/models", method="GET")
+            request = urllib.request.Request(f"{self.base}/models", method="GET")  # noqa: S310
             with transport.urlopen(request, timeout=float(self.cfg.get("health_timeout_seconds", 2))) as resp:
                 listing = json.loads(resp.read().decode("utf-8"))
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):

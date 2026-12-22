@@ -1,8 +1,8 @@
 from __future__ import annotations
-import logging
 
 import importlib.metadata
 import importlib.util
+import logging
 import re
 import shutil
 import subprocess
@@ -110,7 +110,6 @@ class DependencyManager:
         "naabu": ("naabu",),
         "arjun": ("arjun",),
         "nmap": ("nmap",),
-        "httpx-toolkit": ("httpx", "projectdiscovery"),
         "whatweb": ("whatweb",),
         "gau": ("gau",),
         "assetfinder": ("assetfinder",),
@@ -412,7 +411,7 @@ class DependencyManager:
         try:
             from playwright.sync_api import sync_playwright
 
-        except Exception:
+        except Exception:  # noqa: BLE001
             return ToolStatus(
                 name="chromium",
                 kind="browser",
@@ -465,7 +464,7 @@ class DependencyManager:
                 version=version,
             )
 
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return ToolStatus(
                 name="chromium",
                 kind="browser",

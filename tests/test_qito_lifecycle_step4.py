@@ -5,8 +5,8 @@ import asyncio
 
 import pytest
 
-from qito.transport import TransportRegistry
 from ai_agent.integrations.qito.client import QitoContextClient
+from qito.transport import TransportRegistry
 
 
 class _Transport:
@@ -103,6 +103,7 @@ def test_qito_shutdown_closes_registered_transports_and_is_idempotent():
 
 def test_browser_gateway_keeps_initialized_session_after_request():
     from types import SimpleNamespace
+
     from browser.browser_gateway import BrowserGateway
 
     async def run():
@@ -179,6 +180,7 @@ def test_qito_shutdown_cancels_and_awaits_active_execution_tasks():
 
 def test_browser_gateway_reuses_one_started_adapter_until_explicit_shutdown():
     from types import SimpleNamespace
+
     from browser.browser_gateway import BrowserGateway
 
     async def run():

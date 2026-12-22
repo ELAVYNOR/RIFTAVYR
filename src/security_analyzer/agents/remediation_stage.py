@@ -7,8 +7,6 @@ without a configured isolated verification runner, status remains fix_unverified
 from __future__ import annotations
 
 import difflib
-import hashlib
-import json
 import os
 import re
 import shutil
@@ -410,7 +408,7 @@ def apply_approved_replacement(workspace, source_path: str | Path, finding_id: s
     backups: list[tuple[Path, Path]] = []
     applied: list[str] = []
     try:
-        for target, current, updated, relative in prepared:
+        for target, current, updated, relative in prepared:  # noqa: B007
             backup = backup_root.joinpath(*relative.parts)
             backup.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(target, backup)

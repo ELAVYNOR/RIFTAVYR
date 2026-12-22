@@ -9,18 +9,20 @@ import hashlib
 import json
 import re
 import threading
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from typing import Any
 from urllib.parse import urlsplit
 
-from security_analyzer.utils.redaction import scrub_text
 from security_analyzer.intelligence.coverage_registry import (
     canonical_vulnerability_class,
     get_endpoint_coverage_registry,
 )
 from security_analyzer.intelligence.specialist_profiles import (
-    resolve_specialist_profile, profile_skills,
+    profile_skills,
+    resolve_specialist_profile,
 )
+from security_analyzer.utils.redaction import scrub_text
+
 ARTIFACT_PATH = "analysis/adaptive_investigation.json"
 POLICY_PATH = "analysis/dynamic_planning_policy.json"
 SCHEMA_VERSION = "1.0"
@@ -248,6 +250,7 @@ class AdaptiveInvestigationPlanner:
             project_root = getattr(workspace, "project_root", None)
             if project_root is not None:
                 from pathlib import Path
+
                 from security_analyzer.core.config_validation import load_assessment_mode
                 assessment_mode = load_assessment_mode(Path(project_root) / "config" / "settings.yaml")
             else:
@@ -317,7 +320,7 @@ class AdaptiveInvestigationPlanner:
         """Mirror Step 03 initial threat-model tasks without re-dispatching them."""
         try:
             snapshot = self.coverage.snapshot()
-        except Exception:
+        except Exception:  # noqa: BLE001
             return 0
         added = 0
         endpoint_by_id = {
@@ -852,7 +855,7 @@ class AdaptiveInvestigationPlanner:
                         reason=task["reason"],
                         evidence_ids=refs,
                     )
-                except Exception as exc:
+                except Exception:  # noqa: BLE001
                     # Roll back local creation rather than leave a task that the
                     # Step 03 coverage ledger cannot represent.
                     self._tasks.pop(task_id, None)
@@ -900,7 +903,7 @@ class AdaptiveInvestigationPlanner:
         """Record a deterministic stop when all generated specialist work is terminal."""
         with self._lock:
             dynamic = [task for task in self._tasks.values() if task.get("task_kind") == "dynamic"]
-            if dynamic and not any(task.get("status") in {"PLANNED", "RUNNING"} for task in dynamic):
+            if dynamic and not any(task.get("status") in {"PLANNED", "RUNNING"} for task in dynamic):  # noqa: SIM102
                 if not self._stop_reason:
                     self._stop_reason = "all dynamically generated investigation tasks are terminal"
                     self._save_locked()

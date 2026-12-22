@@ -39,11 +39,11 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import shutil
+import shutil  # noqa: E402
 
-import config_contract as cc
-from context import code_index as ci
-from memory import store as ms
+import config_contract as cc  # noqa: E402
+from context import code_index as ci  # noqa: E402
+from memory import store as ms  # noqa: E402
 
 EVO = Path(__file__).resolve().parents[1] / "src" / "riftavyr_evolution"
 

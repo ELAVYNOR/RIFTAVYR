@@ -113,7 +113,7 @@ def project_root(preferred: Path | None = None) -> Path:
 def load_config(root: Path) -> dict[str, Any]:
     """Read only <root>/config/settings.yaml. Anything invalid disables Evolution."""
     try:
-        document = yaml.load((root / "config/settings.yaml").read_text(encoding="utf-8"), Loader=_StrictLoader)
+        document = yaml.load((root / "config/settings.yaml").read_text(encoding="utf-8"), Loader=_StrictLoader)  # noqa: S506
         section = document.get(SECTION)
     except (OSError, yaml.YAMLError, AttributeError, TypeError) as exc:
         raise Disabled(f"config/settings.yaml unreadable ({type(exc).__name__})") from exc
@@ -691,7 +691,7 @@ class EvolutionLink:
             process.wait(timeout=self._cfg["shutdown_wait_sec"])
         except subprocess.TimeoutExpired:
             _say("Worker timed out; the job stays queued for the next run.")
-        except Exception as exc:  # optional worker failures must not alter scan results
+        except Exception as exc:  # optional worker failures must not alter scan results  # noqa: BLE001
             _say(f"Worker shutdown failed — {type(exc).__name__}.")
         finally:
             self._process = None

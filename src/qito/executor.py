@@ -18,13 +18,20 @@ from typing import TYPE_CHECKING, Any, AsyncIterator, Mapping
 
 from . import governance as gov
 from .contracts import QitoRequest, QitoResult
-from .usage import ProviderUsage, normalized_usage, price_usage
-from .transport import (RegisteredTransport, RouteDenied, TransportChunk, TransportError, TransportRegistry,
-                        TransportReply, TransportRequest)
 from .intake import analyze_intake, final_prompt
 from .task_package import TaskAttachment, build_task_package, deserialize_json, serialize_json, write_traced
-from .task_package.storage import write_browser_json
 from .task_package.output import validate_structured_output
+from .task_package.storage import write_browser_json
+from .transport import (
+    RegisteredTransport,
+    RouteDenied,
+    TransportChunk,
+    TransportError,
+    TransportRegistry,
+    TransportReply,
+    TransportRequest,
+)
+from .usage import ProviderUsage, normalized_usage, price_usage
 
 if TYPE_CHECKING:
     from .api import QITO
@@ -48,7 +55,7 @@ def _parse_structured(text: str) -> tuple[Any, str]:
         return None, str(exc)
 
 
-def stable_conversation_id(req: "ExecutionRequest", metadata: Mapping[str, Any], request_id: str) -> str:
+def stable_conversation_id(req: ExecutionRequest, metadata: Mapping[str, Any], request_id: str) -> str:
     value = str(
         getattr(req.request, "conversation_id", "") or metadata.get("conversation_id")
         or metadata.get("task_id") or metadata.get("workflow_id") or req.correlation_id or request_id
@@ -181,7 +188,7 @@ class GovernedStream:
 
 
 class QitoExecutor:
-    def __init__(self, qito: "QITO", registry: TransportRegistry) -> None:
+    def __init__(self, qito: QITO, registry: TransportRegistry) -> None:
         self._qito = qito
         self._registry = registry
 
@@ -577,7 +584,7 @@ class QitoExecutor:
     def stream(self, req: ExecutionRequest) -> GovernedStream:
         return GovernedStream(self._stream(req))
 
-    async def execute_native(self, meta: "NativeCall", call: Any, usage_of: Any) -> Any:
+    async def execute_native(self, meta: NativeCall, call: Any, usage_of: Any) -> Any:
         """Execute an SDK-native model call through this same QITO control plane.
 
         Native SDK models cannot always be represented as a TransportRequest, but
@@ -604,7 +611,7 @@ class QitoExecutor:
                 raise QitoExecutionError("invalid_usage", f"native usage reconciliation failed: {type(exc).__name__}") from exc
             return result
 
-    async def stream_native(self, meta: "NativeCall", open_stream: Any,
+    async def stream_native(self, meta: NativeCall, open_stream: Any,
                             usage_of_event: Any) -> AsyncIterator[Any]:
         """Stream an SDK-native response through QITO's executor and usage ledger."""
         if not isinstance(meta, NativeCall) or not callable(open_stream) or not callable(usage_of_event):
@@ -656,7 +663,7 @@ class QitoExecutor:
                     _settle_native(meta, final_usage)
 
     @staticmethod
-    def _record_native_incomplete(meta: "NativeCall", status: str) -> None:
+    def _record_native_incomplete(meta: NativeCall, status: str) -> None:
         try:
             gov.record_usage(0.0, cost_known=False, provider=meta.provider, model=meta.model,
                              task_type=meta.task_type, status=status,
@@ -790,7 +797,7 @@ class NativeUsage:
     response_sha256: str = ""
     cached_input_tokens: int | None = None
     cost_source: str = "adapter_supplied"
-    token_source: str = "adapter_supplied"
+    token_source: str = "adapter_supplied"  # noqa: S105
 
 
 def _native_payload(value: Any) -> str:

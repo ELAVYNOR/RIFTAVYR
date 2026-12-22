@@ -52,7 +52,7 @@ def test_qito_client_discards_ai_agent_provider_and_model_hints() -> None:
         provider="attacker-selected-provider",
         model="attacker-selected-model",
     )
-    with pytest.raises(Exception):
+    with pytest.raises(Exception):  # noqa: B017
         import asyncio
         asyncio.run(client.execute(request))
 

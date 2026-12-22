@@ -1,39 +1,39 @@
 """Browser regression tests: consolidated step 5."""
 
 import hashlib
+import json
 from dataclasses import replace
-from datetime import UTC
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
-from typing import cast
+from typing import Any, cast
+
+import httpx
 import pytest
+from pydantic import SecretStr
+
 from browser.browser_methods.input_delivery import BrowserSubmissionReceipt
 from browser.browser_methods.output_capture import CapturedOutput
 from browser.config.settings import BrowserSettings
-from browser.contracts.errors import AuthenticationRequired
-from browser.contracts.errors import ConversationMappingMissing
-from browser.contracts.errors import RateLimited
-from browser.contracts.errors import SubmissionNotConfirmed
+from browser.contracts.errors import (
+    AuthenticationRequired,
+    ConversationMappingMissing,
+    RateLimited,
+    ResponseIncomplete,
+    ResponseInvalid,
+    SubmissionNotConfirmed,
+)
 from browser.contracts.providers import ProviderHealth
-from browser.contracts.requests import BrowserMessage
-from browser.contracts.requests import BrowserRequest
+from browser.contracts.requests import BrowserMessage, BrowserRequest
 from browser.contracts.states import ConnectionStatus
 from browser.provider_adapters.chatgpt.browser_adapter import BrowserInteractionResult
-from browser.provider_adapters.chatgpt.ui_client import ASSISTANT_SELECTOR
-from browser.provider_adapters.chatgpt.ui_client import COMPOSER_SELECTORS
-from browser.provider_adapters.chatgpt.ui_client import ChatGPTUIClient
-from browser.provider_adapters.chatgpt.ui_client import _AccountSession
-import json
-import httpx
-from pydantic import SecretStr
-from browser.contracts.errors import ResponseIncomplete
-from browser.contracts.errors import ResponseInvalid
 from browser.provider_adapters.chatgpt.transport import iter_response
-from test_browser_step1 import isolated_secret_store, settings
-
-
+from browser.provider_adapters.chatgpt.ui_client import (
+    ASSISTANT_SELECTOR,
+    COMPOSER_SELECTORS,
+    ChatGPTUIClient,
+    _AccountSession,
+)
 
 # ---- Ui Client ----
 

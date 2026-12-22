@@ -6,7 +6,7 @@ import enum
 __all__ = ["LifecycleState"]
 
 
-class LifecycleState(str, enum.Enum):
+class LifecycleState(enum.StrEnum):
     NEW = "new"
     INITIALIZING = "initializing"
     READY = "ready"

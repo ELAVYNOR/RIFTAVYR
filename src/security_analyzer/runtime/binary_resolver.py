@@ -6,8 +6,8 @@ without creating an import cycle.
 """
 from __future__ import annotations
 
-import threading
 import shutil
+import threading
 
 _LOCK = threading.Lock()
 _REGISTRY = None

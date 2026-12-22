@@ -45,18 +45,18 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import ast
-import io
-import json
-import subprocess
-import hashlib
-import importlib
-import pkgutil
-from importlib.resources import files
-import security_analyzer  # noqa: F401  binds engine host
-from ai_agent.engine.agent_engine import skills as lib
-from ai_agent.engine.agent_engine.utils.resource_paths import PROMPT_TEMPLATES_DIR, SKILLS_DIR
+import ast  # noqa: E402
+import hashlib  # noqa: E402
+import importlib  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+import pkgutil  # noqa: E402
+import subprocess  # noqa: E402
+from importlib.resources import files  # noqa: E402
 
+import security_analyzer  # noqa: E402, F401
+from ai_agent.engine.agent_engine import skills as lib  # noqa: E402
+from ai_agent.engine.agent_engine.utils.resource_paths import PROMPT_TEMPLATES_DIR, SKILLS_DIR  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/ai_agent/test_step1_centralization.py
@@ -164,8 +164,9 @@ def test_central_delegation_is_domain_neutral_and_adapter_injects_map():
     for n, tid in enumerate(ids):
         central.start(tid, worker_id=f"w{n}")
     assert central.propose(category="sqli", endpoint="/c")["status"] == "queued"
-    from security_analyzer.intelligence.delegation import DelegationError, DelegationScheduler
     from security_analyzer.exploitation.contracts import CATEGORY_WORKER
+
+    from security_analyzer.intelligence.delegation import DelegationError, DelegationScheduler
     assert issubclass(DelegationScheduler, Central) and DelegationScheduler(budget=2).category_worker == CATEGORY_WORKER
     with pytest.raises(ValueError):
         DelegationScheduler(budget=0)
@@ -326,6 +327,7 @@ def test_specialists_and_tools_registered():
 @pytest.mark.skipif(not AGENT_SDK_AVAILABLE, reason="install the project agent extra to import the OpenAI Agents SDK runtime")
 def test_host_targets_resolve():
     import re
+
     from ai_agent.engine import host
     pat = re.compile(r'_engine_host\.load\("([\w\.]*)", "(\w+)"\)')
     bad = []
@@ -355,16 +357,16 @@ if str(EVOLUTION_PYTHON) not in sys.path:
 
 
 def test_prompt_registry_owns_all_project_prompts_and_schemas():
-    from ai_agent.prompts.registry import PromptRegistry
     from ai_agent.prompts.projects.riftavyr_evolution import PROMPTS as EVOLUTION_PROMPTS
     from ai_agent.prompts.projects.security_analyzer import PROMPT_DEFINITIONS as SECURITY_PROMPTS
+    from ai_agent.prompts.registry import PromptRegistry
 
     registry = PromptRegistry()
     loaded = registry.load_library()
     expected_ids = {spec["prompt_id"] for spec in EVOLUTION_PROMPTS.values()} | set(SECURITY_PROMPTS)
     assert expected_ids <= set(registry.ids())
     assert loaded == len(registry.ids())
-    for task, spec in EVOLUTION_PROMPTS.items():
+    for _task, spec in EVOLUTION_PROMPTS.items():
         registered = registry.require(spec["prompt_id"], spec["version"])
         assert registered.render() == spec["system"]
         assert registered.output_schema == spec["schema"]
@@ -415,6 +417,7 @@ def test_security_prompt_builders_preserve_json_contracts():
 
 def test_evolution_legacy_request_builder_preserves_request_contract():
     from ai.prompts import build_request
+
     from ai_agent.contracts.model_io import ModelRequest
 
     context = {"evidence_ids": ["e-1"], "finding": "example"}

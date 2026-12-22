@@ -39,9 +39,9 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import ast
-import re
-from pathlib import Path
+import ast  # noqa: E402
+import re  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 TESTS = Path(__file__).resolve().parent
 ROOT = TESTS.parent

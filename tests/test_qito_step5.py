@@ -45,34 +45,33 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import ast
-import concurrent.futures as cf
-import importlib
-import json
-import re
-import subprocess
-import textwrap
-import qito
-from qito import QITO, QitoRequest, QitoSettings
-from qito.adapters import ApplicationAdapter
-from qito.adapters.riftavyr_evolution import EVOLUTION_ADAPTER, EVOLUTION_TASKS
-from qito.compression import structured
-from qito.compression.evidence import EvidenceVault, REF_PREFIX
-from qito.compression.integrity import has_secrets, redact_secrets, validate
-from qito.context.tokens import ContextBudget, estimate_tokens
-from qito.contracts import TaskType
-from qito.policies import QitoConfig
-from qito.provider_adapter import ProviderAdapter
-from qito.receipt import OptimizationReceipt, STORE, fingerprint
-from qito.recovery.overflow import is_overflow
-from qito import receipt
-from qito.engine import QitoEngine
-from qito.gateway import optimize_messages
-import http.client
-import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from qito.server import create_server
+import ast  # noqa: E402
+import concurrent.futures as cf  # noqa: E402
+import http.client  # noqa: E402
+import importlib  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
+import subprocess  # noqa: E402
+import textwrap  # noqa: E402
+import threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer  # noqa: E402
 
+import qito  # noqa: E402
+from qito import QITO, QitoRequest, QitoSettings, receipt  # noqa: E402
+from qito.adapters import ApplicationAdapter  # noqa: E402
+from qito.adapters.riftavyr_evolution import EVOLUTION_ADAPTER, EVOLUTION_TASKS  # noqa: E402
+from qito.compression import structured  # noqa: E402
+from qito.compression.evidence import REF_PREFIX, EvidenceVault  # noqa: E402
+from qito.compression.integrity import has_secrets, redact_secrets, validate  # noqa: E402
+from qito.context.tokens import ContextBudget, estimate_tokens  # noqa: E402
+from qito.contracts import TaskType  # noqa: E402
+from qito.engine import QitoEngine  # noqa: E402
+from qito.gateway import optimize_messages  # noqa: E402
+from qito.policies import QitoConfig  # noqa: E402
+from qito.provider_adapter import ProviderAdapter  # noqa: E402
+from qito.receipt import STORE, OptimizationReceipt, fingerprint  # noqa: E402
+from qito.recovery.overflow import is_overflow  # noqa: E402
+from qito.server import create_server  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_qito_step4_release_validation.py
@@ -170,7 +169,7 @@ def _env():
 def test_every_qito_module_imports_standalone():
     mods = sorted({"qito." + ".".join(p.relative_to(QITO_DIR).with_suffix("").parts).replace(".__init__", "")
                    for p in QITO_DIR.rglob("*.py")})
-    code = "import importlib,sys\nfor m in %r:\n    importlib.import_module(m)\nprint('OK')" % mods
+    code = f"import importlib,sys\nfor m in {mods!r}:\n    importlib.import_module(m)\nprint('OK')"
     out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, env=_env())
     assert out.returncode == 0 and "OK" in out.stdout, out.stderr
 
@@ -286,7 +285,7 @@ def test_context_budget_enforces_required_sections_and_fails_closed():
     assert out["must"] == "keep " * 50
     with pytest.raises(ValueError):
         ContextBudget(context_window_tokens=100, reserved_output_tokens=90, safety_margin_tokens=20)
-    with pytest.raises(Exception):
+    with pytest.raises(Exception):  # noqa: B017
         b.fit_sections({"must": "x" * 100_000}, required=("must",))
 
 
@@ -359,7 +358,7 @@ def test_unrelated_request_is_not_treated_as_optimized():
 def test_both_apps_share_one_implementation_and_version():
     from qito.version import __version__
     assert qito.__version__ == __version__
-    for app in APPS:
+    for _app in APPS:
         mod = importlib.import_module("qito")
         assert Path(mod.__file__).resolve() == (QITO_DIR / "__init__.py").resolve()
     assert not (SRC / "security_analyzer" / "qito").exists()
@@ -730,7 +729,7 @@ def test_receipt_path_does_not_recompress():
 
 
 def test_fake_transport_gets_optimized_and_redacted_input(tmp_path, offline_qito):
-    from qito import QITO, ExecutionRequest, QitoRequest, TransportReply
+    from qito import ExecutionRequest, QitoRequest, TransportReply
 
     seen = []
 
@@ -861,8 +860,7 @@ def test_direct_post_is_optimized_and_redacted():
 
 
 def test_failed_delegated_call_is_not_recorded_twice(tmp_path, monkeypatch, offline_qito):
-    from qito import QITO, ExecutionRequest, QitoExecutionError, QitoRequest, TransportError
-    from qito import governance
+    from qito import ExecutionRequest, QitoExecutionError, QitoRequest, TransportError, governance
 
     records = []
     monkeypatch.setattr(governance, "record_usage", lambda *a, **k: records.append(k))

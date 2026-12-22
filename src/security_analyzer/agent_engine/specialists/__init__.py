@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import importlib
 
-from security_analyzer.ai.triage import SpecialistUnavailable, make_ai_runner
 from security_analyzer.agent_engine.specialists.stage_hook import maybe_run_specialists
+from security_analyzer.ai.triage import SpecialistUnavailable, make_ai_runner
 
 _CENTRAL = "ai_agent.engine.agent_engine.specialists."
 _MOVED = {"SpecialistCoordinator": "coordinator", "run_specialists": "coordinator", "default_registry": "registry"}

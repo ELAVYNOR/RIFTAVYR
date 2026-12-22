@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Mapping
 
 
@@ -43,7 +43,7 @@ class TaskPackage:
     execution: TaskExecution = field(default_factory=lambda: TaskExecution("", "", None))
     attachments: tuple[TaskAttachment, ...] = ()
     metadata: Mapping[str, Any] = field(default_factory=dict)
-    created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
     content_hash: str = ""
 
     def to_dict(self, *, include_hash: bool = True) -> dict[str, Any]:
@@ -66,7 +66,7 @@ class TaskPackage:
         return result
 
     @classmethod
-    def from_mapping(cls, value: Mapping[str, Any]) -> "TaskPackage":
+    def from_mapping(cls, value: Mapping[str, Any]) -> TaskPackage:
         task = value.get("task")
         execution = value.get("execution")
         if not isinstance(task, Mapping) or not isinstance(execution, Mapping):

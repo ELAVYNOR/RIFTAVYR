@@ -85,28 +85,27 @@ class SandboxRuntime:
             )
         try:
             await self._ensure_recovered()
-            async with self._semaphore:
-                async with AsyncExitStack() as stack:
-                    if self.resource_governor is not None:
-                        remaining = await stack.enter_async_context(
-                            self.resource_governor.reserve(
-                                float(timeout_sec or self.default_timeout_sec)
-                            )
+            async with self._semaphore, AsyncExitStack() as stack:
+                if self.resource_governor is not None:
+                    remaining = await stack.enter_async_context(
+                        self.resource_governor.reserve(
+                            float(timeout_sec or self.default_timeout_sec)
                         )
-                        if remaining < 1:
-                            raise RuntimeError(
-                                "Less than one second remains in the scan resource budget"
-                            )
-                        timeout_sec = min(timeout_sec or self.default_timeout_sec, int(remaining))
-                        if self.resource_governor.cancelled:
-                            raise RuntimeCancelled(
-                                "Scan resource governor requested cancellation"
-                            )
-                    result = await self._execute(
-                        script=script, target=target, scope_engine=scope_engine,
-                        scope_fingerprint=scope_fingerprint, network_mode=network_mode,
-                        timeout_sec=timeout_sec, cancellation_event=cancellation_event,
                     )
+                    if remaining < 1:
+                        raise RuntimeError(
+                            "Less than one second remains in the scan resource budget"
+                        )
+                    timeout_sec = min(timeout_sec or self.default_timeout_sec, int(remaining))
+                    if self.resource_governor.cancelled:
+                        raise RuntimeCancelled(
+                            "Scan resource governor requested cancellation"
+                        )
+                result = await self._execute(
+                    script=script, target=target, scope_engine=scope_engine,
+                    scope_fingerprint=scope_fingerprint, network_mode=network_mode,
+                    timeout_sec=timeout_sec, cancellation_event=cancellation_event,
+                )
             if self.policy_enforcer is not None:
                 self.policy_enforcer.audit_event(
                     event="sandbox_execution_finished", actor_id=agent_id,
@@ -287,7 +286,7 @@ class SandboxRuntime:
                     exit_code=None, error_code="recovery_timeout",
                 )
                 await asyncio.to_thread(self.sessions.cleanup, session_id)
-                raise RuntimeTimeout("Recovered sandbox exceeded its remaining time budget")
+                raise RuntimeTimeout("Recovered sandbox exceeded its remaining time budget")  # noqa: B904
         logs = await asyncio.to_thread(self.backend.logs, container_id, self.max_log_bytes)
         self._persist_logs(session_id, logs)
         await asyncio.to_thread(

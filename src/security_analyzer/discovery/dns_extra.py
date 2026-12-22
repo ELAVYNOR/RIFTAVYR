@@ -22,7 +22,7 @@ def extra_dns_checks(domain: str, *, scope_engine, timeout: float = 6.0) -> dict
     }
     try:
         in_scope = bool(clean) and scope_engine.evaluate_url(f"https://{clean}/", check_dns=False).allowed
-    except Exception:
+    except Exception:  # noqa: BLE001
         in_scope = False
     if not in_scope:
         result["error"] = "domain is outside configured scope"
@@ -62,7 +62,7 @@ def extra_dns_checks(domain: str, *, scope_engine, timeout: float = 6.0) -> dict
         # the active scope policy does not authorize.
         try:
             allowed = scope_engine.evaluate_url(f"https://{host}/", check_dns=False).allowed
-        except Exception:
+        except Exception:  # noqa: BLE001
             allowed = False
         entry: dict[str, Any] = {"ns": host, "allowed": False, "attempted": False}
         if allowed:

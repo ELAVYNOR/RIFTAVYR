@@ -73,7 +73,7 @@ class OptimizationReceipt:
         return f"{body}.{signature}"
 
     @classmethod
-    def from_token(cls, token: Any) -> "OptimizationReceipt | None":
+    def from_token(cls, token: Any) -> OptimizationReceipt | None:
         """Decode only authenticated serialized tokens; receipt objects are never trusted."""
         try:
             if not isinstance(token, str) or not token or len(token) > _MAX_TOKEN_LENGTH:
@@ -100,7 +100,7 @@ class OptimizationReceipt:
 
 class ReceiptStore:
     def __init__(self, limit: int = 4096) -> None:
-        self._d: "OrderedDict[tuple[str, str], OptimizationReceipt]" = OrderedDict()
+        self._d: OrderedDict[tuple[str, str], OptimizationReceipt] = OrderedDict()
         self._lock = threading.Lock()
         self._limit = limit
 

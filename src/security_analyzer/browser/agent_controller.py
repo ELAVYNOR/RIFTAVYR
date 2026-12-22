@@ -1,15 +1,16 @@
 """Agent-facing controller coordinating isolated, scope-locked browser sessions."""
 from __future__ import annotations
-import logging
 
 import hashlib
+import logging
 import threading
 from pathlib import Path
-
-import yaml
 from typing import Any
 
+import yaml
+
 from security_analyzer.browser.session_manager import BrowserSessionManager
+
 
 class AgentBrowserController:
     """Owns browser sessions for a single scan context; never widens scope."""
@@ -90,6 +91,7 @@ class AgentBrowserController:
                 if auth_manager is None or identity_id not in auth_manager.list_identities():
                     raise PermissionError("Requested browser identity is not configured for this scan")
                 from types import SimpleNamespace
+
                 from security_analyzer.browser.application_crawler import _identity_browser_settings
                 identity_context = auth_manager.get_context(identity_id)
                 profile = auth_manager.profiles.get(identity_id)
@@ -131,7 +133,7 @@ class AgentBrowserController:
             sessions = list(self._sessions.values())
             self._sessions.clear()
         for session in sessions:
-            try: session.close()
+            try: session.close()  # noqa: E701
             except Exception:
                 logging.getLogger(__name__).debug("Suppressed non-fatal error; behaviour unchanged", exc_info=True)
         with self._condition:

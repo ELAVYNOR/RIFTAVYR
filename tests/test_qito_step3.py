@@ -45,25 +45,25 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import concurrent.futures as cf
-import json
-import re
-import subprocess
-from qito import QITO, QitoRequest, verify_receipt
-from qito.receipt import OptimizationReceipt, STORE, fingerprint
-import asyncio
-from types import SimpleNamespace
-from security_analyzer.ai import gateway as ai_gateway
-from security_analyzer.ai.gateway import StructuredAIClient
-from qito.contracts import TaskType
-import random
-from security_analyzer.agents.remediation_stage import prepare_remediation
-from security_analyzer.core.stage_registry import definitions_for_config
-from security_analyzer.intelligence.context_budget import estimate_tokens as tok
-from qito.compression.evidence import EvidenceVault
-from qito.compression.semantic import compress_checked
-from qito.contracts import QitoMode
+import asyncio  # noqa: E402
+import concurrent.futures as cf  # noqa: E402
+import json  # noqa: E402
+import random  # noqa: E402
+import re  # noqa: E402
+import subprocess  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
+from security_analyzer.ai.gateway import StructuredAIClient  # noqa: E402
+
+from qito import QITO, QitoRequest, verify_receipt  # noqa: E402
+from qito.compression.evidence import EvidenceVault  # noqa: E402
+from qito.compression.semantic import compress_checked  # noqa: E402
+from qito.contracts import QitoMode, TaskType  # noqa: E402
+from qito.receipt import STORE, OptimizationReceipt, fingerprint  # noqa: E402
+from security_analyzer.agents.remediation_stage import prepare_remediation  # noqa: E402
+from security_analyzer.ai import gateway as ai_gateway  # noqa: E402
+from security_analyzer.core.stage_registry import definitions_for_config  # noqa: E402
+from security_analyzer.intelligence.context_budget import estimate_tokens as tok  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_qito_receipt_isolation.py
@@ -179,6 +179,7 @@ def test_cross_application_isolation_in_process():
 
 def test_receipt_payload_validation():
     import base64
+
     from qito.receipt import OptimizationReceipt
 
     body = base64.urlsafe_b64encode(json.dumps({"request_id": "r"}).encode()).decode()
@@ -581,7 +582,8 @@ def test_remediation_without_source_returns_advisory_not_skipped():
 
 
 def test_settings_builder_enables_remediation_unless_no_fix():
-    from security_analyzer import main as m
     import inspect
+
+    from security_analyzer import main as m
     src = inspect.getsource(m)
     assert '"enabled": bool(_rem.get("enabled", True)) if fix is None else bool(fix)' in src

@@ -24,12 +24,12 @@ _CACHE: dict[str, types.ModuleType] = {}
 
 def _load(name: str) -> types.ModuleType:
     """Exec an embedded original script as a module (not __main__) and cache it."""
-    key = _ALIASES[name] if name in _ALIASES else name
+    key = _ALIASES.get(name, name)
     if key not in _CACHE:
         module = types.ModuleType(f"scripts._merged.{key.replace('-', '_')}")
         module.__file__ = str(Path(__file__).resolve().parent / f"{key.replace('-', '_')}.py")
         module.__package__ = "scripts._merged"
-        exec(compile(_SOURCES[key], module.__file__, "exec"), module.__dict__)
+        exec(compile(_SOURCES[key], module.__file__, "exec"), module.__dict__)  # noqa: S102
         _CACHE[key] = module
     return _CACHE[key]
 
@@ -51,7 +51,9 @@ def _run(name: str, argv: list[str]) -> int:
     stem = key.replace("-", "_")
     script_path = Path(__file__).resolve().parent / f"{stem}.py"
     if key == "fetch-wordlists":
-        import os, subprocess, tempfile
+        import os
+        import subprocess
+        import tempfile
         fd, temporary = tempfile.mkstemp(prefix=".fetch-wordlists-", suffix=".sh", dir=script_path.parent)
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as handle:
@@ -64,7 +66,7 @@ def _run(name: str, argv: list[str]) -> int:
     old_argv = sys.argv
     sys.argv = [str(script_path), *argv]
     try:
-        exec(compile(source, str(script_path), "exec"), namespace)
+        exec(compile(source, str(script_path), "exec"), namespace)  # noqa: S102
     except SystemExit as exc:
         code = exc.code
         return code if isinstance(code, int) else (0 if code is None else 1)

@@ -197,7 +197,7 @@ class AuthManager:
                 revoked = await OAuthClient(config, http=self._http, clock=self._clock).revoke(
                     tokens
                 )
-            except Exception:
+            except Exception:  # noqa: BLE001
                 revoked = False
         self._secrets.delete_tokens(key)
         self._secrets.delete_record(self._marker(key))

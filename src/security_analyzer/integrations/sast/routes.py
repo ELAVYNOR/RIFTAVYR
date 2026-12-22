@@ -68,7 +68,7 @@ def attach_sources(findings, routes, *, window: int = 80):
         best = None
         if finding.line is not None:
             for route in by_file.get(finding.path, []):
-                if 0 <= finding.line - route["line"] <= window:
+                if 0 <= finding.line - route["line"] <= window:  # noqa: SIM102
                     if best is None or route["line"] > best["line"]:
                         best = route
         output.append(replace(finding, source=f"{best['method']} {best['route']}") if best else finding)

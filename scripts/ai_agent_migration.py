@@ -1302,7 +1302,7 @@ def _run_python(source_name: str, args: list[str]) -> int:
     try:
         os.chdir(ROOT)
         sys.argv = [str(virtual_path), *args]
-        exec(compile(source, str(virtual_path), "exec"), namespace, namespace)
+        exec(compile(source, str(virtual_path), "exec"), namespace, namespace)  # noqa: S102
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else (0 if exc.code is None else 1)
     finally:

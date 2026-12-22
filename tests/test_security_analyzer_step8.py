@@ -46,21 +46,22 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/2: test_browser_capture_unreachable_origins.py
 # ==========================================================================
-import socket
-import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from security_analyzer.browser import is_playwright_installed, run_browser_capture
-from security_analyzer.browser.application_crawler import (
+import socket  # noqa: E402
+import threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+from security_analyzer.browser import application_crawler as crawler  # noqa: E402
+from security_analyzer.browser import is_playwright_installed, run_browser_capture  # noqa: E402
+from security_analyzer.browser.application_crawler import (  # noqa: E402
     UNREACHABLE_ORIGIN_CATEGORIES,
     classify_navigation_failure,
 )
-from security_analyzer.core.coverage_tracker import CoverageTracker
-from security_analyzer.core.orchestrator import ExecutionContext
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus
-from security_analyzer.core.workspace import WorkspaceManager
-from types import SimpleNamespace
-from security_analyzer.browser import application_crawler as crawler
+from security_analyzer.core.coverage_tracker import CoverageTracker  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
 
 
 # ============================================================================
@@ -174,8 +175,10 @@ def test_everything_unreachable_is_never_success(tmp_path):
 def test_katana_followup_is_pipeline_approved_but_arjun_is_not():
     import asyncio
     from types import SimpleNamespace
-    from security_analyzer.agent_runtime.contracts import AgentRole
+
     from security_analyzer.runtime.stage_tool_client import StageToolClient
+
+    from security_analyzer.agent_runtime.contracts import AgentRole
 
     gw = SimpleNamespace(
         configuration={},
@@ -194,9 +197,10 @@ def test_katana_followup_is_pipeline_approved_but_arjun_is_not():
 def test_followup_stage_gets_scope_proxy_env(monkeypatch, stage):
     import os
     from types import SimpleNamespace
+
+    import security_analyzer.core.egress as egress
     from security_analyzer import main
     from security_analyzer.browser import application_crawler as ac
-    import security_analyzer.core.egress as egress
 
     monkeypatch.delenv("SECURITY_ANALYZER_PROXY", raising=False)
     monkeypatch.delenv("SECURITY_ANALYZER_EGRESS_ENFORCED", raising=False)
@@ -276,9 +280,9 @@ def test_browser_seed_filter_fails_closed_without_http_probe_artifact():
 # ==========================================================================
 # Source section 2/2: test_browser_egress_dual_runtime.py
 # ==========================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-from security_analyzer.browser.application_crawler import (
+from security_analyzer.browser.application_crawler import (  # noqa: E402
     _start_native_scope_proxy,
     _stop_native_scope_proxy,
 )
@@ -323,8 +327,8 @@ def _context(tmp_path: Path):
 
 
 def test_native_proxy_starts_without_privileged_dns_listener(tmp_path, monkeypatch):
-    from security_analyzer.core import egress as egress_module
     import security_analyzer.browser.application_crawler as crawler
+    from security_analyzer.core import egress as egress_module
 
     monkeypatch.delenv("SECURITY_ANALYZER_EGRESS_ENFORCED", raising=False)
     process = FakeProcess()
@@ -378,8 +382,8 @@ def test_docker_runtime_never_starts_host_proxy(tmp_path, monkeypatch):
 
 
 def test_native_proxy_reuses_existing_healthy_proxy(tmp_path, monkeypatch):
-    from security_analyzer.core import egress as egress_module
     import security_analyzer.browser.application_crawler as crawler
+    from security_analyzer.core import egress as egress_module
 
     monkeypatch.delenv("SECURITY_ANALYZER_EGRESS_ENFORCED", raising=False)
     monkeypatch.setattr(
@@ -399,8 +403,8 @@ def test_native_proxy_reuses_existing_healthy_proxy(tmp_path, monkeypatch):
 
 def test_host_enforced_flag_without_proxy_url_still_starts_native_proxy(tmp_path, monkeypatch):
     """Regression: EGRESS_ENFORCED=1 alone (host run) must not skip browser capture."""
-    from security_analyzer.core import egress as egress_module
     import security_analyzer.browser.application_crawler as crawler
+    from security_analyzer.core import egress as egress_module
 
     monkeypatch.setenv("SECURITY_ANALYZER_EGRESS_ENFORCED", "1")
     monkeypatch.delenv("SECURITY_ANALYZER_PROXY", raising=False)
@@ -437,8 +441,8 @@ def test_host_operator_supplied_loopback_proxy_is_not_respawned(tmp_path, monkey
 
 
 def test_busy_port_falls_back_to_free_loopback_port(tmp_path, monkeypatch):
-    from security_analyzer.core import egress as egress_module
     import security_analyzer.browser.application_crawler as crawler
+    from security_analyzer.core import egress as egress_module
 
     monkeypatch.delenv("SECURITY_ANALYZER_EGRESS_ENFORCED", raising=False)
     monkeypatch.setattr(crawler, "_port_in_use", lambda *_a, **_k: True)
@@ -562,8 +566,9 @@ def test_browser_manager_uses_burp_as_front_proxy_with_scope_proxy_enforced(monk
 
 def test_native_proxy_is_kept_alive_for_browser_targeted_revalidation(monkeypatch):
     import os
-    import security_analyzer.main as main_module
+
     import security_analyzer.browser.application_crawler as crawler
+    import security_analyzer.main as main_module
     from security_analyzer.core import egress as egress_module
     from security_analyzer.core.stage_registry import StageResult, StageStatus
 
@@ -613,8 +618,8 @@ def test_native_proxy_is_kept_alive_for_browser_targeted_revalidation(monkeypatc
 
 
 def test_native_proxy_reuses_verified_stage_proxy_env_without_enforcement_flag(tmp_path, monkeypatch):
-    from security_analyzer.core import egress as egress_module
     import security_analyzer.browser.application_crawler as crawler
+    from security_analyzer.core import egress as egress_module
 
     monkeypatch.delenv("SECURITY_ANALYZER_EGRESS_ENFORCED", raising=False)
     monkeypatch.delenv("SECURITY_ANALYZER_PROXY_TRANSPORT", raising=False)
@@ -638,6 +643,7 @@ def test_native_proxy_reuses_verified_stage_proxy_env_without_enforcement_flag(t
 
 def test_katana_uses_the_same_scope_aware_proxy_as_playwright(tmp_path, monkeypatch):
     from types import SimpleNamespace
+
     import security_analyzer.browser.application_crawler as crawler
 
     captured = {}
@@ -716,6 +722,7 @@ def test_browser_probe_failures_do_not_exclude_scope_validated_seeds():
 
 def test_browser_session_navigation_retries_network_change_and_rebinds_capture():
     from types import SimpleNamespace
+
     from security_analyzer.browser.session_manager import BrowserSessionManager
 
     class FakePage:
@@ -864,6 +871,7 @@ class _FakeCoverage:
 @pytest.fixture
 def zap_runtime(monkeypatch, tmp_path):
     import requests
+
     from security_analyzer.core import egress
     from security_analyzer.runtime import binary_resolver
 

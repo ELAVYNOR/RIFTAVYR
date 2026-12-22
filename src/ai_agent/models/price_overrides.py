@@ -6,8 +6,8 @@ same shape) whenever a new/unpriced model is configured in riftavyr.yaml.
 """
 from __future__ import annotations
 
-import os
 import math
+import os
 from functools import lru_cache
 
 import yaml

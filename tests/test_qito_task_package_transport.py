@@ -1,14 +1,13 @@
 from __future__ import annotations
 
+import json
 from types import SimpleNamespace
 
 import pytest
 
-import json
-
-from qito.executor import ExecutionRoute, QitoExecutor
-from qito.credentials import CredentialResolver
 from qito.configured_transport import OpenAICompatibleTransport
+from qito.credentials import CredentialResolver
+from qito.executor import ExecutionRoute, QitoExecutor
 from qito.runtime_config import AIExecutionSettings, APITransportSettings
 from qito.task_package import build_task_package, deserialize_json, serialize_json
 from qito.transport import TransportError, TransportRegistry, TransportRequest, validated_task_package

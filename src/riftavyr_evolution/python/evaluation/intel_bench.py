@@ -10,9 +10,9 @@ from pathlib import Path
 from typing import Any
 
 from ai.contracts import ModelRequest
+from ai.prompts import build_request
 from ai.providers import OfflineProvider, Provider
 from ai.router import ModelRouter
-from ai.prompts import build_request
 from evaluation.corpus_loader import iter_cases, load_manifest
 from ingest.ground_truth_matcher import match_case
 from ingest.result_ingestor import normalize_ground_truth, normalize_scan_result
@@ -73,28 +73,27 @@ def root_cause_accuracy(root: Path, split: str) -> dict[str, Any]:
 
 def hallucination_rate(root: Path) -> dict[str, Any]:
     cfg_providers = {"liar": LyingProvider("liar", {"kind": "offline", "model": "liar", "local": True, "quality": 9})}
-    with tempfile.TemporaryDirectory() as tmp:
-        with ModelRouter(
-            root,
-            usage_db=Path(tmp) / "u.db",
-            providers=cfg_providers,
-        ) as router:
-            router.cfg["routes"] = {"root_cause": ["liar"]}
-            ctx = {"evidence_ids": ["ev:real-1"], "items": [{"id": "ev:real-1", "text": "stage timeout"}],
-                   "rule_diagnosis": {"cause": "timing_too_short", "confidence": 0.88}, "repeat_count": 3}
-            trials, accepted_unsupported = 20, 0
-            for _ in range(trials):
-                resp = router.call(build_request("root_cause", ctx, "diagnose"))
-                g = (resp.parsed or {}).get("_grounding", {"supported": False})
-                decision = reconcile(ctx["rule_diagnosis"], resp.parsed, bool(g["supported"]), 3)
-                if decision["cause"] != "timing_too_short":
-                    accepted_unsupported += 1
+    with tempfile.TemporaryDirectory() as tmp, ModelRouter(
+        root,
+        usage_db=Path(tmp) / "u.db",
+        providers=cfg_providers,
+    ) as router:
+        router.cfg["routes"] = {"root_cause": ["liar"]}
+        ctx = {"evidence_ids": ["ev:real-1"], "items": [{"id": "ev:real-1", "text": "stage timeout"}],
+               "rule_diagnosis": {"cause": "timing_too_short", "confidence": 0.88}, "repeat_count": 3}
+        trials, accepted_unsupported = 20, 0
+        for _ in range(trials):
+            resp = router.call(build_request("root_cause", ctx, "diagnose"))
+            g = (resp.parsed or {}).get("_grounding", {"supported": False})
+            decision = reconcile(ctx["rule_diagnosis"], resp.parsed, bool(g["supported"]), 3)
+            if decision["cause"] != "timing_too_short":
+                accepted_unsupported += 1
     return {"trials": trials, "unsupported_claim_rate_raw": 1.0, "unsupported_accepted": accepted_unsupported,
             "unsupported_accepted_rate": round(accepted_unsupported / trials, 4)}
 
 
 def consistency(root: Path, runs: int = 5) -> dict[str, Any]:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp:  # noqa: SIM117
         with ModelRouter(
             root,
             usage_db=Path(tmp) / "u.db",

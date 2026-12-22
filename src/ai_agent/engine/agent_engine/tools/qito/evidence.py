@@ -1,11 +1,11 @@
 """Agent-facing, scan-scoped retrieval for QITO externalized evidence."""
 from __future__ import annotations
-from ai_agent.engine import host as _engine_host
 
 import json
-from typing import Any
 
 from agents import RunContextWrapper, function_tool
+
+from ai_agent.engine import host as _engine_host
 
 qc = _engine_host.load("", "qito_client")
 REF_PREFIX = _engine_host.load("qito_client", "REF_PREFIX")

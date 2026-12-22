@@ -46,21 +46,27 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/3: test_step5_targeted_revalidation.py
 # ==========================================================================
-from types import SimpleNamespace
-from security_analyzer.core.stage_registry import StageStatus, StageResult
-from security_analyzer.runtime.targeted_revalidation import (
-    _api_items, _browser_items, _nuclei_items, _tls_items, apply_targeted_revalidation,
-)
-from security_analyzer.runtime.convergence import _as_target
 # ==========================================================================
 # Source section 1/1: test_ci_gate__cloud_infrastructure.py
 # ==========================================================================
 # ============================================================================
 # merged from test_ci_gate.py
 # ============================================================================
-import json
-from typing import Any
-from scripts.ops import ci_write_scope
+import json  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+from typing import Any  # noqa: E402
+
+from security_analyzer.runtime.convergence import _as_target  # noqa: E402
+from security_analyzer.runtime.targeted_revalidation import (  # noqa: E402
+    _api_items,
+    _browser_items,
+    _nuclei_items,
+    _tls_items,
+    apply_targeted_revalidation,
+)
+
+from scripts.ops import ci_write_scope  # noqa: E402
+from security_analyzer.core.stage_registry import StageResult, StageStatus  # noqa: E402
 
 
 # ============================================================================
@@ -178,9 +184,9 @@ def test_scanner_diagnostic_still_detects_missing_katana_binary():
 # ==========================================================================
 # Source section 2/3: test_step2_workflow_compound_actions.py
 # ==========================================================================
-from security_analyzer.deep_checks.workflow_state import normalize_action, race_plan, validate_sequence
-from security_analyzer.deep_checks.business_logic import _workflow_action
-from security_analyzer.utils.request_safety import is_destructive_request
+from security_analyzer.deep_checks.business_logic import _workflow_action  # noqa: E402
+from security_analyzer.deep_checks.workflow_state import normalize_action, race_plan, validate_sequence  # noqa: E402
+from security_analyzer.utils.request_safety import is_destructive_request  # noqa: E402
 
 
 def test_compound_destructive_actions_are_normalized_and_blocked():
@@ -234,7 +240,8 @@ def test_request_safety_blocks_compound_state_changing_get_routes():
 
 def test_business_logic_emits_hypothesis_only_state_validation_and_blocked_race_plan():
     from security_analyzer.deep_checks.business_logic import (
-        _annotate_workflow_state, _build_workflow_models,
+        _annotate_workflow_state,
+        _build_workflow_models,
     )
 
     models = _build_workflow_models(
@@ -258,9 +265,9 @@ def test_business_logic_emits_hypothesis_only_state_validation_and_blocked_race_
 # ==========================================================================
 # Source section 3/3: test_step3_production_integrations.py
 # ==========================================================================
-import hashlib
+import hashlib  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
 
 def test_delegation_scheduler_atomic_lifecycle_and_idempotent_proposal():
@@ -303,6 +310,7 @@ def test_delegation_scheduler_persists_and_recovers_interrupted_work():
 
 def test_specialist_coordinator_plans_through_delegation_scheduler():
     from security_analyzer.agent_engine.specialists.coordinator import SpecialistCoordinator
+
     from security_analyzer.intelligence.delegation import DelegationScheduler
 
     scheduler = DelegationScheduler(scan_id="scan-3")
@@ -374,8 +382,8 @@ def test_final_review_preserves_confirmed_finding_and_records_critic_disagreemen
 
 
 def test_all_root_cause_adapters_use_one_identity():
+    from security_analyzer.reconciliation.root_cause import correlate, root_cause_key
     from security_analyzer.reporting.finding_correlator import root_cause_id_for_finding
-    from security_analyzer.reconciliation.root_cause import root_cause_key, correlate
 
     finding = {
         "finding_id": "f1", "category": "idor", "endpoint": "https://lab.test/api/item/1",
@@ -408,6 +416,7 @@ def test_skill_loader_reports_legacy_contract_and_rejects_invalid_versioned_skil
 def test_specialist_coordinator_executes_and_completes_delegated_task():
     from security_analyzer.agent_engine.specialists.coordinator import SpecialistCoordinator
     from security_analyzer.agent_engine.specialists.registry import default_registry
+
     from security_analyzer.intelligence.delegation import DelegationScheduler
 
     scheduler = DelegationScheduler(scan_id="scan-4")
@@ -457,8 +466,8 @@ def test_report_builder_routes_critic_disagreement_to_visible_human_review():
 # Merged from legacy tests/test_48_ci_gate_and_cloud_infrastructure.py
 # ============================================================================
 build_scope = ci_write_scope.build_scope
-from security_analyzer import cli
-from security_analyzer.ci.gate import evaluate_gate
+from security_analyzer import cli  # noqa: E402
+from security_analyzer.ci.gate import evaluate_gate  # noqa: E402
 
 
 def _report(*severities: str) -> dict[str, Any]:
@@ -594,12 +603,12 @@ def test_ci_scope_writer_locks_host_scheme_port_and_private_setting() -> None:
 # ============================================================================
 # merged from test_cloud_infrastructure.py
 # ============================================================================
-import yaml
+import yaml  # noqa: E402
 
-from security_analyzer.integrations.cloud.assessor import assess_aws
-from security_analyzer.integrations.cloud.cli import ReadOnlyCli
-from security_analyzer.integrations.cloud.iac import analyze_iac
-from security_analyzer.integrations.cloud.scope import CloudScope
+from security_analyzer.integrations.cloud.assessor import assess_aws  # noqa: E402
+from security_analyzer.integrations.cloud.cli import ReadOnlyCli  # noqa: E402
+from security_analyzer.integrations.cloud.iac import analyze_iac  # noqa: E402
+from security_analyzer.integrations.cloud.scope import CloudScope  # noqa: E402
 
 
 class FakeGovernor:
@@ -768,7 +777,6 @@ def test_aws_assessment_rejects_identity_outside_scope():
 
 def test_cloud_assessment_settings_are_bounded_and_scope_file_is_relative():
     from security_analyzer.core.config_validation import validate_settings
-    from security_analyzer.core.exceptions import ConfigurationError
 
     valid = validate_settings({"cloud_assessment": {"enabled": True, "timeout_sec": 30}})
     assert valid["cloud_assessment"]["enabled"] is True
@@ -778,6 +786,7 @@ def test_cloud_assessment_settings_are_bounded_and_scope_file_is_relative():
 
 def test_cloud_assessment_ingests_iac_evidence_into_existing_registry(tmp_path):
     from types import SimpleNamespace
+
     from security_analyzer.core.resource_governor import ResourceGovernor
     from security_analyzer.core.workspace import WorkspaceManager
     from security_analyzer.integrations.cloud.stage import run_cloud_assessment
@@ -825,10 +834,11 @@ providers:
 
 def test_stage11_wrapper_keeps_cloud_assessment_additive(tmp_path, monkeypatch):
     from types import SimpleNamespace
+
+    import security_analyzer.integrations.cloud.stage as cloud_stage
     from security_analyzer.core.resource_governor import ResourceGovernor
     from security_analyzer.core.stage_registry import StageResult, StageStatus
     from security_analyzer.core.workspace import WorkspaceManager
-    import security_analyzer.integrations.cloud.stage as cloud_stage
 
     workspace = WorkspaceManager(project_root=tmp_path)
     workspace.init_scan("example.test")
@@ -866,6 +876,7 @@ def test_kubernetes_assessment_stops_before_inventory_when_context_is_not_allowl
 
 def test_egress_proxy_adds_only_configured_provider_api_hosts(tmp_path):
     import yaml
+
     from security_analyzer.egress_proxy import load_scope_engine
 
     web_scope = tmp_path / "scope.yaml"

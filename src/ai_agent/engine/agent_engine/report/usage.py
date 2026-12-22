@@ -2,7 +2,6 @@
 """SDK-native LLM usage aggregation for scan reports."""
 
 from __future__ import annotations
-from ai_agent.engine import host as _engine_host
 
 import logging
 from typing import Any
@@ -10,8 +9,8 @@ from typing import Any
 from agents.usage import Usage, deserialize_usage, serialize_usage
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.config.loader import load_settings
-from ai_agent.engine.agent_engine.report.pricing import resolve_litellm_model
 
 logger = logging.getLogger(__name__)
 

@@ -56,15 +56,23 @@ def _hermetic_environment() -> Iterator[None]:
 # ============================================================================
 """Combined tests from: test_governance.py, test_permissions_active_probe.py, test_risk_classifier_active_probe.py."""
 
-import asyncio
-import json
-import subprocess
-from pathlib import Path
+import asyncio  # noqa: E402
+import json  # noqa: E402
+import subprocess  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-import pytest
-import yaml
+import pytest  # noqa: E402
+import yaml  # noqa: E402
+from security_analyzer.governance.action_policy import ActionPolicy, AgentPermission  # noqa: E402
+from security_analyzer.governance.approval_manager import ApprovalError, ApprovalManager  # noqa: E402
+from security_analyzer.governance.permission_engine import PermissionEngine  # noqa: E402
+from security_analyzer.governance.risk_classifier import RiskClassifier  # noqa: E402
+from security_analyzer.runtime.tool_adapter import build_sandbox_tool  # noqa: E402
+from security_analyzer.tools.execution import ToolExecutor  # noqa: E402
+from security_analyzer.tools.permissions import ToolPermissionPolicy  # noqa: E402
+from security_analyzer.tools.registry import ToolRegistry  # noqa: E402
 
-from security_analyzer.agent_runtime.contracts import (
+from security_analyzer.agent_runtime.contracts import (  # noqa: E402
     AgentContext,
     AgentRole,
     AgentTask,
@@ -74,23 +82,15 @@ from security_analyzer.agent_runtime.contracts import (
     ToolResultStatus,
     ToolRisk,
 )
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.governance.action_policy import ActionPolicy, AgentPermission
-from security_analyzer.governance.approval_manager import ApprovalError, ApprovalManager
-from security_analyzer.governance.permission_engine import PermissionEngine
-from security_analyzer.governance.risk_classifier import RiskClassifier
-from security_analyzer.integrations.mcp.config import McpConnectionConfig, load_mcp_configs
-from security_analyzer.runtime.docker_runtime import DockerRuntimeBackend
-from security_analyzer.runtime.sandbox import SandboxRuntime
-from security_analyzer.runtime.tool_adapter import build_sandbox_tool
-from security_analyzer.tools.base import RetryableToolError, ToolPermissionError
-from security_analyzer.tools.execution import ToolExecutor
-from security_analyzer.tools.history import ToolExecutionHistory
-from security_analyzer.tools.limits import ToolBudget
-from security_analyzer.tools.models import ToolDefinition
-from security_analyzer.tools.permissions import ToolPermissionPolicy
-from security_analyzer.tools.registry import ToolRegistry
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.integrations.mcp.config import McpConnectionConfig, load_mcp_configs  # noqa: E402
+from security_analyzer.runtime.docker_runtime import DockerRuntimeBackend  # noqa: E402
+from security_analyzer.runtime.sandbox import SandboxRuntime  # noqa: E402
+from security_analyzer.tools.base import RetryableToolError, ToolPermissionError  # noqa: E402
+from security_analyzer.tools.history import ToolExecutionHistory  # noqa: E402
+from security_analyzer.tools.limits import ToolBudget  # noqa: E402
+from security_analyzer.tools.models import ToolDefinition  # noqa: E402
 
 # ----------------------------------------------------------------------------
 # Merged from test_governance.py
@@ -239,7 +239,7 @@ class FakeBackend:
 
     def create(self, **kwargs):
         self.created.append(kwargs)
-        self.script_text = open(kwargs["script_path"], encoding="utf-8").read()
+        self.script_text = open(kwargs["script_path"], encoding="utf-8").read()  # noqa: SIM115
         cid = "container-" + kwargs["session_id"]
         self.state[cid] = {"status": "created", "running": False, "exit_code": None}
         return cid
@@ -1220,8 +1220,8 @@ def test_destructive_actions_remain_denied() -> None:
 # ============================================================================
 # merged from test_install_hints.py
 # ============================================================================
-from security_analyzer.core.dependency_manager import DependencyManager
-from security_analyzer.core.install_hints import DOCKER_HINT, hint_for
+from security_analyzer.core.dependency_manager import DependencyManager  # noqa: E402
+from security_analyzer.core.install_hints import DOCKER_HINT, hint_for  # noqa: E402
 
 
 def test_every_profile_tool_has_install_guidance() -> None:

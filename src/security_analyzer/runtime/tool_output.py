@@ -329,7 +329,7 @@ def _normalize_json_record(tool: str, line: int, item: Any,
 
     # Preserve unknown JSON in a bounded, explicitly generic observation.
     return _record(tool, line, "generic_observation", {
-        "keys": sorted(str(key)[:80] for key in item.keys())[:64],
+        "keys": sorted(str(key)[:80] for key in item)[:64],
     }, source_artifact)
 
 
@@ -337,7 +337,7 @@ def _normalize_nmap_xml(
     stdout: str, source_artifact: str | None, *, max_records: int | None = _MAX_RECORDS
 ) -> list[dict[str, Any]]:
     try:
-        root = ET.fromstring(stdout)
+        root = ET.fromstring(stdout)  # noqa: S314
     except ET.ParseError:
         return []
     rows: list[dict[str, Any]] = []

@@ -61,29 +61,51 @@ def project(tmp_path, monkeypatch):
     return write
 
 
-import ast
-import subprocess
-from ai_agent.governance.ownership import INVENTORY
-import asyncio
-from ai_agent import api
-from ai_agent.contracts import (AIRequest, AgentResult, ContextBundle, ProjectCapabilities, ProjectIdentity,
-                                ProjectRegistration, ProviderResult, TaskType, ToolRisk, ToolSpec)
-from ai_agent.config import load_config, parse_config
-from ai_agent.core.errors import (ConfigurationError, ContractValidationError, DuplicateRequestError,
-                                  InvalidModelOutputError, LifecycleError, ProjectCapabilityError, ProviderUnavailableError)
-from ai_agent.main import AIAgentApp
-import json
-import unittest
-from ai_agent.config.schema import AIAgentConfig, BudgetConfig, QitoConfig
-from ai_agent.contracts.common import AIRequest as AIRequest__step1_api_foundation, Budget, ProjectIdentity as ProjectIdentity__step1_api_foundation, TaskType as TaskType__step1_api_foundation
-from ai_agent.contracts.project import ProjectCapabilities as ProjectCapabilities__step1_api_foundation, ProjectRegistration as ProjectRegistration__step1_api_foundation
-from ai_agent.contracts.providers import ModelSpec, ProviderResult as ProviderResult__step1_api_foundation, ProviderSpec
-from ai_agent.core.errors import ContractValidationError as ContractValidationError__step1_api_foundation
-from ai_agent.core.errors import LifecycleError as LifecycleError__step1_api_foundation
-from ai_agent.monitoring.telemetry import Telemetry
-from ai_agent.engine import host
-from ai_agent.integrations.qito import messages as central_qito
+import ast  # noqa: E402
+import asyncio  # noqa: E402
+import json  # noqa: E402
+import subprocess  # noqa: E402
+import unittest  # noqa: E402
 
+from ai_agent import api  # noqa: E402
+from ai_agent.config import load_config, parse_config  # noqa: E402
+from ai_agent.config.schema import AIAgentConfig, BudgetConfig, QitoConfig  # noqa: E402
+from ai_agent.contracts import (  # noqa: E402
+    AgentResult,
+    AIRequest,
+    ContextBundle,
+    ProjectCapabilities,
+    ProjectIdentity,
+    ProjectRegistration,
+    ProviderResult,
+    TaskType,
+    ToolRisk,
+    ToolSpec,
+)
+from ai_agent.contracts.common import AIRequest as AIRequest__step1_api_foundation  # noqa: E402
+from ai_agent.contracts.common import Budget  # noqa: E402
+from ai_agent.contracts.common import ProjectIdentity as ProjectIdentity__step1_api_foundation  # noqa: E402
+from ai_agent.contracts.common import TaskType as TaskType__step1_api_foundation  # noqa: E402
+from ai_agent.contracts.project import ProjectCapabilities as ProjectCapabilities__step1_api_foundation  # noqa: E402
+from ai_agent.contracts.project import ProjectRegistration as ProjectRegistration__step1_api_foundation  # noqa: E402
+from ai_agent.contracts.providers import ModelSpec, ProviderSpec  # noqa: E402
+from ai_agent.contracts.providers import ProviderResult as ProviderResult__step1_api_foundation  # noqa: E402
+from ai_agent.core.errors import (  # noqa: E402
+    ConfigurationError,
+    ContractValidationError,
+    DuplicateRequestError,
+    InvalidModelOutputError,
+    LifecycleError,
+    ProjectCapabilityError,
+    ProviderUnavailableError,
+)
+from ai_agent.core.errors import ContractValidationError as ContractValidationError__step1_api_foundation  # noqa: E402
+from ai_agent.core.errors import LifecycleError as LifecycleError__step1_api_foundation  # noqa: E402
+from ai_agent.engine import host  # noqa: E402
+from ai_agent.governance.ownership import INVENTORY  # noqa: E402
+from ai_agent.integrations.qito import messages as central_qito  # noqa: E402
+from ai_agent.main import AIAgentApp  # noqa: E402
+from ai_agent.monitoring.telemetry import Telemetry  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/ai_agent/test_architecture.py
@@ -333,7 +355,7 @@ def test_duplicate_request_and_partial_init_cleanup():
         await app.stop()
         from unittest.mock import patch
         app3, p3 = make()
-        with patch.object(app3, "_init_factory", side_effect=ProviderUnavailableError("fixture failure")):
+        with patch.object(app3, "_init_factory", side_effect=ProviderUnavailableError("fixture failure")):  # noqa: SIM117
             with pytest.raises(ProviderUnavailableError):
                 await app3.start()
         assert p3.closed and app3.state.value == "failed"

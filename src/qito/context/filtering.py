@@ -3,12 +3,11 @@ from __future__ import annotations
 
 from typing import Callable, Mapping
 
-from .tokens import estimate_tokens
-
 from ..compression.evidence import EvidenceVault
 from ..contracts import QitoMode
 from ..policies import policy_for
 from .relevance import is_relevant
+from .tokens import estimate_tokens
 
 
 def omit_stub(name: str, text: str, ref: str, reason: str) -> str:

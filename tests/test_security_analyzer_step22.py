@@ -48,14 +48,14 @@ def _hermetic_environment() -> Iterator[None]:
 # ============================================================================
 # merged from test_evidence_verifier_no_llm.py
 # ============================================================================
-from security_analyzer.core.coverage_tracker import CoverageTracker
-from security_analyzer.core.orchestrator import ExecutionContext
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.models.finding import FindingRecord, Severity, Verdict
-from security_analyzer.verification import evidence_verifier
-from security_analyzer.ai.triage import OptionalAiTriage
+from security_analyzer.ai.triage import OptionalAiTriage  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.models.finding import FindingRecord, Severity, Verdict  # noqa: E402
+from security_analyzer.verification import evidence_verifier  # noqa: E402
 
 
 # ============================================================================
@@ -129,9 +129,9 @@ def _run_verifier(
 # ============================================================================
 # merged from test_step8_evidence_quality.py
 # ============================================================================
-from security_analyzer.reporting.finding_correlator import correlate_findings
-from security_analyzer.verification.poc_replayer import ReplayOutcome
-from security_analyzer.verification.vulnerability_verifier import VulnerabilityVerifier
+from security_analyzer.reporting.finding_correlator import correlate_findings  # noqa: E402
+from security_analyzer.verification.poc_replayer import ReplayOutcome  # noqa: E402
+from security_analyzer.verification.vulnerability_verifier import VulnerabilityVerifier  # noqa: E402
 
 
 def _finding(category: str, metadata=None):
@@ -229,12 +229,13 @@ def test_validated_stage_evidence_retains_agent_and_task_provenance(tmp_path):
 # ============================================================================
 # merged from test_step8_hygiene.py
 # ============================================================================
-import subprocess
-import sys
-from pathlib import Path
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-from security_analyzer.tools import plugins
-from security_analyzer.tools.registry import ToolRegistry
+from security_analyzer.tools.registry import ToolRegistry  # noqa: E402
+
+from security_analyzer.tools import plugins  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -285,14 +286,14 @@ def test_marker_script_is_idempotent(tmp_path, monkeypatch):
 # ============================================================================
 # merged from test_step9_integration.py
 # ============================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-import pytest
-import yaml
+import pytest  # noqa: E402
+import yaml  # noqa: E402
 
-from security_analyzer.core import easy_config
-from security_analyzer.core.env_loader import load_env_file
-from security_analyzer.reporting.run_quality import calculate_run_quality
+from security_analyzer.core import easy_config  # noqa: E402
+from security_analyzer.core.env_loader import load_env_file  # noqa: E402
+from security_analyzer.reporting.run_quality import calculate_run_quality  # noqa: E402
 
 ROOT__2 = Path(__file__).resolve().parents[1]
 
@@ -558,19 +559,18 @@ def test_dotenv_can_select_the_authoritative_riftavyr_config_file(tmp_path: Path
 # ============================================================================
 # merged from test_unified_evidence.py
 # ============================================================================
-import asyncio
-import base64
-import json
-import sqlite3
+import asyncio  # noqa: E402
+import base64  # noqa: E402
+import json  # noqa: E402
+import sqlite3  # noqa: E402
 
-
-from security_analyzer.reporting.report_builder import ReportBuilder
-from security_analyzer.verification.evidence_adapters import (
+from security_analyzer.reporting.report_builder import ReportBuilder  # noqa: E402
+from security_analyzer.verification.evidence_adapters import (  # noqa: E402
     ingest_stage19_artifacts,
     ingest_validated_artifacts,
     record_burp_replay,
 )
-from security_analyzer.verification.unified_evidence import UnifiedEvidenceStore
+from security_analyzer.verification.unified_evidence import UnifiedEvidenceStore  # noqa: E402
 
 
 @pytest.fixture()
@@ -814,17 +814,17 @@ def test_report_builder_resolves_unified_evidence_for_findings(tmp_path):
 # ==========================================================================
 # Source section 3/7: test_step9_step12_fixes.py
 # ==========================================================================
-import stat
-from types import SimpleNamespace
+import stat  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
-import requests
+import requests  # noqa: E402
 
-from riftavyr_audit.stage_watcher import BLOCKER, NOTE, WARNING, evaluate_stage
-from security_analyzer.core.stage_registry import StageStatus
-from security_analyzer.core.stages import packet_analysis, packet_capture, wire_evidence
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
-from security_analyzer.models.endpoint import EndpointRecord
-from security_analyzer.scanners import header_exposure_scanner as hes
+from riftavyr_audit.stage_watcher import BLOCKER, WARNING, evaluate_stage  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus  # noqa: E402
+from security_analyzer.core.stages import packet_analysis, packet_capture, wire_evidence  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.models.endpoint import EndpointRecord  # noqa: E402
+from security_analyzer.scanners import header_exposure_scanner as hes  # noqa: E402
 
 PACKET = next(s for s in STAGE_DEFINITIONS if s.stage_id == "network_packet_analysis")
 REVIEW = next(s for s in STAGE_DEFINITIONS if s.stage_id == "security_review")
@@ -1131,7 +1131,7 @@ def test_probe_tls_reads_handshake_from_a_real_local_server(tmp_path):
 # ============================================================================
 # merged from test_repeat_confirm.py
 # ============================================================================
-from security_analyzer.verification.repeat_confirm import repeat_replay
+from security_analyzer.verification.repeat_confirm import repeat_replay  # noqa: E402
 
 
 def _outcome(verdict: Verdict) -> ReplayOutcome:
@@ -1172,20 +1172,20 @@ def test_no_majority_is_inconclusive() -> None:
 # ============================================================================
 # merged from test_runtime_reliability.py
 # ============================================================================
-import pathlib
-import sys
-import time
+import pathlib  # noqa: E402
+import sys  # noqa: E402
+import time  # noqa: E402
 
-import pytest
-
-from security_analyzer.agent_engine.runtime.controller import (
+import pytest  # noqa: E402
+from security_analyzer.agent_engine.runtime.controller import (  # noqa: E402
     RuntimeController,
     RuntimeOperationTimeout,
     RuntimePolicy,
 )
-from security_analyzer.agent_engine.runtime.proxy_handle import ProxyBootstrapHandle
-from security_analyzer.integrations.proxy.backend import ProxyUnavailable
-from security_analyzer.core.resource_governor import ResourceGovernor
+
+from security_analyzer.agent_engine.runtime.proxy_handle import ProxyBootstrapHandle  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceGovernor  # noqa: E402
+from security_analyzer.integrations.proxy.backend import ProxyUnavailable  # noqa: E402
 
 
 class FakeWorkspace:
@@ -1377,9 +1377,9 @@ def test_resource_governor_does_not_reap_processes_owned_by_another_live_runtime
 # ============================================================================
 # merged from test_poc_replayer_identity_fail_closed.py
 # ============================================================================
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.verification.poc_replayer import DeterministicPocReplayer
+from security_analyzer.verification.poc_replayer import DeterministicPocReplayer  # noqa: E402
 
 
 class _Identity:
@@ -1423,8 +1423,8 @@ def test_non_anonymous_identity_requires_auth_manager():
 # ============================================================================
 # merged from test_reporting_outputs.py
 # ============================================================================
-from security_analyzer.reporting.html_renderer import HtmlRenderer
-from security_analyzer.reporting.markdown_renderer import MarkdownRenderer
+from security_analyzer.reporting.html_renderer import HtmlRenderer  # noqa: E402
+from security_analyzer.reporting.markdown_renderer import MarkdownRenderer  # noqa: E402
 
 
 def test_adaptive_task_history_is_rendered_in_both_report_formats():
@@ -1463,9 +1463,10 @@ def test_adaptive_task_history_is_rendered_in_both_report_formats():
 # ==========================================================================
 # Source section 6/7: test_step7_critic_correlation.py
 # ==========================================================================
-from security_analyzer.agent_engine.skills.validate import validate_skill
-from security_analyzer.reconciliation.root_cause import correlate
-from security_analyzer.verification.critic import critique, evidence_gaps
+from security_analyzer.agent_engine.skills.validate import validate_skill  # noqa: E402
+
+from security_analyzer.reconciliation.root_cause import correlate  # noqa: E402
+from security_analyzer.verification.critic import critique, evidence_gaps  # noqa: E402
 
 EV = {"evidence_id": "e1", "scan_id": "s1", "finding_id": "f1", "task_id": "t1", "producer_id": "nuclei",
       "invocation_id": "i1", "evidence_type": "http", "created_at": "2026-01-01", "source": "scanner",
@@ -1508,8 +1509,8 @@ def test_skill_contract_sections():
 # ==========================================================================
 # Source section 7/7: test_reconciliation_engine.py
 # ==========================================================================
-from security_analyzer.reconciliation.observation import build_observation
-from security_analyzer.reconciliation.reconciler import reconcile_findings
+from security_analyzer.reconciliation.observation import build_observation  # noqa: E402
+from security_analyzer.reconciliation.reconciler import reconcile_findings  # noqa: E402
 
 
 def _obs(raw, stage, tool, art="analysis/x.json"):

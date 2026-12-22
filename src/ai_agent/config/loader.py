@@ -1,19 +1,25 @@
 """Configuration loading and validation. Unknown keys are rejected, never silently ignored."""
 from __future__ import annotations
 
-from riftavyr_local import environment
 import json
-import os
 from pathlib import Path
 from typing import Any, Mapping
 
-from ai_agent.config.schema import (AIAgentConfig, BudgetConfig, MemoryConfig, MonitoringConfig, QitoConfig,
-                                    RoutingConfig, RuntimeConfig)
+from ai_agent.config.schema import (
+    AIAgentConfig,
+    BudgetConfig,
+    MemoryConfig,
+    MonitoringConfig,
+    QitoConfig,
+    RoutingConfig,
+    RuntimeConfig,
+)
 from ai_agent.contracts.agents import AgentSpec, SpecialistSpec
 from ai_agent.contracts.common import Budget
 from ai_agent.contracts.providers import ModelSpec, ProviderSpec
 from ai_agent.contracts.tools import ToolRisk
 from ai_agent.core.errors import AIAgentError, ConfigurationError
+from riftavyr_local import environment
 
 __all__ = ["CONFIG_ENV", "load_config", "parse_config", "resolve_secret"]
 

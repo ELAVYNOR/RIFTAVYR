@@ -46,7 +46,7 @@ def process(root: Path, spec: dict[str, Any], strategy: str, generated: dict[str
         status = "accepted" if report["accepted"] else "rejected"
     except patchset.PatchSetError as exc:
         status, record["reasons"] = "rejected", [str(exc)]
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         status, record["reasons"] = "error", [f"{type(exc).__name__}: {exc}"[:500]]
     if base.is_dir():
         (base / "report.json").write_text(json.dumps(record, indent=2, sort_keys=True), encoding="utf-8")

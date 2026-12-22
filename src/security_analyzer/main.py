@@ -1,28 +1,25 @@
 from __future__ import annotations
 
 import importlib.util
-import json
 import logging
 import os
 import shutil
-import time
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import urlsplit
 
 import yaml
 
+from security_analyzer.core.config_paths import config_file
 from security_analyzer.core.config_validation import validate_settings
 from security_analyzer.core.coverage_tracker import CoverageTracker
-from security_analyzer.core.config_paths import config_file
 from security_analyzer.core.dependency_manager import DependencyManager
 from security_analyzer.core.environment_snapshot import build_environment_snapshot
 from security_analyzer.core.exceptions import ConfigurationError, SecurityAnalyzerError
 from security_analyzer.core.nuclei_templates import resolve_nuclei_templates
 from security_analyzer.core.orchestrator import PipelineOrchestrator
 from security_analyzer.core.preflight import run_assessment_preflight
-from security_analyzer.core.target_context import TargetContext
 from security_analyzer.core.stage_registry import StageStatus, definitions_for_config, get_scan_profile
+from security_analyzer.core.target_context import TargetContext
 from security_analyzer.core.workspace import WorkspaceManager
 from security_analyzer.deep_checks import run_authorization_idor, run_business_logic_checks
 from security_analyzer.discovery import (

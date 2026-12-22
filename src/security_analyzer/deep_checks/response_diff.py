@@ -182,9 +182,7 @@ def is_substantive_success(fp: ResponseFingerprint) -> bool:
         return False
     if fp.looks_like_login_page:
         return False
-    if fp.content_length == 0:
-        return False
-    return True
+    return fp.content_length != 0
 
 
 

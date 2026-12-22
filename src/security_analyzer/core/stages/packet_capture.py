@@ -18,8 +18,8 @@ import ipaddress
 import os
 import shutil
 import signal
-import stat
 import socket
+import stat
 import subprocess
 import time
 from pathlib import Path
@@ -30,9 +30,9 @@ import requests
 
 from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.core.exceptions import ScopeViolationError
+from security_analyzer.runtime.binary_resolver import scanner_binary
 from security_analyzer.utils.http_client import ScopedHttpClient
 from security_analyzer.utils.request_safety import is_destructive_request
-from security_analyzer.runtime.binary_resolver import scanner_binary
 
 try:  # pragma: no cover - import location differs between builds
     from security_analyzer.core.resource_governor import ResourceLimitExceeded

@@ -47,42 +47,42 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-from types import SimpleNamespace
-from security_analyzer.core.preflight import (
+import asyncio  # noqa: E402
+import json  # noqa: E402
+import tempfile  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+from security_analyzer.runtime.stage_capabilities import strategies_for_stage, validate_stage_capabilities  # noqa: E402
+from security_analyzer.runtime.stage_tool_client import StageToolClient, StageToolResult  # noqa: E402
+from security_analyzer.runtime.tool_schemas import default_tool_specs  # noqa: E402
+
+from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk  # noqa: E402
+from security_analyzer.core.preflight import (  # noqa: E402
     _redact_target,
     run_preflight_scope_lock,
     verify_preflight_digest,
 )
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.stage_registry import DEFAULT_STAGE_DEFINITIONS, validate_stage_artifacts
-from security_analyzer.core.workspace import WorkspaceManager
-import asyncio
-import json
-from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk
-from security_analyzer.runtime.stage_tool_client import StageToolClient
-from security_analyzer.runtime.tool_schemas import default_tool_specs
-from security_analyzer.core.stage_quality import (
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_quality import (  # noqa: E402
     attach_quality,
+    build_auth_quality,
+    build_browser_quality,
+    build_directory_quality,
     build_dns_quality,
     build_domain_quality,
     build_http_quality,
     build_network_quality,
-)
-from security_analyzer.core.stage_quality import (
-    build_auth_quality,
-    build_browser_quality,
-    build_directory_quality,
-    build_source_quality,
-)
-from security_analyzer.core.stage_quality import (
     build_packet_quality,
     build_redirect_quality,
+    build_source_quality,
 )
-import tempfile
-from security_analyzer.core.stage_registry import StageResult, StageStatus
-from security_analyzer.runtime.stage_capabilities import strategies_for_stage, validate_stage_capabilities
-from security_analyzer.runtime.stage_tool_client import StageToolResult
-
+from security_analyzer.core.stage_registry import (  # noqa: E402
+    DEFAULT_STAGE_DEFINITIONS,
+    StageResult,
+    StageStatus,
+    validate_stage_artifacts,
+)
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_60_stage01_preflight_hardening.py
@@ -337,8 +337,8 @@ def test_arjun_parameter_discovery_uses_api_security_role_and_normalizes_output(
 def test_hydra_is_narrowly_allowed_only_with_authentication_role_and_human_approval():
     import yaml
     from security_analyzer.governance.action_policy import ActionPolicy
-    from security_analyzer.tools.permissions import ToolPermissionPolicy
     from security_analyzer.runtime.tool_registry import ScannerToolRegistry
+    from security_analyzer.tools.permissions import ToolPermissionPolicy
 
     root = Path(__file__).resolve().parents[1]
     policy = ToolPermissionPolicy(ActionPolicy.from_file(root / "config" / "permissions.yaml"))
@@ -392,8 +392,8 @@ def test_stage_tool_client_uses_human_approval_callback_when_requested(tmp_path,
 
 def test_api_security_scanners_keep_exact_human_approval_policy():
     from security_analyzer.governance.action_policy import ActionPolicy
-    from security_analyzer.tools.permissions import ToolPermissionPolicy
     from security_analyzer.runtime.tool_registry import ScannerToolRegistry
+    from security_analyzer.tools.permissions import ToolPermissionPolicy
 
     root = Path(__file__).resolve().parents[1]
     policy = ToolPermissionPolicy(ActionPolicy.from_file(root / "config" / "permissions.yaml"))
@@ -416,6 +416,7 @@ def test_api_security_scanners_keep_exact_human_approval_policy():
 
 def test_consumed_approval_requires_a_new_approval_for_a_retry(tmp_path, monkeypatch):
     from datetime import UTC, datetime, timedelta
+
     from security_analyzer.governance import approval_manager as approval_module
 
     rows = []
@@ -802,8 +803,9 @@ class _PendingClient:
 
 def test_sqlmap_is_executed_by_its_own_stage_without_routine_approval(monkeypatch):
     from security_analyzer.runtime.stage_tool_client import StageToolClient
-    from security_analyzer.tools.adapters.sqlmap import SqlmapAdapter
     from security_analyzer.tools.factory import build_stage_adapters
+
+    from security_analyzer.tools.adapters.sqlmap import SqlmapAdapter
 
     assert "sqlmap_assessment" in build_stage_adapters()
 
@@ -890,7 +892,9 @@ def test_sqlmap_is_executed_by_its_own_stage_without_routine_approval(monkeypatc
 
 def test_sqlmap_pipeline_authorization_is_scope_bound_and_audited():
     import asyncio
+
     from security_analyzer.runtime.stage_tool_client import StageToolClient
+
     from security_analyzer.agent_runtime.contracts import AgentRole
 
     events = []
@@ -928,6 +932,7 @@ def test_sqlmap_pipeline_authorization_is_scope_bound_and_audited():
 
 def test_sqlmap_disabled_stage_emits_contract_without_initializing_gateway(monkeypatch):
     from security_analyzer.runtime.stage_tool_client import StageToolClient
+
     from security_analyzer.tools.adapters.sqlmap import SqlmapAdapter
 
     def unexpected_gateway(*_args, **_kwargs):
@@ -958,8 +963,9 @@ def test_nuclei_adapter_is_independent_from_zap_and_sqlmap():
 
 
 def test_stage20_requests_human_approval_and_does_not_guess_hashcat_mode(monkeypatch, tmp_path):
-    from security_analyzer.core.stages.credential_audit import run_credential_security_audit
     from security_analyzer.runtime.stage_tool_client import StageToolClient
+
+    from security_analyzer.core.stages.credential_audit import run_credential_security_audit
 
     hash_file = tmp_path / "approved-hashes.txt"
     hash_file.write_text("$2b$12$examplehash\n", encoding="utf-8")
@@ -988,8 +994,9 @@ def test_stage20_requests_human_approval_and_does_not_guess_hashcat_mode(monkeyp
 
 
 def test_stage20_hashcat_requires_explicit_mode_and_human_approval(monkeypatch, tmp_path):
-    from security_analyzer.core.stages.credential_audit import run_credential_security_audit
     from security_analyzer.runtime.stage_tool_client import StageToolClient
+
+    from security_analyzer.core.stages.credential_audit import run_credential_security_audit
 
     hash_file = tmp_path / "approved-hashes.txt"
     hash_file.write_text("5f4dcc3b5aa765d61d8327deb882cf99\n", encoding="utf-8")
@@ -1019,10 +1026,11 @@ def test_stage20_hashcat_requires_explicit_mode_and_human_approval(monkeypatch, 
 
 
 def test_approval_gated_stage13_16_20_scanners_match_permission_risks():
-    from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk
     from security_analyzer.governance.action_policy import ActionPolicy
     from security_analyzer.runtime.tool_registry import ScannerToolRegistry
     from security_analyzer.tools.permissions import ToolPermissionPolicy
+
+    from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk
 
     root = Path(__file__).resolve().parents[1]
     policy = ToolPermissionPolicy(ActionPolicy.from_file(root / "config" / "permissions.yaml"))
@@ -1051,9 +1059,10 @@ def test_approval_gated_stage13_16_20_scanners_match_permission_risks():
 
 
 def test_sqlmap_is_bounded_controlled_test_not_always_approval_gated():
-    from security_analyzer.agent_runtime.contracts import ToolRisk
-    from security_analyzer.runtime.tool_registry import ScannerToolRegistry
     from security_analyzer.governance.action_policy import ActionPolicy
+    from security_analyzer.runtime.tool_registry import ScannerToolRegistry
+
+    from security_analyzer.agent_runtime.contracts import ToolRisk
 
     root = Path(__file__).resolve().parents[1]
     policy = ActionPolicy.from_file(root / "config" / "permissions.yaml")

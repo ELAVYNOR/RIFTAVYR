@@ -45,36 +45,40 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import importlib
-import pkgutil
-import security_analyzer
-# ==========================================================================
-# Source section 1/3: test_native_installer_step1.py
-# ==========================================================================
-from pathlib import Path
-from security_analyzer.core.installer.models import DependencySpec
-from security_analyzer.core.installer.platform import normalize_architecture, UnsupportedPlatformError
-from security_analyzer.core.installer.registry import (
-    PROFILES, apt_packages_for, dependencies_for,
-)
-from security_analyzer.core.installer.release_tools import safe_extract, ReleaseInstallError
+import importlib  # noqa: E402
+import pkgutil  # noqa: E402
+
 # ==========================================================================
 # Source section 1/2: test_quickstart_commands__riftavyr_audit_watcher.py
 # ==========================================================================
 # ============================================================================
 # merged from test_quickstart_commands.py
 # ============================================================================
-import re
-import subprocess
-from security_analyzer.core.stage_registry import (
+import re  # noqa: E402
+import subprocess  # noqa: E402
+
+# ==========================================================================
+# Source section 1/3: test_native_installer_step1.py
+# ==========================================================================
+from pathlib import Path  # noqa: E402
+
+import security_analyzer  # noqa: E402
+from security_analyzer.core.installer.models import DependencySpec  # noqa: E402
+from security_analyzer.core.installer.platform import UnsupportedPlatformError, normalize_architecture  # noqa: E402
+from security_analyzer.core.installer.registry import (  # noqa: E402
+    PROFILES,
+    apt_packages_for,
+    dependencies_for,
+)
+from security_analyzer.core.installer.release_tools import ReleaseInstallError, safe_extract  # noqa: E402
+from security_analyzer.core.stage_registry import (  # noqa: E402
     DEFAULT_STAGE_DEFINITIONS,
     STAGE_DEFINITIONS,
-    StageStatus as StageStatus__04_pipeline_stage_registry,
     active_stage_ids,
     definition_by_id,
     definitions_for_config,
 )
-
+from security_analyzer.core.stage_registry import StageStatus as StageStatus__04_pipeline_stage_registry  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_01_module_import_smoke.py
@@ -169,12 +173,12 @@ def test_httpx_toolkit_has_projectdiscovery_binary_alias():
 # ==========================================================================
 # Source section 2/3: test_native_installer_step2.py
 # ==========================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-from security_analyzer.core.installer.assets import AssetProvisioner, _count_wordlist, _usable_yaml_tree
-from security_analyzer.core.installer.models import InstallStatus
-from security_analyzer.core.installer.specialist_tools import GO_SCANNER_TOOLS
-from security_analyzer.core.installer.package_manager import AptPackageManager
+from security_analyzer.core.installer.assets import AssetProvisioner, _count_wordlist, _usable_yaml_tree  # noqa: E402
+from security_analyzer.core.installer.models import InstallStatus  # noqa: E402
+from security_analyzer.core.installer.package_manager import AptPackageManager  # noqa: E402
+from security_analyzer.core.installer.specialist_tools import GO_SCANNER_TOOLS  # noqa: E402
 
 
 def test_wordlist_counter_ignores_blank_and_comment_lines(tmp_path: Path) -> None:
@@ -256,8 +260,8 @@ def test_browser_provisioner_skips_when_existing_chromium_launches(tmp_path: Pat
 # Source section 3/3: test_dependency_manager_verification.py
 # ==========================================================================
 
-from security_analyzer.core.dependency_manager import DependencyManager
-from security_analyzer.core.installer.go_tools import GoToolInstaller
+from security_analyzer.core.dependency_manager import DependencyManager  # noqa: E402
+from security_analyzer.core.installer.go_tools import GoToolInstaller  # noqa: E402
 
 
 def test_curl_is_verified_from_its_version_banner(monkeypatch) -> None:
@@ -394,16 +398,16 @@ def test_riftavyr_cli_help_runs_offline() -> None:
 # ============================================================================
 """Strict stage watcher: a step must be 100% verified before the next step starts."""
 
-import io
+import io  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from riftavyr_audit.stage_watcher import EXIT_STRICT_BLOCKED, StageWatcher
-from security_analyzer.core.coverage_tracker import CoverageTracker
-from security_analyzer.core.orchestrator import PipelineOrchestrator
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.stage_registry import ArtifactSpec, StageDefinition, StageResult, StageStatus
-from security_analyzer.core.workspace import WorkspaceManager
+from riftavyr_audit.stage_watcher import EXIT_STRICT_BLOCKED, StageWatcher  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import ArtifactSpec, StageDefinition, StageResult, StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
 
 
 def _build(tmp_path: Path, behaviours: dict[str, object], interactive=False, answers=()):
@@ -581,6 +585,7 @@ def test_reusable_partial_continues_downstream_but_is_not_100(tmp_path, monkeypa
 
 def test_real_browser_partial_eligibility_accepts_playwright_timeout(tmp_path):
     from types import SimpleNamespace
+
     from riftavyr_audit.stage_watcher import _is_reusable_browser_partial
 
     class Workspace:
@@ -600,6 +605,7 @@ def test_real_browser_partial_eligibility_accepts_playwright_timeout(tmp_path):
 
 def test_real_browser_partial_eligibility_rejects_tls_failure(tmp_path):
     from types import SimpleNamespace
+
     from riftavyr_audit.stage_watcher import _is_reusable_browser_partial
 
     class Workspace:
@@ -619,10 +625,10 @@ def test_real_browser_partial_eligibility_rejects_tls_failure(tmp_path):
 # ==========================================================================
 # Source section 2/2: test_riftavyr_audit_watcher_auth_optional.py
 # ==========================================================================
-import time
-from pathlib import Path
+import time  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-from riftavyr_audit.stage_watcher import BLOCKER, NOTE, WARNING, evaluate_stage
+from riftavyr_audit.stage_watcher import BLOCKER, NOTE, WARNING, evaluate_stage  # noqa: E402
 
 
 def _auth_stage_case(tmp_path: Path, *, authenticated: bool = False):
@@ -720,6 +726,7 @@ def test_skipped_auth_lifecycle_without_identities_is_non_blocking(tmp_path: Pat
 
 def test_real_browser_partial_eligibility_accepts_multiple_timeouts_and_empty_errors():
     from types import SimpleNamespace
+
     from riftavyr_audit.stage_watcher import _is_reusable_browser_partial
 
     class Workspace:

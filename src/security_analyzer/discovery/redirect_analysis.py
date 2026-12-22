@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-from security_analyzer.runtime.binary_resolver import scanner_binary
-
-import ipaddress
 import hashlib
+import ipaddress
 import json
 import os
 import tempfile
@@ -14,8 +12,8 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import requests
 
-from security_analyzer.core.egress import is_trusted_scope_proxy
 from security_analyzer.core.assessment_mode import get_assessment_mode
+from security_analyzer.core.egress import is_trusted_scope_proxy
 from security_analyzer.core.exceptions import ScopeViolationError
 from security_analyzer.core.finding_classifier import classify_all
 from security_analyzer.core.orchestrator import ExecutionContext
@@ -23,8 +21,9 @@ from security_analyzer.core.resource_governor import ResourceLimitExceeded
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
 from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
-from security_analyzer.utils.http_client import ScopedHttpClient
+from security_analyzer.runtime.binary_resolver import scanner_binary
 from security_analyzer.runtime.result_merge import make_item
+from security_analyzer.utils.http_client import ScopedHttpClient
 
 CATCHALL_PROBE_WORDS: tuple[str, ...] = (
     "zzz-notreal-probe-1-xyzabc",

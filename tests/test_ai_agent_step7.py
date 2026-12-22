@@ -76,18 +76,20 @@ def _isolate_approval_history(monkeypatch, tmp_path_factory, _hermetic_environme
 # ============================================================================
 # merged from helpers.py
 # ============================================================================
-import types
-from typing import Any
-from agents import ModelSettings
-from agents.mcp import MCPServer
-from mcp.types import CallToolResult, TextContent
-from mcp.types import Tool as MCPTool
-import security_analyzer.agent_engine.tools.notes.tools as notes_tools
-import security_analyzer.agent_engine.tools.todo.tools as todo_tools
-from security_analyzer.agent_engine.config.settings import ActionApprovalSettings, RuntimeSettings
-from security_analyzer.agent_engine.core import runner
-from security_analyzer.agent_engine.runtime import session_manager
-from security_analyzer.agent_engine.tools.mcp import client as mcp_client
+import types  # noqa: E402
+from typing import Any  # noqa: E402
+
+import security_analyzer.agent_engine.tools.notes.tools as notes_tools  # noqa: E402
+import security_analyzer.agent_engine.tools.todo.tools as todo_tools  # noqa: E402
+from agents import ModelSettings  # noqa: E402
+from agents.mcp import MCPServer  # noqa: E402
+from mcp.types import CallToolResult, TextContent  # noqa: E402
+from mcp.types import Tool as MCPTool  # noqa: E402
+from security_analyzer.agent_engine.config.settings import ActionApprovalSettings, RuntimeSettings  # noqa: E402
+from security_analyzer.agent_engine.tools.mcp import client as mcp_client  # noqa: E402
+
+from security_analyzer.agent_engine.core import runner  # noqa: E402
+from security_analyzer.agent_engine.runtime import session_manager  # noqa: E402
 
 
 # ============================================================================
@@ -235,20 +237,19 @@ back as a tool result and the agent corrects itself on the next turn.
 """
 
 
-import json
-import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from typing import TYPE_CHECKING
+import json  # noqa: E402
+import threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler, HTTPServer  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
 
-import pytest
-from agents import Agent, Runner, function_tool
-from agents.exceptions import ModelBehaviorError
-from agents.models.interface import Model, ModelProvider
-from agents.models.openai_chatcompletions import OpenAIChatCompletionsModel
-from agents.run import RunConfig
-from openai import AsyncOpenAI
-
-from security_analyzer.agent_engine.config.models import _NonStreamingModel
+import pytest  # noqa: E402
+from agents import Agent, Runner, function_tool  # noqa: E402
+from agents.exceptions import ModelBehaviorError  # noqa: E402
+from agents.models.interface import Model, ModelProvider  # noqa: E402
+from agents.models.openai_chatcompletions import OpenAIChatCompletionsModel  # noqa: E402
+from agents.run import RunConfig  # noqa: E402
+from openai import AsyncOpenAI  # noqa: E402
+from security_analyzer.agent_engine.config.models import _NonStreamingModel  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -385,10 +386,9 @@ async def test_unknown_tool_call_kills_the_run_without_the_setting(gateway_url: 
 """Tests for the ``wait_for_user`` yield tool."""
 
 
-from agents.tool_context import ToolContext
-
-from security_analyzer.agent_engine.core.agents import AgentCoordinator
-from security_analyzer.agent_engine.tools.wait_for_user.tool import wait_for_user
+from agents.tool_context import ToolContext  # noqa: E402
+from security_analyzer.agent_engine.core.agents import AgentCoordinator  # noqa: E402
+from security_analyzer.agent_engine.tools.wait_for_user.tool import wait_for_user  # noqa: E402
 
 
 async def _call(context: dict[str, Any]) -> dict[str, Any]:
@@ -475,35 +475,35 @@ async def test_a_stopped_agent_is_left_stopped() -> None:
 """Action approval judging, independent waits, and tool execution boundaries."""
 
 
-import asyncio
-import io
-from types import SimpleNamespace
-from typing import TYPE_CHECKING
-from unittest.mock import AsyncMock, Mock, patch
-from uuid import UUID
+import asyncio  # noqa: E402
+import io  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
+from unittest.mock import AsyncMock, Mock, patch  # noqa: E402
+from uuid import UUID  # noqa: E402
 
-import pytest
-from agents.sandbox.capabilities.tools.apply_patch_tool import SandboxApplyPatchTool
-from agents.sandbox.capabilities.tools.shell_tool import ExecCommandTool, WriteStdinTool
-from agents.sandbox.workspace_paths import WorkspacePathPolicy
-from agents.tool import FunctionTool, invoke_function_tool
-from openai.types.responses import ResponseOutputMessage, ResponseOutputText
-from pydantic import ValidationError
-
-from ai_agent.engine.agent_engine.agents import factory
-from ai_agent.engine.agent_engine.agents.factory import _wrap_exec_command, _wrap_write_stdin
-from security_analyzer.agent_engine.config.settings import (
-    LlmSettings, Settings,
+import pytest  # noqa: E402
+from agents.sandbox.capabilities.tools.apply_patch_tool import SandboxApplyPatchTool  # noqa: E402
+from agents.sandbox.capabilities.tools.shell_tool import ExecCommandTool, WriteStdinTool  # noqa: E402
+from agents.sandbox.workspace_paths import WorkspacePathPolicy  # noqa: E402
+from agents.tool import FunctionTool, invoke_function_tool  # noqa: E402
+from openai.types.responses import ResponseOutputMessage, ResponseOutputText  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
+from security_analyzer.agent_engine.config.settings import (  # noqa: E402
+    LlmSettings,
+    Settings,
 )
-from security_analyzer.agent_engine.core import action_approvals, inputs
-from security_analyzer.agent_engine.core.action_approval_files import script_paths
-from security_analyzer.agent_engine.core.action_approvals import (
+from security_analyzer.agent_engine.core.action_approval_files import script_paths  # noqa: E402
+from security_analyzer.agent_engine.core.action_approvals import (  # noqa: E402
     ActionApprovalGuard,
     LlmJudge,
     build_execution_facts,
 )
-from security_analyzer.agent_engine.tools.mcp.agent_tools import call_mcp
+from security_analyzer.agent_engine.tools.mcp.agent_tools import call_mcp  # noqa: E402
 
+from ai_agent.engine.agent_engine.agents import factory  # noqa: E402
+from ai_agent.engine.agent_engine.agents.factory import _wrap_exec_command, _wrap_write_stdin  # noqa: E402
+from security_analyzer.agent_engine.core import action_approvals, inputs  # noqa: E402
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -1584,14 +1584,14 @@ async def test_first_pass_check_or_failure_runs_full_check(
 # ============================================================================
 """Combined tests from: test_agent_factory_shell.py, test_agent_factory_tool_arguments.py."""
 
-from typing import cast
+from typing import cast  # noqa: E402
 
-from agents.sandbox.capabilities import Shell
-from agents.tool import CustomTool
+from agents.sandbox.capabilities import Shell  # noqa: E402
+from agents.tool import CustomTool  # noqa: E402
+from security_analyzer.agent_engine.config import load_settings  # noqa: E402
+from security_analyzer.agent_engine.tools.notes.tools import list_notes  # noqa: E402
 
-from security_analyzer.agent_engine.config import load_settings
-from security_analyzer.agent_engine.tools.notes.tools import list_notes
-from security_analyzer.agent_engine.tools.reporting.tool import list_reports
+from security_analyzer.agent_engine.tools.reporting.tool import list_reports  # noqa: E402
 
 # ----------------------------------------------------------------------------
 # Merged from test_agent_factory_shell.py
@@ -2090,8 +2090,7 @@ def test_real_tool_schemas_declare_optional_filters_as_nullable() -> None:
 # ============================================================================
 # merged from test_coverage_tool__dedupe.py
 # ============================================================================
-import pytest as _merge_pytest
-
+import pytest as _merge_pytest  # noqa: E402
 
 # ============================================================================
 # merged from test_coverage_tool.py
@@ -2099,12 +2098,12 @@ import pytest as _merge_pytest
 """Tests for the scan coverage ledger."""
 
 
-from concurrent.futures import ThreadPoolExecutor
-from typing import TYPE_CHECKING
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.agent_engine.tools.coverage.tools import (
+from security_analyzer.agent_engine.tools.coverage.tools import (  # noqa: E402
     _list_impl,
     _record_impl,
     _update_impl,
@@ -2401,17 +2400,17 @@ def test_concurrent_records_all_survive_persistence(coverage_store: Path) -> Non
 # ============================================================================
 """Combined tests from: test_dedupe_model.py, test_dedupe_decisions.py."""
 
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock  # noqa: E402
 
-from agents.items import ModelResponse
-from agents.usage import Usage
+from agents.items import ModelResponse  # noqa: E402
+from agents.usage import Usage  # noqa: E402
+from security_analyzer.agent_engine.config import loader  # noqa: E402
+from security_analyzer.agent_engine.config.settings import DedupeSettings  # noqa: E402
+from security_analyzer.agent_engine.report.dedupe import _dedupe_model_settings, resolve_dedupe_model  # noqa: E402
 
-from security_analyzer.agent_engine.config import loader
-from security_analyzer.agent_engine.config.settings import DedupeSettings
-from security_analyzer.agent_engine.report import dedupe
-from security_analyzer.agent_engine.report.dedupe import _dedupe_model_settings, resolve_dedupe_model
-from security_analyzer.agent_engine.report.state import ReportState, get_global_report_state, set_global_report_state
-from security_analyzer.agent_engine.tools.reporting.tool import _do_create
+from security_analyzer.agent_engine.report import dedupe  # noqa: E402
+from security_analyzer.agent_engine.report.state import ReportState, get_global_report_state, set_global_report_state  # noqa: E402
+from security_analyzer.agent_engine.tools.reporting.tool import _do_create  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -2776,12 +2775,11 @@ async def test_dedupe_id_is_matched_without_truncation(monkeypatch: pytest.Monke
 """Tests for budget enforcement in ReportUsageHooks."""
 
 
-from typing import TYPE_CHECKING
-from unittest.mock import MagicMock, patch
+from typing import TYPE_CHECKING  # noqa: E402
+from unittest.mock import MagicMock, patch  # noqa: E402
 
-import pytest
-
-from security_analyzer.agent_engine.core.hooks import (
+import pytest  # noqa: E402
+from security_analyzer.agent_engine.core.hooks import (  # noqa: E402
     BudgetExceededError,
     ReportUsageHooks,
     recomputed_budget_flags,
@@ -3009,11 +3007,10 @@ async def test_no_turn_limit_no_notice() -> None:
 """Tests for pure input builders in security_analyzer.agent_engine.core.inputs."""
 
 
-from itertools import pairwise
+from itertools import pairwise  # noqa: E402
 
-import litellm
-
-from security_analyzer.agent_engine.core.inputs import (
+import litellm  # noqa: E402
+from security_analyzer.agent_engine.core.inputs import (  # noqa: E402
     build_root_task,
     build_scan_targets,
     build_scope_context,

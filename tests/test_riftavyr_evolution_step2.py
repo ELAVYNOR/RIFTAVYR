@@ -43,12 +43,11 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import copy
-import json
-import shutil
-import tempfile
-import unittest
-
+import copy  # noqa: E402
+import json  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
+import unittest  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_step2_reasoning.py

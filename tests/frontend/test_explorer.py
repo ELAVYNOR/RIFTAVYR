@@ -48,17 +48,17 @@ class FileContractTests(unittest.TestCase):
             self.assertTrue(any("invalid id" in error for error in errors), repr(bad))
 
     def test_duplicate_ids_and_non_plain_names_are_rejected(self):
-        dup = state(); dup["files"][1]["id"] = dup["files"][0]["id"]
+        dup = state(); dup["files"][1]["id"] = dup["files"][0]["id"]  # noqa: E702
         self.assertTrue(any("duplicated" in e for e in contracts.validate_demo_state(dup)))
         for name in ("../x.json", "a/b.txt", "a\\b.txt", ""):
-            broken = state(); broken["files"][0]["name"] = name
+            broken = state(); broken["files"][0]["name"] = name  # noqa: E702
             self.assertTrue(contracts.validate_demo_state(broken), repr(name))
 
     def test_directories_must_be_virtual_labels(self):
         for bad in ("/etc", "../x", "a//b", "A", "a/b/c/d/e", "C:\\x", "a b"):
-            broken = state(); broken["files"][0]["dir"] = bad
+            broken = state(); broken["files"][0]["dir"] = bad  # noqa: E702
             self.assertTrue(contracts.validate_demo_state(broken), repr(bad))
-        ok = state(); ok["files"][0]["dir"] = "a/b/c"
+        ok = state(); ok["files"][0]["dir"] = "a/b/c"  # noqa: E702
         self.assertEqual(contracts.validate_demo_state(ok), [])
 
     def test_status_confirmation_and_report_references_are_checked(self):
@@ -68,7 +68,7 @@ class FileContractTests(unittest.TestCase):
                        lambda d: d["history"][0].update(reports=[{"label": "x", "file": "nope"}]),
                        lambda d: d["history"][0].update(reports="x"),
                        lambda d: d["history"][0].update(components=[{"id": "ghost", "status": "healthy"}])):
-            broken = state(); mutate(broken)
+            broken = state(); mutate(broken)  # noqa: E702
             self.assertTrue(contracts.validate_demo_state(broken))
 
     def test_content_fixture_must_match_metadata(self):
@@ -82,7 +82,7 @@ class FileContractTests(unittest.TestCase):
             "bad key": lambda c: c["files"].update({"../x": {"mime": "text/plain", "encoding": "text", "content": "x"}}),
         }
         for name, mutate in cases.items():
-            c = copy.deepcopy(content()); mutate(c)
+            c = copy.deepcopy(content()); mutate(c)  # noqa: E702
             self.assertTrue(contracts.validate_demo_files(s, c), name)
         self.assertTrue(contracts.validate_demo_files(s, []))
 
@@ -132,7 +132,7 @@ class FileApiTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        cls.server.shutdown(); cls.server.server_close(); cls.thread.join(timeout=5)
+        cls.server.shutdown(); cls.server.server_close(); cls.thread.join(timeout=5)  # noqa: E702
 
     def req(self, path, method="GET"):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
@@ -282,7 +282,7 @@ class ExplorerBrowserTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        cls.server.shutdown(); cls.server.server_close(); cls.thread.join(timeout=5)
+        cls.server.shutdown(); cls.server.server_close(); cls.thread.join(timeout=5)  # noqa: E702
 
     def dom(self, path, size="1280,1400"):
         import os

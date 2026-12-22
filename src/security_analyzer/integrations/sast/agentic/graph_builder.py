@@ -5,7 +5,12 @@ from typing import Any
 
 from security_analyzer.integrations.sast.agentic import route_analysis
 from security_analyzer.integrations.sast.agentic.graph_schema import (
-    GRAPH_SCHEMA_VERSION, SINK_NODE_TYPE, location, make_edge, make_node)
+    GRAPH_SCHEMA_VERSION,
+    SINK_NODE_TYPE,
+    location,
+    make_edge,
+    make_node,
+)
 from security_analyzer.integrations.sast.agentic.graph_validator import prune_invalid
 
 ANALYZED_LANGUAGES = frozenset({"python", "javascript", "typescript"})
@@ -86,7 +91,7 @@ def build_graph(*, scan_id: str, inventory: dict[str, Any], analyses: dict[str, 
             continue
         chain = [add_n(_fn_node(f["file"], name, analyses)) for name in f["call_chain"]]
         add_e(make_edge("calls", rid, chain[0], endpoint=f["route"], confidence=0.7))
-        for a, b in zip(chain, chain[1:]):
+        for a, b in zip(chain, chain[1:], strict=False):
             add_e(make_edge("calls", a, b, endpoint=f["route"], confidence=0.7))
         for o in f["origins"]:
             uid = add_n(make_node("user_input", f"{f['route']}:{o}", label=o, loc=location(f["file"], f["line"]),

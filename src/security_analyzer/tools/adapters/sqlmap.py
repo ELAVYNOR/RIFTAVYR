@@ -16,8 +16,8 @@ from security_analyzer.agent_runtime.contracts import AgentRole
 from security_analyzer.core.stage_registry import StageResult, StageStatus
 from security_analyzer.models.asset import make_asset_id
 from security_analyzer.models.finding import FindingRecord, Severity, Verdict
-from security_analyzer.runtime.stage_tool_client import StageToolClient
 from security_analyzer.runtime.stage_task_journal import append_task_state, latest_task_states, read_jsonl_rows
+from security_analyzer.runtime.stage_tool_client import StageToolClient
 from security_analyzer.tools.adapters.base import StageAdapter
 from security_analyzer.utils.redaction import scrub_text
 
@@ -54,7 +54,7 @@ def _redact_output(output: str) -> str:
 
 
 def _candidate_id(url: str, method: str, parameter: str, location: str = "query") -> str:
-    material = f"{method.upper()}|{url}|{location}|{parameter}".encode("utf-8")
+    material = f"{method.upper()}|{url}|{location}|{parameter}".encode()
     return "sqlmap_" + hashlib.sha256(material).hexdigest()[:20]
 
 
@@ -85,7 +85,7 @@ def _add_candidate(
         ):
             return
         decision = scope_engine.evaluate_url(url, check_dns=check_dns)
-    except Exception:
+    except Exception:  # noqa: BLE001
         return
     if not getattr(decision, "allowed", False):
         return
@@ -199,7 +199,7 @@ def _browser_har_requests(ctx) -> list[dict[str, Any]]:
             continue
         try:
             har = ctx.workspace.read_json(har_ref)
-        except Exception:
+        except Exception:  # noqa: BLE001,S112
             continue
         entries = (har.get("log", {}) or {}).get("entries", []) if isinstance(har, dict) else []
         if not isinstance(entries, list):

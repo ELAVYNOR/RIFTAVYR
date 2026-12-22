@@ -3,7 +3,8 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from ai_agent.orchestration.delegation import DelegationError, DelegationScheduler as _CentralScheduler
+from ai_agent.orchestration.delegation import DelegationError
+from ai_agent.orchestration.delegation import DelegationScheduler as _CentralScheduler
 from security_analyzer.exploitation.contracts import CATEGORY_WORKER
 
 __all__ = ["DelegationError", "DelegationScheduler"]

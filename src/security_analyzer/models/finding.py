@@ -3,11 +3,11 @@ from __future__ import annotations
 import uuid
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     CRITICAL = "CRITICAL"
     HIGH = "HIGH"
     MEDIUM = "MEDIUM"
@@ -15,7 +15,7 @@ class Severity(str, Enum):
     INFO = "INFO"
 
 
-class Verdict(str, Enum):
+class Verdict(StrEnum):
     CONFIRMED = "CONFIRMED"
     LIKELY = "LIKELY"
     NEEDS_HUMAN_REVIEW = "NEEDS_HUMAN_REVIEW"

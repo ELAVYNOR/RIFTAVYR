@@ -369,8 +369,8 @@ async def list_sitemap(ctx: RunContextWrapper, prefix: str | None = None) -> str
         for row in rows:
             url = str(row.get("url") or row.get("path") or "") if isinstance(row, dict) else ""
             if url.startswith(("http://", "https://")):
-                try: engine.enforce_url(url, check_dns=True)
-                except Exception: continue
+                try: engine.enforce_url(url, check_dns=True)  # noqa: E701
+                except Exception: continue  # noqa: E701
             safe.append(row)
         return json.dumps({"entries": safe}, ensure_ascii=False)
     except Exception as exc:

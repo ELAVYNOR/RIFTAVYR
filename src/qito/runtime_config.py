@@ -6,7 +6,6 @@ transport, provider, model, or browser profile.
 """
 from __future__ import annotations
 
-import os
 import math
 import re
 from dataclasses import dataclass
@@ -47,7 +46,7 @@ class AIExecutionSettings:
     browser: BrowserTransportSettings = BrowserTransportSettings()
     source: str = ""
 
-    def validate(self) -> "AIExecutionSettings":
+    def validate(self) -> AIExecutionSettings:
         if not isinstance(self.enabled, bool):
             raise ValueError("ai.enabled must be a boolean")
         if self.transport not in _TRANSPORTS:

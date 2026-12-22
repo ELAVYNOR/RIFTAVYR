@@ -6,10 +6,7 @@ added only when their upstream asset and integrity metadata are known.
 from __future__ import annotations
 
 import hashlib
-import os
-import shutil
 import tarfile
-import tempfile
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -29,7 +26,7 @@ def download_verified(url: str, destination: Path, *, sha256: str, max_bytes: in
     digest = hashlib.sha256()
     total = 0
     try:
-        with urllib.request.urlopen(url, timeout=30) as response, destination.open("wb") as output:
+        with urllib.request.urlopen(url, timeout=30) as response, destination.open("wb") as output:  # noqa: S310
             if urlparse(response.geturl()).scheme != "https":
                 raise ReleaseInstallError("Release download redirected away from HTTPS.")
             while chunk := response.read(1024 * 1024):
@@ -64,7 +61,7 @@ def safe_extract(
                 target = (destination / member.filename).resolve()
                 if target != root and root not in target.parents:
                     raise ReleaseInstallError("Archive contains a path traversal entry.")
-            bundle.extractall(destination)
+            bundle.extractall(destination)  # noqa: S202
         return
     if tarfile.is_tarfile(archive):
         with tarfile.open(archive, "r:*") as bundle:

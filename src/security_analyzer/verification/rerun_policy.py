@@ -6,7 +6,7 @@ runs automatically within scope. Tracks how many reruns changed a verdict.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from security_analyzer.verification import replay_methods
 

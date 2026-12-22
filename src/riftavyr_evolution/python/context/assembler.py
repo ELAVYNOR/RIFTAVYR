@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
-from contextlib import closing
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -45,7 +45,7 @@ def load_executions(db_path: str | Path, limit: int = 500) -> list[dict[str, Any
     with closing(open_ro(db_path)) as conn:
         cols = _columns(conn, "executions")
         want = [c for c in ("execution_id", "run_id", "scan_id", "target_id", "analyzer_version", "observed_at", "status", "completeness", "stages_json") if c in cols]
-        rows = conn.execute(f"SELECT {', '.join(want)} FROM executions ORDER BY observed_at DESC LIMIT ?", (limit,)).fetchall()
+        rows = conn.execute(f"SELECT {', '.join(want)} FROM executions ORDER BY observed_at DESC LIMIT ?", (limit,)).fetchall()  # noqa: S608
     return [dict(r) for r in rows]
 
 

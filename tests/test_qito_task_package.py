@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 from pathlib import Path
 
 import pytest
@@ -84,6 +83,5 @@ def test_store_writes_private_files_and_cleans_up(tmp_path: Path):
 def test_store_refuses_delete_outside_root(tmp_path: Path):
     outside = tmp_path / "outside.json"
     outside.write_text("{}")
-    with TaskPackageStore(tmp_path / "packages") as store:
-        with pytest.raises(ValueError, match="outside"):
-            store.delete(outside)
+    with TaskPackageStore(tmp_path / "packages") as store, pytest.raises(ValueError, match="outside"):
+        store.delete(outside)

@@ -39,17 +39,21 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import asyncio
-import json
+import asyncio  # noqa: E402
+import json  # noqa: E402
 
-from ai_agent.contracts.memory import MemoryScope
-from ai_agent.core.errors import InvalidRequestError
-from ai_agent.memory.sqlite_store import SQLiteMemoryStore
-from ai_agent.models import price_overrides
-from ai_agent.models.provider_catalog import (
-    LOCAL_HOSTS, PROVIDERS, allowed_ai_hosts, provider_for_host, resolve_custom_host,
+from ai_agent.contracts.memory import MemoryScope  # noqa: E402
+from ai_agent.core.errors import InvalidRequestError  # noqa: E402
+from ai_agent.memory.sqlite_store import SQLiteMemoryStore  # noqa: E402
+from ai_agent.models import price_overrides  # noqa: E402
+from ai_agent.models.provider_catalog import (  # noqa: E402
+    LOCAL_HOSTS,
+    PROVIDERS,
+    allowed_ai_hosts,
+    provider_for_host,
+    resolve_custom_host,
 )
-from ai_agent.planning.task_planner import TaskPlanner
+from ai_agent.planning.task_planner import TaskPlanner  # noqa: E402
 
 
 def run(coro):
@@ -256,11 +260,11 @@ class TestPriceOverrides:
 
 class TestProviderCatalog:
     def test_loopback_always_allowed(self):
-        assert LOCAL_HOSTS <= allowed_ai_hosts()
+        assert allowed_ai_hosts() >= LOCAL_HOSTS
 
     def test_every_provider_host_is_allowed_and_resolves_back(self):
         hosts = allowed_ai_hosts()
-        for name, spec in PROVIDERS.items():
+        for _name, spec in PROVIDERS.items():
             for h in spec.hosts:
                 assert h in hosts
                 assert provider_for_host(h) is not None

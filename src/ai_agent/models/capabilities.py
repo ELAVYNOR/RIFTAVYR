@@ -31,7 +31,7 @@ class ModelCapabilityProfile:
         supports_json_mode: bool | None = None,
         reasoning_mode: str | None = None,
         json_reliability: str | None = None,
-    ) -> "ModelCapabilityProfile":
+    ) -> ModelCapabilityProfile:
         updates = {
             k: v
             for k, v in {

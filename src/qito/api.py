@@ -1,30 +1,37 @@
 """Central QITO controller: the single public entry point. Delegates; implements no algorithms."""
 from __future__ import annotations
 
-import os
 import asyncio
 import dataclasses
+import os
 import threading
 import time
 import uuid
 from contextlib import ExitStack
 from typing import Any
 
+from . import gateway as _gw
 from . import receipt as rc
 from .adapters import application_scope, get_adapter, limits_override, register_adapter
-from .adapters.hooks import current_app
 from .adapters.base import ApplicationAdapter
+from .adapters.hooks import current_app
 from .config import QitoSettings
-from .runtime_config import AIExecutionSettings, load_ai_execution_settings
-from .credentials import CredentialResolutionError, CredentialResolver
 from .context.budgeting import build_budget
 from .contracts import QitoMode, QitoRequest, QitoResult, TaskType
+from .credentials import CredentialResolver
 from .engine import QitoEngine, get_engine, reset_engine, use_engine
-from . import gateway as _gw
+from .executor import (
+    ExecutionRequest,
+    ExecutionResult,
+    ExecutionRoute,
+    GovernedStream,
+    QitoExecutionError,
+    QitoExecutor,
+)
 from .gateway import QitoGatewayError, capture
 from .policies import QitoConfig, policy_for
 from .provider_adapter import ProviderAdapter
-from .executor import ExecutionRequest, ExecutionResult, ExecutionRoute, GovernedStream, QitoExecutionError, QitoExecutor
+from .runtime_config import AIExecutionSettings, load_ai_execution_settings
 from .transport import TransportRegistry
 
 
@@ -70,7 +77,7 @@ class QITO:
         for a in adapters:
             register_adapter(a)
 
-    def scoped(self) -> "QITO":
+    def scoped(self) -> QITO:
         """Share engines and policy while keeping this host's transport registry private."""
         clone = QITO(settings=self.settings, ai_settings=self.ai_settings)
         clone._engines, clone._lock = self._engines, self._lock

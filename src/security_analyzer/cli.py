@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib.metadata
 import importlib.util
 import inspect
@@ -15,9 +16,9 @@ from pathlib import Path
 from typing import Any
 
 from security_analyzer.core.env_loader import load_env_file
+from security_analyzer.core.exceptions import SecurityAnalyzerError
 from security_analyzer.core.installer.cli_install import add_install_parser, run_install_command
 from security_analyzer.core.installer.registry import PROFILES
-from security_analyzer.core.exceptions import SecurityAnalyzerError
 from security_analyzer.core.stage_registry import DEFAULT_STAGE_DEFINITIONS, STAGE_DEFINITIONS
 from security_analyzer.core.workspace import WorkspaceManager
 from security_analyzer.main import execute_scan, load_settings, resolve_settings_path, resume_scan, run_doctor
@@ -397,13 +398,13 @@ def build_parser() -> argparse.ArgumentParser:
     history_p.add_argument("--limit", type=int, default=None)
     history_p.add_argument("--offset", type=int, default=0)
     compare_p = sub.add_parser("compare", help="Compare current assessment with baseline")
-    compare_p.add_argument("--scan-id", required=True); compare_p.add_argument("--baseline", required=True)
-    compare_p.add_argument("--settings", type=Path, default=Path("config/settings.yaml")); compare_p.add_argument("--output-root", default=None)
+    compare_p.add_argument("--scan-id", required=True); compare_p.add_argument("--baseline", required=True)  # noqa: E702
+    compare_p.add_argument("--settings", type=Path, default=Path("config/settings.yaml")); compare_p.add_argument("--output-root", default=None)  # noqa: E702
     export_p = sub.add_parser("export", help="Export assessment with integrity manifest")
-    export_p.add_argument("--scan-id", required=True); export_p.add_argument("--destination", type=Path, required=True)
-    export_p.add_argument("--settings", type=Path, default=Path("config/settings.yaml")); export_p.add_argument("--output-root", default=None)
+    export_p.add_argument("--scan-id", required=True); export_p.add_argument("--destination", type=Path, required=True)  # noqa: E702
+    export_p.add_argument("--settings", type=Path, default=Path("config/settings.yaml")); export_p.add_argument("--output-root", default=None)  # noqa: E702
     import_p = sub.add_parser("import", help="Import and verify an assessment archive")
-    import_p.add_argument("--archive", type=Path, required=True); import_p.add_argument("--output-root", default="output")
+    import_p.add_argument("--archive", type=Path, required=True); import_p.add_argument("--output-root", default="output")  # noqa: E702
     return parser
 
 
@@ -450,18 +451,18 @@ def _run_verify(args: argparse.Namespace) -> int:
 
 def _run_verify_project(args: argparse.Namespace) -> int:
     from riftavyr_audit.project_verifier import ProjectVerifier
-    if not 1 <= args.test_timeout <= 86400: raise ValueError("--test-timeout must be 1..86400")
+    if not 1 <= args.test_timeout <= 86400: raise ValueError("--test-timeout must be 1..86400")  # noqa: E701
     result = ProjectVerifier(args.root).verify(run_tests=args.run_tests, test_timeout=args.test_timeout)
     print(f"RIFTAVYR PROJECT VERIFICATION: {result['status']}")
-    for row in result["checks"]: print(f"[{row['status']}] {row['id']}: {row['detail']}")
+    for row in result["checks"]: print(f"[{row['status']}] {row['id']}: {row['detail']}")  # noqa: E701
     return 0 if result["status"] == "PASSED" else 1
 
 
 def _run_history(args: argparse.Namespace) -> int:
     from security_analyzer.reporting.run_history import RunHistory
-    settings=load_settings(args.settings); root=args.output_root or str(settings.get("output_root","output"))
+    settings=load_settings(args.settings); root=args.output_root or str(settings.get("output_root","output"))  # noqa: E702
     rows=RunHistory(root).list_runs(args.limit, offset=args.offset)
-    print(json.dumps({"count":len(rows),"assessments":rows},indent=2,sort_keys=True)); return 0
+    print(json.dumps({"count":len(rows),"assessments":rows},indent=2,sort_keys=True)); return 0  # noqa: E702
 
 
 def _run_compare(args: argparse.Namespace) -> int:
@@ -470,18 +471,18 @@ def _run_compare(args: argparse.Namespace) -> int:
     baseline=_workspace_for_scan(args.baseline,args.settings,args.output_root)
     result=RunComparison().compare(current.read_json("reports/security_report.json"),baseline.read_json("reports/security_report.json"))
     current.write_json_atomic("reports/run_comparison.json",result)
-    print(json.dumps(result,indent=2,sort_keys=True)); return 0
+    print(json.dumps(result,indent=2,sort_keys=True)); return 0  # noqa: E702
 
 
 def _run_export(args: argparse.Namespace) -> int:
     from security_analyzer.reporting.assessment_state import AssessmentState
     workspace=_workspace_for_scan(args.scan_id,args.settings,args.output_root)
-    print(json.dumps(AssessmentState().export(workspace.scan_dir,args.destination),indent=2,sort_keys=True)); return 0
+    print(json.dumps(AssessmentState().export(workspace.scan_dir,args.destination),indent=2,sort_keys=True)); return 0  # noqa: E702
 
 
 def _run_import(args: argparse.Namespace) -> int:
     from security_analyzer.reporting.assessment_state import AssessmentState
-    print(json.dumps(AssessmentState().import_archive(args.archive,args.output_root),indent=2,sort_keys=True)); return 0
+    print(json.dumps(AssessmentState().import_archive(args.archive,args.output_root),indent=2,sort_keys=True)); return 0  # noqa: E702
 
 
 def _run_status(args: argparse.Namespace) -> int:
@@ -738,10 +739,8 @@ def _install_cancel_handlers() -> None:
     def raise_interrupt(_signum, _frame):
         raise KeyboardInterrupt
 
-    try:
+    with contextlib.suppress(ValueError, OSError):
         signal.signal(signal.SIGTERM, raise_interrupt)
-    except (ValueError, OSError):
-        pass
 
 
 def _normalize_argv(argv: list[str] | None) -> list[str]:
@@ -1008,9 +1007,7 @@ def _doctor_fixes(*, dry_run: bool) -> list[dict[str, str]]:
         dest_path = root / destination
         if dest_path.exists():
             record(destination, "skipped", "already exists")
-        elif not example_file.is_file():
-            record(destination, "manual", example_error)
-        elif example_data is None:
+        elif not example_file.is_file() or example_data is None:
             record(destination, "manual", example_error)
         elif not isinstance(example_data, dict) or not isinstance(example_data.get(key), dict):
             record(destination, "manual", f"section '{key}' missing or invalid in config/example.yaml")
@@ -1332,12 +1329,12 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.command == "stages":
             return _run_stages(args.scan_id, args.settings, args.output_root)
-        if args.command == "verify": return _run_verify(args)
-        if args.command == "verify-project": return _run_verify_project(args)
-        if args.command == "history": return _run_history(args)
-        if args.command == "compare": return _run_compare(args)
-        if args.command == "export": return _run_export(args)
-        if args.command == "import": return _run_import(args)
+        if args.command == "verify": return _run_verify(args)  # noqa: E701
+        if args.command == "verify-project": return _run_verify_project(args)  # noqa: E701
+        if args.command == "history": return _run_history(args)  # noqa: E701
+        if args.command == "compare": return _run_compare(args)  # noqa: E701
+        if args.command == "export": return _run_export(args)  # noqa: E701
+        if args.command == "import": return _run_import(args)  # noqa: E701
 
         parser.error(f"Unsupported command: {args.command}")
         return 2

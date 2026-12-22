@@ -1,10 +1,7 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from types import SimpleNamespace
-
-import pytest
 
 
 def test_stage22_source_runtime_correlates_more_than_old_caps_and_long_routes():

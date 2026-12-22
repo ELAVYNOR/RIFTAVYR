@@ -34,7 +34,7 @@ class PreviewServerTests(unittest.TestCase):
 
     def test_binds_loopback_only(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
-        for host in ("0.0.0.0", "192.168.1.5", "example.com", ""):
+        for host in ("0.0.0.0", "192.168.1.5", "example.com", ""):  # noqa: S104
             with self.assertRaises(ValueError):
                 PreviewServer(host, 0)
 

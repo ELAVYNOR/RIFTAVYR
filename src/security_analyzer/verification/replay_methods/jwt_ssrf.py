@@ -5,7 +5,9 @@ import json
 
 from security_analyzer.verification.replay_methods import ReplayMethodSpec, register
 from security_analyzer.verification.verification_toolbox import (
-    VerificationOutcome, VerificationResult, out_of_band_confirmation,
+    VerificationOutcome,
+    VerificationResult,
+    out_of_band_confirmation,
 )
 
 

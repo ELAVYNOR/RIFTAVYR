@@ -222,7 +222,7 @@ class SessionManager:
                 )
                 self.cleanup(session_id)
                 recovered.append(self.get(session_id))
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 # Do not mutate the terminal state or discard container metadata.
                 # That metadata is required for an operator or later retry.
                 try:
@@ -232,7 +232,7 @@ class SessionManager:
                         recovery_error_code=type(exc).__name__,
                     )
                     recovered.append(updated)
-                except Exception:
+                except Exception:  # noqa: BLE001
                     recovered.append(record)
         return recovered
 

@@ -3,9 +3,6 @@
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-from ai_agent.integrations.qito import messages as _qito_messages
-
 import asyncio
 import contextlib
 import inspect
@@ -42,6 +39,7 @@ from openai.types.responses import (
 from openai.types.responses.response_usage import ResponseUsage
 from openai.types.shared import Reasoning
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.agents.prompt import CACHE_POINT
 from ai_agent.engine.agent_engine.config import codex
 from ai_agent.engine.agent_engine.config.loader import load_settings
@@ -49,6 +47,7 @@ from ai_agent.engine.agent_engine.config.tool_call_arguments import repair_input
 from ai_agent.engine.agent_engine.config.tool_call_ids import TurnCallIdRewriter, dedupe_input
 from ai_agent.engine.agent_engine.config.tool_call_limits import TurnToolCallLimiter
 from ai_agent.engine.agent_engine.llm import request_log
+from ai_agent.integrations.qito import messages as _qito_messages
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator

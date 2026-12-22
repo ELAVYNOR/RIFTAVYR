@@ -13,6 +13,8 @@ import weakref
 from pathlib import Path
 from typing import Any, Iterator
 
+from ai.guard import grounding, parse_json_object
+
 from ai_agent import api
 from ai_agent.config.schema import (
     AIAgentConfig,
@@ -47,8 +49,6 @@ from ai_agent.providers.sync import (
     SyncPolicy,
     SyncProviderAdapter,
 )
-
-from ai.guard import grounding, parse_json_object
 
 CONFIG_NAME = "ai.json"
 PROJECT = "riftavyr_evolution"
@@ -109,7 +109,7 @@ class EvolutionPolicy(SyncPolicy):
     """Evolution-owned budget, schema, grounding and legacy usage policy."""
 
     def __init__(self) -> None:
-        self.inflight: dict[str, tuple[ModelRequest, "EvolutionModelRouter", threading.Event]] = {}
+        self.inflight: dict[str, tuple[ModelRequest, EvolutionModelRouter, threading.Event]] = {}
 
     def request(self, request_id: str) -> ModelRequest | None:
         entry = self.inflight.get(request_id)
@@ -119,7 +119,7 @@ class EvolutionPolicy(SyncPolicy):
                 entry = self.inflight.get(base)
         return entry[0] if entry is not None else None
 
-    def router_for(self, request: ModelRequest) -> "EvolutionModelRouter":
+    def router_for(self, request: ModelRequest) -> EvolutionModelRouter:
         for original, router, _ in tuple(self.inflight.values()):
             if original is request:
                 return router
@@ -400,7 +400,7 @@ class EvolutionModelRouter:
         if lease is not None:
             lease.release()
 
-    def __enter__(self) -> "EvolutionModelRouter":
+    def __enter__(self) -> EvolutionModelRouter:
         if self._closed:
             raise RuntimeError("EvolutionModelRouter is closed")
         return self

@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -50,7 +50,7 @@ class HTTPRequest:
         if any(ch in self.url for ch in "\r\n\x00"):
             raise ValueError("Request URL contains control characters")
         try:
-            parsed.port
+            parsed.port  # noqa: B018
         except ValueError as exc:
             raise ValueError("Request URL contains an invalid port") from exc
         if len(self.url) > 8192 or len(self.headers) > 128 or len(self.body) > 1024 * 1024:

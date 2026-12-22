@@ -7,7 +7,7 @@ import importlib as _importlib
 
 _policy = _importlib.import_module(".policy", __name__)
 
-from security_analyzer.qito_integration import register as _register_qito
+from security_analyzer.qito_integration import register as _register_qito  # noqa: E402
 
 _register_qito()
 

@@ -5,6 +5,7 @@ artifacts contain only redacted, agent-safe representations.
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
@@ -140,10 +141,8 @@ class UnifiedEvidenceStore:
         self.normalized_dir = self.base_dir / "normalized"
         for directory in (self.base_dir, self.private_dir, self.normalized_dir):
             directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-            try:
+            with contextlib.suppress(OSError):
                 os.chmod(directory, 0o700)
-            except OSError:
-                pass
         self.db_path = Path(workspace.resolve_path(self.DB_RELATIVE_PATH))
         self.db_path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         self._lock = threading.RLock()
@@ -233,19 +232,13 @@ class UnifiedEvidenceStore:
                 stream.flush()
                 os.fsync(stream.fileno())
             os.replace(temp_name, path)
-            try:
+            with contextlib.suppress(OSError):
                 os.chmod(path, 0o600)
-            except OSError:
-                pass
         except Exception:
-            try:
+            with contextlib.suppress(OSError):
                 os.close(fd)
-            except OSError:
-                pass
-            try:
+            with contextlib.suppress(OSError):
                 os.unlink(temp_name)
-            except OSError:
-                pass
             raise
 
     def ingest(
@@ -446,7 +439,7 @@ class UnifiedEvidenceStore:
                 "reason": "verified",
                 "observed_sha256": observed_hash,
             }
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return {"valid": False, "reason": type(exc).__name__, "observed_sha256": ""}
 
     def confidence_trail(self, basis: dict[str, Any]) -> list[dict[str, Any]]:
@@ -460,7 +453,7 @@ class UnifiedEvidenceStore:
                 envelope = self.get(str(eid))
                 out.append({"evidence_id": eid, "envelope": envelope.to_dict(),
                             "verify": self.verify(str(eid))})
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 out.append({"evidence_id": eid, "error": str(exc)[:200]})
         return out
 
@@ -478,7 +471,7 @@ class UnifiedEvidenceStore:
                 values.append(str(value))
         with self._lock:
             rows = self._db.execute(
-                f"SELECT evidence_id FROM unified_evidence WHERE {' AND '.join(clauses)} "
+                f"SELECT evidence_id FROM unified_evidence WHERE {' AND '.join(clauses)} "  # noqa: S608
                 "ORDER BY created_at,evidence_id LIMIT ?", (*values, limit)
             ).fetchall()
         return [self.get(row["evidence_id"]) for row in rows]
@@ -530,7 +523,7 @@ class UnifiedEvidenceStore:
                 self._db.close()
                 self._secure_permissions()
 
-    def __enter__(self) -> "UnifiedEvidenceStore":
+    def __enter__(self) -> UnifiedEvidenceStore:
         return self
 
     def __exit__(self, exc_type, exc, tb) -> None:

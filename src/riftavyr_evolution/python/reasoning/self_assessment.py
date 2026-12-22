@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from context.code_index import disconnected, duplicated, callers_of, tests_for
+from context.code_index import callers_of, disconnected, duplicated, tests_for
 from memory.store import MemoryStore
 
 PRIOR_SUCCESS = 0.5

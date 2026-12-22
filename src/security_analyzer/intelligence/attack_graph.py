@@ -60,14 +60,14 @@ def _safe_url(value: Any) -> str:
         netloc = host + (f":{port}" if port else "")
         # Query values and fragments are intentionally omitted from graph URLs.
         return urlunsplit((parsed.scheme.lower(), netloc, parsed.path or "/", "", ""))
-    except Exception:
+    except Exception:  # noqa: BLE001
         return ""
 
 
 def _host(value: Any) -> str:
     try:
         return (urlsplit(_text(value, 2048)).hostname or "").lower().rstrip(".")
-    except Exception:
+    except Exception:  # noqa: BLE001
         return ""
 
 
@@ -169,7 +169,7 @@ class AttackSurfaceGraph:
 
         chains: list[dict[str, Any]] = []
         for endpoint_id, hypotheses in sorted(by_endpoint.items()):
-            categories = {item["category"] for item in hypotheses}
+            {item["category"] for item in hypotheses}
             for rule_id, prerequisites, outcomes in _CHAIN_RULES:
                 left = [item for item in hypotheses if item["category"] in prerequisites]
                 right = [item for item in hypotheses if item["category"] in outcomes]

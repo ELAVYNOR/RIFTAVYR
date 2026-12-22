@@ -9,13 +9,12 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runtime_paths import project_paths, runtime_file  # noqa: E402
-
 from config_contract import load_contract  # noqa: E402
 from context.code_index import build_index  # noqa: E402
 from evolution import source_intel  # noqa: E402
 from evolution.ledger import Ledger  # noqa: E402
 from evolution.pipeline import evolve  # noqa: E402
+from runtime_paths import project_paths, runtime_file  # noqa: E402
 
 
 def main() -> int:

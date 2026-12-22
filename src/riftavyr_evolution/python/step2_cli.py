@@ -9,8 +9,6 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runtime_paths import project_paths, runtime_file  # noqa: E402
-
 from ai.router import ModelRouter  # noqa: E402
 from config_contract import load_contract  # noqa: E402
 from context.assembler import load_root_causes  # noqa: E402
@@ -20,6 +18,7 @@ from memory.store import MemoryStore  # noqa: E402
 from reasoning.ai_reasoner import reason_over  # noqa: E402
 from reasoning.planner import build_plan, write_plan  # noqa: E402
 from reasoning.self_assessment import assess  # noqa: E402
+from runtime_paths import project_paths, runtime_file  # noqa: E402
 
 
 def _paths(root: Path, db: str | None) -> tuple[Path, Path]:

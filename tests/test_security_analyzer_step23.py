@@ -46,18 +46,18 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/5: test_agentic_sast.py
 # ==========================================================================
-import json
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.integrations.sast.agentic import run_agentic_analysis
-from security_analyzer.integrations.sast.agentic.validation import import_sarif
-import argparse
-import io
-import json as json__51_resume_pinning_and_stag
-from pathlib import Path as Path__51_resume_pinning_and_stag
-from security_analyzer import cli
-from security_analyzer.core.orchestrator import PipelineOrchestrator
-from security_analyzer.ui.plain import PlainProgress
+import argparse  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+import json as json__51_resume_pinning_and_stag  # noqa: E402
+from pathlib import Path as Path__51_resume_pinning_and_stag  # noqa: E402
 
+from security_analyzer import cli  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.integrations.sast.agentic import run_agentic_analysis  # noqa: E402
+from security_analyzer.integrations.sast.agentic.validation import import_sarif  # noqa: E402
+from security_analyzer.ui.plain import PlainProgress  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_45_sast_and_supply_chain.py
@@ -164,8 +164,8 @@ def test_reconciliation_receives_source_findings(tmp_path):
 # ==========================================================================
 # Source section 2/5: test_step2_sast_interprocedural.py
 # ==========================================================================
-from security_analyzer.integrations.sast.agentic.source_sink import analyze_python, trace_flows
-from security_analyzer.integrations.sast.agentic.call_graph import build_call_graph
+from security_analyzer.integrations.sast.agentic.call_graph import build_call_graph  # noqa: E402
+from security_analyzer.integrations.sast.agentic.source_sink import analyze_python, trace_flows  # noqa: E402
 
 
 def test_cross_file_multi_hop_source_to_sink_is_traced():
@@ -255,7 +255,7 @@ urlpatterns = [path("accounts/<int:pk>/", account_view, name="account")]
 # ==========================================================================
 # Source section 3/5: test_step3_sast_workflow.py
 # ==========================================================================
-from security_analyzer.integrations.sast.agentic.workflow import PHASES, correlate_runtime, dedupe_and_calibrate
+from security_analyzer.integrations.sast.agentic.workflow import PHASES, correlate_runtime, dedupe_and_calibrate  # noqa: E402
 
 H = {"hypothesis_id": "h1", "file": "app.py", "line": 10, "category": "sql_injection",
      "status": "accepted", "confidence": 0.6, "flow": {"sink_type": "sql", "reachable": True}}
@@ -290,11 +290,11 @@ def test_source_only_never_runtime_confirmed():
 # ============================================================================
 # merged from test_step5_supply_chain.py
 # ============================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.integrations.sast.supply_chain import (
+from security_analyzer.integrations.sast.supply_chain import (  # noqa: E402
     build_dependency_graph,
     normalize_sbom,
 )
@@ -541,11 +541,11 @@ def test_cloud_image_archive_settings_are_bounded_and_relative():
 # ============================================================================
 # merged from test_step6_adaptive_intelligence.py
 # ============================================================================
-from security_analyzer.intelligence.attack_graph import build_attack_surface_graph
-from security_analyzer.intelligence.coverage_engine import CoverageEngine
-from security_analyzer.intelligence.coverage_registry import EndpointCoverageRegistry
-from security_analyzer.intelligence.investigation_memory import InvestigationMemory
-from security_analyzer.intelligence.priority_engine import PriorityEngine
+from security_analyzer.intelligence.attack_graph import build_attack_surface_graph  # noqa: E402
+from security_analyzer.intelligence.coverage_engine import CoverageEngine  # noqa: E402
+from security_analyzer.intelligence.coverage_registry import EndpointCoverageRegistry  # noqa: E402
+from security_analyzer.intelligence.investigation_memory import InvestigationMemory  # noqa: E402
+from security_analyzer.intelligence.priority_engine import PriorityEngine  # noqa: E402
 
 
 class Workspace:
@@ -718,8 +718,8 @@ def test_graph_does_not_treat_memory_or_hypothesis_as_verified_finding():
 def test_orchestrator_hydrates_browser_api_source_and_proxy_artifacts(tmp_path):
     from security_analyzer.core.workspace import WorkspaceManager
     from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
-    from security_analyzer.models.endpoint import EndpointRecord
     from security_analyzer.intelligence.orchestrator import refresh_scan_intelligence
+    from security_analyzer.models.endpoint import EndpointRecord
 
     manager = WorkspaceManager(project_root=tmp_path)
     manager.init_scan("https://app.example.test", scan_id="scan-step6")
@@ -779,16 +779,16 @@ def test_orchestrator_hydrates_browser_api_source_and_proxy_artifacts(tmp_path):
 # ============================================================================
 # merged from test_source_diff_scope.py
 # ============================================================================
-import subprocess
-from pathlib import Path
-from types import SimpleNamespace
+import subprocess  # noqa: E402
+from pathlib import Path  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.core.stage_registry import StageDefinition, StageStatus
-from security_analyzer.integrations.sast.engine import SourceAnalysisEngine
-from security_analyzer.integrations.sast.source_diff import changed_source_files
-from security_analyzer.integrations.sast.stage import run_source_intake_analysis
+from security_analyzer.core.stage_registry import StageDefinition, StageStatus  # noqa: E402
+from security_analyzer.integrations.sast.engine import SourceAnalysisEngine  # noqa: E402
+from security_analyzer.integrations.sast.source_diff import changed_source_files  # noqa: E402
+from security_analyzer.integrations.sast.stage import run_source_intake_analysis  # noqa: E402
 
 
 def _git(root: Path, *args: str) -> None:
@@ -938,8 +938,9 @@ def test_full_scan_without_paths_keeps_legacy_full_tree_args(tmp_path: Path) -> 
 # ============================================================================
 # merged from test_source_inspection.py
 # ============================================================================
-from security_analyzer.source_access import (
-    list_readonly_source_roots, read_readonly_source_file,
+from security_analyzer.source_access import (  # noqa: E402
+    list_readonly_source_roots,
+    read_readonly_source_file,
 )
 
 
@@ -983,6 +984,7 @@ def test_source_read_rejects_symlinks(tmp_path):
 
 def test_sast_runner_spools_output_without_enforcing_legacy_byte_ceiling(tmp_path: Path, monkeypatch) -> None:
     import sys
+
     from security_analyzer.integrations.sast import runner as runner_module
     from security_analyzer.integrations.sast.runner import SafeCommandRunner
 

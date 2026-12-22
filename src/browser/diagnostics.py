@@ -30,7 +30,7 @@ def _chromium_available() -> bool:
     try:
         with sync_playwright() as playwright:
             return Path(playwright.chromium.executable_path).is_file()
-    except Exception:
+    except Exception:  # noqa: BLE001
         return False
 
 

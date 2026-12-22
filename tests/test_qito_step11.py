@@ -9,7 +9,7 @@ import pytest
 from browser.contracts.requests import BrowserRequest
 from browser.contracts.responses import BrowserResponse
 from browser.contracts.states import ExecutionStatus
-from qito import ExecutionRequest, QITO, QitoRequest, load_ai_execution_settings
+from qito import QITO, ExecutionRequest, QitoRequest, load_ai_execution_settings
 from qito.transport import TransportReply
 
 API = ("ai:\n  enabled: true\n  transport: api\n  api:\n    provider: meta\n    model: muse-spark-1.3\n"

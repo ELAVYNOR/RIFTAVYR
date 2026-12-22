@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import logging
 import os
+from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import replace as dataclass_replace
-from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Awaitable, Callable, Iterator
 
@@ -65,7 +65,7 @@ class QitoEngine:
         # WorkspaceManager.resolve_path enforces the scan root. Reject symlinked
         # components as an additional boundary for sensitive original evidence.
         root = Path(scan_dir).resolve()
-        requested = Path(scan_dir) / "qito" / "evidence"
+        Path(scan_dir) / "qito" / "evidence"
         current_requested = Path(scan_dir)
         for part in ("qito", "evidence"):
             current_requested = current_requested / part
@@ -130,8 +130,8 @@ class QitoEngine:
 
         from .compression.semantic import compress_checked
         from .contracts import QitoMode
-        from .provider_adapter import ProviderAdapter
         from .policies import policy_for
+        from .provider_adapter import ProviderAdapter
 
         if isinstance(max_retries, bool) or not isinstance(max_retries, int) or not 0 <= max_retries <= 5:
             raise ValueError("max_retries must be an integer between 0 and 5")

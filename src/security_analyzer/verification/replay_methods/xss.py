@@ -3,7 +3,8 @@ from __future__ import annotations
 
 from security_analyzer.verification.replay_methods import ReplayMethodSpec, register
 from security_analyzer.verification.verification_toolbox import (
-    VerificationOutcome, VerificationResult,
+    VerificationOutcome,
+    VerificationResult,
 )
 
 

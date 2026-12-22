@@ -108,7 +108,7 @@ class OpenApiAnalyzer:
                 loaded = json.loads(trimmed)
             else:
                 loaded = yaml.safe_load(trimmed)
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
 
         if not isinstance(loaded, dict):
@@ -243,7 +243,7 @@ class OpenApiAnalyzer:
                         variables = {}
 
                     def replace_server_variable(match: re.Match[str]) -> str:
-                        variable = variables.get(match.group(1))
+                        variable = variables.get(match.group(1))  # noqa: B023
                         if not isinstance(variable, dict) or "default" not in variable:
                             return match.group(0)
                         return quote(str(variable["default"]), safe=".-_~")

@@ -39,12 +39,15 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import json
+import json  # noqa: E402
 
-from security_analyzer.core.stage_summary import write_stage_summaries
-from security_analyzer.models.finding import FindingRecord, Severity, Verdict
-from security_analyzer.verification.review_authority import (
-    ProposedChange, ReviewAuthorityError, apply_ai_verdict_change, undo_last_change,
+from security_analyzer.core.stage_summary import write_stage_summaries  # noqa: E402
+from security_analyzer.models.finding import FindingRecord, Severity, Verdict  # noqa: E402
+from security_analyzer.verification.review_authority import (  # noqa: E402
+    ProposedChange,
+    ReviewAuthorityError,
+    apply_ai_verdict_change,
+    undo_last_change,
 )
 
 

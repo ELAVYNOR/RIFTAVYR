@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -14,8 +15,8 @@ class StorageStateStore:
     """Per-run encrypted authentication records. No writes during construction."""
 
     def __init__(self, project_root: Path | None = None, scan_id: str = "default") -> None:
-        from security_analyzer.core.installer.environment import riftavyr_data_dir
         from riftavyr_local import private_path
+        from security_analyzer.core.installer.environment import riftavyr_data_dir
 
         if project_root is None:
             from riftavyr_local import project_root as locate_checkout
@@ -33,6 +34,7 @@ class StorageStateStore:
 
     def _cipher(self, create=False):
         from cryptography.fernet import Fernet
+
         from riftavyr_local import read_env
 
         value = os.environ.get("RIFTAVYR_STORAGE_KEY") or read_env(self.project_root).get("RIFTAVYR_STORAGE_KEY")
@@ -54,10 +56,8 @@ class StorageStateStore:
                         handle.write(Fernet.generate_key())
                         handle.flush()
                         os.fsync(handle.fileno())
-                    try:
+                    with contextlib.suppress(FileExistsError):
                         os.link(tmp, key)
-                    except FileExistsError:
-                        pass
                 finally:
                     Path(tmp).unlink(missing_ok=True)
         if key.is_symlink() or not key.is_file() or key.stat().st_nlink != 1 or (os.name == "posix" and key.stat().st_mode & 0o077):
