@@ -1,7 +1,7 @@
 from __future__ import annotations
-import logging
 
 import importlib.util
+import logging
 import os
 from pathlib import Path
 from typing import Any
@@ -296,7 +296,7 @@ class ScopedBrowserManager:
             all_headers = getattr(request, "all_headers", None)
             try:
                 original_headers = dict(all_headers()) if callable(all_headers) else dict(request.headers or {})
-            except Exception:
+            except Exception:  # noqa: BLE001
                 original_headers = dict(request.headers or {})
             request_headers = dict(original_headers)
             request_origin = _origin(url)

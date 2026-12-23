@@ -20,8 +20,8 @@ from rich.panel import Panel
 from rich.text import Text
 
 from ai_agent.engine.agent_engine.config import load_settings
-from security_analyzer.agent_engine.telemetry import report_error
 from ai_agent.engine.agent_engine.utils.api_spec import detect_spec_format
+from security_analyzer.agent_engine.telemetry import report_error
 
 logger = logging.getLogger(__name__)
 
@@ -1458,7 +1458,7 @@ def dedupe_local_targets(targets_info: list[dict[str, Any]]) -> list[dict[str, A
 def _is_localhost_host(host: str) -> bool:
     host_lower = host.lower().strip("[]")
 
-    if host_lower in ("localhost", "0.0.0.0", "::1"):  # nosec B104
+    if host_lower in ("localhost", "0.0.0.0", "::1"):  # nosec B104  # noqa: S104
         return True
 
     try:

@@ -1,17 +1,19 @@
 """Non-clickable Nuclei/httpx-style terminal progress view for RIFTAVYR."""
 from __future__ import annotations
 
+import contextlib
 import importlib.metadata
 import json
 import os
 import re
+import sys
 from contextvars import ContextVar
 from datetime import UTC, datetime
-import sys
 from pathlib import Path
 from typing import Any, TextIO
 
 from security_analyzer.core.stage_registry import DEFAULT_STAGE_DEFINITIONS
+from security_analyzer.ui.ai_live import AI_STAGE_IDS, AiLive
 from security_analyzer.ui.events import (
     STARTUP_INFO,
     TERMINAL_STATUSES,
@@ -25,7 +27,6 @@ from security_analyzer.ui.events import (
     supports_color,
     supports_unicode,
 )
-from security_analyzer.ui.ai_live import AI_STAGE_IDS, AiLive
 from security_analyzer.ui.sanitize import sanitize_display_text
 from security_analyzer.utils.redaction import scrub_text
 
@@ -48,7 +49,7 @@ class PlainProgress:
         self._color = supports_color(self._stream)
         try:
             self._is_tty = bool(self._stream.isatty())
-        except Exception:
+        except Exception:  # noqa: BLE001
             self._is_tty = False
 
         self._ai = AiLive(self._stream, unicode_ok=self._unicode, color_ok=self._color,
@@ -112,10 +113,8 @@ class PlainProgress:
             if self._ai.defer(line):
                 return
             self._clear_inline_progress()
-            try:
+            with contextlib.suppress(OSError, ValueError):
                 print(line, file=self._stream, flush=True)
-            except (OSError, ValueError):
-                pass
 
     def _write_inline(self, line: str) -> None:
         with self._ai._lock:
@@ -379,6 +378,6 @@ class PlainProgress:
             else:
                 label = f"${float(usage.get('known_cost_usd', 0.0)):.6f}"
             self._write(f"    AI cost: {label} ({usage['calls']} call(s))")
-        except Exception:
+        except Exception:  # noqa: BLE001
             # Cost telemetry is optional and must not disrupt progress output.
             return

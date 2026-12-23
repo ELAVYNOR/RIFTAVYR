@@ -412,16 +412,16 @@ class BrowserGateway:
             failures: list[BaseException] = []
             try:
                 await self._worker.stop(self.settings.browser_shutdown_grace_seconds)
-            except BaseException as exc:
+            except BaseException as exc:  # noqa: BLE001
                 failures.append(exc)
             try:
                 await self._scheduler.close(self.settings.browser_shutdown_grace_seconds)
-            except BaseException as exc:
+            except BaseException as exc:  # noqa: BLE001
                 failures.append(exc)
             for key in tuple(self._started):
                 try:
                     await self._adapter_for(key).close()
-                except BaseException as exc:
+                except BaseException as exc:  # noqa: BLE001
                     failures.append(exc)
                 finally:
                     self._started.discard(key)

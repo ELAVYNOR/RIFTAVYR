@@ -86,9 +86,10 @@ def _load_burp_rows(limit: int = 100) -> tuple[list[dict[str, Any]], str]:
         config = ProxyConfig.from_env()
         if not config.use_burp():
             return [], "not_configured"
-        from security_analyzer.integrations.proxy.burp_client import BurpBackend
         import asyncio
         from concurrent.futures import ThreadPoolExecutor
+
+        from security_analyzer.integrations.proxy.burp_client import BurpBackend
 
         async def fetch():
             backend = BurpBackend(base_url=config.burp_url, token=config.burp_token, timeout=8)
@@ -104,7 +105,7 @@ def _load_burp_rows(limit: int = 100) -> tuple[list[dict[str, Any]], str]:
                             backend.list_requests_page(limit=limit, offset=offset, cursor=cursor),
                             timeout=8,
                         )
-                    except Exception as pagination_error:
+                    except Exception as pagination_error:  # noqa: BLE001
                         # Legacy bridge fallback is intentionally partial because
                         # it cannot prove that its single page is the full history.
                         legacy_rows = await asyncio.wait_for(
@@ -155,7 +156,7 @@ def _load_burp_rows(limit: int = 100) -> tuple[list[dict[str, Any]], str]:
                 "source_provider": "burp",
             })
         return safe_rows, state
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         logger.info("Burp history metadata hydration unavailable: %s", type(exc).__name__)
         return [], f"unavailable:{type(exc).__name__}"
 
@@ -254,7 +255,7 @@ def refresh_scan_intelligence(workspace, *, artifacts: dict[str, Any] | None = N
             "content_type": endpoint.get("content_type"),
             "request_content_type": endpoint.get("request_content_type"),
             "status_codes": sorted(endpoint.get("status_codes") or []),
-            "body_schema_keys": sorted(str(k) for k in (endpoint.get("request_body_schema") or {}).keys()),
+            "body_schema_keys": sorted(str(k) for k in (endpoint.get("request_body_schema") or {})),
             "auth_contexts": sorted(str(v) for v in (endpoint.get("auth_contexts") or [])),
         }
         if endpoint_id:

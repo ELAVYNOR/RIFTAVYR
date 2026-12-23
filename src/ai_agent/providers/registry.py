@@ -81,7 +81,7 @@ class ProviderRegistry:
                 return False
         items = list(self._providers.items())
         results = await asyncio.gather(*(probe(p) for _, p in items))
-        return {name: ok for (name, _), ok in zip(items, results)}
+        return {name: ok for (name, _), ok in zip(items, results, strict=False)}
 
     async def aclose(self) -> None:
         providers, self._providers = list(self._providers.values()), {}

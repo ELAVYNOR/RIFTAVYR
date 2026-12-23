@@ -73,8 +73,9 @@ def main(arguments: list[str]) -> int:
         print("Nothing to scan or path missing", file=sys.stderr)
         return 2
     found = scan_for_secrets(targets)
-    for file in found:
-        print(f"Possible secret in: {file}", file=sys.stderr)
+    if found:
+        # Report only a count: even a filename can contain sensitive text.
+        print(f"Possible secrets detected in {len(found)} file(s)", file=sys.stderr)
     return 1 if found else 0
 
 

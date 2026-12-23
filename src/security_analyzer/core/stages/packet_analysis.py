@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import os
 import shutil
-import time
+import tempfile
 import time
 from pathlib import Path
-import tempfile
 
 from security_analyzer.core.stage_registry import StageResult, StageStatus
 from security_analyzer.runtime.binary_resolver import scanner_binary
@@ -33,7 +32,10 @@ def run_network_packet_analysis(ctx, stage_def) -> StageResult:
             payload = collect_wire_metadata(ctx, stage_def, cfg, reason=skip_reason)
             if payload is not None:
                 payload["capture"] = capture_info
-                from security_analyzer.core.stage_quality import attach_quality, build_packet_quality  # stage-quality hook
+                from security_analyzer.core.stage_quality import (  # stage-quality hook
+                    attach_quality,
+                    build_packet_quality,
+                )
                 attach_quality(payload, build_packet_quality)  # stage-quality hook
                 ctx.workspace.write_json_atomic("analysis/network_packet_analysis.json", payload)
                 hosts = payload["tools"]["wire_metadata"]["hosts"]
@@ -181,8 +183,8 @@ def _pcap_strategy_id(pcap_path) -> str:
 
 def _direct_tshark_summary(pcap_path, *, via_stdin: bool = False) -> tuple[dict | None, str]:
     """Stream metadata rows from an offline PCAP through TShark."""
-    import subprocess
     import selectors
+    import subprocess
     from pathlib import Path
     binary = scanner_binary("tshark")
     path = Path(str(pcap_path))
@@ -198,7 +200,7 @@ def _direct_tshark_summary(pcap_path, *, via_stdin: bool = False) -> tuple[dict 
     env = {k: v for k, v in os.environ.items() if k in {"PATH", "LANG", "LC_ALL"}}
     staged = None
     tmpd = None
-    stderr_file = tempfile.TemporaryFile(mode="w+b")
+    stderr_file = tempfile.TemporaryFile(mode="w+b")  # noqa: SIM115
     proc = None
     selector = None
     try:

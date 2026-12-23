@@ -6,6 +6,7 @@ The dashboard is read-only: it never calls tools, models, approvals or scope.
 """
 from __future__ import annotations
 
+import contextlib
 import re
 import threading
 import time
@@ -166,9 +167,9 @@ class AiLiveBus:
         self.wake.set()
         observer = self.observer
         if callable(observer):
-            try:
+            try:  # noqa: SIM105
                 observer()
-            except Exception:  # noqa: BLE001 - display must never affect scanning
+            except Exception:  # noqa: BLE001, S110
                 pass
 
     def reset(self) -> None:
@@ -413,14 +414,14 @@ class AiLiveBus:
             if orig:
                 cls.get_response, cls.stream_response = orig
                 del cls._riftavyr_live_orig
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001, S110
             pass
         self.model_hooked = False
 
     def _on_llm_event(self, event: Any) -> None:
         if self.model_hooked and getattr(event, "agent_id", None):
             return  # agent-engine request is already counted by its model hook
-        try:
+        try:  # noqa: SIM105
             self.response(
                 "", ok=getattr(event, "outcome", "") == "success",
                 provider=str(getattr(event, "provider", "") or ""),
@@ -433,14 +434,14 @@ class AiLiveBus:
                 status_code=getattr(event, "status_code", None),
                 error=str(getattr(event, "error_type", "") or ""),
             )
-        except Exception:  # noqa: BLE001 - display must never break a model call
+        except Exception:  # noqa: BLE001, S110
             pass
 
     def _attach_sink(self) -> None:
         try:
             from ai_agent.engine.agent_engine.llm import request_log
             request_log.register_sink(self._on_llm_event)
-        except Exception:  # noqa: BLE001 - agent engine is optional
+        except Exception:  # noqa: BLE001, S110
             pass
         self._hook_models()
 
@@ -448,7 +449,7 @@ class AiLiveBus:
         try:
             from ai_agent.engine.agent_engine.llm import request_log
             request_log.unregister_sink(self._on_llm_event)
-        except Exception:  # noqa: BLE001
+        except Exception:  # noqa: BLE001, S110
             pass
         self._unhook_models()
 
@@ -549,7 +550,7 @@ def report_progress(ctx: Any, percent: float, message: str = "") -> None:
                 "progress_percent": round(max(0.0, min(99.9, float(percent))), 1),
                 "message": sanitize_display_text(str(message), limit=120),
             })
-    except Exception:  # noqa: BLE001 - progress is display only
+    except Exception:  # noqa: BLE001, S110
         pass
 
 
@@ -732,7 +733,6 @@ def render_frame(d: dict[str, Any], *, frame: int, columns: int, unicode_ok: boo
         rows_out = []
         for i in range(len(left)):
             lc = rc = " "
-            lcw = rcw = cw
             row_in_box = i % h
             if row_in_box == 2:  # progress-bar row of each stage box
                 sid_l = "ai_agent_investigation" if i < h else "ai_triage"
@@ -951,10 +951,8 @@ class AiLive:
             key = re.sub(r"in=\d+ out=\d+", "", line)
             if key != self._last_line:
                 self._last_line = key
-                try:
+                with contextlib.suppress(OSError, ValueError):
                     print(line, file=self.stream, flush=True)
-                except (OSError, ValueError):
-                    pass
 
     def finish(self) -> None:
         """Stop animating; the last frame stays in place in the scrollback."""
@@ -963,9 +961,9 @@ class AiLive:
             if self._thread and self._thread is not threading.current_thread():
                 self._thread.join(timeout=1.0)
             with self._lock:
-                try:
+                try:  # noqa: SIM105
                     self._paint()
-                except Exception:  # noqa: BLE001
+                except Exception:  # noqa: BLE001, S110
                     pass
                 self.live = False
                 self._height = 0

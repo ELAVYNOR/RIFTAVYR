@@ -261,7 +261,7 @@ def record_usage(
     cached_input_tokens: int | None = None,
     cost_source: str = "legacy",
     attempt_number: int | None = None,
-    token_source: str = "legacy",
+    token_source: str = "legacy",  # noqa: S107
 ) -> bool:
     if (
         isinstance(cost_usd, bool)
@@ -368,7 +368,7 @@ def usage_breakdown(*, root: str | Path | None = None, scan_id: str | None = Non
     for tin, tout, cached, cost, known, source, attempt, task, token_source, category in rows:
         result["recorded_input_tokens"] += tin or 0
         result["recorded_output_tokens"] += tout or 0
-        if token_source == "provider_reported":
+        if token_source == "provider_reported":  # noqa: S105
             result["reported_input_tokens"] += tin or 0
             result["reported_output_tokens"] += tout or 0
             result["reported_input_calls"] += int(tin is not None)

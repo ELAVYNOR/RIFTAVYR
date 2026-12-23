@@ -65,7 +65,7 @@ class AIAgentApp:
     def ready(self) -> bool:
         return self.state is LifecycleState.READY
 
-    async def start(self) -> "AIAgentApp":
+    async def start(self) -> AIAgentApp:
         if self.state is LifecycleState.READY:
             return self
         if self.state is not LifecycleState.NEW:

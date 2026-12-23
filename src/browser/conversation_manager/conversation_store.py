@@ -62,13 +62,13 @@ class ConversationStore:
                 ("background_jobs", "payload"),
             ):
                 rows = db.execute(
-                    f"SELECT rowid, {column} FROM {table} WHERE {column} IS NOT NULL"  # nosec B608
+                    f"SELECT rowid, {column} FROM {table} WHERE {column} IS NOT NULL"  # nosec B608  # noqa: S608
                 ).fetchall()
                 plain.extend((table, column, rowid, cipher.decrypt(value)) for rowid, value in rows)
             cipher.rotate()
             for table, column, rowid, value in plain:
                 db.execute(
-                    f"UPDATE {table} SET {column} = ? WHERE rowid = ?",  # nosec B608
+                    f"UPDATE {table} SET {column} = ? WHERE rowid = ?",  # nosec B608  # noqa: S608
                     (cipher.encrypt(value), rowid),
                 )
             return len(plain)

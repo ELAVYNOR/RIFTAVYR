@@ -10,9 +10,9 @@ import re
 import time
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.integrations.proxy.models import ProxyReplayResult, ProxyRequestSummary
 from security_analyzer.integrations.proxy.replay import ScopeProxyReplayTransport
-from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.utils.request_safety import is_destructive_request
 
 _SECRET_HEADERS = {"authorization", "cookie", "set-cookie", "proxy-authorization"}
@@ -198,7 +198,7 @@ class ProxyService:
             for row in local:
                 try:
                     scope_engine.enforce_url(row["url"], check_dns=True)
-                except Exception:
+                except Exception:  # noqa: BLE001,S112
                     continue
                 output.append(ProxyRequestSummary(
                     request_id=row["id"], method=row["method"], url=_safe_url(row["url"]),
@@ -217,7 +217,7 @@ class ProxyService:
                 continue
             try:
                 scope_engine.enforce_url(url, check_dns=True)
-            except Exception:
+            except Exception:  # noqa: BLE001,S112
                 continue
             output.append(ProxyRequestSummary(
                 request_id=request_id, method=method[:16], url=_safe_url(url),
@@ -304,7 +304,7 @@ class ProxyService:
                 try:
                     url = str(row.get("url") or "")
                     scope_engine.enforce_url(url, check_dns=True)
-                except Exception:
+                except Exception:  # noqa: BLE001,S112
                     continue
                 request_id = str(row.get("id") or "")
                 if not request_id or request_id in seen_ids:
@@ -481,10 +481,10 @@ class ProxyService:
                 raise
             url = scope_engine.enforce_url(str(local.get("url") or ""), check_dns=True)
             if scope_engine.policy.fingerprint() != scope_fingerprint:
-                raise PermissionError("Scope policy changed since replay was approved")
+                raise PermissionError("Scope policy changed since replay was approved")  # noqa: B904
             method = str(local.get("method") or "GET").upper()
             if is_destructive_request(url, method=method):
-                raise PermissionError("Local-history fallback can replay only non-mutating requests")
+                raise PermissionError("Local-history fallback can replay only non-mutating requests")  # noqa: B904
             response = await asyncio.to_thread(
                 self.replay_transport.send, method=method, url=url, headers={}, body=b""
             )

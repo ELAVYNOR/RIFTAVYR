@@ -39,9 +39,9 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import json
+import json  # noqa: E402
 
-from security_analyzer.ui import agent_timeline as tl
+from security_analyzer.ui import agent_timeline as tl  # noqa: E402
 
 
 class Ws:

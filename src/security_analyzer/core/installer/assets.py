@@ -9,9 +9,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-
 from .models import InstallResult, InstallStatus
-
 
 NUCLEI_TEMPLATES_URL = "https://github.com/projectdiscovery/nuclei-templates.git"
 

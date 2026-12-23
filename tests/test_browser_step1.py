@@ -1,46 +1,40 @@
 """Browser regression tests: consolidated step 1."""
 from __future__ import annotations
 
-import pytest
-from browser.authentication.auth_manager import AuthManager
-from browser.config.settings import BrowserSettings
-from browser.contracts.providers import ProviderAdapter
-from browser.contracts.providers import ProviderHealth
-from browser.contracts.providers import assert_adapter_contract
-from browser.contracts.states import ConnectionStatus
-from browser.provider_adapters.chatgpt.adapter import ChatGPTAdapter
-from browser.provider_adapters.chatgpt.auth import ChatGPTAuthStrategy
-from browser.provider_adapters.gemini import GeminiAdapter
-from browser.security.secret_manager import SecretManager
-import json
-from datetime import UTC
-from datetime import datetime
-from pathlib import Path
-from browser.browser_gateway import BrowserGateway
-from browser.contracts.requests import BrowserMessage
-from browser.contracts.requests import BrowserRequest
-import hashlib
-from typing import Any
-from cryptography.fernet import Fernet
-from pydantic import SecretStr
-from browser.contracts.providers import ApplicationDescriptor
-from browser.provider_adapters.chatgpt.browser_adapter import BrowserChatGPTAdapter
-from browser.provider_adapters.chatgpt.browser_adapter import BrowserInteractionResult
-from browser.provider_adapters.chatgpt.capabilities import BROWSER_CAPABILITIES
-from browser.registry.application_registry import ApplicationRegistry
-from browser.registry import CapabilityRegistry
 import ast
+import hashlib
+import json
+import os
 import subprocess
 import sys
 import tomllib
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import pytest
+from cryptography.fernet import Fernet
+from pydantic import SecretStr, ValidationError
+
 import browser
-from browser.contracts.errors import ConfigurationError
-from browser.diagnostics import collect
-from pydantic import ValidationError
-from browser.contracts.responses import BrowserResponse
-from browser.contracts.states import ExecutionStatus
 import browser.browser_manager as pkg
-import os
+from browser.authentication.auth_manager import AuthManager
+from browser.browser_gateway import BrowserGateway
+from browser.config.settings import BrowserSettings
+from browser.contracts.errors import ConfigurationError
+from browser.contracts.providers import ApplicationDescriptor, ProviderAdapter, ProviderHealth, assert_adapter_contract
+from browser.contracts.requests import BrowserMessage, BrowserRequest
+from browser.contracts.responses import BrowserResponse
+from browser.contracts.states import ConnectionStatus, ExecutionStatus
+from browser.diagnostics import collect
+from browser.provider_adapters.chatgpt.adapter import ChatGPTAdapter
+from browser.provider_adapters.chatgpt.auth import ChatGPTAuthStrategy
+from browser.provider_adapters.chatgpt.browser_adapter import BrowserChatGPTAdapter, BrowserInteractionResult
+from browser.provider_adapters.chatgpt.capabilities import BROWSER_CAPABILITIES
+from browser.provider_adapters.gemini import GeminiAdapter
+from browser.registry import CapabilityRegistry
+from browser.registry.application_registry import ApplicationRegistry
+from browser.security.secret_manager import SecretManager
 
 # Shared fixtures for the flattened browser suite. Imported by steps 2–10.
 LIVE = os.environ.get("RUN_AUTHORIZED_PROVIDER_TESTS") == "1"

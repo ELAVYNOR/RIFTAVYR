@@ -9,8 +9,6 @@ sandbox, not a boundary that contains a hostile agent.
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-
 import asyncio
 import copy
 import json
@@ -27,12 +25,16 @@ from agents.models.interface import ModelTracing
 from agents.tool import FunctionTool, invoke_function_tool
 from openai.types.responses import ResponseOutputMessage
 
+from ai_agent.engine import host as _engine_host
+
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
-from ai_agent.engine.agent_engine.config.models import RiftavyrAgentProvider, configure_sdk_model_defaults
+from ai_agent.engine.agent_engine.config.models import RiftavyrAgentProvider, configure_sdk_model_defaults  # noqa: E402
+
 command_files = _engine_host.load("agent_engine.core.action_approval_files", "command_files")
 action_requires_approval = _engine_host.load("agent_engine.core.command_policy", "action_requires_approval")
 policy_gate = _engine_host.load("agent_engine.core.command_policy", "policy_gate")
-from ai_agent.engine.agent_engine.core.inputs import make_model_settings
+from ai_agent.engine.agent_engine.core.inputs import make_model_settings  # noqa: E402
+
 matching_test_objects = _engine_host.load("agent_engine.tools.test_objects.tools", "matching_test_objects")
 ActionPolicy = _engine_host.load("governance.action_policy", "ActionPolicy")
 
@@ -52,7 +54,7 @@ _POLICY = ActionPolicy.from_file()
 
 CATEGORIES = frozenset({"deletes_data", "changes_target", "disrupts_service", "safe"})
 
-from ai_agent.prompts.texts import ACTION_APPROVAL_SYSTEM as LLM_SYSTEM_PROMPT
+from ai_agent.prompts.texts import ACTION_APPROVAL_SYSTEM as LLM_SYSTEM_PROMPT  # noqa: E402
 
 
 def build_execution_facts(
@@ -73,7 +75,7 @@ def build_execution_facts(
     }
 
 
-from ai_agent.prompts.texts import ACTION_APPROVAL_PREFILTER as PREFILTER_INSTRUCTIONS
+from ai_agent.prompts.texts import ACTION_APPROVAL_PREFILTER as PREFILTER_INSTRUCTIONS  # noqa: E402
 
 
 class LlmJudge:

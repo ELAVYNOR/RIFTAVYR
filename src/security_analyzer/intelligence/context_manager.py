@@ -6,8 +6,8 @@ from dataclasses import dataclass
 from typing import Any
 
 from security_analyzer.intelligence.agent_memory import AgentMemory
-from security_analyzer.intelligence.investigation_memory import InvestigationMemory
 from security_analyzer.intelligence.context_budget import ContextBudget, estimate_tokens
+from security_analyzer.intelligence.investigation_memory import InvestigationMemory
 from security_analyzer.intelligence.llm_logger import LLMRequestLogger
 from security_analyzer.intelligence.notes import InvestigationNotes
 from security_analyzer.intelligence.task_planner import TaskPlanner
@@ -197,8 +197,8 @@ def _walk(value: Any, key: str = "", depth: int = 0):
 def build_scan_digest(workspace, *, budget_tokens: int = 6_000,
                       label: str = "scan") -> dict[str, Any]:
     """Read all bus artifacts and emit a capped JSON digest plus file pointers."""
-    from security_analyzer.runtime.artifact_bus import ArtifactBus
     from security_analyzer.ai.triage import _sanitize_location, _sanitize_text
+    from security_analyzer.runtime.artifact_bus import ArtifactBus
 
     if not 500 <= budget_tokens <= 100_000:
         raise ValueError("budget_tokens must be between 500 and 100000")

@@ -184,7 +184,7 @@ def ingest_validated_artifacts(
                         },
                     )
                     ingested.append(record.evidence_id)
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     skipped.append({
                         "artifact": artifact_path,
                         "collection": collection_key or "root",
@@ -252,7 +252,7 @@ def ingest_stage19_artifacts(
     for artifact_path, producer_stage in _STAGE19_ARTIFACTS.items():
         try:
             payload = load_validated_stage_artifact(workspace, producer_stage, artifact_path)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             unavailable.append({"artifact": artifact_path, "reason": type(exc).__name__})
             continue
         if payload is not None:

@@ -39,13 +39,13 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import asyncio
-import json
-import threading
-import time
+import asyncio  # noqa: E402
+import json  # noqa: E402
+import threading  # noqa: E402
+import time  # noqa: E402
 
-from ai_agent.integrations.sync_bridge import SyncBridge, default_bridge, run_sync
-from ai_agent.memory.agent_memory import AgentMemory
+from ai_agent.integrations.sync_bridge import SyncBridge, default_bridge, run_sync  # noqa: E402
+from ai_agent.memory.agent_memory import AgentMemory  # noqa: E402
 
 
 class MemWorkspace:

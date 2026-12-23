@@ -5,8 +5,8 @@ import hashlib
 import json
 import logging
 import re
-from datetime import UTC, datetime
 from dataclasses import asdict
+from datetime import UTC, datetime
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from security_analyzer.core.assessment_mode import get_assessment_mode
@@ -74,7 +74,7 @@ def _safe_endpoint(endpoint: dict) -> str | None:
 def _endpoints(ctx) -> list[dict]:
     try:
         inventory = ctx.workspace.read_json("inventory/unified_endpoints.json")
-    except Exception:
+    except Exception:  # noqa: BLE001
         return []
     rows = inventory.get("endpoints", []) if isinstance(inventory, dict) else []
     return [row for row in rows if isinstance(row, dict)]
@@ -119,7 +119,7 @@ def run_threat_model_planning(ctx, stage_def) -> StageResult:
         try:
             if getattr(ctx, "scope_engine", None) is not None:
                 ctx.scope_engine.enforce_url(url, check_dns=True)
-        except Exception:
+        except Exception:  # noqa: BLE001
             rejected_out_of_scope += 1
             continue
         method = str(endpoint.get("method", "GET")).upper()

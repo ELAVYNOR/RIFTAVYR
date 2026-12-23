@@ -46,27 +46,28 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/2: test_stage_03_dns__04_network.py
 # ==========================================================================
-from pathlib import Path
-from types import SimpleNamespace
-import pytest as pytest__14_stage03_dns_stage04_net
-from security_analyzer.core.coverage_tracker import CoverageTracker
-from security_analyzer.core.exceptions import ArtifactValidationError
-from security_analyzer.core.orchestrator import ExecutionContext
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.stage_registry import (
+from pathlib import Path  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+import pytest as pytest__14_stage03_dns_stage04_net  # noqa: E402
+from security_analyzer.runtime.stage_tool_client import StageToolResult  # noqa: E402
+
+from security_analyzer.core.coverage_tracker import CoverageTracker  # noqa: E402
+from security_analyzer.core.exceptions import ArtifactValidationError  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import (  # noqa: E402
     STAGE_DEFINITIONS,
     StageResult,
     StageStatus,
     definition_by_id,
     validate_stage_artifacts,
 )
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.integrations.cloud import (
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.integrations.cloud import (  # noqa: E402
     run_dns_intelligence_validation,
     run_network_service_mapping,
 )
-from security_analyzer.runtime.stage_tool_client import StageToolResult
-
 
 # ============================================================================
 # Merged from legacy tests/test_13_stage03_auth_session_stage04_source_intake.py
@@ -79,33 +80,33 @@ from security_analyzer.runtime.stage_tool_client import StageToolResult
 # ============================================================================
 """Stage 03 - auth_session_lifecycle: 10 tests (consolidated from the original per-topic test files)."""
 
-import os as src4_os
-import stat as src4_stat
-import threading as src4_threading
-from http.server import BaseHTTPRequestHandler as src4_BaseHTTPRequestHandler
-from http.server import ThreadingHTTPServer as src4_ThreadingHTTPServer
-from pathlib import Path
-from types import SimpleNamespace as src1_SimpleNamespace
-from types import SimpleNamespace as src3_SimpleNamespace
+import os as src4_os  # noqa: E402
+import stat as src4_stat  # noqa: E402
+import threading as src4_threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src4_BaseHTTPRequestHandler  # noqa: E402
+from http.server import ThreadingHTTPServer as src4_ThreadingHTTPServer  # noqa: E402
+from pathlib import Path  # noqa: E402
+from types import SimpleNamespace as src1_SimpleNamespace  # noqa: E402
+from types import SimpleNamespace as src3_SimpleNamespace  # noqa: E402
 
-from security_analyzer.authentication import AuthManager as src4_AuthManager
-from security_analyzer.authentication import run_auth_session_lifecycle as src4_run_auth_session_lifecycle
-from security_analyzer.authentication.session_storage_bridge import SessionStorageBridge as src2_SessionStorageBridge
-from security_analyzer.authentication.session_storage_bridge import SessionStorageBridge as src4_SessionStorageBridge
-from security_analyzer.browser.application_crawler import _identity_browser_settings as src3__identity_browser_settings
-from security_analyzer.browser.browser_manager import ScopedBrowserManager as src3_ScopedBrowserManager
-from security_analyzer.core.config_validation import validate_settings as src3_validate_settings
-from security_analyzer.core.coverage_tracker import CoverageTracker as src4_CoverageTracker
-from security_analyzer.core.orchestrator import ExecutionContext as src4_ExecutionContext
-from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src3_STAGE_DEFINITIONS
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src4_STAGE_DEFINITIONS
-from security_analyzer.core.stage_registry import StageStatus as src4_StageStatus
-from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src4_WorkspaceManager
+from security_analyzer.authentication import AuthManager as src4_AuthManager  # noqa: E402
+from security_analyzer.authentication import run_auth_session_lifecycle as src4_run_auth_session_lifecycle  # noqa: E402
+from security_analyzer.authentication.session_storage_bridge import SessionStorageBridge as src2_SessionStorageBridge  # noqa: E402
+from security_analyzer.authentication.session_storage_bridge import SessionStorageBridge as src4_SessionStorageBridge  # noqa: E402
+from security_analyzer.browser.application_crawler import _identity_browser_settings as src3__identity_browser_settings  # noqa: E402
+from security_analyzer.browser.browser_manager import ScopedBrowserManager as src3_ScopedBrowserManager  # noqa: E402
+from security_analyzer.core.config_validation import validate_settings as src3_validate_settings  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src4_CoverageTracker  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext as src4_ExecutionContext  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src3_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src4_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src4_StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src4_WorkspaceManager  # noqa: E402
 
 
 class src2__FakePage:
@@ -194,12 +195,12 @@ def test_capture_from_page_reads_session_storage():
 
 
 def test_browser_auth_headers_are_bound_to_exact_origins() -> None:
-    engine = src3_ScopeEngine(src3_ScopePolicy(allowed_domains=['example.com', 'cdn.example.net']))
+    engine = src3_ScopeEngine(src3_ScopePolicy(allowed_domains=['example.com', 'cdn.example.com']))
     manager = src3_ScopedBrowserManager(engine, auth_headers={'Authorization': 'Bearer identity-token'}, auth_origins={'https://app.example.com'}, check_dns=False)
     same_origin = src3__Route('https://app.example.com/api/me', {'accept': 'application/json'})
     manager._intercept_route(same_origin)
     assert same_origin.continued_headers['Authorization'] == 'Bearer identity-token'
-    other_in_scope_origin = src3__Route('https://cdn.example.net/assets/app.js', {'accept': '*/*', 'Authorization': 'Bearer identity-token', 'cookie': 'sid=identity-cookie'})
+    other_in_scope_origin = src3__Route('https://cdn.example.com/assets/app.js', {'accept': '*/*', 'Authorization': 'Bearer identity-token', 'cookie': 'sid=identity-cookie'})
     manager._intercept_route(other_in_scope_origin)
     assert other_in_scope_origin.continued_headers is not None
     assert 'Authorization' not in other_in_scope_origin.continued_headers
@@ -427,6 +428,7 @@ def test_isolated_identities_refresh_and_secret_permissions(tmp_path: Path, monk
 
 def test_missing_auth_profiles_runs_anonymous_only_without_blocking_stage(tmp_path: Path) -> None:
     from security_analyzer.authentication.auth_manager import run_auth_session_lifecycle
+
     from security_analyzer.core.orchestrator import ExecutionContext
     from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus
 
@@ -463,8 +465,9 @@ def test_missing_auth_profiles_runs_anonymous_only_without_blocking_stage(tmp_pa
 
 
 def test_expired_authenticated_identity_makes_auth_stage_partial(tmp_path: Path, monkeypatch) -> None:
-    from security_analyzer.authentication import auth_manager as auth_module
     from security_analyzer.authentication.auth_manager import run_auth_session_lifecycle
+
+    from security_analyzer.authentication import auth_manager as auth_module
     from security_analyzer.core.orchestrator import ExecutionContext
     from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus
 
@@ -513,15 +516,15 @@ def test_expired_authenticated_identity_makes_auth_stage_partial(tmp_path: Path,
 # ============================================================================
 """Stage 04 - source_intake_analysis: 7 tests (consolidated from the original per-topic test files)."""
 
-import json
+import json  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.core.stage_registry import DEFAULT_STAGE_DEFINITIONS, definitions_for_config
-from security_analyzer.integrations.sast.engine import SourceAnalysisEngine
-from security_analyzer.integrations.sast.models import SourceFinding, SourceScanResult
-from security_analyzer.integrations.sast.routes import extract_routes, normalize_route
-from security_analyzer.integrations.sast.runner import SafeCommandRunner
+from security_analyzer.core.stage_registry import DEFAULT_STAGE_DEFINITIONS, definitions_for_config  # noqa: E402
+from security_analyzer.integrations.sast.engine import SourceAnalysisEngine  # noqa: E402
+from security_analyzer.integrations.sast.models import SourceFinding, SourceScanResult  # noqa: E402
+from security_analyzer.integrations.sast.routes import extract_routes, normalize_route  # noqa: E402
+from security_analyzer.integrations.sast.runner import SafeCommandRunner  # noqa: E402
 
 
 def _workspace(tmp_path):
@@ -999,7 +1002,7 @@ def test_stage_artifact_validation_rejects_wrong_stage_id(tmp_path):
 # Source section 2/2: test_naabu_literal_ip_command.py
 # ==========================================================================
 
-from security_analyzer.runtime.tool_schemas import default_tool_specs
+from security_analyzer.runtime.tool_schemas import default_tool_specs  # noqa: E402
 
 
 def _naabu_builder():

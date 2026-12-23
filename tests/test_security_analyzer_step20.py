@@ -46,17 +46,26 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/2: test_agent_execution_lifecycle.py
 # ==========================================================================
-import json
-import subprocess
-import threading
-import time
-from security_analyzer.agent_engine.specialists import SpecialistCoordinator, run_specialists
-from security_analyzer.core.exceptions import ScopeViolationError
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.runtime.durability.agent_execution import (
-    AgentExecutionLedger, AgentState, CancelScope, InvalidTransition, SlotLimiter, cancel_scan, current_scope,
-    get_ledger)
-from security_analyzer.runtime.durability.retry_policy import RetryPolicy
+import json  # noqa: E402
+import subprocess  # noqa: E402
+import threading  # noqa: E402
+import time  # noqa: E402
+
+from security_analyzer.runtime.durability.retry_policy import RetryPolicy  # noqa: E402
+
+from security_analyzer.agent_engine.specialists import SpecialistCoordinator, run_specialists  # noqa: E402
+from security_analyzer.core.exceptions import ScopeViolationError  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.runtime.durability.agent_execution import (  # noqa: E402
+    AgentExecutionLedger,
+    AgentState,
+    CancelScope,
+    InvalidTransition,
+    SlotLimiter,
+    cancel_scan,
+    current_scope,
+    get_ledger,
+)
 
 
 # ============================================================================
@@ -225,14 +234,14 @@ def test_cancel_scope_cleanup_runs_once():
 # ============================================================================
 # merged from test_agent_memory.py
 # ============================================================================
-from types import SimpleNamespace
+from types import SimpleNamespace  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.intelligence.agent_memory import AgentMemory
-from security_analyzer.intelligence.context_budget import ContextBudget
-from security_analyzer.intelligence.context_manager import ContextManager
-from security_analyzer.verification.unified_evidence import UnifiedEvidenceStore, redact_evidence
+from security_analyzer.intelligence.agent_memory import AgentMemory  # noqa: E402
+from security_analyzer.intelligence.context_budget import ContextBudget  # noqa: E402
+from security_analyzer.intelligence.context_manager import ContextManager  # noqa: E402
+from security_analyzer.verification.unified_evidence import UnifiedEvidenceStore, redact_evidence  # noqa: E402
 
 
 @pytest.fixture
@@ -428,7 +437,7 @@ def test_stage17_memory_summary_artifact_is_metadata_only(workspace):
 # ============================================================================
 # merged from test_agent_quality.py
 # ============================================================================
-from security_analyzer.intelligence.agent_quality import evaluate_agent_quality
+from security_analyzer.intelligence.agent_quality import evaluate_agent_quality  # noqa: E402
 
 
 def test_agent_quality_rewards_completed_evidence_traceable_work():
@@ -521,16 +530,16 @@ def test_agent_quality_handles_empty_or_unassigned_work():
 # ============================================================================
 """Combined tests from: test_adaptive_planner.py, test_adaptive_recovery.py, test_hypothesis_ranker.py."""
 
-import json as json__40_adaptive_planner_agent_
-from pathlib import Path
+import json as json__40_adaptive_planner_agent_  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-import pytest as pytest__40_adaptive_planner_agent_
+import pytest as pytest__40_adaptive_planner_agent_  # noqa: E402
 
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
-from security_analyzer.intelligence.adaptive_planner import AdaptiveInvestigationPlanner
-from security_analyzer.intelligence.coverage_registry import get_endpoint_coverage_registry
-from security_analyzer.intelligence.hypothesis_ranker import group_by_class, rank_hypotheses
-from security_analyzer.models.endpoint import EndpointRecord
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.intelligence.adaptive_planner import AdaptiveInvestigationPlanner  # noqa: E402
+from security_analyzer.intelligence.coverage_registry import get_endpoint_coverage_registry  # noqa: E402
+from security_analyzer.intelligence.hypothesis_ranker import group_by_class, rank_hypotheses  # noqa: E402
+from security_analyzer.models.endpoint import EndpointRecord  # noqa: E402
 
 # ----------------------------------------------------------------------------
 # Merged from test_adaptive_planner.py
@@ -971,9 +980,9 @@ def test_limit_and_grouping() -> None:
 # ============================================================================
 # merged from test_agent_browser_step4.py
 # ============================================================================
-from security_analyzer.browser.dom_inspector import DOMInspector
-from security_analyzer.browser.interaction_engine import InteractionEngine
-from security_analyzer.browser.network_capture import NetworkCapture
+from security_analyzer.browser.dom_inspector import DOMInspector  # noqa: E402
+from security_analyzer.browser.interaction_engine import InteractionEngine  # noqa: E402
+from security_analyzer.browser.network_capture import NetworkCapture  # noqa: E402
 
 
 def test_dom_inspector_redacts_query_and_reports_dom_sink_candidates():
@@ -1072,8 +1081,9 @@ def test_dom_hash_canary_is_inert_and_never_claims_confirmed_xss():
 
 
 def test_browser_manager_blocks_out_of_scope_websocket_handshakes():
-    from security_analyzer.browser.browser_manager import ScopedBrowserManager
     from types import SimpleNamespace
+
+    from security_analyzer.browser.browser_manager import ScopedBrowserManager
 
     class Scope:
         def evaluate_url(self, url, check_dns=True):
@@ -1099,8 +1109,9 @@ def test_browser_manager_blocks_out_of_scope_websocket_handshakes():
 
 
 def test_browser_manager_allows_only_scope_approved_websocket():
-    from security_analyzer.browser.browser_manager import ScopedBrowserManager
     from types import SimpleNamespace
+
+    from security_analyzer.browser.browser_manager import ScopedBrowserManager
 
     class Scope:
         def evaluate_url(self, url, check_dns=True):
@@ -1220,8 +1231,9 @@ def test_agent_browser_blocks_destructive_get_navigation():
 # ============================================================================
 # merged from test_task_decomposer.py
 # ============================================================================
-from security_analyzer.intelligence.task_decomposer import (
-    decompose_investigation, specialist_task_key,
+from security_analyzer.intelligence.task_decomposer import (  # noqa: E402
+    decompose_investigation,
+    specialist_task_key,
 )
 
 
@@ -1346,9 +1358,9 @@ def test_previous_findings_can_seed_follow_up_specialists():
 # ============================================================================
 # merged from test_vulnerability_step2_profiles.py
 # ============================================================================
-from security_analyzer.vulnerability_engine.base import AssessmentMode, AssessmentRequest, CandidateStatus
-from security_analyzer.vulnerability_engine.dispatcher import VulnerabilityDispatcher
-from security_analyzer.vulnerability_engine.profiles import get_methodology_profile
+from security_analyzer.vulnerability_engine.base import AssessmentMode, AssessmentRequest, CandidateStatus  # noqa: E402
+from security_analyzer.vulnerability_engine.dispatcher import VulnerabilityDispatcher  # noqa: E402
+from security_analyzer.vulnerability_engine.profiles import get_methodology_profile  # noqa: E402
 
 
 def test_oauth_oidc_is_passive_review_only():

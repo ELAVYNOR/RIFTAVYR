@@ -80,26 +80,27 @@ def wire(monkeypatch, offline_qito):
     return calls
 
 
-import ast
-import asyncio
-import subprocess
-import threading
-from qito import governance
-from qito import QITO, QitoRequest, QitoSettings
-from qito.adapters.riftavyr_evolution import EVOLUTION_ADAPTER
-from qito.contracts import TaskType
-from qito.policies import QitoConfig
-from qito.receipt import OptimizationReceipt, STORE, fingerprint
-import sqlite3
-from qito import NativeCall, NativeUsage, QITO as QITO__native_gateway
+import ast  # noqa: E402
+import asyncio  # noqa: E402
+import sqlite3  # noqa: E402
+import subprocess  # noqa: E402
+import threading  # noqa: E402
 
+from qito import QITO, NativeCall, NativeUsage, QitoRequest, QitoSettings, governance  # noqa: E402
+from qito import QITO as QITO__native_gateway  # noqa: E402
+from qito.adapters.riftavyr_evolution import EVOLUTION_ADAPTER  # noqa: E402
+from qito.contracts import TaskType  # noqa: E402
+from qito.policies import QitoConfig  # noqa: E402
+from qito.receipt import STORE, OptimizationReceipt, fingerprint  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_qito_architecture.py
 # ============================================================================
 SRC = Path(__file__).resolve().parents[1] / "src"
-from qito import ExecutionRequest, TransportReply, governance as gov
-from security_analyzer.ai.gateway import StructuredAIClient
+from security_analyzer.ai.gateway import StructuredAIClient  # noqa: E402
+
+from qito import ExecutionRequest, TransportReply  # noqa: E402
+from qito import governance as gov  # noqa: E402
 
 CONN = {"litellm_id": "openai/test", "model": "test", "provider": "openai", "key": "k"}
 
@@ -500,7 +501,7 @@ def test_isolation_and_concurrency(tmp_path):
         except Exception as e:  # noqa: BLE001
             errs.append(e)
     ts = [threading.Thread(target=run, args=(a,)) for a in ("a", "b") * 2]
-    [t.start() for t in ts]; [t.join() for t in ts]
+    [t.start() for t in ts]; [t.join() for t in ts]  # noqa: E702
     assert not errs
     assert q.telemetry("a")["requests"] == 10 and q.telemetry("b")["requests"] == 10
 

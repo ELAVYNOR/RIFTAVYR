@@ -9,8 +9,8 @@ import requests
 
 from security_analyzer.core.exceptions import ScopeViolationError
 from security_analyzer.core.resource_governor import ResourceLimitExceeded
-from security_analyzer.intelligence.openapi_analyzer import is_oversize_error
 from security_analyzer.intelligence.js_route_regex import extract_routes
+from security_analyzer.intelligence.openapi_analyzer import is_oversize_error
 from security_analyzer.utils.http_client import ScopedHttpClient
 
 SCRIPT_SRC_RE = re.compile(r"""<script[^>]+src=["']([^"']+)["']""", re.IGNORECASE)

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import threading
-from typing import Any, Awaitable, Callable, Mapping
+from typing import Any, Awaitable, Callable
 
 from ai_agent.contracts.common import ProjectIdentity
 from ai_agent.core.errors import InvalidRequestError, RegistryError

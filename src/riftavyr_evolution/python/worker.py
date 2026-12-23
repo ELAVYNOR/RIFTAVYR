@@ -22,20 +22,20 @@ if str(_CONFIG_DIR) not in sys.path:
 if str(_PYTHON_DIR) not in sys.path:
     sys.path.insert(0, str(_PYTHON_DIR))
 
-from settings import export_validated_config  # noqa: E402
-
 from discovery.capability_analyzer import analyze_capabilities  # noqa: E402
 from discovery.coverage_analyzer import analyze_coverage  # noqa: E402
 from discovery.failure_analyzer import analyze_failures  # noqa: E402
 from discovery.opportunity_detector import detect_opportunities  # noqa: E402
 from discovery.pattern_miner import load_verified_observations, mine_observation_patterns  # noqa: E402
-from learning.telemetry_analyzer import analyze_sqlite_telemetry  # noqa: E402
 from evaluation.benchmark import evaluate_manifest  # noqa: E402
+from knowledge.knowledge_store import KnowledgeError, KnowledgeStore  # noqa: E402
+from learning.telemetry_analyzer import analyze_sqlite_telemetry  # noqa: E402
 from optimization.candidate_generator import STRATEGY_TEMPLATES, generate_candidate_strategies  # noqa: E402
 from optimization.strategy_memory import build_strategy_memory  # noqa: E402
-from knowledge.knowledge_store import KnowledgeError, KnowledgeStore  # noqa: E402
 from reasoning.hypothesis_builder import build_hypotheses  # noqa: E402
-from reasoning.root_cause_engine import coverage as diagnosis_coverage, diagnose_all  # noqa: E402
+from reasoning.root_cause_engine import coverage as diagnosis_coverage  # noqa: E402
+from reasoning.root_cause_engine import diagnose_all  # noqa: E402
+from settings import export_validated_config  # noqa: E402
 
 PROTOCOL_VERSION = "1.0"
 MAX_MESSAGE_BYTES = export_validated_config()["max_protocol_message_bytes"]

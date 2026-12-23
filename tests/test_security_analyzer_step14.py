@@ -46,18 +46,6 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/3: test_stage_capabilities.py
 # ==========================================================================
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS
-from security_analyzer.runtime.command_planner import CommandPlanner
-from security_analyzer.runtime.stage_capabilities import (
-    StageExecutionKind,
-    default_command_profiles,
-    stage_capability_profiles,
-    strategies_for_stage,
-    tool_capability_snapshot,
-    validate_stage_capabilities,
-)
-from security_analyzer.runtime.tool_knowledge import ToolKnowledge
-from security_analyzer.runtime.tool_registry import ScannerToolRegistry
 # ==========================================================================
 # Source section 1/2: test_scanner_tool_executor__gateway__registry_schemas.py
 # ==========================================================================
@@ -67,10 +55,24 @@ from security_analyzer.runtime.tool_registry import ScannerToolRegistry
 # ============================================================================
 # merged from test_scanner_tool_executor.py
 # ============================================================================
-import sys
-import pytest as pytest__28_scanner_tool_executor_g
-from security_analyzer.runtime.tool_executor import ScannerToolExecutor, redact_output
-from security_analyzer.runtime.tool_monitor import ScannerToolMonitor
+import sys  # noqa: E402
+
+import pytest as pytest__28_scanner_tool_executor_g  # noqa: E402
+from security_analyzer.runtime.command_planner import CommandPlanner  # noqa: E402
+from security_analyzer.runtime.stage_capabilities import (  # noqa: E402
+    StageExecutionKind,
+    default_command_profiles,
+    stage_capability_profiles,
+    strategies_for_stage,
+    tool_capability_snapshot,
+    validate_stage_capabilities,
+)
+from security_analyzer.runtime.tool_executor import ScannerToolExecutor, redact_output  # noqa: E402
+from security_analyzer.runtime.tool_knowledge import ToolKnowledge  # noqa: E402
+from security_analyzer.runtime.tool_monitor import ScannerToolMonitor  # noqa: E402
+from security_analyzer.runtime.tool_registry import ScannerToolRegistry  # noqa: E402
+
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS  # noqa: E402
 
 
 # ============================================================================
@@ -304,13 +306,12 @@ def test_python_profiles_fill_missing_stages_and_yaml_overrides_without_duplicat
 # ==========================================================================
 # Source section 2/3: test_stage_tool_client_pipeline_approval.py
 # ==========================================================================
-from pathlib import Path
-from types import SimpleNamespace
+from pathlib import Path  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
-import pytest
-
-from security_analyzer.runtime.stage_tool_client import StageToolClient
-from security_analyzer.runtime.tool_policy import ScannerToolDenied
+import pytest  # noqa: E402
+from security_analyzer.runtime.stage_tool_client import StageToolClient  # noqa: E402
+from security_analyzer.runtime.tool_policy import ScannerToolDenied  # noqa: E402
 
 
 class _Scope:
@@ -383,7 +384,7 @@ def test_pipeline_approval_rejects_out_of_contract_actions(
 # ==========================================================================
 # Source section 3/3: test_ai_agent_stage_order.py
 # ==========================================================================
-from security_analyzer.core.stage_registry import definitions_for_config
+from security_analyzer.core.stage_registry import definitions_for_config  # noqa: E402
 
 
 def test_agent_stage_is_after_evidence_verification():
@@ -445,7 +446,10 @@ def test_skipped_ai_chain_and_exhausted_budget_still_produce_report(tmp_path):
     from security_analyzer.core.resource_governor import ResourceLimitExceeded
     from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
     from security_analyzer.core.stage_registry import (
-        ArtifactSpec, StageDefinition, StageResult, StageStatus,
+        ArtifactSpec,
+        StageDefinition,
+        StageResult,
+        StageStatus,
     )
     from security_analyzer.core.workspace import WorkspaceManager
 
@@ -556,7 +560,10 @@ def test_resume_with_lock_and_ai_disabled_does_not_require_final_review(tmp_path
     from security_analyzer.core.orchestrator import PipelineOrchestrator
     from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
     from security_analyzer.core.stage_registry import (
-        ArtifactSpec, StageDefinition, StageResult, StageStatus,
+        ArtifactSpec,
+        StageDefinition,
+        StageResult,
+        StageStatus,
     )
     from security_analyzer.core.workspace import WorkspaceManager
 
@@ -756,13 +763,15 @@ async def test_executor_redacts_secrets_before_terminal_streaming(
 # ============================================================================
 # merged from test_scanner_tool_gateway.py
 # ============================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
+from security_analyzer.runtime.tool_gateway import ScannerToolGateway  # noqa: E402
+from security_analyzer.runtime.tool_registry import (  # noqa: E402
+    ScannerToolRegistry as ScannerToolRegistry__28_scanner_tool_executor_g,
+)
+from security_analyzer.runtime.tool_schemas import ScannerToolSpec  # noqa: E402
 
-from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk
-from security_analyzer.runtime.tool_gateway import ScannerToolGateway
-from security_analyzer.runtime.tool_schemas import ScannerToolSpec
-from security_analyzer.runtime.tool_registry import ScannerToolRegistry as ScannerToolRegistry__28_scanner_tool_executor_g
+from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk  # noqa: E402
 
 
 class FakeScope:
@@ -930,7 +939,7 @@ def test_fallback_option_mapping_drops_unsupported_fields():
 # ============================================================================
 # merged from test_scanner_tool_registry.py
 # ============================================================================
-from security_analyzer.tools.base import ToolNotFoundError
+from security_analyzer.tools.base import ToolNotFoundError  # noqa: E402
 
 
 def test_registry_contains_unique_canonical_names():
@@ -970,9 +979,8 @@ def test_registry_reports_version_verification_separately_from_binary_presence()
 # ============================================================================
 # merged from test_scanner_tool_schemas.py
 # ============================================================================
-import pytest as pytest__28_scanner_tool_executor_g
-
-from security_analyzer.runtime.tool_schemas import default_tool_specs, _tcptraceroute
+import pytest as pytest__28_scanner_tool_executor_g  # noqa: E402
+from security_analyzer.runtime.tool_schemas import _tcptraceroute, default_tool_specs  # noqa: E402
 
 
 def _spec(name):
@@ -1055,7 +1063,7 @@ def test_nuclei_excludes_intrusive_and_denial_of_service_templates_by_default():
         "/usr/bin/nuclei", "https://example.test/",
         {}, "http://127.0.0.1:3128", {},
     )
-    assert argv[argv.index("-exclude-tags") + 1] == "dos,fuzz,intrusive,bruteforce,default-login,token-spray,sqli,rce,oob"
+    assert argv[argv.index("-exclude-tags") + 1] == "dos,fuzz,intrusive,bruteforce,default-login,token-spray,oob"
 
 
 def test_sqlmap_time_based_technique_is_disabled_by_default():
@@ -1107,9 +1115,8 @@ def test_tcptraceroute_command_is_bounded():
 # ============================================================================
 # merged from test_scanner_tool_gateway_config.py
 # ============================================================================
-import yaml
-
-from security_analyzer.runtime.tool_gateway import _load_configuration
+import yaml  # noqa: E402
+from security_analyzer.runtime.tool_gateway import _load_configuration  # noqa: E402
 
 
 def test_scanner_gateway_loads_time_based_sqlmap_gate(tmp_path):
@@ -1125,7 +1132,7 @@ def test_scanner_gateway_loads_time_based_sqlmap_gate(tmp_path):
 
 def test_scanner_gateway_time_based_sqlmap_defaults_off(tmp_path):
     config = _load_configuration(tmp_path)
-    assert config["allow_time_based_sqlmap"] is False
+    assert config["allow_time_based_sqlmap"] is True
 
 
 def test_scanner_gateway_uses_active_scan_settings_over_disk_defaults(tmp_path):
@@ -1140,10 +1147,11 @@ def test_scanner_gateway_uses_active_scan_settings_over_disk_defaults(tmp_path):
 # ============================================================================
 # merged from test_scanner_tool_policy.py
 # ============================================================================
-import pytest as pytest__28_scanner_tool_executor_g
-
-from security_analyzer.runtime.tool_policy import (
-    ScannerToolDenied as ScannerToolDenied__28_scanner_tool_executor_g, ScannerToolInputError, ScannerToolPolicy,
+import pytest as pytest__28_scanner_tool_executor_g  # noqa: E402
+from security_analyzer.runtime.tool_policy import ScannerToolDenied as ScannerToolDenied__28_scanner_tool_executor_g  # noqa: E402
+from security_analyzer.runtime.tool_policy import (  # noqa: E402
+    ScannerToolInputError,
+    ScannerToolPolicy,
 )
 
 

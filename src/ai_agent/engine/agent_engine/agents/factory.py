@@ -3,8 +3,6 @@
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-
 import dataclasses
 import inspect
 import json
@@ -20,10 +18,13 @@ from agents.sandbox.session.pty_types import PTY_YIELD_TIME_MS_MAX
 from agents.tool import CustomTool, FunctionTool, Tool
 from pydantic import ValidationError
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.agents.prompt import render_system_prompt
+
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
-from ai_agent.engine.agent_engine.config.tool_call_arguments import describe_malformed_arguments
-from ai_agent.engine.agent_engine.core.action_approvals import check_action, separate_tool_timeout
+from ai_agent.engine.agent_engine.config.tool_call_arguments import describe_malformed_arguments  # noqa: E402
+from ai_agent.engine.agent_engine.core.action_approvals import check_action, separate_tool_timeout  # noqa: E402
+
 check_command_scope = _engine_host.load("agent_engine.core.command_policy", "check_command_scope")
 require_in_scope = _engine_host.load("agent_engine.core.scope_guard", "require_in_scope")
 agent_finish = _engine_host.load("agent_engine.tools.agents_graph.tools", "agent_finish")
@@ -47,14 +48,15 @@ search_mcp_tools = _engine_host.load("agent_engine.tools.mcp", "search_mcp_tools
 checkpoint_investigation = _engine_host.load("agent_engine.tools.memory.tools", "checkpoint_investigation")
 recall_investigation_memory = _engine_host.load("agent_engine.tools.memory.tools", "recall_investigation_memory")
 remember_investigation = _engine_host.load("agent_engine.tools.memory.tools", "remember_investigation")
-from ai_agent.engine.agent_engine.tools.notes.tools import (
+from ai_agent.engine.agent_engine.tools.notes.tools import (  # noqa: E402
     create_note,
     delete_note,
     get_note,
     list_notes,
     update_note,
 )
-from ai_agent.engine.agent_engine.tools.nullish import is_nullish
+from ai_agent.engine.agent_engine.tools.nullish import is_nullish  # noqa: E402
+
 bound_and_store = _engine_host.load("agent_engine.tools.output_store", "bound_and_store")
 bound_text = _engine_host.load("agent_engine.tools.output_store", "bound_text")
 inspect_burp_exchange = _engine_host.load("agent_engine.tools.proxy.advanced_tools", "inspect_burp_exchange")
@@ -81,11 +83,12 @@ list_reports = _engine_host.load("agent_engine.tools.reporting.tool", "list_repo
 update_vulnerability_report = _engine_host.load("agent_engine.tools.reporting.tool", "update_vulnerability_report")
 register_test_object = _engine_host.load("agent_engine.tools.test_objects.tools", "register_test_object")
 with_registration_reminder = _engine_host.load("agent_engine.tools.test_objects.tools", "with_registration_reminder")
-from ai_agent.engine.agent_engine.tools.thinking.tool import think
+from ai_agent.engine.agent_engine.tools.thinking.tool import think  # noqa: E402
+
 amend_threat_model = _engine_host.load("agent_engine.tools.threat_model.tools", "amend_threat_model")
 get_threat_model = _engine_host.load("agent_engine.tools.threat_model.tools", "get_threat_model")
 save_threat_model = _engine_host.load("agent_engine.tools.threat_model.tools", "save_threat_model")
-from ai_agent.engine.agent_engine.tools.todo.tools import (
+from ai_agent.engine.agent_engine.tools.todo.tools import (  # noqa: E402
     create_todo,
     delete_todo,
     list_todos,
@@ -93,6 +96,7 @@ from ai_agent.engine.agent_engine.tools.todo.tools import (
     mark_todo_pending,
     update_todo,
 )
+
 wait_for_user = _engine_host.load("agent_engine.tools.wait_for_user.tool", "wait_for_user")
 web_get_contents = _engine_host.load("agent_engine.tools.web_search.tool", "web_get_contents")
 web_search = _engine_host.load("agent_engine.tools.web_search.tool", "web_search")

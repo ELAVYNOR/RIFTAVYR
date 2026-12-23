@@ -49,50 +49,50 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/5: test_step1_corrections.py
 # ==========================================================================
-import pytest
-from security_analyzer.exploitation.validator import validate_submission
-from security_analyzer.final_audit import audits
+import inspect  # noqa: E402
+import json  # noqa: E402
+
 # ==========================================================================
 # Source section 1/4: test_full_pipeline_regression.py
 # ==========================================================================
-import json as json__53_full_pipeline_and_relea
-from security_analyzer.core.coverage_tracker import CoverageTracker
-from security_analyzer.core.orchestrator import PipelineOrchestrator
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.stage_registry import ArtifactSpec, StageDefinition, StageResult, StageStatus
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.runtime.durability.checkpoint_validator import load_checkpoint
-import inspect
-from types import SimpleNamespace
-from security_analyzer.agents import stage
-import json
-import re
-import stat
-from pathlib import Path as Path__68_final_output_txt
-import pytest as pytest__68_final_output_txt
-from security_analyzer.core.exceptions import WorkspaceBoundaryError
-from security_analyzer.core.stage_registry import (
-    STAGE_DEFINITIONS as STAGE_DEFINITIONS__68_final_output_txt,
-    StageStatus as StageStatus__68_final_output_txt,
-)
-from security_analyzer.core.workspace import FINAL_TXT_DIRNAME
-from security_analyzer.reporting.final_txt import FinalTxtReporter
-import requests
-from security_analyzer.core.stage_contracts import COMPLETION_DRIVEN_STAGE_IDS
-from security_analyzer.core.resource_governor import ResourceLimitExceeded
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
-from security_analyzer.intelligence.attack_graph import AttackSurfaceGraph
-from security_analyzer.intelligence.graphql_analyzer import GraphQlAnalyzer
-from security_analyzer.intelligence.openapi_analyzer import OpenApiAnalyzer
-from security_analyzer.intelligence.priority_engine import PriorityEngine
-from security_analyzer.intelligence.coverage_registry import get_endpoint_coverage_registry
-from security_analyzer.intelligence.coverage_engine import CoverageEngine
-from security_analyzer.intelligence.orchestrator import _load_burp_rows
-from security_analyzer.verification.evidence_adapters import ingest_validated_artifacts
-from security_analyzer.intelligence.threat_model_stage import run_threat_model_planning
-from security_analyzer.models.endpoint import EndpointRecord
-from security_analyzer.scanners.header_exposure_scanner import run_security_review
-from security_analyzer.scanners.tls_posture_scanner import run_online_security_checks
+import json as json__53_full_pipeline_and_relea  # noqa: E402
+import re  # noqa: E402
+import stat  # noqa: E402
+from pathlib import Path as Path__68_final_output_txt  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+import pytest  # noqa: E402
+import pytest as pytest__68_final_output_txt  # noqa: E402
+import requests  # noqa: E402
+
+from security_analyzer.agents import stage  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker  # noqa: E402
+from security_analyzer.core.exceptions import WorkspaceBoundaryError  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceLimitExceeded  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_contracts import COMPLETION_DRIVEN_STAGE_IDS  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as STAGE_DEFINITIONS__68_final_output_txt  # noqa: E402
+from security_analyzer.core.stage_registry import ArtifactSpec, StageDefinition, StageResult, StageStatus  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as StageStatus__68_final_output_txt  # noqa: E402
+from security_analyzer.core.workspace import FINAL_TXT_DIRNAME, WorkspaceManager  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.exploitation.validator import validate_submission  # noqa: E402
+from security_analyzer.final_audit import audits  # noqa: E402
+from security_analyzer.intelligence.attack_graph import AttackSurfaceGraph  # noqa: E402
+from security_analyzer.intelligence.coverage_engine import CoverageEngine  # noqa: E402
+from security_analyzer.intelligence.coverage_registry import get_endpoint_coverage_registry  # noqa: E402
+from security_analyzer.intelligence.graphql_analyzer import GraphQlAnalyzer  # noqa: E402
+from security_analyzer.intelligence.openapi_analyzer import OpenApiAnalyzer  # noqa: E402
+from security_analyzer.intelligence.orchestrator import _load_burp_rows  # noqa: E402
+from security_analyzer.intelligence.priority_engine import PriorityEngine  # noqa: E402
+from security_analyzer.intelligence.threat_model_stage import run_threat_model_planning  # noqa: E402
+from security_analyzer.models.endpoint import EndpointRecord  # noqa: E402
+from security_analyzer.reporting.final_txt import FinalTxtReporter  # noqa: E402
+from security_analyzer.runtime.durability.checkpoint_validator import load_checkpoint  # noqa: E402
+from security_analyzer.scanners.header_exposure_scanner import run_security_review  # noqa: E402
+from security_analyzer.scanners.tls_posture_scanner import run_online_security_checks  # noqa: E402
+from security_analyzer.verification.evidence_adapters import ingest_validated_artifacts  # noqa: E402
 
 
 # ============================================================================
@@ -136,12 +136,19 @@ def test_durability_health_degraded_and_strict(tmp_path):
 # ==========================================================================
 # Source section 2/5: test_step1_integration_contracts.py
 # ==========================================================================
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS
-from security_analyzer.integration_contracts import (
-    COVERAGE_STATES, RELATION_PROVENANCE, AgentContract, AttackChainContract,
-    CoverageContract, FindingRecord, MemoryContract, TaskContract,
-    ToolContract)
-from security_analyzer.models.finding import FindingRecord as ModelsFinding
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.integration_contracts import (  # noqa: E402
+    COVERAGE_STATES,
+    RELATION_PROVENANCE,
+    AgentContract,
+    AttackChainContract,
+    CoverageContract,
+    FindingRecord,
+    MemoryContract,
+    TaskContract,
+    ToolContract,
+)
+from security_analyzer.models.finding import FindingRecord as ModelsFinding  # noqa: E402
 
 
 def test_contracts_reuse_existing_schemas_not_duplicates():
@@ -171,14 +178,14 @@ def test_no_stage_removed_core_set_present():
 # ==========================================================================
 # Source section 3/5: test_step4_integration_regressions.py
 # ==========================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-from security_analyzer.core.stage_registry import (
+from security_analyzer.core.stage_registry import (  # noqa: E402
     cross_stage_deps,
     definition_by_id,
     definitions_for_config,
 )
-from security_analyzer.runtime.artifact_bus import ArtifactBus
+from security_analyzer.runtime.artifact_bus import ArtifactBus  # noqa: E402
 
 
 def test_stage25_edges_are_ordering_only_for_contract_reads():
@@ -240,13 +247,14 @@ def test_optional_input_stages_remain_registered_and_dependencies_are_valid():
     definitions = definitions_for_config({})
     ids = {stage.stage_id for stage in definitions}
     assert {"network_packet_analysis", "credential_security_audit"} <= ids
-    for stage in definitions:
+    for stage in definitions:  # noqa: F402
         assert set(stage.dependencies) <= ids
         assert set(stage.optional_dependencies) <= ids
 
 
 def test_ai_investigation_final_contract_carries_evidence_lists():
     import inspect
+
     from security_analyzer.core import orchestrator
 
     source = inspect.getsource(orchestrator.PipelineOrchestrator._publish_stage_final_output)
@@ -256,6 +264,7 @@ def test_ai_investigation_final_contract_carries_evidence_lists():
 
 def test_consolidated_report_reads_stage22_contract():
     import inspect
+
     from security_analyzer.reporting import consolidated_reporter
 
     source = inspect.getsource(consolidated_reporter.run_consolidated_reporting)
@@ -273,6 +282,7 @@ def test_dns_probe_snippets_are_optional(tmp_path):
 
 def test_credential_tool_stdout_and_stderr_are_suppressed(tmp_path):
     from types import SimpleNamespace
+
     from security_analyzer.runtime.tool_executor import ProcessResult
     from security_analyzer.runtime.tool_gateway import _suppress_sensitive_output
 
@@ -333,8 +343,8 @@ def test_stage_registry_has_expected_count_and_layout():
 # ==========================================================================
 # Source section 4/5: test_step6_final.py
 # ==========================================================================
-from security_analyzer.reporting.finding_correlator import correlate_findings
-from security_analyzer.verification.confidence_scorer import evidence_quality
+from security_analyzer.reporting.finding_correlator import correlate_findings  # noqa: E402
+from security_analyzer.verification.confidence_scorer import evidence_quality  # noqa: E402
 
 
 def test_classify_requirement():
@@ -378,12 +388,13 @@ def test_invocation_must_be_ledger_recorded(tmp_path):
 # ============================================================================
 """Combined tests from: test_benchmark_lab.py, test_benchmark_aggregate.py."""
 
-import importlib.util
-from pathlib import Path
+import importlib.util  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from scripts.benchmarks import benchmark_aggregate
+from scripts.benchmarks import benchmark_aggregate  # noqa: E402
+
 main = benchmark_aggregate.main
 
 # ----------------------------------------------------------------------------
@@ -392,7 +403,7 @@ main = benchmark_aggregate.main
 # ----------------------------------------------------------------------------
 
 
-from scripts.benchmarks import benchmark_lab
+from scripts.benchmarks import benchmark_lab  # noqa: E402
 
 
 def _finding(fid: str, category: str, url: str, severity: str = "HIGH") -> dict:
@@ -513,10 +524,9 @@ def test_missing_thresholds_are_warning_only(tmp_path: Path, capsys) -> None:
 # ============================================================================
 # merged from test_carryover_regressions.py
 # ============================================================================
-import base64
+import base64  # noqa: E402
 
-
-from security_analyzer.integrations.proxy.intelligence import (
+from security_analyzer.integrations.proxy.intelligence import (  # noqa: E402
     HistoryFilters,
     inspect_exchange,
     search_history,
@@ -692,7 +702,8 @@ def test_resume_after_full_run_reexecutes_nothing(tmp_path):
 # Source section 2/4: test_six_step_integration.py
 # ==========================================================================
 
-from security_analyzer.final_audit import audits as audits__53_full_pipeline_and_relea, run_final_audit
+from security_analyzer.final_audit import audits as audits__53_full_pipeline_and_relea  # noqa: E402
+from security_analyzer.final_audit import run_final_audit  # noqa: E402
 
 
 def _no_fail(section):
@@ -751,7 +762,7 @@ def test_ready_requires_reported_passing_tests(tmp_path):
 # Source section 3/4: test_release_acceptance.py
 # ==========================================================================
 
-from scripts.release_validation import validate_graph
+from scripts.release_validation import validate_graph  # noqa: E402
 
 
 def test_release_graph_accepts_valid_dependencies():
@@ -794,9 +805,9 @@ def test_release_graph_rejects_dependency_cycle():
 # ==========================================================================
 # Source section 4/4: test_step8_release_acceptance.py
 # ==========================================================================
-import importlib as importlib__53_full_pipeline_and_relea
+import importlib as importlib__53_full_pipeline_and_relea  # noqa: E402
 
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as STAGE_DEFINITIONS__53_full_pipeline_and_relea
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as STAGE_DEFINITIONS__53_full_pipeline_and_relea  # noqa: E402
 
 NEW_MODULES = ["security_analyzer.integration_contracts", "security_analyzer.exploitation.proof",
                "security_analyzer.integrations.sast.agentic.workflow",

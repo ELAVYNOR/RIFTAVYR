@@ -383,18 +383,18 @@ def trace_flows(analyses: dict[str, dict[str, Any]], *, max_call_depth: int = 8)
             def walk(current_rel: str, fn: dict[str, Any], env: dict[str, set[str]],
                      chain: list[str], depth: int) -> None:
                 key = (current_rel, str(fn.get("name") or ""))
-                if key in visited or depth > max_call_depth:
+                if key in visited or depth > max_call_depth:  # noqa: B023
                     return
-                visited.add(key)
+                visited.add(key)  # noqa: B023
                 for flow in fn.get("flows", []):
                     origins = substitute(set(flow.get("origins") or []), env)
                     if not origins:
                         continue
                     output.append({
-                        **flow, "origins": sorted(origins), "route": route_label,
+                        **flow, "origins": sorted(origins), "route": route_label,  # noqa: B023
                         "call_chain": list(chain), "reachable": True,
-                        "chain_resolved": True, "auth_required": bool(route.get("auth_required")),
-                        "source_file": route_rel,
+                        "chain_resolved": True, "auth_required": bool(route.get("auth_required")),  # noqa: B023
+                        "source_file": route_rel,  # noqa: B023
                     })
                 for call in fn.get("calls", []):
                     resolved = _resolve_local_function(
@@ -412,7 +412,7 @@ def trace_flows(analyses: dict[str, dict[str, Any]], *, max_call_depth: int = 8)
                     if any(child_env.values()):
                         walk(child_rel, child_fn, child_env,
                              [*chain, str(child_fn.get("name") or "")], depth + 1)
-                visited.remove(key)
+                visited.remove(key)  # noqa: B023
 
             walk(route_rel, root_fn, root_env, [str(root_fn.get("name") or route["handler"])], 0)
 

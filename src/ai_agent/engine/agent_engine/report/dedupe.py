@@ -3,8 +3,6 @@
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-
 import json
 import logging
 import re
@@ -13,12 +11,15 @@ from typing import TYPE_CHECKING, Any
 from agents.models.interface import ModelTracing
 from openai.types.responses import ResponseOutputMessage
 
+from ai_agent.engine import host as _engine_host
+
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
-from ai_agent.engine.agent_engine.config.models import (
+from ai_agent.engine.agent_engine.config.models import (  # noqa: E402
     RiftavyrAgentProvider,
     configure_sdk_model_defaults,
 )
-from ai_agent.engine.agent_engine.core.inputs import make_model_settings
+from ai_agent.engine.agent_engine.core.inputs import make_model_settings  # noqa: E402
+
 get_global_report_state = _engine_host.load("agent_engine.report.state", "get_global_report_state")
 
 if TYPE_CHECKING:
@@ -71,7 +72,7 @@ def resolve_dedupe_model(dedupe: DedupeSettings, model_name: str) -> Model:
     return RiftavyrAgentProvider(api_key=api_key or None, base_url=api_base or None).get_model(model_name)
 
 
-from ai_agent.prompts.texts import DEDUPE_SYSTEM as DEDUPE_SYSTEM_PROMPT
+from ai_agent.prompts.texts import DEDUPE_SYSTEM as DEDUPE_SYSTEM_PROMPT  # noqa: E402
 
 
 def _prepare_report_for_comparison(report: dict[str, Any]) -> dict[str, Any]:

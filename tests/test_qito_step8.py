@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from qito import ExecutionRequest, QITO, QitoRequest
+from qito import QITO, ExecutionRequest, QitoRequest
 from qito.runtime_config import AIExecutionSettings, APITransportSettings
 from qito.transport import TransportReply
 

@@ -39,11 +39,11 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-from security_analyzer.core.installer import specialist_tools as st
-from security_analyzer.core.installer.models import InstallResult, InstallStatus
-from security_analyzer.core.installer.package_manager import PackageManagerError
+from security_analyzer.core.installer import specialist_tools as st  # noqa: E402
+from security_analyzer.core.installer.models import InstallResult, InstallStatus  # noqa: E402
+from security_analyzer.core.installer.package_manager import PackageManagerError  # noqa: E402
 
 
 class FakeApt:

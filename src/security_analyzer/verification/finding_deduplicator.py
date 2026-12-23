@@ -147,7 +147,7 @@ class FindingDeduplicator:
         )
         try:
             state = workspace.read_json("scan_state.json")
-        except Exception:
+        except Exception:  # noqa: BLE001
             state = {}
         stages = state.get("stages") if isinstance(state.get("stages"), dict) else {}
         for relative_path, stage_id, key, origin in sources:
@@ -156,7 +156,7 @@ class FindingDeduplicator:
                 continue
             try:
                 payload = workspace.read_json(relative_path)
-            except Exception:
+            except Exception:  # noqa: BLE001,S112
                 continue
             if payload.get("scan_id") != workspace.scan_id or payload.get("stage_id") != stage_id:
                 continue

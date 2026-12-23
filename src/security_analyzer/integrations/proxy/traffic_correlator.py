@@ -112,7 +112,7 @@ class TrafficCorrelator:
                 source_group.append(node)
 
         edges: list[dict] = []
-        for key, source_groups in index.items():
+        for key, source_groups in index.items():  # noqa: B007
             if len(source_groups) < 2:
                 continue
             source_names = sorted(source_groups)

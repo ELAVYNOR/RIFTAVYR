@@ -60,7 +60,7 @@ class RetentionManager:
     @staticmethod
     def _delete(db: sqlite3.Connection, conversation_id: str) -> bool:
         db.execute(
-            "DELETE FROM background_jobs WHERE status IN "
+            "DELETE FROM background_jobs WHERE status IN "  # noqa: S608
             f"{_FINISHED_JOBS} AND request_id IN "
             "(SELECT request_id FROM requests WHERE conversation_id = ?)",
             (conversation_id,),
@@ -70,6 +70,6 @@ class RetentionManager:
         )
         removed = 0
         for table in _CHILDREN:
-            query = f"DELETE FROM {table} WHERE conversation_id = ?"  # nosec B608
+            query = f"DELETE FROM {table} WHERE conversation_id = ?"  # nosec B608  # noqa: S608
             removed = db.execute(query, (conversation_id,)).rowcount
         return removed > 0

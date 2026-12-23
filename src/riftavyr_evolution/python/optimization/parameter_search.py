@@ -23,7 +23,7 @@ def bounded_ucb1_parameter_search(
 
     keys = sorted(parameter_domains.keys())
     value_lists = [parameter_domains[k] for k in keys]
-    all_combos = [dict(zip(keys, combo)) for combo in itertools.product(*value_lists)]
+    all_combos = [dict(zip(keys, combo, strict=False)) for combo in itertools.product(*value_lists)]
 
     rng = random.Random(seed)
     if len(all_combos) > max_evaluations:

@@ -1,7 +1,7 @@
 """Run with RIFTAVYR stopped. Default to a preview. Never overwrite existing results."""
-from pathlib import Path
 import argparse
 import tempfile
+from pathlib import Path
 
 if __package__:
     from .clean_generated_metadata import clean

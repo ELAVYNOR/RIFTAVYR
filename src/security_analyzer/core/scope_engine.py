@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 import os
+from dataclasses import dataclass
 from typing import Any
 
 from security_analyzer.core.target_context import TargetContext, TargetDecision, TargetPolicy
@@ -57,7 +57,7 @@ class ScopePolicy:
         object.__setattr__(self, "root_host", root)
 
     @classmethod
-    def from_yaml(cls, *_args: Any, **_kwargs: Any) -> "ScopePolicy":
+    def from_yaml(cls, *_args: Any, **_kwargs: Any) -> ScopePolicy:
         raise RuntimeError(
             "YAML target-scope policies have been removed. "
             "Create the assessment from the explicit CLI target."

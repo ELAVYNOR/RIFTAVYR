@@ -30,7 +30,7 @@ class TokenSet:
     refresh_token: SecretStr | None = field(default=None, repr=False)
     expires_at: datetime | None = None
     scopes: tuple[str, ...] = ()
-    token_type: str = "bearer"
+    token_type: str = "bearer"  # noqa: S105
     id_token: SecretStr | None = field(default=None, repr=False)
 
     def to_json(self) -> str:

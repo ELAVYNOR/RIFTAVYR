@@ -15,6 +15,7 @@ This is weaker than a container: ``health()`` reports ``isolation`` honestly.
 """
 from __future__ import annotations
 
+import contextlib
 import os
 import re
 import shutil
@@ -202,10 +203,8 @@ class LocalRuntimeBackend:
         try:
             os.killpg(proc.pid, signal.SIGKILL)
         except (ProcessLookupError, PermissionError):
-            try:
+            with contextlib.suppress(OSError):
                 proc.kill()
-            except OSError:
-                pass
 
     def inspect(self, container_id: str) -> dict[str, Any] | None:
         with self._lock:
@@ -226,10 +225,8 @@ class LocalRuntimeBackend:
             self._logs.pop(container_id, None)
             self._started.pop(container_id, None)
         if proc is not None:
-            try:
+            with contextlib.suppress(subprocess.TimeoutExpired):
                 proc.wait(timeout=2)
-            except subprocess.TimeoutExpired:
-                pass
         if work is not None:
             shutil.rmtree(work, ignore_errors=True)
 

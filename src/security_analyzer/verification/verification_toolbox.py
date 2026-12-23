@@ -12,12 +12,11 @@ import math
 import statistics
 import time
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any, Callable
 
 
-
-class VerificationResult(str, Enum):
+class VerificationResult(StrEnum):
     CONFIRMED = "confirmed"
     REFUTED = "refuted"
     INCONCLUSIVE = "inconclusive"

@@ -2,7 +2,6 @@
 """Multi-agent graph tools backed by AgentCoordinator."""
 
 from __future__ import annotations
-from ai_agent.engine import host as _engine_host
 
 import asyncio
 import json
@@ -11,16 +10,19 @@ import re
 import uuid
 from collections import Counter
 from datetime import UTC, datetime
-from urllib.parse import urlsplit
 from typing import Any, Literal, get_args
+from urllib.parse import urlsplit
 
 from agents import RunContextWrapper, function_tool
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.core.agents import ACTIVE_STATUSES, Status, coordinator_from_context
 from ai_agent.engine.agent_engine.core.execution import notify_parent_on_terminal
 from ai_agent.engine.agent_engine.core.hooks import LLM_TURN_KEY
+
 get_global_report_state = _engine_host.load("agent_engine.report.state", "get_global_report_state")
-from ai_agent.engine.agent_engine.skills import validate_requested_skills
+from ai_agent.engine.agent_engine.skills import validate_requested_skills  # noqa: E402
+
 TaskStatus = _engine_host.load("agent_runtime.contracts", "TaskStatus")
 AgentOutcome = _engine_host.load("agents.models", "AgentOutcome")
 scrub_text = _engine_host.load("utils.redaction", "scrub_text")

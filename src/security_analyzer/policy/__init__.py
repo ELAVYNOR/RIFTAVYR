@@ -18,8 +18,8 @@ from types import ModuleType as _ModuleType
 
 from .authorization import SOURCES as _AUTHORIZATION_SOURCES
 from .governance import SOURCES as _GOVERNANCE_SOURCES
-from .tool_runtime import SOURCES as _TOOL_RUNTIME_SOURCES
 from .orchestration import SOURCES as _ORCHESTRATION_SOURCES
+from .tool_runtime import SOURCES as _TOOL_RUNTIME_SOURCES
 
 _REPOSITORY_ROOT = _Path(__file__).resolve().parents[3]
 _SOURCE_INDEX: dict[str, tuple[str, str, str]] = {}
@@ -53,9 +53,7 @@ class _BundledPolicyLoader(_abc.InspectLoader):
 
     def get_source(self, fullname: str) -> str:
         payload = _SOURCE_INDEX[fullname][1]
-        if isinstance(payload, tuple):
-            payload = "".join(payload)
-        elif isinstance(payload, list):
+        if isinstance(payload, (tuple, list)):
             payload = "".join(payload)
         return _zlib.decompress(_base64.b85decode(payload.encode("ascii"))).decode("utf-8")
 
@@ -82,7 +80,7 @@ class _BundledPolicyLoader(_abc.InspectLoader):
             source_lines,
             str(original_path),
         )
-        exec(compile(source, str(original_path), "exec"), module.__dict__)
+        exec(compile(source, str(original_path), "exec"), module.__dict__)  # noqa: S102
         if self.fullname == "security_analyzer.runtime.tool_schemas":
             def _amass_db_v5(binary, target, options, proxy, config):
                 del proxy, config

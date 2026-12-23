@@ -3,18 +3,17 @@
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-
 import logging
 import math
-import os
 import time
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any
 
 from agents.lifecycle import RunHooks
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.core.agents import BudgetPolicy, coordinator_from_context
+
 get_global_report_state = _engine_host.load("agent_engine.report.state", "get_global_report_state")
 record_tool_call = _engine_host.load("agent_engine.report.state", "record_tool_call")
 
@@ -228,7 +227,7 @@ class ReportUsageHooks(RunHooks[dict[str, Any]]):
         input_items: list[TResponseInputItem],
     ) -> None:
         self._pause_if_operator_paused(context)
-        report_state = get_global_report_state()
+        get_global_report_state()
         context.context[LLM_TURN_KEY] = int(context.context.get(LLM_TURN_KEY, 0)) + 1
         try:
             self._maybe_warn_turns(context, input_items)

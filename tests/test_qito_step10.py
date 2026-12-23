@@ -10,17 +10,17 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright  # noqa: E402
 
-from browser.browser_manager.process_manager import BrowserProcessManager
-from browser.config.settings import BrowserSettings
-from browser.contracts.errors import BrowserProcessError, HumanVerificationRequired, RateLimited
-from browser.provider_adapters.chatgpt import ui_client as ui
-from browser.provider_adapters.chatgpt.ui_client import ChatGPTUIClient
-from qito.browser_transport import BrowserGatewayTransport
-from qito.contracts import QitoRequest
-from qito.executor import ExecutionRequest, ExecutionRoute, stable_conversation_id
-from qito.runtime_config import AIExecutionSettings, BrowserTransportSettings, load_ai_execution_settings
+from browser.browser_manager.process_manager import BrowserProcessManager  # noqa: E402
+from browser.config.settings import BrowserSettings  # noqa: E402
+from browser.contracts.errors import BrowserProcessError, HumanVerificationRequired, RateLimited  # noqa: E402
+from browser.provider_adapters.chatgpt import ui_client as ui  # noqa: E402
+from browser.provider_adapters.chatgpt.ui_client import ChatGPTUIClient  # noqa: E402
+from qito.browser_transport import BrowserGatewayTransport  # noqa: E402
+from qito.contracts import QitoRequest  # noqa: E402
+from qito.executor import ExecutionRequest, ExecutionRoute, stable_conversation_id  # noqa: E402
+from qito.runtime_config import AIExecutionSettings, BrowserTransportSettings, load_ai_execution_settings  # noqa: E402
 
 
 def _client(tmp_path, **kw):

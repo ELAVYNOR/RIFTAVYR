@@ -6,8 +6,8 @@ import re
 from dataclasses import replace
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from security_analyzer.integrations.proxy.http_models import HTTPRequest
 from security_analyzer.core.assessment_mode import get_assessment_mode
+from security_analyzer.integrations.proxy.http_models import HTTPRequest
 from security_analyzer.utils.request_safety import is_destructive_request
 
 _SECRET = re.compile(r"(?:authorization|cookie|token|secret|password|passwd|api.?key|session|csrf|xsrf|credential|jwt)", re.I)

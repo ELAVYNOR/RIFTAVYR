@@ -1,6 +1,7 @@
 """Load the optional single-file RIFTAVYR configuration."""
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import logging
 import os
@@ -12,11 +13,10 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 import yaml
 
+from ai_agent.config.connection import AI_OPTION_KEYS, resolve_api_key, resolve_connection, validate_ai_options
 from security_analyzer.core import env_loader
-from security_analyzer.core.env_loader import load_env_file
-from ai_agent.config.connection import (AI_OPTION_KEYS, resolve_api_key, resolve_connection,
-                                        validate_ai_options)
 from security_analyzer.core.ai_provider_registry import PROVIDERS as _PROVIDER_SPECS
+from security_analyzer.core.env_loader import load_env_file
 
 logger = logging.getLogger(__name__)
 
@@ -259,7 +259,7 @@ def _burp_reachable(url: str, timeout: float = 1.5) -> bool:
                 or parsed.username or parsed.password or parsed.query or parsed.fragment):
             return False
         health_url = url.rstrip("/") + "/health"
-        request = Request(health_url, headers={"Accept": "application/json"}, method="GET")
+        request = Request(health_url, headers={"Accept": "application/json"}, method="GET")  # noqa: S310
         opener = build_opener(ProxyHandler({}))
         with opener.open(request, timeout=timeout) as response:
             if response.status != 200:
@@ -353,7 +353,7 @@ def auto_auth_profiles(out_dir: Path, target: str) -> tuple[Path | None, list[st
         owned, _ = lookup(slot, "ID")
         entry: dict = {"role": "standard_user", "header_name": header_name, "header_prefix": header_prefix}
         if token_name:
-            entry.update(auth_method="bearer_token", token="${%s}" % token_name)
+            entry.update(auth_method="bearer_token", token=f"${{{token_name}}}")
         elif email_name and password_name:
             if not login_url:
                 notes.append(f"user_{slot.lower()}: email/password found but RIFTAVYR_LOGIN_URL is empty; "
@@ -361,7 +361,7 @@ def auto_auth_profiles(out_dir: Path, target: str) -> tuple[Path | None, list[st
                 continue
             entry.update(
                 auth_method="api_login", login_url=login_url,
-                credentials={"username": "${%s}" % email_name, "password": "${%s}" % password_name},
+                credentials={"username": f"${{{email_name}}}", "password": f"${{{password_name}}}"},
                 token_json_path=_env("RIFTAVYR_TOKEN_JSON_PATH") or "access_token",
                 refresh_token_json_path=_env("RIFTAVYR_REFRESH_JSON_PATH") or "refresh_token",
             )
@@ -453,10 +453,8 @@ def _write_private_yaml(path: Path, data: dict) -> None:
         os.replace(temporary, path)
         os.chmod(path, 0o600)
     except Exception:
-        try:
+        with contextlib.suppress(OSError):
             os.unlink(temporary)
-        except OSError:
-            pass
         raise
 
 
@@ -535,7 +533,7 @@ def apply_settings(settings: dict, config: dict) -> dict:
 
         triage["enabled"] = False
     # ``ai.engine`` is ignored for compatibility with older riftavyr.yaml files.
-    extras = validate_ai_block(ai)
+    validate_ai_block(ai)
     settings["agent_engine"] = {
         "enabled": conn is not None,
         "max_turns": _bounded_int(ai.get("max_turns", 80), "ai.max_turns", 1, 1000),

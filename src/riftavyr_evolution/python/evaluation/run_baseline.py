@@ -7,16 +7,15 @@ import argparse
 import hashlib
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from runtime_paths import project_paths, runtime_file  # noqa: E402
-
 from evaluation.corpus_loader import corpus_summary, iter_cases, load_manifest  # noqa: E402
 from evaluation.metrics_v2 import aggregate  # noqa: E402
 from ingest.ground_truth_matcher import match_case  # noqa: E402
 from ingest.result_ingestor import load_strict_json, normalize_ground_truth, normalize_scan_result  # noqa: E402
+from runtime_paths import project_paths, runtime_file  # noqa: E402
 
 
 def run(root: Path) -> dict:
@@ -71,7 +70,7 @@ def run(root: Path) -> dict:
         "provenance_warning": "Corpus recorded results come from a baseline simulator, not the real analyzer; replace with real recordings.",
     }
     report["metrics_hash"] = hashlib.sha256(json.dumps(metrics, sort_keys=True).encode("utf-8")).hexdigest()
-    report["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    report["generated_at"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     return report
 
 

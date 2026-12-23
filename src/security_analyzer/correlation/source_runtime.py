@@ -88,7 +88,7 @@ def _safe_runtime_url(url: str, safe_path: str) -> str:
 def _match(route: str, runtime: str) -> bool:
     left, right = route.split("/"), runtime.split("/")
     return len(left) == len(right) and all(
-        a == b or a == "{}" or b == "{}" for a, b in zip(left, right)
+        a == b or a == "{}" or b == "{}" for a, b in zip(left, right, strict=False)
     )
 
 

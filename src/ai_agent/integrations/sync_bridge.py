@@ -36,7 +36,7 @@ class SyncBridge:
                 self._loop, self._thread = loop, thread
             return self._loop
 
-    def submit(self, coro: Coroutine[Any, Any, T]) -> "concurrent.futures.Future[T]":
+    def submit(self, coro: Coroutine[Any, Any, T]) -> concurrent.futures.Future[T]:
         """Schedule on the bridge loop without blocking; cancelling the future cancels the task."""
         return asyncio.run_coroutine_threadsafe(coro, self._ensure())
 

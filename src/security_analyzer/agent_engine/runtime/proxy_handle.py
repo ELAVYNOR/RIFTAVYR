@@ -13,7 +13,6 @@ from typing import Any
 from security_analyzer.integrations.proxy.backend import ProxyUnavailable
 from security_analyzer.integrations.proxy.lifecycle import connect_bounded
 
-
 _READ_ONLY_METHODS = frozenset({
     "list_requests", "get_request", "list_sitemap", "view_sitemap_entry",
 })

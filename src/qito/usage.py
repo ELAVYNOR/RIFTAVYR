@@ -42,7 +42,7 @@ class ProviderUsage:
         """SSE usage values are cumulative snapshots, not token deltas."""
         values = tuple(new if new is not None else old for old, new in zip(
             (self.input_tokens, self.output_tokens, self.cached_input_tokens, self.cost_usd),
-            (newer.input_tokens, newer.output_tokens, newer.cached_input_tokens, newer.cost_usd),
+            (newer.input_tokens, newer.output_tokens, newer.cached_input_tokens, newer.cost_usd), strict=False,
         ))
         return normalized_usage(*values)
 

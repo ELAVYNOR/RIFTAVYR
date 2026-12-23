@@ -48,55 +48,67 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/4: test_step5_durable_workflow_recovery.py
 # ==========================================================================
-import json
-from security_analyzer.core.coverage_tracker import CoverageTracker
-from security_analyzer.core.exceptions import ScopeViolationError, StageExecutionError
-from security_analyzer.core.orchestrator import PipelineOrchestrator
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.stage_registry import (
-    ArtifactSpec, StageDefinition, StageResult, StageStatus)
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.runtime.durability.artifact_lineage import downstream_of
-from security_analyzer.runtime.durability.checkpoint_validator import load_checkpoint
-from security_analyzer.runtime.durability.failure_classifier import FailureClass, classify_failure
-from security_analyzer.runtime.durability.heartbeat import Heartbeat
-from security_analyzer.runtime.durability.idempotency import IdempotencyLedger, idempotency_key
-from security_analyzer.runtime.durability.retry_policy import RetryPolicy, run_with_retry
-from security_analyzer.runtime.final_commit import (
-    FinalCommitError, validate_artifacts_before_commit, write_final_commit_manifest)
+import json  # noqa: E402
+
 # ==========================================================================
 # Source section 1/2: test_step3_execution_ledger__step8_ai_commit_ledger.py
 # ==========================================================================
 # ============================================================================
 # merged from test_step3_execution_ledger.py
 # ============================================================================
-import json as json__36_execution_ledger_commit
-import pytest as pytest__36_execution_ledger_commit
-from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk
-from security_analyzer.core.resource_governor import ResourceGovernor, ResourceLimitExceeded
-from security_analyzer.integrations.sast.engine import SourceAnalysisEngine
-from security_analyzer.runtime.investigation_ledger import InvestigationLedger as InvestigationLedger__36_execution_ledger_commit
-from security_analyzer.runtime.artifact_bus import ArtifactBus
-from security_analyzer.runtime.stage_tool_client import StageToolClient
-from security_analyzer.runtime.tool_gateway import ScannerToolGateway
-from security_analyzer.runtime.tool_registry import ScannerToolRegistry
-from security_analyzer.runtime.tool_schemas import ScannerToolSpec
-from pathlib import Path as Path__step1_completion_driven
-import pytest as pytest__step1_completion_driven
-from security_analyzer.main import load_settings, resolve_settings_path
-from security_analyzer.runtime.convergence import Limits as Limits__step1_completion_driven
-import json as json__step2_completion_driven
-from types import SimpleNamespace
-from urllib.parse import urlsplit
-from security_analyzer.core.stage_contracts import COMPLETION_DRIVEN_STAGE_IDS
-from security_analyzer.core.stage_registry import StageStatus as StageStatus__step2_completion_driven, definition_by_id
-from security_analyzer.discovery import redirect_analysis
-from security_analyzer.intelligence.api_intelligence import _arjun_candidates
-from security_analyzer.intelligence.graphql_analyzer import GraphQlAnalyzer
-from security_analyzer.intelligence.js_bundle_analyzer import JsBundleAnalyzer
-from security_analyzer.intelligence.js_route_regex import extract_routes
-from security_analyzer.intelligence.openapi_analyzer import OpenApiAnalyzer
+import json as json__36_execution_ledger_commit  # noqa: E402
+import json as json__step2_completion_driven  # noqa: E402
+from pathlib import Path as Path__step1_completion_driven  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+from urllib.parse import urlsplit  # noqa: E402
 
+import pytest as pytest__36_execution_ledger_commit  # noqa: E402
+import pytest as pytest__step1_completion_driven  # noqa: E402
+from security_analyzer.runtime.convergence import Limits as Limits__step1_completion_driven  # noqa: E402
+from security_analyzer.runtime.durability.retry_policy import RetryPolicy, run_with_retry  # noqa: E402
+from security_analyzer.runtime.stage_tool_client import StageToolClient  # noqa: E402
+from security_analyzer.runtime.tool_gateway import ScannerToolGateway  # noqa: E402
+from security_analyzer.runtime.tool_registry import ScannerToolRegistry  # noqa: E402
+from security_analyzer.runtime.tool_schemas import ScannerToolSpec  # noqa: E402
+
+from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker  # noqa: E402
+from security_analyzer.core.exceptions import ScopeViolationError, StageExecutionError  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceGovernor, ResourceLimitExceeded  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_contracts import COMPLETION_DRIVEN_STAGE_IDS  # noqa: E402
+from security_analyzer.core.stage_registry import (  # noqa: E402
+    ArtifactSpec,
+    StageDefinition,
+    StageResult,
+    StageStatus,
+    definition_by_id,
+)
+from security_analyzer.core.stage_registry import StageStatus as StageStatus__step2_completion_driven  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.discovery import redirect_analysis  # noqa: E402
+from security_analyzer.integrations.sast.engine import SourceAnalysisEngine  # noqa: E402
+from security_analyzer.intelligence.api_intelligence import _arjun_candidates  # noqa: E402
+from security_analyzer.intelligence.graphql_analyzer import GraphQlAnalyzer  # noqa: E402
+from security_analyzer.intelligence.js_bundle_analyzer import JsBundleAnalyzer  # noqa: E402
+from security_analyzer.intelligence.js_route_regex import extract_routes  # noqa: E402
+from security_analyzer.intelligence.openapi_analyzer import OpenApiAnalyzer  # noqa: E402
+from security_analyzer.main import load_settings, resolve_settings_path  # noqa: E402
+from security_analyzer.runtime.artifact_bus import ArtifactBus  # noqa: E402
+from security_analyzer.runtime.durability.artifact_lineage import downstream_of  # noqa: E402
+from security_analyzer.runtime.durability.checkpoint_validator import load_checkpoint  # noqa: E402
+from security_analyzer.runtime.durability.failure_classifier import FailureClass, classify_failure  # noqa: E402
+from security_analyzer.runtime.durability.heartbeat import Heartbeat  # noqa: E402
+from security_analyzer.runtime.durability.idempotency import IdempotencyLedger, idempotency_key  # noqa: E402
+from security_analyzer.runtime.final_commit import (  # noqa: E402
+    FinalCommitError,
+    validate_artifacts_before_commit,
+    write_final_commit_manifest,
+)
+from security_analyzer.runtime.investigation_ledger import (  # noqa: E402
+    InvestigationLedger as InvestigationLedger__36_execution_ledger_commit,
+)
 
 # ============================================================================
 # Merged from legacy tests/test_35_durable_recovery_convergence_governor.py
@@ -165,7 +177,7 @@ def test_resume_after_interruption_does_not_repeat_completed_stages(tmp_path):
     env.fail_on["s3"] = KeyboardInterrupt()
     assert env.orch().run() == StageStatus.FAILED
     assert env.calls == ["s1", "s2", "s3"]
-    env.fail_on.clear(); env.calls.clear()
+    env.fail_on.clear(); env.calls.clear()  # noqa: E702
     env.orch().run(resume=True)
     assert "s1" not in env.calls and "s2" not in env.calls and "s3" in env.calls
     rec = json.loads(env.ws.resolve_path("runtime/recovery_records.json").read_text())
@@ -201,7 +213,7 @@ def test_corrupted_checkpoint_rejected(tmp_path):
 def test_changed_scope_rejected(tmp_path):
     env = Env(tmp_path)
     env.orch().run()
-    env.scope = ("lab.example.test", "other.example.test")
+    env.scope = ("other.example.test",)
     with pytest.raises(StageExecutionError, match="scope changed"):
         env.orch().run(resume=True)
 
@@ -219,7 +231,7 @@ def test_legacy_workspace_without_checkpoint_still_resumes(tmp_path):
 def test_modified_artifact_detected_and_downstream_planned(tmp_path):
     from security_analyzer.runtime.durability.resume_planner import plan_resume
     env = Env(tmp_path)
-    o = env.orch(); o.run()
+    o = env.orch(); o.run()  # noqa: E702
     env.ws.write_json_atomic("analysis/a.json", {"v": 1})
     st = load_checkpoint(env.ws).state
     st["stages"]["s1"]["status"] = "SUCCESS"
@@ -239,7 +251,7 @@ def test_orchestrator_reruns_stage_with_modified_artifact(tmp_path):
     st["stages"]["s2"]["artifact_hashes"] = {"analysis/a.json": env.ws.file_sha256("analysis/a.json")}
     st["stages"]["s2"]["artifacts"] = ["analysis/a.json"]
     env.ws.write_json_atomic("scan_state.json", st)
-    o = env.orch(); o.durability.checkpoint(o.state, reason="test")
+    o = env.orch(); o.durability.checkpoint(o.state, reason="test")  # noqa: E702
     env.ws.write_json_atomic("analysis/a.json", {"v": 2})  # tamper after checkpoint
     d = o.durability.validate_resume()
     assert "s2" in d.plan["corrupted_artifacts"] and "s2" in o.durability.forced_rerun
@@ -370,12 +382,12 @@ def test_reporting_stage_fails_when_upstream_artifact_modified_before_resume(tmp
 # Source section 2/4: test_step7_convergence.py
 # ==========================================================================
 
-from security_analyzer.runtime import convergence as C
-from security_analyzer.runtime.command_planner import CommandPlanner
-from security_analyzer.runtime.command_planner import PlannedTask
-from security_analyzer.runtime.investigation_ledger import InvestigationLedger
-from security_analyzer.runtime.result_merge import CumulativeStore
-from security_analyzer.runtime.tool_knowledge import ToolKnowledge
+from security_analyzer.runtime.command_planner import CommandPlanner, PlannedTask  # noqa: E402
+from security_analyzer.runtime.tool_knowledge import ToolKnowledge  # noqa: E402
+
+from security_analyzer.runtime import convergence as C  # noqa: E402
+from security_analyzer.runtime.investigation_ledger import InvestigationLedger  # noqa: E402
+from security_analyzer.runtime.result_merge import CumulativeStore  # noqa: E402
 
 
 def task(tool="subfinder", strategy="followup", status="planned"):
@@ -450,7 +462,7 @@ def test_out_of_scope_items_are_recorded_and_never_investigated(tmp_path):
         scan_id, scan_dir = "s", tmp_path
         def resolve_path(self, r): return tmp_path / r
         def write_json_atomic(self, r, v):
-            p = tmp_path / r; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(v))
+            p = tmp_path / r; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(v))  # noqa: E702
     InvestigationLedger.reset_registry()
     ledger = InvestigationLedger(WS())
     ex = Exec()
@@ -480,7 +492,7 @@ def test_ingest_then_followups_and_missing_binary_is_only_a_note():
 
 def test_deterministic_result_and_progress_callback():
     seen = []
-    a = loop(Exec()); a.on_progress = seen.append
+    a = loop(Exec()); a.on_progress = seen.append  # noqa: E702
     r1, r2 = a.run(), loop(Exec()).run()
     assert r1.fingerprint == r2.fingerprint and len(seen) == 4 and "round 1" in seen[0].line()
 
@@ -558,9 +570,9 @@ def test_unresolved_ledger_rows_are_filtered_by_exact_target_and_strategy():
 # ==========================================================================
 # Source section 3/4: test_convergence_deadline.py
 # ==========================================================================
-import time
+import time  # noqa: E402
 
-from security_analyzer.runtime.convergence import ConvergenceLoop, Limits, ToolRun
+from security_analyzer.runtime.convergence import ConvergenceLoop, Limits, ToolRun  # noqa: E402
 
 
 def test_convergence_batch_does_not_wait_past_deadline():
@@ -617,10 +629,9 @@ def test_convergence_batch_does_not_wait_past_deadline():
 # ==========================================================================
 # Source section 4/4: test_governor_ledger_replay.py
 # ==========================================================================
-import sys
+import sys  # noqa: E402
 
-import pytest
-
+import pytest  # noqa: E402
 
 
 def _cmd(counter):
@@ -904,7 +915,8 @@ def test_resource_governor_without_stage_context_keeps_utility_processes_unledge
 
 def test_convergence_refuses_successful_ledger_record_with_corrupt_replay(tmp_path):
     from security_analyzer.runtime.command_planner import PlannedTask
-    from security_analyzer.runtime.convergence import ConvergenceLoop, INCOMPLETE
+    from security_analyzer.runtime.convergence import INCOMPLETE, ConvergenceLoop
+
     from security_analyzer.runtime.result_merge import CumulativeStore
 
     workspace = DiskWorkspace(tmp_path)
@@ -923,7 +935,7 @@ def test_convergence_refuses_successful_ledger_record_with_corrupt_replay(tmp_pa
     assert ledger.read_result(record) is None
 
     def must_not_execute(_task, _item, _round):
-        raise Assertion("a completed task must not be re-executed")
+        raise Assertion("a completed task must not be re-executed")  # noqa: F821
 
     result = ConvergenceLoop(
         stage="stage-x", store=CumulativeStore("stage-x", "subdomain"),
@@ -938,9 +950,12 @@ def test_convergence_refuses_successful_ledger_record_with_corrupt_replay(tmp_pa
 # merged from test_step8_ai_commit_ledger.py
 # ============================================================================
 
-from security_analyzer.runtime import ai_tool_access as A
-from security_analyzer.runtime.command_planner import CommandPlanner as CommandPlanner__36_execution_ledger_commit, PlannedTask as PlannedTask__36_execution_ledger_commit
-from security_analyzer.runtime.final_commit import FinalCommitError as FinalCommitError__36_execution_ledger_commit, commit_final
+from security_analyzer.runtime.command_planner import CommandPlanner as CommandPlanner__36_execution_ledger_commit  # noqa: E402
+from security_analyzer.runtime.command_planner import PlannedTask as PlannedTask__36_execution_ledger_commit  # noqa: E402
+
+from security_analyzer.runtime import ai_tool_access as A  # noqa: E402
+from security_analyzer.runtime.final_commit import FinalCommitError as FinalCommitError__36_execution_ledger_commit  # noqa: E402
+from security_analyzer.runtime.final_commit import commit_final  # noqa: E402
 
 
 class WS:
@@ -1004,7 +1019,7 @@ def test_orphaned_same_process_running_claim_is_recoverable(tmp_path):
 
 def test_failure_retry_is_bounded_and_crash_is_reconciled(tmp_path):
     ws = WS(tmp_path)
-    first = InvestigationLedger__36_execution_ledger_commit(ws).claim(**KEY)
+    InvestigationLedger__36_execution_ledger_commit(ws).claim(**KEY)
     # Simulate a process crash: the recorded owner no longer exists.
     payload = ws.read_json("agent_runtime/investigation_ledger.json")
     payload["records"][0]["owner_pid"] = 2_000_000_000
@@ -1092,12 +1107,13 @@ def test_planner_inherent_max_and_optional_flag():
 # ============================================================================
 # merged from test_step4_stage_lifecycle.py
 # ============================================================================
-from types import SimpleNamespace as SimpleNamespace__36_execution_ledger_commit
+from types import SimpleNamespace as SimpleNamespace__36_execution_ledger_commit  # noqa: E402
 
-from security_analyzer.core.workspace import WorkspaceManager as WorkspaceManager__36_execution_ledger_commit
-from security_analyzer.runtime.convergence import run_stage_lifecycle
-from security_analyzer.runtime.result_merge import make_item
-from security_analyzer.runtime.stage_tool_client import StageToolResult
+from security_analyzer.runtime.convergence import run_stage_lifecycle  # noqa: E402
+from security_analyzer.runtime.stage_tool_client import StageToolResult  # noqa: E402
+
+from security_analyzer.core.workspace import WorkspaceManager as WorkspaceManager__36_execution_ledger_commit  # noqa: E402
+from security_analyzer.runtime.result_merge import make_item  # noqa: E402
 
 
 def _task() -> PlannedTask__36_execution_ledger_commit:
@@ -1203,10 +1219,9 @@ def test_generic_stage_lifecycle_never_executes_out_of_scope_baseline(tmp_path, 
 # ============================================================================
 # merged from test_step6_final_commit_lifecycle.py
 # ============================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-
-from security_analyzer.runtime.final_commit import (
+from security_analyzer.runtime.final_commit import (  # noqa: E402
     commit_stage_artifacts,
     verify_stage_commit,
 )
@@ -1569,8 +1584,9 @@ def test_settings_resolution_uses_explicit_project_root(tmp_path: Path__step1_co
 
 
 def test_stage_tool_client_exposes_truncated_output_as_partial(monkeypatch) -> None:
-    from security_analyzer.runtime import stage_tool_client as module
     from security_analyzer.runtime.stage_tool_client import StageToolClient
+
+    from security_analyzer.runtime import stage_tool_client as module
 
     class Gateway:
         workspace = None
@@ -1608,6 +1624,7 @@ def test_default_relative_settings_path_prefers_explicit_project_root(tmp_path: 
 
 def test_preflight_hashes_the_exact_selected_settings_file(tmp_path: Path__step1_completion_driven) -> None:
     import hashlib
+
     from security_analyzer.core.preflight import _collect_config_hashes
 
     project = tmp_path / "project"

@@ -1,17 +1,14 @@
 from __future__ import annotations
-import logging
-import re
 
-from security_analyzer.runtime.binary_resolver import scanner_binary
-
+import hashlib
 import http.client
 import ipaddress
-import hashlib
 import json
+import logging
 import os
+import re
 import ssl
 import tempfile
-import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Iterable, Iterator
@@ -24,6 +21,7 @@ from security_analyzer.core.resource_governor import ResourceLimitExceeded
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
 from security_analyzer.models.finding import Severity
+from security_analyzer.runtime.binary_resolver import scanner_binary
 
 
 def _is_loopback_host(host: str) -> bool:
@@ -197,7 +195,7 @@ def _iter_json_array_file(path: Path, chunk_size: int = 1024 * 1024) -> Iterator
                 value, end = decoder.raw_decode(buffer, position)
             except json.JSONDecodeError:
                 if eof:
-                    raise ValueError("malformed JSON array")
+                    raise ValueError("malformed JSON array")  # noqa: B904
                 chunk = handle.read(chunk_size)
                 if not chunk:
                     eof = True

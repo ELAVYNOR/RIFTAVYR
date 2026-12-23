@@ -1,6 +1,7 @@
 # src/security_analyzer/browser/har_recorder.py
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 from pathlib import Path
@@ -149,11 +150,9 @@ class HarRecorder:
         """Sanitize in place; if that is impossible, delete the raw HAR (never keep unscrubbed secrets)."""
         try:
             return self._sanitize_and_summarize()
-        except Exception as exc:
-            try:
+        except Exception as exc:  # noqa: BLE001
+            with contextlib.suppress(OSError):
                 self.har_path.unlink(missing_ok=True)
-            except OSError:
-                pass
             return {
                 "recorded": False,
                 "relative_path": self.relative_path,

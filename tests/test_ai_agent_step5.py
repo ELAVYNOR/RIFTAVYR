@@ -45,29 +45,29 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import ast
-import importlib
-import importlib.util
-import asyncio
-import threading
-import unittest
-from unittest import mock
-from ai_agent import api
-from ai_agent.contracts.common import TaskType
-from ai_agent.contracts.context import ContextBundle
-from ai_agent.core.errors import InvalidRequestError
-from ai_agent.integrations import backends
-from ai_agent.integrations.completion import ConnectionSpec, base_url_from_endpoint, close_pool, complete_text_sync
-from ai_agent.integrations.qito.flags import preoptimized
-from ai_agent.integrations.sync_bridge import run_sync
-from ai_agent.providers import transport
-import importlib as importlib__step5
-import json
-from types import SimpleNamespace
-from ai_agent.prompts.registry import PromptRegistry
-from ai_agent.skills.registry import SkillRegistry
-import io
+import ast  # noqa: E402
+import asyncio  # noqa: E402
+import importlib  # noqa: E402
+import importlib as importlib__step5  # noqa: E402
+import importlib.util  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+import threading  # noqa: E402
+import unittest  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+from unittest import mock  # noqa: E402
 
+from ai_agent import api  # noqa: E402
+from ai_agent.contracts.common import TaskType  # noqa: E402
+from ai_agent.contracts.context import ContextBundle  # noqa: E402
+from ai_agent.core.errors import InvalidRequestError  # noqa: E402
+from ai_agent.integrations import backends  # noqa: E402
+from ai_agent.integrations.completion import ConnectionSpec, base_url_from_endpoint, close_pool, complete_text_sync  # noqa: E402
+from ai_agent.integrations.qito.flags import preoptimized  # noqa: E402
+from ai_agent.integrations.sync_bridge import run_sync  # noqa: E402
+from ai_agent.prompts.registry import PromptRegistry  # noqa: E402
+from ai_agent.providers import transport  # noqa: E402
+from ai_agent.skills.registry import SkillRegistry  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/ai_agent/test_step4.py
@@ -311,7 +311,7 @@ class CompletionTests(unittest.TestCase):
         class Bad(Reply):
             status_code = 401
 
-        with mock.patch.object(transport, "http_post", return_value=Bad({})):
+        with mock.patch.object(transport, "http_post", return_value=Bad({})):  # noqa: SIM117
             with self.assertRaises(Exception) as ctx:
                 complete_text_sync(ConnectionSpec("openai", "m", "https://api.openai.com/v1", "k"), project="security_analyzer",
                                    prompt="p", max_tokens=5, timeout_sec=5, gateway=CountingQito())

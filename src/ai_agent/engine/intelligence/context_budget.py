@@ -2,7 +2,7 @@
 
 from typing import Any
 
-__all__ = ["ContextBudget", "estimate_tokens"]
+__all__ = ["ContextBudget", "estimate_tokens"]  # noqa: F822
 
 
 def __getattr__(name: str) -> Any:
@@ -10,4 +10,4 @@ def __getattr__(name: str) -> Any:
         raise AttributeError(name)
     from ai_agent.integrations.qito.client import qito_budget_api
 
-    return dict(zip(__all__, qito_budget_api()))[name]
+    return dict(zip(__all__, qito_budget_api(), strict=False))[name]

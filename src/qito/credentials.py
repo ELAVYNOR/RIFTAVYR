@@ -5,9 +5,10 @@ resolved at runtime and are never logged or included in configuration objects.
 """
 from __future__ import annotations
 
-from riftavyr_local import environment
 from dataclasses import dataclass, field
 from typing import Mapping
+
+from riftavyr_local import environment
 
 from .runtime_config import AIExecutionSettings
 

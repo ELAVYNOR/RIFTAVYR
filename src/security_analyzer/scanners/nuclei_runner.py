@@ -1,20 +1,18 @@
 from __future__ import annotations
 
-from security_analyzer.runtime.binary_resolver import scanner_binary
-from security_analyzer.runtime.nuclei_policy import nuclei_excluded_tags, nuclei_tags_for_mode
-
 import hashlib
 import ipaddress
 import json
 import os
 import re
 import time
-import yaml
 from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
+
+import yaml
 
 from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.core.egress import is_trusted_scope_proxy
@@ -24,7 +22,9 @@ from security_analyzer.core.resource_governor import ResourceLimitExceeded
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
 from security_analyzer.models.finding import Severity
-from security_analyzer.runtime.stage_task_journal import append_task_state, latest_task_states, read_jsonl_rows
+from security_analyzer.runtime.binary_resolver import scanner_binary
+from security_analyzer.runtime.nuclei_policy import nuclei_excluded_tags, nuclei_tags_for_mode
+from security_analyzer.runtime.stage_task_journal import append_task_state, latest_task_states
 
 _SECRET_PATTERN = re.compile(
     r"(?i)(authorization|proxy-authorization|cookie|set-cookie|x-api-key|api[_-]?key|token|secret|password)\s*[:=]\s*([^\r\n\"'&;]+)"
@@ -302,7 +302,7 @@ def _enumerate_nuclei_templates(
                     disposition, reason = "excluded", "template does not match configured tag profile"
                 elif severity_filter and severity not in severity_filter:
                     disposition, reason = "excluded", "template severity excluded by configured scan profile"
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 disposition, reason = "unsupported", f"template metadata could not be parsed: {type(exc).__name__}"
             inventory.append({
                 "template_id": template_id, "path": relative, "tags": tags,
@@ -361,7 +361,7 @@ def run_nuclei_assessment(ctx: ExecutionContext, stage_def: StageDefinition) -> 
         effective_tags = nuclei_tags_for_mode(nuclei_cfg, assessment_mode)
     except ValueError as exc:
         return _write_empty_result(ctx, stage_def, f"Nuclei skipped: invalid tag policy ({exc})")
-    limits = ctx.config.get("limits", {})
+    ctx.config.get("limits", {})
     rate_limit = int(nuclei_cfg.get("rate_limit", 25))
     concurrency = int(nuclei_cfg.get("concurrency", 10))
     bulk_size = int(nuclei_cfg.get("bulk_size", 10))
@@ -421,7 +421,7 @@ def run_nuclei_assessment(ctx: ExecutionContext, stage_def: StageDefinition) -> 
         ctx.coverage.record_skipped_check(stage_def.stage_id, "nuclei_targets", reason)
         return _write_empty_result(ctx, stage_def, reason)
 
-    hosts_in_scan = {urlsplit(u).hostname for u in target_urls}
+    {urlsplit(u).hostname for u in target_urls}
     bulk_size = int(nuclei_cfg.get("bulk_size", 10))
     rate_limit = int(nuclei_cfg.get("rate_limit", 25))
     concurrency = int(nuclei_cfg.get("concurrency", 10))
@@ -744,7 +744,7 @@ def run_nuclei_assessment(ctx: ExecutionContext, stage_def: StageDefinition) -> 
         1 for task_id in target_tasks.values()
         if final_task_states.get(task_id, {}).get("state") == "completed"
     )
-    pending_target_count = sum(
+    sum(
         1 for task_id in target_tasks.values()
         if final_task_states.get(task_id, {}).get("state") in {"pending_resume", "failed", "running"}
     )

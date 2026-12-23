@@ -5,7 +5,6 @@ QITO configuration chooses this transport; browser settings cannot switch to HTT
 """
 from __future__ import annotations
 
-from riftavyr_local import browser_dir
 import asyncio
 import hashlib
 from pathlib import Path
@@ -15,6 +14,7 @@ from browser.browser_gateway import BrowserGateway
 from browser.config.settings import BrowserSettings
 from browser.contracts.requests import BrowserMessage, BrowserRequest
 from browser.contracts.states import ExecutionStatus
+from riftavyr_local import browser_dir
 
 from .intake import browser_attachment_prompt
 from .runtime_config import AIExecutionSettings

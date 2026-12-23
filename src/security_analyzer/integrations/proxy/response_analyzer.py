@@ -1,11 +1,11 @@
 """Response differential, redirect, WAF and rate-limit analysis."""
 from __future__ import annotations
-import logging
 
 import hashlib
+import logging
 import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from typing import Any
 from urllib.parse import urljoin, urlsplit
@@ -37,8 +37,8 @@ def _retry_after(value: str | None) -> float | None:
         try:
             parsed = parsedate_to_datetime(value)
             if parsed.tzinfo is None:
-                parsed = parsed.replace(tzinfo=timezone.utc)
-            return max(0.0, min(86400.0, (parsed - datetime.now(timezone.utc)).total_seconds()))
+                parsed = parsed.replace(tzinfo=UTC)
+            return max(0.0, min(86400.0, (parsed - datetime.now(UTC)).total_seconds()))
         except (TypeError, ValueError, OverflowError):
             return None
 
@@ -104,7 +104,7 @@ class ResponseAnalyzer:
                         raise PermissionError("Cross-origin redirect requires scope validation")
                 redirect["target"] = self._safe_location(redirect_target)
                 redirect["target_in_scope"] = True
-            except Exception:
+            except Exception:  # noqa: BLE001
                 redirect["target"] = "[OUT_OF_SCOPE_OR_UNVERIFIED]"
                 redirect["target_in_scope"] = False
 

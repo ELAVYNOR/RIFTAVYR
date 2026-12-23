@@ -57,40 +57,40 @@ def _hermetic_environment() -> Iterator[None]:
 # ============================================================================
 """Stage 09 - security_review: 4 tests (consolidated from the original per-topic test files)."""
 
-import socket as src2_socket
-from pathlib import Path
-from types import SimpleNamespace as src1_SimpleNamespace
-from unittest.mock import patch as src2_patch
+import socket as src2_socket  # noqa: E402
+from pathlib import Path  # noqa: E402
+from types import SimpleNamespace as src1_SimpleNamespace  # noqa: E402
+from unittest.mock import patch as src2_patch  # noqa: E402
 
-import requests as src1_requests
+import requests as src1_requests  # noqa: E402
 
-from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker
-from security_analyzer.core.coverage_tracker import CoverageTracker as src4_CoverageTracker
-from security_analyzer.core.orchestrator import ExecutionContext as src4_ExecutionContext
-from security_analyzer.core.resource_governor import ResourceLimitExceeded as src4_ResourceLimitExceeded
-from security_analyzer.core.scope_engine import ScopeDecision as src1_ScopeDecision
-from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src2_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy
-from security_analyzer.core.stage_registry import StageDefinition as src4_StageDefinition
-from security_analyzer.core.stage_registry import StageStatus as src4_StageStatus
-from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src4_WorkspaceManager
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src1_UnifiedEndpointInventory
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src4_UnifiedEndpointInventory
-from security_analyzer.models.endpoint import EndpointRecord as src4_EndpointRecord
-from security_analyzer.models.finding import FindingRecord as src1_FindingRecord
-from security_analyzer.models.finding import FindingRecord as src2_FindingRecord
-from security_analyzer.models.finding import Severity as src1_Severity
-from security_analyzer.models.finding import Severity as src2_Severity
-from security_analyzer.models.finding import Verdict as src1_Verdict
-from security_analyzer.models.finding import Verdict as src2_Verdict
-from security_analyzer.scanners.header_exposure_scanner import run_security_review as src4_run_security_review
-from security_analyzer.verification.poc_replayer import DeterministicPocReplayer as src1_DeterministicPocReplayer
+from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src4_CoverageTracker  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext as src4_ExecutionContext  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceLimitExceeded as src4_ResourceLimitExceeded  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeDecision as src1_ScopeDecision  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src2_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition as src4_StageDefinition  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src4_StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src4_WorkspaceManager  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src1_UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src4_UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.models.endpoint import EndpointRecord as src4_EndpointRecord  # noqa: E402
+from security_analyzer.models.finding import FindingRecord as src1_FindingRecord  # noqa: E402
+from security_analyzer.models.finding import FindingRecord as src2_FindingRecord  # noqa: E402
+from security_analyzer.models.finding import Severity as src1_Severity  # noqa: E402
+from security_analyzer.models.finding import Severity as src2_Severity  # noqa: E402
+from security_analyzer.models.finding import Verdict as src1_Verdict  # noqa: E402
+from security_analyzer.models.finding import Verdict as src2_Verdict  # noqa: E402
+from security_analyzer.scanners.header_exposure_scanner import run_security_review as src4_run_security_review  # noqa: E402
+from security_analyzer.verification.poc_replayer import DeterministicPocReplayer as src1_DeterministicPocReplayer  # noqa: E402
 
 
 def src1__replayer(tmp_path: Path):
@@ -202,17 +202,17 @@ def test_http_exposure_server_error_is_inconclusive_not_false_positive(tmp_path:
 # ============================================================================
 """Stage 10 - online_security_checks: 4 tests (consolidated from the original per-topic test files)."""
 
-import ssl as src2_ssl
-import subprocess as src2_subprocess
-import threading as src2_threading
-from pathlib import Path as src1_Path
+import ssl as src2_ssl  # noqa: E402
+import subprocess as src2_subprocess  # noqa: E402
+import threading as src2_threading  # noqa: E402
+from pathlib import Path as src1_Path  # noqa: E402
 
-import pytest as src2_pytest
+import pytest as src2_pytest  # noqa: E402
 
-from security_analyzer.core.resource_governor import ProcessResult as src1_ProcessResult
-from security_analyzer.core.scope_engine import ScopeDecision as src4_ScopeDecision
-from security_analyzer.scanners.tls_posture_scanner import _inspect_tls_endpoint as src4__inspect_tls_endpoint
-from security_analyzer.scanners.tls_posture_scanner import _probe_legacy_protocols as src2__probe_legacy_protocols
+from security_analyzer.core.resource_governor import ProcessResult as src1_ProcessResult  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeDecision as src4_ScopeDecision  # noqa: E402
+from security_analyzer.scanners.tls_posture_scanner import _inspect_tls_endpoint as src4__inspect_tls_endpoint  # noqa: E402
+from security_analyzer.scanners.tls_posture_scanner import _probe_legacy_protocols as src2__probe_legacy_protocols  # noqa: E402
 
 
 def src2__make_cert(tmp_path):
@@ -266,7 +266,7 @@ def test_testssl_lets_proxy_resolve_dns_instead_of_dialing_raw_ips(tmp_path, mon
     tls_posture_scanner._run_testssl('https://example.com/', proxy_url='http://127.0.0.1:3128', timeout_sec=30, governor=gov, existing_categories=set())
     cmd = gov.commands[-1]
     assert cmd[cmd.index('--ip') + 1] == 'proxy'
-    assert '127.0.0.1:3128' == cmd[cmd.index('--proxy') + 1]
+    assert cmd[cmd.index('--proxy') + 1] == '127.0.0.1:3128'
     assert cmd[-1] == 'example.com:443'
 
 
@@ -634,8 +634,9 @@ def test_testssl_followup_rejects_missing_scope_proxy():
 
 def test_stage13_followup_approval_is_stage_and_scope_bound():
 
-    from security_analyzer.agent_runtime.contracts import AgentRole
     from security_analyzer.runtime.stage_tool_client import StageToolClient
+
+    from security_analyzer.agent_runtime.contracts import AgentRole
 
     class Scope:
         def evaluate_url(self, url, *, check_dns=True):
@@ -680,15 +681,15 @@ def test_testssl_findings_exit_code_is_success_only_with_usable_json():
 # ============================================================================
 """Stage 13 - threat_model_planning: 4 tests (consolidated from the original per-topic test files)."""
 
-import asyncio
-import json
-from types import SimpleNamespace
+import asyncio  # noqa: E402
+import json  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
-from security_analyzer.core.stage_registry import StageStatus
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.intelligence.context_budget import ContextBudget
-from security_analyzer.intelligence.llm_logger import LLMRequestLogger
-from security_analyzer.intelligence.threat_model_stage import run_threat_model_planning
+from security_analyzer.core.stage_registry import StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.intelligence.context_budget import ContextBudget  # noqa: E402
+from security_analyzer.intelligence.llm_logger import LLMRequestLogger  # noqa: E402
+from security_analyzer.intelligence.threat_model_stage import run_threat_model_planning  # noqa: E402
 
 
 class Scope:
@@ -778,26 +779,26 @@ def test_threat_model_filters_out_of_scope_and_non_http_endpoints(tmp_path):
 # ============================================================================
 """Stage 14 - nuclei_assessment: 14 tests (consolidated from the original per-topic test files)."""
 
-import json as src2_json
-import json as src4_json
-from pathlib import Path
+import json as src2_json  # noqa: E402
+import json as src4_json  # noqa: E402
+from pathlib import Path  # noqa: E402
 
+from security_analyzer.core.coverage_tracker import CoverageTracker as src2_CoverageTracker  # noqa: E402
+from security_analyzer.core.nuclei_templates import resolve_nuclei_templates  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext as src2_ExecutionContext  # noqa: E402
+from security_analyzer.core.resource_governor import ProcessResult as src4_ProcessResult  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src2_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition as src1_StageDefinition  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition as src2_StageDefinition  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src2_StageStatus  # noqa: E402
+from security_analyzer.scanners import parse_nuclei_jsonl as src2_parse_nuclei_jsonl  # noqa: E402
+from security_analyzer.scanners.nuclei_runner import _redact_url as src4__redact_url  # noqa: E402
+from security_analyzer.scanners.nuclei_runner import _validated_local_proxy as src4__validated_local_proxy  # noqa: E402
+from security_analyzer.scanners.nuclei_runner import parse_nuclei_jsonl as src4_parse_nuclei_jsonl  # noqa: E402
+from security_analyzer.scanners.nuclei_runner import run_nuclei_assessment as src2_run_nuclei_assessment  # noqa: E402
+from security_analyzer.scanners.nuclei_runner import run_nuclei_assessment as src4_run_nuclei_assessment  # noqa: E402
 
-from security_analyzer.core.coverage_tracker import CoverageTracker as src2_CoverageTracker
-from security_analyzer.core.nuclei_templates import resolve_nuclei_templates
-from security_analyzer.core.orchestrator import ExecutionContext as src2_ExecutionContext
-from security_analyzer.core.resource_governor import ProcessResult as src4_ProcessResult
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src2_STAGE_DEFINITIONS
-from security_analyzer.core.stage_registry import StageDefinition as src1_StageDefinition
-from security_analyzer.core.stage_registry import StageDefinition as src2_StageDefinition
-from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus
-from security_analyzer.core.stage_registry import StageStatus as src2_StageStatus
-from security_analyzer.scanners import parse_nuclei_jsonl as src2_parse_nuclei_jsonl
-from security_analyzer.scanners.nuclei_runner import _redact_url as src4__redact_url
-from security_analyzer.scanners.nuclei_runner import _validated_local_proxy as src4__validated_local_proxy
-from security_analyzer.scanners.nuclei_runner import parse_nuclei_jsonl as src4_parse_nuclei_jsonl
-from security_analyzer.scanners.nuclei_runner import run_nuclei_assessment as src2_run_nuclei_assessment
-from security_analyzer.scanners.nuclei_runner import run_nuclei_assessment as src4_run_nuclei_assessment
 
 class src4__FakeGovernor:
 

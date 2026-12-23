@@ -1,6 +1,7 @@
 """Formatting, banner, and safe output-file helpers shared by progress views."""
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import shutil
@@ -62,7 +63,7 @@ def supports_color(stream: TextIO | None = None) -> bool:
     target = stream or sys.stderr
     try:
         is_tty = bool(target.isatty())
-    except Exception:
+    except Exception:  # noqa: BLE001
         is_tty = False
     return is_tty and os.environ.get("TERM", "") not in {"", "dumb"}
 
@@ -253,10 +254,8 @@ def preview_file(scan_dir: Path, relative: str, max_lines: int = 30) -> str:
         return f"{relative}\n(cannot read: {exc.__class__.__name__})"
     content = raw.decode("utf-8", errors="replace")
     if path.suffix.lower() == ".json" and size <= PREVIEW_READ_BYTES:
-        try:
+        with contextlib.suppress(ValueError):
             content = json.dumps(json.loads(content), indent=2, sort_keys=True)
-        except ValueError:
-            pass
     lines = scrub_text(content).splitlines()
     shown = lines[:max_lines]
     more = len(lines) - len(shown)

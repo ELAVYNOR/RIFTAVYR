@@ -3,14 +3,13 @@
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-
 import json
 from typing import TYPE_CHECKING, Any
 
 from agents.model_settings import ModelSettings
 from openai.types.shared import Reasoning
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.config.models import (
     DEFAULT_MODEL_RETRY,
     attribution_headers,
@@ -23,6 +22,7 @@ from ai_agent.engine.agent_engine.config.models import (
     routes_through_litellm,
 )
 from ai_agent.engine.agent_engine.core.sessions import scrub_images_from_items
+
 ProviderAdapter = _engine_host.load("qito_client", "ProviderAdapter")
 
 if TYPE_CHECKING:

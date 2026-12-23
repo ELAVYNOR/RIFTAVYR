@@ -54,8 +54,8 @@ def test_target_policy_exposes_legacy_consumer_contract() -> None:
 
 
 def test_scope_engine_preserves_explicit_lab_target_policy() -> None:
-    from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
     from security_analyzer.core.egress import policy_is_lab_only
+    from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
 
     engine = ScopeEngine(
         ScopePolicy(

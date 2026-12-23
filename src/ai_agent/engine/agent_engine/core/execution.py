@@ -3,9 +3,6 @@
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-from ai_agent.integrations.qito import messages as _qito_messages
-
 import asyncio
 import contextlib
 import copy
@@ -26,6 +23,7 @@ from openai import (
     APITimeoutError,
 )
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.config import codex
 from ai_agent.engine.agent_engine.core.hooks import (
     SUBAGENT_TURN_LIMITS_KEY,
@@ -47,6 +45,8 @@ from ai_agent.engine.agent_engine.core.sessions import (
 )
 from ai_agent.engine.agent_engine.llm import request_log
 from ai_agent.engine.agent_engine.llm.compaction import is_context_overflow, maybe_compact
+from ai_agent.integrations.qito import messages as _qito_messages
+
 skill_turn_limit = _engine_host.load("agent_engine.skills", "skill_turn_limit")
 
 if TYPE_CHECKING:
@@ -80,7 +80,8 @@ def _copy_with_updates(instance: Any, **updates: Any) -> Any:
             return legacy_copy(update=updates)
         except TypeError:
             pass
-    from dataclasses import is_dataclass, replace as dataclass_replace
+    from dataclasses import is_dataclass
+    from dataclasses import replace as dataclass_replace
 
     if is_dataclass(instance):
         return dataclass_replace(instance, **updates)
@@ -1053,7 +1054,7 @@ async def _run_cycle(  # noqa: PLR0912, PLR0915
                 nonlocal stream
                 stream = Runner.run_streamed(
                     agent,
-                    input=input_data,
+                    input=input_data,  # noqa: B023
                     run_config=_with_qito_filter(
                         _with_image_scrub(run_config, context),
                         _run_config_model(run_config) or "",
@@ -1166,7 +1167,7 @@ async def _run_cycle(  # noqa: PLR0912, PLR0915
                 _qito_is_overflow = _engine_host.load("qito_client", "is_overflow")
 
                 context_overflow = _qito_is_overflow(exc)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 # Keep the Agent Engine's original detector as a fail-safe if
                 # the optional QITO package cannot be imported.
                 context_overflow = is_context_overflow(exc)

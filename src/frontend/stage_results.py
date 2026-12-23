@@ -82,7 +82,7 @@ def _metrics(*sources):
     result = {}
     for source in sources:
         for key, value in _dict(source).items():
-            if re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_ -]{0,60}", key) and not _PRIVATE.search(key):
+            if re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_ -]{0,60}", key) and not _PRIVATE.search(key):  # noqa: SIM102
                 if type(value) in (int, float) and abs(value) <= 1e18 and math.isfinite(value):
                     result[key.replace("_", " ")] = value
     return result

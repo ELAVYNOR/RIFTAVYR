@@ -47,45 +47,47 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/3: test_step2_gateway_unification.py
 # ==========================================================================
-import inspect
-import json
-from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk
-from security_analyzer.discovery import domain_enumeration as de
-from security_analyzer.runtime.stage_tool_client import StageToolClient, StageToolResult
-from security_analyzer.runtime.tool_executor import ScannerToolExecutor
-from security_analyzer.runtime.tool_gateway import ScannerToolGateway
-from security_analyzer.runtime.tool_monitor import ScannerToolMonitor
-from security_analyzer.runtime.tool_policy import ScannerToolDenied
-from security_analyzer.runtime.tool_registry import ScannerToolRegistry
-from security_analyzer.runtime.tool_schemas import ScannerToolSpec, default_tool_specs
-from security_analyzer.tools.base import ToolBudgetExceeded
+import inspect  # noqa: E402
+import json  # noqa: E402
+
 # ==========================================================================
 # Source section 1/1: test_step3_tool_knowledge__no_direct_binary_lookup.py
 # ==========================================================================
 # ============================================================================
 # merged from test_step3_tool_knowledge.py
 # ============================================================================
-import json as json__30_tool_knowledge_and_bina
-from types import SimpleNamespace
-from security_analyzer.runtime.tool_knowledge import (
-    SCHEMA_VERSION,
-    ToolKnowledge,
-    ensure_tool_knowledge,
-    parse_help,
-)
+import json as json__30_tool_knowledge_and_bina  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
 # ==========================================================================
 # Source section 1/1: test_step7_quality_gate__sandbox_governance.py
 # ==========================================================================
 # ============================================================================
 # merged from test_step7_quality_gate.py
 # ============================================================================
-import pytest as pytest__32_sandbox_governance_qual
-from riftavyr_audit.project_verifier import ProjectVerifier
-from security_analyzer.intelligence.skill_loader import SkillLoader
-from security_analyzer.reporting.run_history import RunHistory
-from security_analyzer.reporting.sarif_renderer import SarifRenderer
-from security_analyzer.reporting.usage_tracker import UsageTracker
+import pytest as pytest__32_sandbox_governance_qual  # noqa: E402
+from security_analyzer.runtime.stage_tool_client import StageToolClient, StageToolResult  # noqa: E402
+from security_analyzer.runtime.tool_executor import ScannerToolExecutor  # noqa: E402
+from security_analyzer.runtime.tool_gateway import ScannerToolGateway  # noqa: E402
+from security_analyzer.runtime.tool_knowledge import (  # noqa: E402
+    SCHEMA_VERSION,
+    ToolKnowledge,
+    ensure_tool_knowledge,
+    parse_help,
+)
+from security_analyzer.runtime.tool_monitor import ScannerToolMonitor  # noqa: E402
+from security_analyzer.runtime.tool_policy import ScannerToolDenied  # noqa: E402
+from security_analyzer.runtime.tool_registry import ScannerToolRegistry  # noqa: E402
+from security_analyzer.runtime.tool_schemas import ScannerToolSpec, default_tool_specs  # noqa: E402
 
+from riftavyr_audit.project_verifier import ProjectVerifier  # noqa: E402
+from security_analyzer.agent_runtime.contracts import AgentRole, ToolRisk  # noqa: E402
+from security_analyzer.discovery import domain_enumeration as de  # noqa: E402
+from security_analyzer.intelligence.skill_loader import SkillLoader  # noqa: E402
+from security_analyzer.reporting.run_history import RunHistory  # noqa: E402
+from security_analyzer.reporting.sarif_renderer import SarifRenderer  # noqa: E402
+from security_analyzer.reporting.usage_tracker import UsageTracker  # noqa: E402
+from security_analyzer.tools.base import ToolBudgetExceeded  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_29_gateway_unification_result_merge.py
@@ -378,11 +380,19 @@ def test_feroxbuster_follows_the_same_approval_rule_as_ffuf():
 # merged from test_step2_result_merge.py
 # ============================================================================
 
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.runtime.result_merge import (
-    CumulativeStore, PARSERS, make_item, parse_arjun, parse_naabu,
-    parse_nmap, parse_sqlmap, parse_testssl, parse_tool_output, parse_whatweb,
+from security_analyzer.runtime.result_merge import (  # noqa: E402
+    PARSERS,
+    CumulativeStore,
+    make_item,
+    parse_arjun,
+    parse_naabu,
+    parse_nmap,
+    parse_sqlmap,
+    parse_testssl,
+    parse_tool_output,
+    parse_whatweb,
 )
 
 
@@ -528,7 +538,8 @@ def test_cumulative_load_rejects_corrupt_schema_and_records(tmp_path):
 
 def test_convergence_does_not_treat_malformed_tool_output_as_empty_success():
     from security_analyzer.runtime.command_planner import PlannedTask
-    from security_analyzer.runtime.convergence import ConvergenceLoop, ToolRun, INCOMPLETE, Limits
+    from security_analyzer.runtime.convergence import INCOMPLETE, ConvergenceLoop, Limits, ToolRun
+
     from security_analyzer.runtime.result_merge import CumulativeStore
 
     task = PlannedTask("http_probing", "httpx", "initial", "httpx_initial",
@@ -548,8 +559,9 @@ def test_convergence_does_not_treat_malformed_tool_output_as_empty_success():
 
 
 def test_parser_coverage_matches_all_registered_scanners():
-    from security_analyzer.runtime.result_merge import validate_parser_coverage
     from security_analyzer.runtime.tool_registry import default_tool_specs
+
+    from security_analyzer.runtime.result_merge import validate_parser_coverage
 
     assert validate_parser_coverage(default_tool_specs()) == []
 
@@ -578,11 +590,15 @@ def test_internal_stage_finding_identity_contracts(kind, data):
 # merged from test_step6_result_merge.py
 # ============================================================================
 
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.runtime.result_merge import (
-    normalize_host, normalize_url, parse_httpx, parse_nuclei,
-    parse_subdomains, parse_urls,
+from security_analyzer.runtime.result_merge import (  # noqa: E402
+    normalize_host,
+    normalize_url,
+    parse_httpx,
+    parse_nuclei,
+    parse_subdomains,
+    parse_urls,
 )
 
 
@@ -642,7 +658,8 @@ def test_bbot_events_and_json_hosts():
 
 
 def test_two_nuclei_findings_on_one_url_with_different_templates_are_both_kept():
-    line = lambda t: json.dumps({"template-id": t, "matched-at": "https://a.test/x", "info": {"severity": "low"}})
+    def line(t):
+        return json.dumps({"template-id": t, "matched-at": "https://a.test/x", "info": {"severity": "low"}})
     s = CumulativeStore("nuclei_assessment", "nuclei")
     s.merge(1, "nuclei", parse_nuclei(line("t1") + "\n" + line("t2") + "\n" + line("t1")))
     assert len(s) == 2
@@ -680,7 +697,7 @@ def test_save_and_load_roundtrip_keeps_history(tmp_path):
     class WS:
         def resolve_path(self, r): return tmp_path / r
         def write_json_atomic(self, r, v):
-            p = tmp_path / r; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(v))
+            p = tmp_path / r; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(v))  # noqa: E702
     s = CumulativeStore("st", "subdomain")
     s.merge(1, "t", parse_subdomains(hosts(3)))
     s.save(WS(), "analysis/merge/st.json")
@@ -700,9 +717,9 @@ def test_wrong_kind_and_unknown_tool_fail_loudly():
 # ==========================================================================
 # Source section 3/3: test_step2_response_semantics.py
 # ==========================================================================
-from requests import Response
+from requests import Response  # noqa: E402
 
-from security_analyzer.deep_checks.response_diff import ResponseFingerprint, compare_response_fingerprints
+from security_analyzer.deep_checks.response_diff import ResponseFingerprint, compare_response_fingerprints  # noqa: E402
 
 
 def _response(payload):
@@ -916,8 +933,7 @@ def test_read_only_view_returns_copies(tmp_path):
 # ============================================================================
 # merged from test_step3_no_direct_binary_lookup.py
 # ============================================================================
-from pathlib import Path
-
+from pathlib import Path  # noqa: E402
 
 PKG = Path(__file__).resolve().parents[1] / "src" / "security_analyzer"
 # Files allowed to call shutil.which directly (registry itself, installers, non-scanner utilities).
@@ -1152,17 +1168,20 @@ def test_pdf_renderer_redacts_credentials_and_query_values():
 # ============================================================================
 # merged from test_step7_sandbox_governance.py
 # ============================================================================
-import asyncio
-import subprocess
+import asyncio  # noqa: E402
+import subprocess  # noqa: E402
 
+from security_analyzer.runtime.policy_enforcer import (  # noqa: E402
+    PolicyEnforcer,
+    PolicyViolation,
+    redact_secrets,
+)
 
-from security_analyzer.runtime.policy_enforcer import (
-    PolicyEnforcer, PolicyViolation, redact_secrets,
+from security_analyzer.runtime.docker_runtime import DockerRuntimeBackend  # noqa: E402
+from security_analyzer.runtime.resource_governor import (  # noqa: E402
+    ResourceBudgetExceeded,
+    ResourceGovernor,
 )
-from security_analyzer.runtime.resource_governor import (
-    ResourceBudgetExceeded, ResourceGovernor,
-)
-from security_analyzer.runtime.docker_runtime import DockerRuntimeBackend
 
 
 class Workspace__32_sandbox_governance_qual:
@@ -1223,13 +1242,13 @@ def test_policy_enforcer_rejects_network_without_scope_and_stale_scope(tmp_path)
     scope = Scope()
     assert policy.authorize_network(
         target="https://authorized.example/path", scope_engine=scope,
-        scope_fingerprint="scope-v1", network_mode="scoped_proxy",
+        target_fingerprint="scope-v1", network_mode="scoped_proxy",
     ) == "scoped_proxy"
     assert scope.checked == [("https://authorized.example/path", True)]
     with pytest__32_sandbox_governance_qual.raises(PolicyViolation):
         policy.authorize_network(
             target="https://authorized.example", scope_engine=scope,
-            scope_fingerprint="stale", network_mode="scoped_proxy",
+            target_fingerprint="stale", network_mode="scoped_proxy",
         )
 
 

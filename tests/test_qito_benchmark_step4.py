@@ -6,8 +6,15 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from qito.benchmark import (BenchmarkCase, _visible_exact, benchmark, benchmark_cases,
-                            compare_benchmark_reports, dashboard, reference_cases)
+from qito.benchmark import (
+    BenchmarkCase,
+    _visible_exact,
+    benchmark,
+    benchmark_cases,
+    compare_benchmark_reports,
+    dashboard,
+    reference_cases,
+)
 from qito.compression.deduplication import deduplicate_with_stats
 from qito.compression.evidence import EvidenceVault
 from qito.compression.semantic import compress_history

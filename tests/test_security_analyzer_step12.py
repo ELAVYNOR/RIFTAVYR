@@ -43,14 +43,14 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-from types import SimpleNamespace
-from urllib.parse import urlencode
-from security_analyzer.deep_checks.business_logic import (
+from types import SimpleNamespace  # noqa: E402
+from urllib.parse import urlencode  # noqa: E402
+
+from security_analyzer.deep_checks.business_logic import (  # noqa: E402
     _build_transaction_race_candidates,
     _build_workflow_models,
 )
-from security_analyzer.deep_checks.parameter_canary import run_parameter_canary_checks
-
+from security_analyzer.deep_checks.parameter_canary import run_parameter_canary_checks  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_25_stage18_source_runtime_stage19_evidence_verification.py
@@ -63,8 +63,8 @@ from security_analyzer.deep_checks.parameter_canary import run_parameter_canary_
 # ============================================================================
 """Stage 18 - source_runtime_correlation: 3 tests (consolidated from the original per-topic test files)."""
 
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.correlation.source_runtime import correlate_routes, correlate_source_runtime
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.correlation.source_runtime import correlate_routes, correlate_source_runtime  # noqa: E402
 
 
 def _workspace(tmp_path):
@@ -110,53 +110,53 @@ def test_runtime_url_correlation_drops_query_and_credentials():
 # ============================================================================
 """Stage 19 - evidence_verification: 23 tests (consolidated from the original per-topic test files)."""
 
-import stat as src1_stat
-import threading as src3_threading
-from http.server import BaseHTTPRequestHandler as src2_BaseHTTPRequestHandler
-from http.server import BaseHTTPRequestHandler as src3_BaseHTTPRequestHandler
-from http.server import ThreadingHTTPServer as src3_ThreadingHTTPServer
-from pathlib import Path
+import stat as src1_stat  # noqa: E402
+import threading as src3_threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src2_BaseHTTPRequestHandler  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src3_BaseHTTPRequestHandler  # noqa: E402
+from http.server import ThreadingHTTPServer as src3_ThreadingHTTPServer  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-import pytest as src2_pytest
-import pytest as src3_pytest
+import pytest as src2_pytest  # noqa: E402
+import pytest as src3_pytest  # noqa: E402
 
-from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker
-from security_analyzer.core.coverage_tracker import CoverageTracker as src3_CoverageTracker
-from security_analyzer.core.exceptions import ConfigurationError as src2_ConfigurationError
-from security_analyzer.core.scope_engine import ScopeDecision as src1_ScopeDecision
-from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy
-from security_analyzer.core.stage_registry import StageDefinition as src1_StageDefinition
-from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus
-from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src3_UnifiedEndpointInventory
-from security_analyzer.models.evidence import EvidenceRecord as src2_EvidenceRecord
-from security_analyzer.models.finding import FindingRecord as src1_FindingRecord
-from security_analyzer.models.finding import FindingRecord as src2_FindingRecord
-from security_analyzer.models.finding import FindingRecord as src3_FindingRecord
-from security_analyzer.models.finding import Severity as src1_Severity
-from security_analyzer.models.finding import Severity as src2_Severity
-from security_analyzer.models.finding import Severity as src3_Severity
-from security_analyzer.models.finding import Verdict as src1_Verdict
-from security_analyzer.models.finding import Verdict as src2_Verdict
-from security_analyzer.models.finding import Verdict as src3_Verdict
-from security_analyzer.reporting.report_builder import ReportBuilder as src3_ReportBuilder
-from security_analyzer.verification import OptionalAiTriage as src2_OptionalAiTriage
-from security_analyzer.ai.triage import _validate_ai_endpoint as src2__validate_ai_endpoint
-from security_analyzer.verification.confidence_scorer import ConfidenceScorer as src2_ConfidenceScorer
-from security_analyzer.verification.evidence_store import EvidenceStore as src1_EvidenceStore
-from security_analyzer.verification.evidence_store import EvidenceStore as src2_EvidenceStore
-from security_analyzer.verification.evidence_store import sanitize_evidence_value as src1_sanitize_evidence_value
-from security_analyzer.verification.finding_deduplicator import FindingDeduplicator as src3_FindingDeduplicator
-from security_analyzer.verification.poc_replayer import DeterministicPocReplayer as src1_DeterministicPocReplayer
-from security_analyzer.verification.poc_replayer import DeterministicPocReplayer as src3_DeterministicPocReplayer
-from security_analyzer.verification.poc_replayer import ReplayOutcome as src2_ReplayOutcome
-from security_analyzer.verification.severity_assessor import SeverityAssessor as src2_SeverityAssessor
-from security_analyzer.verification.severity_assessor import SeverityAssessor as src3_SeverityAssessor
+from security_analyzer.ai.triage import _validate_ai_endpoint as src2__validate_ai_endpoint  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src3_CoverageTracker  # noqa: E402
+from security_analyzer.core.exceptions import ConfigurationError as src2_ConfigurationError  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeDecision as src1_ScopeDecision  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition as src1_StageDefinition  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src3_UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.models.evidence import EvidenceRecord as src2_EvidenceRecord  # noqa: E402
+from security_analyzer.models.finding import FindingRecord as src1_FindingRecord  # noqa: E402
+from security_analyzer.models.finding import FindingRecord as src2_FindingRecord  # noqa: E402
+from security_analyzer.models.finding import FindingRecord as src3_FindingRecord  # noqa: E402
+from security_analyzer.models.finding import Severity as src1_Severity  # noqa: E402
+from security_analyzer.models.finding import Severity as src2_Severity  # noqa: E402
+from security_analyzer.models.finding import Severity as src3_Severity  # noqa: E402
+from security_analyzer.models.finding import Verdict as src1_Verdict  # noqa: E402
+from security_analyzer.models.finding import Verdict as src2_Verdict  # noqa: E402
+from security_analyzer.models.finding import Verdict as src3_Verdict  # noqa: E402
+from security_analyzer.reporting.report_builder import ReportBuilder as src3_ReportBuilder  # noqa: E402
+from security_analyzer.verification import OptionalAiTriage as src2_OptionalAiTriage  # noqa: E402
+from security_analyzer.verification.confidence_scorer import ConfidenceScorer as src2_ConfidenceScorer  # noqa: E402
+from security_analyzer.verification.evidence_store import EvidenceStore as src1_EvidenceStore  # noqa: E402
+from security_analyzer.verification.evidence_store import EvidenceStore as src2_EvidenceStore  # noqa: E402
+from security_analyzer.verification.evidence_store import sanitize_evidence_value as src1_sanitize_evidence_value  # noqa: E402
+from security_analyzer.verification.finding_deduplicator import FindingDeduplicator as src3_FindingDeduplicator  # noqa: E402
+from security_analyzer.verification.poc_replayer import DeterministicPocReplayer as src1_DeterministicPocReplayer  # noqa: E402
+from security_analyzer.verification.poc_replayer import DeterministicPocReplayer as src3_DeterministicPocReplayer  # noqa: E402
+from security_analyzer.verification.poc_replayer import ReplayOutcome as src2_ReplayOutcome  # noqa: E402
+from security_analyzer.verification.severity_assessor import SeverityAssessor as src2_SeverityAssessor  # noqa: E402
+from security_analyzer.verification.severity_assessor import SeverityAssessor as src3_SeverityAssessor  # noqa: E402
 
 
 class src2__VerificationTestHandler(src2_BaseHTTPRequestHandler):
@@ -714,8 +714,9 @@ def test_parameter_canary_visits_all_endpoints_and_all_query_parameters():
 
 def test_business_logic_stage_evaluates_every_endpoint_above_legacy_limit(monkeypatch):
     import requests
-    from security_analyzer.deep_checks import business_logic as stage_module
+
     from security_analyzer.core.stage_registry import StageStatus
+    from security_analyzer.deep_checks import business_logic as stage_module
 
     endpoint_count = 620
     endpoints = [
@@ -815,6 +816,7 @@ def test_business_logic_stage_evaluates_every_endpoint_above_legacy_limit(monkey
 def test_stage_watcher_keeps_low_ratio_read_only_request_errors_as_notes(monkeypatch, tmp_path):
     from pathlib import Path
     from types import SimpleNamespace
+
     from riftavyr_audit import stage_watcher
 
     for helper in (

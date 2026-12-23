@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 import os
-from contextvars import ContextVar
-from contextlib import contextmanager
 import re
 import shlex
 import stat
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 
 _KEY = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")

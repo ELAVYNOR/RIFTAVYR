@@ -10,9 +10,9 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from qito import QITO, QitoRequest
-from qito.executor import ExecutionRequest, ExecutionRoute, QitoExecutionError
-from qito.runtime_config import (
+from qito import QITO, QitoRequest  # noqa: E402
+from qito.executor import ExecutionRequest, ExecutionRoute, QitoExecutionError  # noqa: E402
+from qito.runtime_config import (  # noqa: E402
     AIExecutionSettings,
     APITransportSettings,
     BrowserTransportSettings,

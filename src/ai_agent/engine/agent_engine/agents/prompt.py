@@ -3,13 +3,12 @@
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-
 import logging
 from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.prompts.registry import template_dir
 
 get_available_skills = _engine_host.load("agent_engine.skills", "get_available_skills")

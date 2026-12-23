@@ -75,7 +75,7 @@ def _make_stage_handler(stage_definition):
             artifacts = validate_stage_artifacts(
                 workspace, stage_definition, require_producer_state=True
             )
-        except Exception:
+        except Exception:  # noqa: BLE001
             return ToolResult(
                 invocation_id=context.invocation_id,
                 status=ToolResultStatus.FAILED,

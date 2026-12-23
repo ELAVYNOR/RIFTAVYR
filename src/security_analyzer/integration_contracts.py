@@ -10,7 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from .exploitation.contracts import QUEUE_STATES, RESULT_STATUSES, STATUSES as EXPLOITATION_STATUSES
+from .exploitation.contracts import QUEUE_STATES, RESULT_STATUSES
+from .exploitation.contracts import STATUSES as EXPLOITATION_STATUSES
 from .models.finding import FindingRecord, Severity, Verdict
 from .models.unified_evidence import EvidenceEnvelope
 

@@ -2,33 +2,28 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import UTC
-from datetime import datetime
-from typing import Any
-import pytest
-from browser.browser_methods.input_delivery import BrowserSubmissionReceipt
-from browser.contracts.errors import AuthenticationRequired
-from browser.contracts.errors import ConfigurationError
-from browser.contracts.errors import ExecutionTimeout
-from browser.contracts.errors import RateLimited
-from browser.contracts.errors import ResponseIncomplete
-from browser.contracts.errors import ResponseInvalid
-from browser.contracts.providers import ProviderHealth
-from browser.contracts.requests import BrowserMessage
-from browser.contracts.requests import BrowserRequest
-from browser.contracts.states import ConnectionStatus
-from browser.contracts.states import ExecutionStatus
-from browser.provider_adapters.chatgpt.browser_adapter import BrowserChatGPTAdapter
-from browser.provider_adapters.chatgpt.browser_adapter import BrowserInteractionResult
+from datetime import UTC, datetime
 from pathlib import Path
-from browser.browser_methods.input_delivery import InputDelivery
-from browser.contracts.errors import AttachmentInvalid
-from typing import cast
+from typing import Any, cast
+
+import pytest
 from playwright.async_api import Page
+
+from browser.browser_methods.input_delivery import BrowserSubmissionReceipt, InputDelivery
 from browser.browser_methods.output_capture import OutputCapture
-from test_browser_step1 import isolated_secret_store, settings
-
-
+from browser.contracts.errors import (
+    AttachmentInvalid,
+    AuthenticationRequired,
+    ConfigurationError,
+    ExecutionTimeout,
+    RateLimited,
+    ResponseIncomplete,
+    ResponseInvalid,
+)
+from browser.contracts.providers import ProviderHealth
+from browser.contracts.requests import BrowserMessage, BrowserRequest
+from browser.contracts.states import ConnectionStatus, ExecutionStatus
+from browser.provider_adapters.chatgpt.browser_adapter import BrowserChatGPTAdapter, BrowserInteractionResult
 
 # ---- Browser Adapter ----
 

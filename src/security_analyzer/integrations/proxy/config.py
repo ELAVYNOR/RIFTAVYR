@@ -63,6 +63,4 @@ class ProxyConfig:
         A disabled integration must never be selected merely because the
         provider was explicitly set to ``burp``.
         """
-        if self.provider == "native" or not self.burp_enabled:
-            return False
-        return True
+        return not (self.provider == "native" or not self.burp_enabled)

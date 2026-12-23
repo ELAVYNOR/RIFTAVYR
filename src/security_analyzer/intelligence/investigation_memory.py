@@ -147,7 +147,7 @@ class InvestigationMemory:
             try:
                 fingerprints = self.workspace.read_json("analysis/endpoint_fingerprints.json")
                 context_fingerprint = _safe_text((fingerprints.get("endpoints") or {}).get(endpoint), 128) or None
-            except Exception:
+            except Exception:  # noqa: BLE001
                 context_fingerprint = None
         refs = tuple(dict.fromkeys(_safe_text(x, 128) for x in evidence_refs))
         verified = False

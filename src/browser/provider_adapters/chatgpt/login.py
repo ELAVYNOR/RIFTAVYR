@@ -1,4 +1,5 @@
 import asyncio
+import contextlib
 import uuid
 import webbrowser
 from collections.abc import Callable
@@ -87,10 +88,8 @@ class ChatGPTLogin:
                 await writer.drain()
             finally:
                 writer.close()
-                try:
+                with contextlib.suppress(ConnectionError, OSError):
                     await writer.wait_closed()
-                except (ConnectionError, OSError):
-                    pass
 
         server = await asyncio.start_server(handle, "127.0.0.1", 0)
         try:

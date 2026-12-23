@@ -39,13 +39,13 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import argparse
-import json
-import stat
-from datetime import UTC, datetime, timedelta
+import argparse  # noqa: E402
+import json  # noqa: E402
+import stat  # noqa: E402
+from datetime import UTC, datetime, timedelta  # noqa: E402
 
-from security_analyzer.agent_engine.interface import cli_args
-from security_analyzer.agent_engine.interface.viewer import auth
+from security_analyzer.agent_engine.interface import cli_args  # noqa: E402
+from security_analyzer.agent_engine.interface.viewer import auth  # noqa: E402
 
 
 # --- CLI argument helpers --------------------------------------------------------------------------------------

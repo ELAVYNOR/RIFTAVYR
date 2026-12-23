@@ -260,10 +260,10 @@ def _burp_history(ctx) -> tuple[list[dict[str, Any]], str]:
                     "url": safe_url,
                     "status": row.get("status") if type(row.get("status")) is int else None,
                 })
-            except Exception:
+            except Exception:  # noqa: BLE001,S112
                 continue
         return safe_rows, "connected"
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return [], f"unavailable:{type(exc).__name__}"
 
 
@@ -397,7 +397,7 @@ def run_metasploit_validation(ctx, stage_def) -> StageResult:
     for candidate in eligible:
         try:
             ctx.scope_engine.enforce_url(candidate["url"], check_dns=True)
-        except Exception:
+        except Exception:  # noqa: BLE001
             candidate["status"] = "BLOCKED_BY_POLICY"
             candidate["reason"] = "target_outside_authorized_scope"
             payload["summary"]["blocked_by_policy"] += 1
@@ -462,7 +462,7 @@ def run_metasploit_validation(ctx, stage_def) -> StageResult:
         # The candidate was derived from an upstream finding and its target was
         # revalidated against RIFTAVYR scope above. Bind the discovered module and
         # exact finding target for the adapter's independent scope revalidation.
-        for score, module, info in approved_matches:
+        for score, module, info in approved_matches:  # noqa: B007
             started = datetime.now(UTC).isoformat()
             payload["summary"]["attempted"] += 1
             runtime_config = dict(config)

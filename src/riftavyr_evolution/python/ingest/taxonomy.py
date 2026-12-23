@@ -87,9 +87,7 @@ def normalize_endpoint(raw: str) -> str:
     target = re.sub(r"/{2,}", "/", target)
     segments = []
     for seg in target.split("/"):
-        if seg.isdigit() or _UUID.match(seg):
-            seg = "{id}"
-        elif re.fullmatch(r"\{[a-z0-9_]+\}", seg):
+        if seg.isdigit() or _UUID.match(seg) or re.fullmatch(r"\{[a-z0-9_]+\}", seg):
             seg = "{id}"
         segments.append(seg)
     target = "/".join(segments)

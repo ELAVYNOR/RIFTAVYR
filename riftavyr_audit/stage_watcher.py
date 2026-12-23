@@ -248,9 +248,7 @@ def _is_reusable_directory_partial(workspace, stage_id: str, result, status: str
             return False
         if int(metrics.get("host_failures", 0) or 0) != len(failures):
             return False
-        if int(metrics.get("request_failures", 0) or 0) < len(failures) * threshold:
-            return False
-        return True
+        return not int(metrics.get("request_failures", 0) or 0) < len(failures) * threshold
     except (OSError, TypeError, ValueError, AttributeError):
         return False
 
@@ -328,9 +326,7 @@ def _is_reusable_api_js_partial(workspace, stage_id: str, result, status: str, m
             return False
         if int(metrics.get("arjun_targets_deferred", -1)) != len(deferred):
             return False
-        if int(metrics.get("arjun_targets_accounted", -1)) != accounted:
-            return False
-        return True
+        return int(metrics.get("arjun_targets_accounted", -1)) == accounted
     except (OSError, TypeError, ValueError, AttributeError):
         return False
 
@@ -821,7 +817,7 @@ class StageWatcher:
         self._audit_dir.mkdir(parents=True, exist_ok=True)
 
     # -- installation ------------------------------------------------------
-    def install(self) -> "StageWatcher":
+    def install(self) -> StageWatcher:
         """Wrap current and future stage runners.
 
         Verification remains post-hoc: a runner is evaluated after it returns,

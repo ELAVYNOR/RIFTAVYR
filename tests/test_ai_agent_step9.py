@@ -95,15 +95,15 @@ to go asking.
 """
 
 
-import json
-from typing import TYPE_CHECKING, Any, cast
+import json  # noqa: E402
+from typing import TYPE_CHECKING, Any, cast  # noqa: E402
 
-import pytest
-from agents.tool_context import ToolContext
+import pytest  # noqa: E402
+from agents.tool_context import ToolContext  # noqa: E402
+from security_analyzer.agent_engine.core.agents import AgentCoordinator  # noqa: E402
+from security_analyzer.agent_engine.tools.agents_graph.tools import agent_finish, send_message_to_agent, wait_for_agents  # noqa: E402
 
-from security_analyzer.agent_engine.core.agents import AgentCoordinator
-from security_analyzer.agent_engine.report.state import ReportState, set_global_report_state
-from security_analyzer.agent_engine.tools.agents_graph.tools import agent_finish, send_message_to_agent, wait_for_agents
+from security_analyzer.agent_engine.report.state import ReportState, set_global_report_state  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -349,24 +349,24 @@ async def test_agent_finish_without_report_state_still_completes() -> None:
 """Message interruptions preserve pending approval results and queued reports."""
 
 
-import asyncio
-from unittest.mock import AsyncMock, MagicMock
+import asyncio  # noqa: E402
+from unittest.mock import AsyncMock, MagicMock  # noqa: E402
 
-from agents import Agent, RunConfig
-from agents.memory import SQLiteSession
-from agents.models.interface import Model
-from agents.tool import FunctionTool
-from openai.types.responses import (
+from agents import Agent, RunConfig  # noqa: E402
+from agents.memory import SQLiteSession  # noqa: E402
+from agents.models.interface import Model  # noqa: E402
+from agents.tool import FunctionTool  # noqa: E402
+from openai.types.responses import (  # noqa: E402
     Response,
     ResponseCompletedEvent,
     ResponseFunctionToolCall,
     ResponseOutputMessage,
     ResponseOutputText,
 )
+from security_analyzer.agent_engine.config.settings import ActionApprovalSettings  # noqa: E402
+from security_analyzer.agent_engine.core.action_approvals import ActionApprovalGuard, guard_function_tool  # noqa: E402
 
-from security_analyzer.agent_engine.config.settings import ActionApprovalSettings
-from security_analyzer.agent_engine.core import execution
-from security_analyzer.agent_engine.core.action_approvals import ActionApprovalGuard, guard_function_tool
+from security_analyzer.agent_engine.core import execution  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator
@@ -559,8 +559,7 @@ async def test_child_completion_preserves_pending_approval_result_and_processes_
 # ============================================================================
 # merged from test_agent_tool_registration__mcp_client.py
 # ============================================================================
-import pytest as _merge_pytest
-
+import pytest as _merge_pytest  # noqa: E402
 
 # ============================================================================
 # merged from test_agent_tool_registration.py
@@ -568,11 +567,11 @@ import pytest as _merge_pytest
 """Tests for scan-agent tool registration in factory."""
 
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from ai_agent.engine.agent_engine.agents import factory
+from ai_agent.engine.agent_engine.agents import factory  # noqa: E402
 
 if TYPE_CHECKING:
     from agents.tool_context import ToolContext
@@ -830,20 +829,18 @@ two dispatch tools ``describe_mcp`` and ``call_mcp``.
 """
 
 
-import contextlib
-import re
-import time
-from functools import partial
+import contextlib  # noqa: E402
+import re  # noqa: E402
+import time  # noqa: E402
+from functools import partial  # noqa: E402
 
-from agents.mcp import MCPServer, MCPServerStdio, MCPServerStreamableHttp
-from agents.tool_context import ToolContext as ToolContext__m2
-from mcp.types import CallToolResult, ImageContent, TextContent
-from mcp.types import Tool as MCPTool
-from pydantic import ValidationError
-
-from security_analyzer.agent_engine.agents.prompt import render_system_prompt
-from security_analyzer.agent_engine.interface.tui.live_view import TuiLiveView
-from security_analyzer.agent_engine.tools.mcp import (
+from agents.mcp import MCPServer, MCPServerStdio, MCPServerStreamableHttp  # noqa: E402
+from agents.tool_context import ToolContext as ToolContext__m2  # noqa: E402
+from mcp.types import CallToolResult, ImageContent, TextContent  # noqa: E402
+from mcp.types import Tool as MCPTool  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
+from security_analyzer.agent_engine.agents.prompt import render_system_prompt  # noqa: E402
+from security_analyzer.agent_engine.tools.mcp import (  # noqa: E402
     MCP_REGISTRY_CONTEXT_KEY,
     BearerAuth,
     McpCallInfo,
@@ -861,10 +858,12 @@ from security_analyzer.agent_engine.tools.mcp import (
     resolve_mcp_call,
     search_mcp_tools,
 )
-from security_analyzer.agent_engine.tools.mcp import agent_tools as mcp_agent_tools
-from security_analyzer.agent_engine.tools.mcp import client as mcp_client
-from security_analyzer.agent_engine.tools.mcp import registry as mcp_registry_mod
-from security_analyzer.agent_engine.tools.mcp import session as mcp_session_mod
+from security_analyzer.agent_engine.tools.mcp import agent_tools as mcp_agent_tools  # noqa: E402
+from security_analyzer.agent_engine.tools.mcp import client as mcp_client  # noqa: E402
+from security_analyzer.agent_engine.tools.mcp import registry as mcp_registry_mod  # noqa: E402
+from security_analyzer.agent_engine.tools.mcp import session as mcp_session_mod  # noqa: E402
+
+from security_analyzer.agent_engine.interface.tui.live_view import TuiLiveView  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -3113,21 +3112,21 @@ def test_registry_statuses_report_the_live_dead_flag_and_provider() -> None:
 # ============================================================================
 # merged from test_deferred_session.py
 # ============================================================================
-import io
-from dataclasses import dataclass
-from pathlib import Path
-from typing import TYPE_CHECKING
-from types import SimpleNamespace
+import io  # noqa: E402
+from dataclasses import dataclass  # noqa: E402
+from pathlib import Path  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
 
-import pytest
-from agents.run_config import SandboxRunConfig
-from agents.sandbox import SandboxAgent
-from agents.sandbox.capabilities import Filesystem, Shell
-from agents.sandbox.runtime_session_manager import SandboxRuntimeSessionManager
+import pytest  # noqa: E402
+from agents.run_config import SandboxRunConfig  # noqa: E402
+from agents.sandbox import SandboxAgent  # noqa: E402
+from agents.sandbox.capabilities import Filesystem, Shell  # noqa: E402
+from agents.sandbox.runtime_session_manager import SandboxRuntimeSessionManager  # noqa: E402
 
-from security_analyzer.agent_engine.runtime import session_manager
-from security_analyzer.agent_engine.runtime.backends import _BACKENDS, _BIND_MOUNT_BACKENDS, register_backend
-from security_analyzer.agent_engine.runtime.deferred_session import DeferredSandboxClient, DeferredSandboxSession
+from security_analyzer.agent_engine.runtime import session_manager  # noqa: E402
+from security_analyzer.agent_engine.runtime.backends import _BACKENDS, _BIND_MOUNT_BACKENDS, register_backend  # noqa: E402
+from security_analyzer.agent_engine.runtime.deferred_session import DeferredSandboxClient, DeferredSandboxSession  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -3435,31 +3434,31 @@ async def test_sdk_session_prep_does_not_wait_for_the_bring_up(backend: _Backend
 # ============================================================================
 """Combined tests from: test_docker_connection.py, test_docker_client_delete.py."""
 
-import importlib
-from typing import TYPE_CHECKING
-from unittest.mock import patch
+import importlib  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
+from unittest.mock import patch  # noqa: E402
 
-from agents.sandbox import FileMode
-from agents.sandbox.sandboxes.docker import DockerSandboxClient
-from docker import errors as docker_errors
-from docker.errors import DockerException
-from requests.exceptions import ConnectionError as RequestsConnectionError
-from urllib3.exceptions import ProtocolError
+from agents.sandbox import FileMode  # noqa: E402
+from agents.sandbox.sandboxes.docker import DockerSandboxClient  # noqa: E402
+from docker import errors as docker_errors  # noqa: E402
+from docker.errors import DockerException  # noqa: E402
+from requests.exceptions import ConnectionError as RequestsConnectionError  # noqa: E402
+from urllib3.exceptions import ProtocolError  # noqa: E402
 
-from security_analyzer.agent_engine.runtime import backends, docker_connection
-from security_analyzer.agent_engine.runtime.docker_client import (
+from security_analyzer.agent_engine.runtime import backends, docker_connection  # noqa: E402
+from security_analyzer.agent_engine.runtime.docker_client import (  # noqa: E402
     RiftavyrAgentDockerSandboxClient,
-    _apply_resource_limits,
     _apply_log_limits,
+    _apply_resource_limits,
     _apply_sandbox_network,
     _validate_internal_sandbox_network,
 )
-from security_analyzer.agent_engine.runtime.session_manager import build_bind_mounts, build_manifest_entries
-from security_analyzer.agent_engine.runtime.docker_connection import (
+from security_analyzer.agent_engine.runtime.docker_connection import (  # noqa: E402
     DockerConnectionError,
     DockerEndpoint,
     resolve_docker_endpoint,
 )
+from security_analyzer.agent_engine.runtime.session_manager import build_bind_mounts, build_manifest_entries  # noqa: E402
 
 if TYPE_CHECKING:
     from agents.sandbox.session.sandbox_session import SandboxSession
@@ -3849,8 +3848,7 @@ def test_agent_sandbox_rejects_excessive_memory_override(monkeypatch: pytest.Mon
 # ============================================================================
 # merged from test_notes__output_store.py
 # ============================================================================
-import pytest as _merge_pytest
-
+import pytest as _merge_pytest  # noqa: E402
 
 # ============================================================================
 # merged from test_notes.py
@@ -3858,12 +3856,11 @@ import pytest as _merge_pytest
 """Tests for per-run notes storage."""
 
 
-import uuid
-from typing import TYPE_CHECKING
+import uuid  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
 
-import pytest
-
-import security_analyzer.agent_engine.tools.notes.tools as notes_tools
+import pytest  # noqa: E402
+import security_analyzer.agent_engine.tools.notes.tools as notes_tools  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -4005,7 +4002,7 @@ def test_list_notes_still_filters_on_real_values() -> None:
 
 
 
-from security_analyzer.agent_engine.tools.output_store import (
+from security_analyzer.agent_engine.tools.output_store import (  # noqa: E402
     WORKSPACE_SPILL_DIR,
     bound_and_store,
     bound_text,
@@ -4176,9 +4173,9 @@ async def test_workspace_preview_honours_byte_budget() -> None:
 """Tests for the SARIF 2.1.0 emitter in security_analyzer.agent_engine.report.sarif."""
 
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING  # noqa: E402
 
-from security_analyzer.agent_engine.report.sarif import write_sarif
+from security_analyzer.agent_engine.report.sarif import write_sarif  # noqa: E402
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -4548,12 +4545,11 @@ def test_calibration_metadata_survives_into_result_properties(tmp_path: Path) ->
 # ============================================================================
 # merged from test_secret_files.py
 # ============================================================================
-import stat
-import sys
+import stat  # noqa: E402
+import sys  # noqa: E402
 
-import pytest
-
-from security_analyzer.agent_engine.utils.secret_files import SECRET_FILE_MODE, write_secret_text
+import pytest  # noqa: E402
+from security_analyzer.agent_engine.utils.secret_files import SECRET_FILE_MODE, write_secret_text  # noqa: E402
 
 if TYPE_CHECKING:
     from pathlib import Path as Path__m2
@@ -4625,13 +4621,12 @@ to go asking.
 """
 
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
 pytest.importorskip("agents")
-from agents.tool_context import ToolContext
-
+from agents.tool_context import ToolContext  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -4881,7 +4876,7 @@ async def test_agent_finish_lists_the_reports_the_child_filed__2(report_state: R
 # merged from test_agent_limits.py
 # ============================================================================
 
-from security_analyzer.agents import stage
+from security_analyzer.agents import stage  # noqa: E402
 
 
 def _ctx__2(config):

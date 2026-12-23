@@ -130,7 +130,7 @@ def expand(c: Any) -> Any:
                     or any(not isinstance(row, list) or len(row) != len(columns)
                            for row in packed_rows)):
                 raise ValueError("invalid compact table shape")
-            rows = [{k: expand(x) for k, x in zip(columns, row)} for row in packed_rows]
+            rows = [{k: expand(x) for k, x in zip(columns, row, strict=False)} for row in packed_rows]
             return [{k: x for k, x in r.items() if not _empty(x)} for r in rows]
         out = {k: expand(x) for k, x in c.items()}
         return {k: x for k, x in out.items() if not _empty(x)}

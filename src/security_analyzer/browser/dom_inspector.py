@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Any
+
 from security_analyzer.browser.network_capture import redact_url_all_query_values
 
 _DOM_SNAPSHOT = r"""() => {

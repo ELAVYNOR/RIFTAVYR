@@ -1,11 +1,16 @@
 from __future__ import annotations
-from ai_agent.engine import host as _engine_host
 
-import threading
 import time
 from typing import Any, Callable
 
-from ai_agent.engine.agent_engine.specialists.contracts import ClassificationError, OutputSchemaError, SpecialistSpec, validate_output
+from ai_agent.engine import host as _engine_host
+from ai_agent.engine.agent_engine.specialists.contracts import (
+    ClassificationError,
+    OutputSchemaError,
+    SpecialistSpec,
+    validate_output,
+)
+
 AgentCancelled = _engine_host.load("runtime.durability.agent_execution", "AgentCancelled")
 AgentTimeoutError = _engine_host.load("runtime.durability.agent_execution", "AgentTimeoutError")
 

@@ -1,8 +1,8 @@
 """Fail early with actionable diagnostics for local scan prerequisites."""
 from __future__ import annotations
-import logging
 
 import importlib.util
+import logging
 import os
 import shutil
 import struct
@@ -35,7 +35,7 @@ def selftest_tools() -> dict[str, dict[str, Any]]:
     """Run bounded, offline smoke checks for installed scanner binaries."""
     checks: dict[str, dict[str, Any]] = {}
     with tempfile.TemporaryDirectory(prefix="riftavyr-selftest-") as directory:
-        os.chmod(directory, 0o755)
+        os.chmod(directory, 0o755)  # noqa: S103
         pcap_path = os.path.join(directory, "tiny.pcap")
         _tiny_pcap(pcap_path)
         os.chmod(pcap_path, 0o644)
@@ -73,7 +73,7 @@ def _docker_daemon_check() -> str | None:
 
         client = connect_docker(timeout_sec=3)
         return None
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return type(exc).__name__
     finally:
         if client is not None:

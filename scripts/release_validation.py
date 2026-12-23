@@ -267,7 +267,7 @@ def _run_python(name: str, args: list[str]) -> int:
     old_argv = sys.argv
     sys.argv = [str(script), *args]
     try:
-        exec(compile(source, str(script), "exec"), namespace)
+        exec(compile(source, str(script), "exec"), namespace)  # noqa: S102
     except SystemExit as exc:
         return exc.code if isinstance(exc.code, int) else (0 if exc.code is None else 1)
     finally:

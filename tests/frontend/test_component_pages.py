@@ -144,7 +144,7 @@ class ComponentServerTests(unittest.TestCase):
 
     def get(self, path):
         import urllib.request
-        with urllib.request.urlopen(self.base + path, timeout=10) as response:
+        with urllib.request.urlopen(self.base + path, timeout=10) as response:  # noqa: S310
             return response.status, response.read()
 
     def test_component_routes_serve_the_app_shell_and_detail_is_in_the_api(self):

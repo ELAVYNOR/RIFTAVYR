@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from playwright.async_api import Error as PlaywrightError
-from playwright.async_api import Locator, Page, FilePayload
+from playwright.async_api import FilePayload, Locator, Page
 
 from browser.contracts.errors import (
     AttachmentInvalid,

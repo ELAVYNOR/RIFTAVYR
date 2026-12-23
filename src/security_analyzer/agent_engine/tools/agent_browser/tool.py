@@ -5,7 +5,6 @@ from __future__ import annotations
 import asyncio
 import json
 import re
-from typing import Any
 
 from agents import RunContextWrapper, function_tool
 
@@ -78,18 +77,18 @@ async def browser_control(
         session = sessions.get(controller._key(agent_id, identity_id))
         if session is None or session.closed:
             raise RuntimeError("No browser session; call browser_control(operation='start') first")
-        if operation == "inspect": result = await asyncio.to_thread(session.inspect)
+        if operation == "inspect": result = await asyncio.to_thread(session.inspect)  # noqa: E701
         elif operation == "dom_canary":
             if not marker:
                 raise ValueError("dom_canary requires a unique 8-40 character alphanumeric marker")
             result = await asyncio.to_thread(session.dom_canary, marker)
-        elif operation == "storage": result = await asyncio.to_thread(session.storage)
-        elif operation == "network": result = await asyncio.to_thread(session.network)
-        elif operation == "screenshot": result = await asyncio.to_thread(session.screenshot)
-        elif operation == "console": result = await asyncio.to_thread(session.console_events)
+        elif operation == "storage": result = await asyncio.to_thread(session.storage)  # noqa: E701
+        elif operation == "network": result = await asyncio.to_thread(session.network)  # noqa: E701
+        elif operation == "screenshot": result = await asyncio.to_thread(session.screenshot)  # noqa: E701
+        elif operation == "console": result = await asyncio.to_thread(session.console_events)  # noqa: E701
         elif operation == "interact":
             result = await asyncio.to_thread(session.interact, action, selector, value)
-        else: raise ValueError("unsupported operation")
+        else: raise ValueError("unsupported operation")  # noqa: E701
         return json.dumps(result, ensure_ascii=False, sort_keys=True, default=str)
     except Exception as exc:
         message = scrub_text(str(exc))

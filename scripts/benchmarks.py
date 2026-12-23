@@ -879,7 +879,7 @@ def _load(name: str) -> types.ModuleType:
                 item for item in sys.path
                 if Path(item or ".").resolve() not in {ROOT / "src", ROOT, ROOT / "scripts"}
             ]]
-            exec(compile(_SOURCES[key], module.__file__, "exec"), module.__dict__)
+            exec(compile(_SOURCES[key], module.__file__, "exec"), module.__dict__)  # noqa: S102
         finally:
             sys.path[:] = old_path
         _CACHE[key] = module
@@ -924,7 +924,7 @@ def _run(name: str, argv: list[str]) -> int:
             if Path(item or ".").resolve() not in {ROOT / "src", ROOT, ROOT / "scripts"}
         ]]
         sys.argv = [f"{virtual_path} {key}", *argv]
-        exec(compile(source, str(virtual_path), "exec"), namespace, namespace)
+        exec(compile(source, str(virtual_path), "exec"), namespace, namespace)  # noqa: S102
     except SystemExit as exc:
         code = exc.code
         return code if isinstance(code, int) else (0 if code is None else 1)

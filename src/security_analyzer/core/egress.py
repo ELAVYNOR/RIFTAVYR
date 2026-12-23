@@ -86,11 +86,21 @@ def externally_managed_proxy() -> bool:
 
 def pick_free_loopback_port(host: str = "127.0.0.1") -> int:
     """Return an unused TCP port on a loopback address (host-mode fallback)."""
+    import ipaddress
     import socket
 
-    with socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET,
-                       socket.SOCK_STREAM) as sock:
-        sock.bind((host, 0))
+    if host == "localhost":
+        host = "127.0.0.1"
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError as exc:
+        raise ValueError("Port allocation requires a loopback address") from exc
+    if not address.is_loopback:
+        raise ValueError("Port allocation requires a loopback address")
+
+    family = socket.AF_INET6 if address.version == 6 else socket.AF_INET
+    with socket.socket(family, socket.SOCK_STREAM) as sock:
+        sock.bind((str(address), 0))
         return int(sock.getsockname()[1])
 
 
@@ -209,7 +219,7 @@ def resolve_browser_egress(config: dict[str, Any], policy: TargetPolicy) -> Brow
         str(browser_proxy.get("upstream") or "").strip()
         if isinstance(browser_proxy, dict) else ""
     )
-    if not proxy_url and is_trusted_scope_proxy(configured_upstream):
+    if not proxy_url and is_trusted_scope_proxy(configured_upstream):  # noqa: SIM102
         if _scope_proxy_healthcheck(configured_upstream):
             return BrowserEgress(
                 "proxy",

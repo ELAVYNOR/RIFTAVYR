@@ -22,7 +22,7 @@ def completion_cost(response: Any) -> Any:
 
 
 def http_post(url: str, **kwargs: Any) -> Any:
-    return requests.post(url, **kwargs)
+    return requests.post(url, **kwargs)  # noqa: S113
 
 
 def urlopen(request: Any, *, timeout: float) -> Any:

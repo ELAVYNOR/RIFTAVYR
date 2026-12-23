@@ -24,7 +24,6 @@ automatically.
 """
 
 from __future__ import annotations
-from ai_agent.engine import host as _engine_host
 
 import asyncio
 import json
@@ -32,12 +31,14 @@ from typing import TYPE_CHECKING, Any
 
 from agents import RunContextWrapper, function_tool
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.core.action_approvals import guard_function_tool
+
 current_scope_engine = _engine_host.load("agent_engine.core.scope_guard", "current_scope_engine")
-from ai_agent.engine.agent_engine.tools.mcp.client import _errored_tool_output
-from ai_agent.engine.agent_engine.tools.mcp.naming import namespaced_tool_name
-from ai_agent.engine.agent_engine.tools.mcp.registry import MCP_REGISTRY_CONTEXT_KEY, McpRegistry
-from ai_agent.engine.agent_engine.tools.mcp.session import McpConnectionUnavailableError
+from ai_agent.engine.agent_engine.tools.mcp.client import _errored_tool_output  # noqa: E402
+from ai_agent.engine.agent_engine.tools.mcp.naming import namespaced_tool_name  # noqa: E402
+from ai_agent.engine.agent_engine.tools.mcp.registry import MCP_REGISTRY_CONTEXT_KEY, McpRegistry  # noqa: E402
+from ai_agent.engine.agent_engine.tools.mcp.session import McpConnectionUnavailableError  # noqa: E402
 
 if TYPE_CHECKING:
     from mcp.types import Tool as MCPTool
@@ -321,7 +322,7 @@ async def call_mcp(
         return invalid_arguments
     try:
         _enforce_argument_urls(arguments or {})
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return f"MCP call blocked by RIFTAVYR scope: {type(exc).__name__}: {exc}"
     try:
         available = await entry.ensure_catalog()

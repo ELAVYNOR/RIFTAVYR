@@ -18,7 +18,7 @@ def _version(command: list[str], timeout: float = 4.0) -> str:
         result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, check=False)
         output = (result.stdout or result.stderr or "").strip().splitlines()
         return output[0][:200] if output else f"exit={result.returncode}"
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return f"unavailable:{type(exc).__name__}"
 
 

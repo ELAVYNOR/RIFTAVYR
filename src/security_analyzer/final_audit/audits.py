@@ -50,9 +50,21 @@ def classify_requirement(check: dict[str, Any]) -> str:
     return "local"
 
 
+def _bundled_src(rel: str) -> str:
+    try:
+        from security_analyzer import policy as _policy
+    except ImportError:
+        return ""
+    wanted = f"src/security_analyzer/{rel}"
+    for name, (relative_path, _payload, _bundle) in _policy._SOURCE_INDEX.items():
+        if relative_path == wanted:
+            return _policy._BundledPolicyLoader(name).get_source(name)
+    return ""
+
+
 def _src(rel: str) -> str:
     path = PKG / rel
-    return path.read_text(encoding="utf-8") if path.is_file() else ""
+    return path.read_text(encoding="utf-8") if path.is_file() else _bundled_src(rel)
 
 
 def _referenced_outside(token: str, own_dir: str) -> list[str]:
@@ -265,9 +277,9 @@ def security_audit() -> dict[str, Any]:
         import threading
         import time as _time
 
-        from ai_agent.engine.agent_engine.specialists.registry import default_registry
         from ai_agent.engine.agent_engine.specialists.base import ToolView
         from ai_agent.engine.agent_engine.specialists.contracts import TOOL_CAPABILITIES
+        from ai_agent.engine.agent_engine.specialists.registry import default_registry
         rows = default_registry().all()
         denied, leaked = 0, []
         for item in rows:

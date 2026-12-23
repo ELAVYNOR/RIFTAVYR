@@ -8,9 +8,9 @@ from typing import Any
 
 from security_analyzer.core.exceptions import ArtifactValidationError
 from security_analyzer.core.workspace import WorkspaceManager
+from security_analyzer.intelligence.coverage_registry import get_endpoint_coverage_registry
 from security_analyzer.models.asset import AssetRecord, make_asset_id
 from security_analyzer.models.endpoint import EndpointRecord
-from security_analyzer.intelligence.coverage_registry import get_endpoint_coverage_registry
 
 logger = logging.getLogger(__name__)
 
@@ -512,7 +512,7 @@ class UnifiedEndpointInventory:
                     prior = previous.get("contributors", [])
                     if isinstance(prior, list):
                         contributors = [str(item) for item in prior if item]
-            except Exception:
+            except Exception:  # noqa: BLE001
                 contributors = []
             if clean_stage not in contributors:
                 contributors.append(clean_stage)

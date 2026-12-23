@@ -1,10 +1,10 @@
 """Thread-affine Playwright session lifecycle for agent browser calls."""
 from __future__ import annotations
-import logging
 
 import asyncio
 import concurrent.futures
 import hashlib
+import logging
 import threading
 import time
 from pathlib import Path
@@ -19,6 +19,7 @@ from security_analyzer.browser.network_capture import NetworkCapture, redact_url
 from security_analyzer.browser.route_discovery import RouteDiscovery
 from security_analyzer.browser.screenshot_capture import ScreenshotCapture
 from security_analyzer.core.egress import policy_is_lab_only
+
 
 class BrowserSessionManager:
     """One isolated browser context per scan-agent pair, confined to locked scope."""
@@ -144,7 +145,7 @@ class BrowserSessionManager:
                 )
                 last_error = None
                 break
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 message = str(exc).lower()
                 retryable = any(token in message for token in (
                     "err_network_changed", "err_connection_reset",
@@ -219,15 +220,16 @@ class BrowserSessionManager:
 
     def _record_proxy_metadata(self, exchanges: list[dict[str, Any]]) -> dict[str, Any]:
         """Publish privacy-minimized browser exchange metadata to RIFTAVYR proxy history."""
-        from security_analyzer.integrations.factory import build_proxy_service
         from urllib.parse import urlsplit
+
+        from security_analyzer.integrations.factory import build_proxy_service
         service = build_proxy_service(self.workspace)
         recorded = 0
         error = None
         try:
             try:
                 asyncio.run(service.connect())
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 # Native history recording is local and does not require Burp
                 # connectivity; preserve it even when the optional bridge is down.
                 error = type(exc).__name__
@@ -244,7 +246,7 @@ class BrowserSessionManager:
                 )
                 self._proxy_recorded_ids.add(request_id)
                 recorded += 1
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             error = error or type(exc).__name__
         finally:
             try:
@@ -271,7 +273,7 @@ class BrowserSessionManager:
             self.page = None
 
     def close(self):
-        if self.closed: return {"status": "closed"}
+        if self.closed: return {"status": "closed"}  # noqa: E701
         try:
             if self.executor:
                 self.executor.submit(self._close).result(timeout=15)

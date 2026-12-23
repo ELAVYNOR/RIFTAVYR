@@ -1,42 +1,37 @@
 """Browser regression tests: consolidated step 3."""
 
+import asyncio
 import base64
 import json
 import time
+from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
+
 import httpx
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.asymmetric import padding
-from cryptography.hazmat.primitives.asymmetric import rsa
-import asyncio
 import pytest
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+from pydantic import SecretStr
+
+import browser.provider_adapters.gemini as gemini_package
 from browser.authentication.auth_manager import AuthManager
+from browser.browser_gateway import BrowserGateway
 from browser.config.settings import BrowserSettings
-from browser.contracts.errors import AuthorizationDenied
-from browser.contracts.errors import InsufficientScope
-from browser.contracts.errors import PolicyBlocked
-from browser.contracts.errors import RateLimited
-from browser.contracts.errors import ResponseIncomplete
-from browser.contracts.requests import BrowserMessage
-from browser.contracts.requests import BrowserRequest
-from browser.contracts.states import ConnectionStatus
+from browser.contracts.errors import (
+    AuthorizationDenied,
+    InsufficientScope,
+    IntegrationNotAvailable,
+    PolicyBlocked,
+    RateLimited,
+    ResponseIncomplete,
+)
+from browser.contracts.requests import BrowserMessage, BrowserRequest
+from browser.contracts.states import ConnectionStatus, IntegrationStatus
 from browser.provider_adapters.chatgpt.adapter import ChatGPTAdapter
 from browser.provider_adapters.chatgpt.auth import ChatGPTAuthStrategy
-from browser.security.secret_manager import SecretManager
-from pathlib import Path
-from pydantic import SecretStr
-import browser.provider_adapters.gemini as gemini_package
-from browser.browser_gateway import BrowserGateway
-from browser.contracts.errors import IntegrationNotAvailable
-from browser.contracts.states import IntegrationStatus
-from browser.provider_adapters.gemini import DESCRIPTOR
-from browser.provider_adapters.gemini import GeminiAdapter
-from browser.security.secret_manager import TokenSet
-from test_browser_step1 import isolated_secret_store, settings
-
-
+from browser.provider_adapters.gemini import DESCRIPTOR, GeminiAdapter
+from browser.security.secret_manager import SecretManager, TokenSet
 
 # ---- Chatgpt Fakes ----
 
@@ -248,10 +243,13 @@ MESSAGES = (BrowserMessage(role="user", content="hi"),)
 
 
 def make_gateway(tmp_path: Path) -> BrowserGateway:
+    from cryptography.fernet import Fernet as _Fernet
+
     settings = BrowserSettings(
         _env_file=None,
         browser_application="gemini",
         browser_data_dir=tmp_path,
+        browser_secret_store_key=SecretStr(_Fernet.generate_key().decode()),
     )
     return BrowserGateway(settings)
 

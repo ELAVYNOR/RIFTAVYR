@@ -431,7 +431,7 @@ class DeterministicPocReplayer:
             response = self._client_for_identity("anonymous").get(
                 url, stage_id=stage_id, allow_redirects=False,
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return {"verification_status": "not_replayable", "verified": False,
                     "reason": f"Safe replay could not run ({type(exc).__name__})"}
         safe_headers = {
@@ -885,7 +885,7 @@ class DeterministicPocReplayer:
                     False,
                     f"GraphQL replay returned HTTP {resp.status_code}; no verdict assigned",
                 )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return ReplayOutcome(
                 finding.finding_id,
                 True,

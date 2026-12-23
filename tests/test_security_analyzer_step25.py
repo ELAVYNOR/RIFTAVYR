@@ -50,22 +50,24 @@ def _hermetic_environment() -> Iterator[None]:
 # ============================================================================
 # merged from test_endpoint_coverage.py
 # ============================================================================
-import json
-from types import SimpleNamespace
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
-from security_analyzer.discovery.endpoint_normalizer import normalize_endpoint
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.intelligence.threat_model_stage import run_threat_model_planning
-from security_analyzer.intelligence.coverage_registry import (
+import json  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+from security_analyzer.runtime.tool_schemas import _sqlmap  # noqa: E402
+
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.discovery.endpoint_normalizer import normalize_endpoint  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.intelligence.coverage_registry import (  # noqa: E402
     EndpointCoverageRegistry,
     get_endpoint_coverage_registry,
 )
-from security_analyzer.tools.adapters.sqlmap import (
+from security_analyzer.intelligence.threat_model_stage import run_threat_model_planning  # noqa: E402
+from security_analyzer.tools.adapters.sqlmap import (  # noqa: E402
     _body_parameter_names,
     discover_sqlmap_candidates,
 )
-from security_analyzer.runtime.tool_schemas import _sqlmap
 
 
 # ============================================================================
@@ -266,8 +268,8 @@ def test_task_requires_canonical_inventory_endpoint(workspace, registry):
 
 
 def test_markdown_and_html_reports_render_endpoint_coverage():
-    from security_analyzer.reporting.markdown_renderer import render_markdown_report
     from security_analyzer.reporting.html_renderer import HtmlRenderer
+    from security_analyzer.reporting.markdown_renderer import render_markdown_report
 
     report = {
         "scan_id": "scan-test",
@@ -473,14 +475,14 @@ def test_stage13_registers_threat_model_hypotheses_before_agent_stage(workspace,
 # ============================================================================
 # merged from test_gen_docs.py
 # ============================================================================
-import subprocess
-import sys
-from pathlib import Path
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, definitions_for_config
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, definitions_for_config  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-from scripts.checks import gen_docs as gen
+from scripts.checks import gen_docs as gen  # noqa: E402
 
 
 def test_reference_lists_every_stage_and_counts() -> None:
@@ -510,16 +512,17 @@ def test_check_flag_passes_on_committed_file() -> None:
 # ============================================================================
 """Combined tests from: test_riftavyr_onboarding.py, test_install_script.py."""
 
-import stat
-from pathlib import Path
+import stat  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-import pytest
-import yaml
+import pytest  # noqa: E402
+import yaml  # noqa: E402
 
-from scripts.ops import riftavyr_init, riftavyr_scope_guard
+from scripts.ops import riftavyr_init, riftavyr_scope_guard  # noqa: E402
+
 init_main = riftavyr_init.main
 ensure_scope = riftavyr_scope_guard.ensure_scope
-from security_analyzer import cli
+from security_analyzer import cli  # noqa: E402
 
 # ----------------------------------------------------------------------------
 # Merged from test_riftavyr_onboarding.py
@@ -743,11 +746,11 @@ def test_install_script_uses_posix_sh() -> None:
 # ============================================================================
 
 
-from security_analyzer.agents.remediation_stage import (
+from security_analyzer.agents.remediation_stage import (  # noqa: E402
     RemediationError,
     _safe_relative_path,
-    classify_fix_replay,
     apply_approved_replacement,
+    classify_fix_replay,
     prepare_remediation,
 )
 

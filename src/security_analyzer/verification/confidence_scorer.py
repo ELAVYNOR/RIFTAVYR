@@ -98,7 +98,7 @@ def calibration_gap(predicted_scores: list[float], actual_outcomes: list[bool]) 
     """Absolute calibration error for the 0.85–0.95 confidence bucket."""
     if len(predicted_scores) != len(actual_outcomes) or not predicted_scores:
         return 0.0
-    bucket = [(score, actual) for score, actual in zip(predicted_scores, actual_outcomes)
+    bucket = [(score, actual) for score, actual in zip(predicted_scores, actual_outcomes, strict=False)
               if 0.85 <= score <= 0.95]
     if not bucket:
         return 0.0

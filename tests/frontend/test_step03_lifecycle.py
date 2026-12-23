@@ -14,7 +14,7 @@ from frontend.recorded import RecordedRun, RecordedRunError, serve_recorded
 
 def get(url):
     try:
-        with urllib.request.urlopen(url, timeout=5) as r:
+        with urllib.request.urlopen(url, timeout=5) as r:  # noqa: S310
             return r.status, json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode() or "{}")
@@ -100,15 +100,15 @@ class LifecycleTests(unittest.TestCase):
     def test_inspect_rejects_non_loopback(self):
         from frontend.recorded import main
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(main([str(make_run(Path(tmp))), "--host", "0.0.0.0"]), 2)
+            self.assertEqual(main([str(make_run(Path(tmp))), "--host", "0.0.0.0"]), 2)  # noqa: S104
 
     def test_no_write_endpoints(self):
         with tempfile.TemporaryDirectory() as tmp:
             service = serve_recorded(make_run(Path(tmp)), "127.0.0.1", 0)
             try:
-                req = urllib.request.Request(service.url + "/api/live/snapshot", data=b"{}", method="POST")
+                req = urllib.request.Request(service.url + "/api/live/snapshot", data=b"{}", method="POST")  # noqa: S310
                 with self.assertRaises(urllib.error.HTTPError) as ctx:
-                    urllib.request.urlopen(req, timeout=5)
+                    urllib.request.urlopen(req, timeout=5)  # noqa: S310
                 self.assertGreaterEqual(ctx.exception.code, 400)
             finally:
                 service.stop(drain_seconds=0)

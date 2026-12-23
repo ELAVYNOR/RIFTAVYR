@@ -97,7 +97,7 @@ class Dispatcher:
             unfinished = (*_PRE_DISPATCH, *_IN_FLIGHT)
             marks = ",".join("?" * len(unfinished))
             rows = db.execute(
-                f"SELECT request_id, status, owner FROM requests WHERE status IN ({marks})",
+                f"SELECT request_id, status, owner FROM requests WHERE status IN ({marks})",  # noqa: S608
                 tuple(status.value for status in unfinished),
             ).fetchall()
             for request_id, status, owner in rows:
@@ -160,10 +160,9 @@ class Dispatcher:
         lock = self._locks.setdefault(
             f"{request.provider}:{request.account_id}:{request.conversation_id}", asyncio.Lock()
         )
-        async with lock:
-            async with contextlib.aclosing(self._execute_stream(request, adapter)) as events:
-                async for event in events:
-                    yield event
+        async with lock, contextlib.aclosing(self._execute_stream(request, adapter)) as events:
+            async for event in events:
+                yield event
 
     async def _execute_stream(
         self, request: BrowserRequest, adapter: ProviderAdapter
@@ -240,7 +239,7 @@ class Dispatcher:
                         await handoff.put(error)
                     else:
                         raise
-                except Exception as error:
+                except Exception as error:  # noqa: BLE001
                     await handoff.put(error)
                 finally:
                     if (

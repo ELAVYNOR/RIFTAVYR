@@ -1,13 +1,15 @@
 """Deterministic, duplicate-aware decomposition for RIFTAVYR root investigations."""
 from __future__ import annotations
 
-from dataclasses import dataclass
 import hashlib
+from dataclasses import dataclass
 from typing import Any, Iterable
 from urllib.parse import urlsplit
 
 from ai_agent.planning.specialist_profiles import (
-    SpecialistProfile, profile_skills, resolve_specialist_profile,
+    SpecialistProfile,
+    profile_skills,
+    resolve_specialist_profile,
 )
 
 

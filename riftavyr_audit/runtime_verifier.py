@@ -1,11 +1,18 @@
 """Post-run verifier: checks every registered pipeline stage against persisted execution state."""
 from __future__ import annotations
+
 import json
 from typing import Any
+
 from security_analyzer.core.stage_registry import (
-    SOURCE_STAGE_IDS, STAGE_DEFINITIONS, DEFAULT_STAGE_DEFINITIONS,
-    StageStatus, definitions_for_config, validate_stage_artifacts,
+    DEFAULT_STAGE_DEFINITIONS,
+    SOURCE_STAGE_IDS,
+    STAGE_DEFINITIONS,
+    StageStatus,
+    definitions_for_config,
+    validate_stage_artifacts,
 )
+
 
 def _latest_status_event(events):
     """Latest execution event carrying a status (stage_reused events have none)."""
@@ -60,11 +67,11 @@ class RuntimeVerifier:
         return selected+extras if selected or extras else candidate
     def verify(self) -> dict[str,Any]:
         state_path=self.workspace.state_file
-        checks=[]; stage_rows=[]
+        checks=[]; stage_rows=[]  # noqa: E702
         if not state_path.is_file():
             return {"scan_id":self.workspace.scan_id,"status":"FAILED","checks":[{"id":"scan_state","status":"FAILED","detail":"scan_state.json is missing"}],"stages":[],"summary":{"total":1,"passed":0,"failed":1,"partial":0,"skipped":0}}
-        try: state=self.workspace.read_json("scan_state.json")
-        except Exception as exc:
+        try: state=self.workspace.read_json("scan_state.json")  # noqa: E701
+        except Exception as exc:  # noqa: BLE001
             return {"scan_id":self.workspace.scan_id,"status":"FAILED","checks":[{"id":"scan_state","status":"FAILED","detail":f"unreadable: {type(exc).__name__}"}],"stages":[],"summary":{"total":1,"passed":0,"failed":1,"partial":0,"skipped":0}}
         if state.get("scan_id")!=self.workspace.scan_id:
             checks.append({"id":"scan_identity","status":"FAILED","detail":"scan_state scan_id mismatch"})
@@ -76,9 +83,9 @@ class RuntimeVerifier:
             try:
                 with execution_log.open(encoding="utf-8") as stream:
                     for line_no,line in enumerate(stream,1):
-                        if line_no>500000: break
-                        try: event=json.loads(line)
-                        except ValueError: continue
+                        if line_no>500000: break  # noqa: E701
+                        try: event=json.loads(line)  # noqa: E701
+                        except ValueError: continue  # noqa: E701
                         if event.get("event") in {"stage_transition","stage_reused"}:
                             execution_events.setdefault(str(event.get("stage_id") or ""),[]).append(event)
             except OSError:
@@ -115,7 +122,7 @@ class RuntimeVerifier:
                     if status==StageStatus.PARTIAL.value:
                         result["verification"]="PARTIAL"
                         result["detail"]=detail or "Stage reports PARTIAL; this is not a full pass"
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     result["verification"]="FAILED"
                     result["detail"]=f"stage status={status} but artifact/provenance verification failed: {type(exc).__name__}: {str(exc)[:500]}"
             elif status==StageStatus.SKIPPED.value:
@@ -143,7 +150,7 @@ class RuntimeVerifier:
                 cov=cov_stages.get(definition.stage_id)
                 if isinstance(cov,dict) and str(cov.get("status","")).upper()!=str(row.get("status","")).upper():
                     checks.append({"id":"coverage:"+definition.stage_id,"status":"WARNING","detail":f"scan_state={row.get('status')} coverage={cov.get('status')}"})
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             checks.append({"id":"coverage_summary","status":"WARNING","detail":f"coverage unavailable: {type(exc).__name__}"})
         for item in (coverage.get("skipped_checks") or []):
             if isinstance(item,dict):

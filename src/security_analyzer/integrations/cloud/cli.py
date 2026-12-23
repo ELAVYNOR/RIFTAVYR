@@ -27,7 +27,7 @@ class ReadOnlyCli:
             )
         except ResourceLimitExceeded:
             return None, {"status": "SKIPPED", "error": "resource_budget_exhausted"}
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return None, {"status": "FAILED", "error": type(exc).__name__}
         meta = {
             "status": "SUCCESS" if result.returncode == 0 and not result.timed_out else "FAILED",
@@ -60,7 +60,7 @@ class ReadOnlyCli:
             )
         except ResourceLimitExceeded:
             return None, {"status": "SKIPPED", "error": "resource_budget_exhausted"}
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             return None, {"status": "FAILED", "error": type(exc).__name__}
 
         meta = {

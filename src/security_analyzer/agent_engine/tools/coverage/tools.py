@@ -681,9 +681,7 @@ async def list_test_coverage(
         def _matches(row: dict[str, Any]) -> bool:
             if endpoint_id and row.get("endpoint_id") != endpoint_id:
                 return False
-            if category and row.get("vulnerability_class") != category:
-                return False
-            return True
+            return not (category and row.get("vulnerability_class") != category)
 
         gaps = [row for row in snapshot.get("gaps") or [] if _matches(row)]
         tasks = [row for row in snapshot.get("tasks") or [] if _matches(row)]

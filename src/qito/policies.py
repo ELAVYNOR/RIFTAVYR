@@ -45,7 +45,7 @@ class QitoConfig:
     cost_target_tokens: int = 16000
 
     @classmethod
-    def from_env(cls, env: Mapping[str, str] | None = None) -> "QitoConfig":
+    def from_env(cls, env: Mapping[str, str] | None = None) -> QitoConfig:
         env = os.environ if env is None else env
         raw_mode = (env.get("RIFTAVYR_QITO_MODE") or "balanced").strip().lower()
         try:

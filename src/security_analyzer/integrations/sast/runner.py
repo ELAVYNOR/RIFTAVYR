@@ -1,6 +1,7 @@
 """Shell-free, allowlisted local scanner process runner with disk-spooled output."""
 from __future__ import annotations
 
+import contextlib
 import os
 import shutil
 import signal
@@ -76,8 +77,6 @@ class SafeCommandRunner:
                 raise ScannerExecutionError("Scanner process could not be started") from exc
             finally:
                 if process is not None and process.poll() is None:
-                    try:
+                    with contextlib.suppress(ProcessLookupError):
                         os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
                     process.wait()

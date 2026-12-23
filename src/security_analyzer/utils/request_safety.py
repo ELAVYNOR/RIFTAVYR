@@ -84,7 +84,7 @@ def is_readonly_graphql_introspection(url: str, method: str, json_body: object) 
         or parsed.query or parsed.fragment or "graphql" not in path_segments
     ):
         return False
-    return json_body == GRAPHQL_TYPENAME_QUERY or json_body == GRAPHQL_BOUNDED_INTROSPECTION_QUERY
+    return json_body in (GRAPHQL_TYPENAME_QUERY, GRAPHQL_BOUNDED_INTROSPECTION_QUERY)
 
 
 

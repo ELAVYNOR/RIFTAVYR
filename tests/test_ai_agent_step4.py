@@ -51,31 +51,32 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import asyncio
-import json
-import subprocess
-from types import SimpleNamespace
-from ai_agent.providers import transport
-from security_analyzer.ai import gateway as ai_agent_client
-from security_analyzer.ai.gateway import StructuredAIClient
-import ast
-import tempfile
-import unittest
-from ai_agent.agents.catalog import builtin_specialists
-from ai_agent.contracts.memory import MemoryScope
-from ai_agent.core.errors import InvalidRequestError, RegistryError
-from ai_agent.engine.agent_engine.skills import load_skills
-from ai_agent.monitoring.telemetry import Telemetry
-from ai_agent.prompts.registry import PromptRegistry
-from ai_agent.prompts.texts import TEXT_PROMPTS
-from ai_agent.skills.registry import SkillRegistry
-from security_analyzer.integrations.memory_adapter import ScanMemoryStore
-from ai_agent.config.schema import AIAgentConfig
-from ai_agent.main import AIAgentApp
-from ai_agent.memory.sqlite_store import SQLiteMemoryStore
-from importlib.resources import files
-from ai_agent.integrations import completion
+import ast  # noqa: E402
+import asyncio  # noqa: E402
+import json  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+import unittest  # noqa: E402
+from importlib.resources import files  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
+from security_analyzer.ai.gateway import StructuredAIClient  # noqa: E402
+
+from ai_agent.agents.catalog import builtin_specialists  # noqa: E402
+from ai_agent.config.schema import AIAgentConfig  # noqa: E402
+from ai_agent.contracts.memory import MemoryScope  # noqa: E402
+from ai_agent.core.errors import InvalidRequestError, RegistryError  # noqa: E402
+from ai_agent.engine.agent_engine.skills import load_skills  # noqa: E402
+from ai_agent.integrations import completion  # noqa: E402
+from ai_agent.main import AIAgentApp  # noqa: E402
+from ai_agent.memory.sqlite_store import SQLiteMemoryStore  # noqa: E402
+from ai_agent.monitoring.telemetry import Telemetry  # noqa: E402
+from ai_agent.prompts.registry import PromptRegistry  # noqa: E402
+from ai_agent.prompts.texts import TEXT_PROMPTS  # noqa: E402
+from ai_agent.providers import transport  # noqa: E402
+from ai_agent.skills.registry import SkillRegistry  # noqa: E402
+from security_analyzer.ai import gateway as ai_agent_client  # noqa: E402
+from security_analyzer.integrations.memory_adapter import ScanMemoryStore  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/ai_agent/test_step3.py
@@ -277,6 +278,7 @@ class Step3Tests(unittest.IsolatedAsyncioTestCase):
 
     def test_agent_runtime_uses_registered_prompt_and_skills(self):
         import asyncio
+
         from ai_agent.agents.catalog import PromptRuntime
         from ai_agent.contracts.agents import AgentServices, AgentSpec
         from ai_agent.contracts.common import AIRequest, AIResponse, ProjectIdentity, TaskType
@@ -354,9 +356,10 @@ if str(EVOLUTION_PYTHON) not in sys.path:
 
 
 def test_evolution_schema_is_passed_to_central_request():
+    from integrations.sync_router import EvolutionModelRouter
+
     from ai_agent.contracts.common import AIRequest
     from ai_agent.contracts.model_io import ModelRequest
-    from integrations.sync_router import EvolutionModelRouter
 
     schema = {
         "type": "object",
@@ -480,7 +483,7 @@ def test_scan_memory_is_persistent_and_scan_scoped(tmp_path):
     )
     try:
         asyncio.run(second.get(wrong_scan, "k"))
-    except Exception:
+    except Exception:  # noqa: S110
         pass
     else:
         raise AssertionError("cross-scan memory access was allowed")
@@ -553,8 +556,8 @@ def test_complete_text_passes_schema_to_central_verifier(monkeypatch):
 
 
 def test_central_verifier_rejects_invalid_structured_output():
-    from ai_agent.verification.output import OutputVerifier
     from ai_agent.core.errors import InvalidModelOutputError
+    from ai_agent.verification.output import OutputVerifier
 
     schema = {
         "type": "object",

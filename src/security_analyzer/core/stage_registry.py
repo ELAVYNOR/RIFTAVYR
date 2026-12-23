@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -9,7 +9,7 @@ from security_analyzer.core.exceptions import ArtifactValidationError
 from security_analyzer.core.workspace import WorkspaceManager
 
 
-class StageStatus(str, Enum):
+class StageStatus(StrEnum):
     PENDING = "PENDING"
     RUNNING = "RUNNING"
     SUCCESS = "SUCCESS"
@@ -731,5 +731,5 @@ def load_validated_stage_artifact(
         if not isinstance(requested_recorded, list) or relative_path not in requested_recorded:
             return None
         return payload
-    except Exception:
+    except Exception:  # noqa: BLE001
         return None

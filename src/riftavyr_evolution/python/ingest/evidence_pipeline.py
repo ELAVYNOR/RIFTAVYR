@@ -11,14 +11,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from runtime_paths import runtime_file, source_root  # noqa: E402
-
 from config_contract import load_contract  # noqa: E402
 from ingest.ground_truth_matcher import match_case  # noqa: E402
 from ingest.result_ingestor import load_strict_json, normalize_ground_truth, normalize_scan_result  # noqa: E402
 from knowledge.knowledge_store import KnowledgeStore  # noqa: E402
 from reasoning.hypothesis_builder import build_hypotheses  # noqa: E402
 from reasoning.root_cause_engine import diagnose_all  # noqa: E402
+from runtime_paths import runtime_file, source_root  # noqa: E402
 
 MAX_FILES = 500
 MAX_FILE_BYTES = 1 << 20

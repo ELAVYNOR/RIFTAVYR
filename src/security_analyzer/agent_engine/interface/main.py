@@ -18,6 +18,13 @@ from rich.text import Text
 
 from ai_agent.engine.agent_engine.config import codex, load_settings, persist_current
 from ai_agent.engine.agent_engine.core.paths import RUNS_DIR_NAME, run_dir_for
+from ai_agent.engine.agent_engine.interface.interactive import (
+    InteractiveInterfaceExitedError,
+    InteractiveSetupUnavailableError,
+    run_tui,
+)
+from ai_agent.engine.agent_engine.llm.warmup import start_import_warmup, wait_for_import_warmup
+from ai_agent.engine.agent_engine.telemetry.logging import setup_console_logging
 from security_analyzer.agent_engine.interface.cli_args import (
     FAIL_ON_SEVERITIES,
     ResumeError,
@@ -31,11 +38,6 @@ from security_analyzer.agent_engine.interface.environment import (
     pull_docker_image,
     validate_environment,
 )
-from ai_agent.engine.agent_engine.interface.interactive import (
-    InteractiveInterfaceExitedError,
-    InteractiveSetupUnavailableError,
-    run_tui,
-)
 from security_analyzer.agent_engine.interface.scan_setup import (
     ModelConnectionError,
     preflight_model_connection,
@@ -45,9 +47,7 @@ from security_analyzer.agent_engine.interface.scan_setup import (
 from security_analyzer.agent_engine.interface.utils import (
     build_final_stats_text,
 )
-from ai_agent.engine.agent_engine.llm.warmup import start_import_warmup, wait_for_import_warmup
 from security_analyzer.agent_engine.telemetry import report_error, set_scan_phase
-from ai_agent.engine.agent_engine.telemetry.logging import setup_console_logging
 
 logger = logging.getLogger(__name__)
 
@@ -357,8 +357,8 @@ def _fall_back_to_headless(args: argparse.Namespace) -> None:
 
 def _pick_run_to_resume(args: argparse.Namespace) -> None:
     """A bare --resume: let the user pick a run, then load it like --resume <name>."""
-    from security_analyzer.agent_engine.interface.resume_picker import PickerUnavailableError, pick_run
     from ai_agent.engine.agent_engine.report.runs import list_run_summaries
+    from security_analyzer.agent_engine.interface.resume_picker import PickerUnavailableError, pick_run
 
     try:
         chosen = pick_run(list_run_summaries(), runs_dir=RUNS_DIR_NAME)

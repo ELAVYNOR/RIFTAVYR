@@ -1,9 +1,6 @@
 """Complete native installer: runtime, scanner integrations, assets and Doctor verification."""
 from __future__ import annotations
 
-from pathlib import Path
-from typing import Any
-
 from .assets import AssetInstallError, AssetProvisioner
 from .browser import BrowserInstallError, BrowserProvisioner
 from .environment import activate_current_process_path, ensure_path_configuration, riftavyr_data_dir
@@ -177,7 +174,7 @@ class NativeInstaller:
                 str(interpreter),
                 details={"managed_venv": python_result.used_managed_venv, "extras": plan.python_extras},
             ))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self._record(plan, InstallResult(
                 "python-runtime", InstallStatus.FAILED, f"{type(exc).__name__}: {exc}"
             ))
@@ -261,7 +258,7 @@ class NativeInstaller:
                 str(configured["directory"]),
                 details={"updated_profiles": configured["updated_profiles"]},
             ))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self._record(plan, InstallResult(
                 "riftavyr-tool-path", InstallStatus.FAILED,
                 f"{type(exc).__name__}: {exc}",
@@ -301,7 +298,7 @@ class NativeInstaller:
                 print("  Missing optional integrations: " + (
                     ", ".join(doctor.get("missing_optional", [])) or "none"
                 ))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             self._record(plan, InstallResult(
                 "doctor-verification", InstallStatus.FAILED,
                 f"{type(exc).__name__}: {exc}",

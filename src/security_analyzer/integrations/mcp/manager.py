@@ -8,8 +8,8 @@ import re
 from datetime import timedelta
 from urllib.parse import urlsplit
 
-from security_analyzer.core.egress import is_trusted_scope_proxy
 from security_analyzer.core.assessment_mode import get_assessment_mode
+from security_analyzer.core.egress import is_trusted_scope_proxy
 
 _SECRET_KEY = re.compile(r"(authorization|cookie|token|password|secret|api[_-]?key|private[_-]?key)", re.I)
 _SECRET_TEXT_PATTERNS = (
@@ -43,8 +43,8 @@ def _sanitize(value, depth=0):
         return value
     return str(value)[:1024]
 
-class McpUnavailable(RuntimeError): pass
-class McpPolicyError(PermissionError): pass
+class McpUnavailable(RuntimeError): pass  # noqa: E701
+class McpPolicyError(PermissionError): pass  # noqa: E701
 
 def _jsonable(value):
     if hasattr(value, "model_dump"):
@@ -110,9 +110,8 @@ def _validate_schema(value, schema, depth=0):
         if isinstance(item_schema, dict):
             for item in value:
                 _validate_schema(item, item_schema, depth + 1)
-    elif kind == "string":
-        if len(value) > int(schema.get("maxLength", 32768)):
-            raise ValueError("MCP string exceeds schema limit")
+    elif kind == "string" and len(value) > int(schema.get("maxLength", 32768)):
+        raise ValueError("MCP string exceeds schema limit")
 
 class McpManager:
     def __init__(self, configs, *, session_factory=None, history=None,

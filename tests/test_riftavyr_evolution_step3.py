@@ -45,14 +45,13 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import json
-import random
-import tempfile
-import unittest
-import shutil
-import subprocess
-import time
-
+import json  # noqa: E402
+import random  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+import time  # noqa: E402
+import unittest  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_step3_evolution.py
@@ -264,7 +263,7 @@ class BridgeTests(unittest.TestCase):
                 "analyzer_path": Path(tmp), "scan_command": ["echo", "{}"], "artifact_dir": "a",
                 "allowed_targets": ["t"],
             }
-            with self.assertRaises(Exception):
+            with self.assertRaises(Exception):  # noqa: B017
                 analyzer_bridge.pull("t", cfg)
 
 
@@ -377,7 +376,8 @@ if __name__ == "__main__":
 # ============================================================================
 sys.path.insert(0, str(ROOT__step3 / "python"))
 
-from continuous import dataset, engine, evaluate as evaluate__step4, release  # noqa: E402
+from continuous import dataset, engine, release  # noqa: E402
+from continuous import evaluate as evaluate__step4  # noqa: E402
 
 TARGET = "python/reasoning/failure_taxonomy.py"
 

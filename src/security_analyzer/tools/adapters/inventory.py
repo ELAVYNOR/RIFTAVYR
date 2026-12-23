@@ -20,7 +20,7 @@ async def _inventory_summary(context, arguments):
         inventory = UnifiedEndpointInventory(context.workspace)
         assets = inventory.all_assets()
         endpoints = inventory.all_endpoints()
-    except Exception:
+    except Exception:  # noqa: BLE001
         return ToolResult(
             invocation_id=invocation_id,
             status=ToolResultStatus.FAILED,

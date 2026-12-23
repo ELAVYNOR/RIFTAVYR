@@ -1484,7 +1484,7 @@ def load_module(command: str) -> types.ModuleType:
     module.__package__ = ""
     module.__dict__["__builtins__"] = __builtins__
     sys.modules[module_name] = module
-    exec(compile(_SOURCES[command], str(virtual_path), "exec"), module.__dict__)
+    exec(compile(_SOURCES[command], str(virtual_path), "exec"), module.__dict__)  # noqa: S102
     _MODULES[command] = module
     return module
 
@@ -1501,7 +1501,7 @@ def _run(command: str, args: list[str]) -> int:
     previous_argv = sys.argv
     try:
         sys.argv = [str(virtual_path), *args]
-        exec(compile(_SOURCES[command], str(virtual_path), "exec"), namespace, namespace)
+        exec(compile(_SOURCES[command], str(virtual_path), "exec"), namespace, namespace)  # noqa: S102
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else (0 if exc.code is None else 1)
     finally:

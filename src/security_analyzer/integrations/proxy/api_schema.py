@@ -1,7 +1,6 @@
 """Bounded OpenAPI request-template generation; templates are never sent automatically."""
 from __future__ import annotations
 
-import copy
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 

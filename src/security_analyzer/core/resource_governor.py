@@ -8,9 +8,9 @@ import os
 import signal
 import subprocess
 import threading
-import uuid
 import time
-from contextlib import contextmanager
+import uuid
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass
 from typing import Any, Callable, Iterator, Sequence
 from urllib.parse import urlsplit
@@ -94,7 +94,7 @@ class ResourceGovernor:
         if os.name != "posix":
             return None
         try:
-            raw = open(f"/proc/{pid}/stat", encoding="utf-8").read()
+            raw = open(f"/proc/{pid}/stat", encoding="utf-8").read()  # noqa: SIM115
             # comm may contain spaces and ')' characters; fields after the last
             # ')' begin with state (field 3), making starttime field 22 index 19.
             fields = raw[raw.rfind(")") + 1:].split()
@@ -170,7 +170,7 @@ class ResourceGovernor:
         records = records if isinstance(records, dict) else {}
         owner_pid = document.get("owner_pid")
         owner_ticks = document.get("owner_start_ticks")
-        if isinstance(owner_pid, int) and isinstance(owner_ticks, int):
+        if isinstance(owner_pid, int) and isinstance(owner_ticks, int):  # noqa: SIM102
             # Another live RIFTAVYR process owns this scan. Never reap its active
             # children just because a second orchestrator was started.
             if self._process_start_ticks(owner_pid) == owner_ticks:
@@ -179,7 +179,7 @@ class ResourceGovernor:
                     "skipped": len(records), "owner_active": True,
                 }
         counts = {"examined": len(records), "terminated": 0, "skipped": 0}
-        for raw_pid, row in records.items():
+        for _raw_pid, row in records.items():
             try:
                 pid = int(row["pid"])
                 pgid = int(row["pgid"])
@@ -348,7 +348,7 @@ class ResourceGovernor:
         )
 
     @staticmethod
-    def _replay_ledger_result(ledger, claim, command, stdout_line_callback) -> "ProcessResult | None":
+    def _replay_ledger_result(ledger, claim, command, stdout_line_callback) -> ProcessResult | None:
         """Rebuild a ProcessResult from the ledger; None if nothing trustworthy is stored."""
         try:
             payload = json.loads(ledger.read_result(claim.record) or "")
@@ -620,10 +620,8 @@ class ResourceGovernor:
                     except (BrokenPipeError, OSError):
                         pass
                     finally:
-                        try:
+                        with suppress(OSError):
                             stdin.close()
-                        except OSError:
-                            pass
                 writer_thread = threading.Thread(target=write_stdin, daemon=True)
                 writer_thread.start()
 

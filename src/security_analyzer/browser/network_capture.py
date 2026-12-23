@@ -122,7 +122,7 @@ def _graphql_metadata(raw_body: str | None, content_type: str) -> dict[str, Any]
         op_type = match.group(1).lower() if match else "unknown"
         parsed_name = match.group(2) if match and match.group(2) else ""
         variables = row.get("variables")
-        variable_names = sorted(str(key) for key in variables.keys()) if isinstance(variables, dict) else []
+        variable_names = sorted(str(key) for key in variables) if isinstance(variables, dict) else []
         operations.append({
             "operation_type": op_type,
             "operation_name": str(operation_name or parsed_name)[:128],

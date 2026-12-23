@@ -23,7 +23,7 @@ class CoverageEngine:
         gaps = snapshot.get("gaps", [])
         try:
             raw_registry = self.workspace.read_json("coverage/endpoint_coverage.json")
-        except Exception:
+        except Exception:  # noqa: BLE001
             raw_registry = {}
         raw_tests = raw_registry.get("tests", {}) if isinstance(raw_registry, dict) else {}
         test_rows = [dict(row) for row in raw_tests.values() if isinstance(row, dict)] if isinstance(raw_tests, dict) else []

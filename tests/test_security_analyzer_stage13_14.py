@@ -5,12 +5,12 @@ from types import SimpleNamespace
 
 import requests
 
+from security_analyzer.scanners import tls_posture_scanner
 from security_analyzer.scanners.header_exposure_scanner import (
     _add_grouped_finding,
     _fetch_for_review,
     _redirect_request_key,
 )
-from security_analyzer.scanners import tls_posture_scanner
 
 
 def test_header_review_redirects_are_cycle_detected_without_a_hop_ceiling():

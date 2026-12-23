@@ -623,7 +623,7 @@ class ChatGPTUIClient:
         for session in sessions:
             try:
                 await session.engine.shutdown()
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 failures.append(exc)
         self._account_locks.clear()
         self._conversation_locks.clear()

@@ -56,26 +56,26 @@ def _hermetic_environment() -> Iterator[None]:
 # ============================================================================
 """Stage 07 - http_probing: 5 tests (consolidated from the original per-topic test files)."""
 
-import threading as src1_threading
-from http.server import BaseHTTPRequestHandler as src1_BaseHTTPRequestHandler
-from http.server import ThreadingHTTPServer as src1_ThreadingHTTPServer
-from pathlib import Path
-from unittest.mock import patch as src1_patch
+import threading as src1_threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src1_BaseHTTPRequestHandler  # noqa: E402
+from http.server import ThreadingHTTPServer as src1_ThreadingHTTPServer  # noqa: E402
+from pathlib import Path  # noqa: E402
+from unittest.mock import patch as src1_patch  # noqa: E402
 
-import pytest as src1_pytest
+import pytest as src1_pytest  # noqa: E402
 
-from security_analyzer.core.coverage_tracker import CoverageTracker as src5_CoverageTracker
-from security_analyzer.core.resource_governor import ResourceLimitExceeded as src1_ResourceLimitExceeded
-from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src2_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src5_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src5_ScopePolicy
-from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src5_WorkspaceManager
-from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src5_EndpointNormalizer
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src5_UnifiedEndpointInventory
+from security_analyzer.core.coverage_tracker import CoverageTracker as src5_CoverageTracker  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceLimitExceeded as src1_ResourceLimitExceeded  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src2_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src5_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src5_ScopePolicy  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src2_WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src5_WorkspaceManager  # noqa: E402
+from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src5_EndpointNormalizer  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src5_UnifiedEndpointInventory  # noqa: E402
 
 
 def src5__setup(tmp_path):
@@ -330,15 +330,15 @@ def test_redirect_visit_key_ignores_fragment_because_fragments_are_not_sent():
 # ============================================================================
 """Stage 08 - redirect_analysis: 1 tests (consolidated from the original per-topic test files)."""
 
-import socket as src1_socket
-from types import SimpleNamespace as src1_SimpleNamespace
+import socket as src1_socket  # noqa: E402
+from types import SimpleNamespace as src1_SimpleNamespace  # noqa: E402
 
+from security_analyzer.utils.http_client import ScopedHttpClient as src1_ScopedHttpClient  # noqa: E402
+from security_analyzer.utils.http_client import _get_pinned_ip as src1__get_pinned_ip  # noqa: E402
 
-from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker
-from security_analyzer.core.exceptions import ScopeViolationError as src1_ScopeViolationError
-from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager
-from security_analyzer.utils.http_client import ScopedHttpClient as src1_ScopedHttpClient
-from security_analyzer.utils.http_client import _get_pinned_ip as src1__get_pinned_ip
+from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker  # noqa: E402
+from security_analyzer.core.exceptions import ScopeViolationError as src1_ScopeViolationError  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager  # noqa: E402
 
 
 def test_dns_rebinding_ip_pinning_and_redirect_to_private_ip(tmp_path: Path) -> None:
@@ -360,7 +360,7 @@ def test_dns_rebinding_ip_pinning_and_redirect_to_private_ip(tmp_path: Path) -> 
         assert src1__get_pinned_ip('rebind.example') == '93.184.216.34'
         resp = src1_SimpleNamespace(status_code=302, headers={'Location': 'https://redir.example/internal'}, close=lambda: None)
         return resp
-    with src1_patch('socket.getaddrinfo', side_effect=fake_getaddrinfo), src1_patch.object(client.session, 'send', side_effect=fake_send):
+    with src1_patch('socket.getaddrinfo', side_effect=fake_getaddrinfo), src1_patch.object(client.session, 'send', side_effect=fake_send):  # noqa: SIM117
         with src1_pytest.raises(src1_ScopeViolationError):
             client.get('https://rebind.example/start')
 
@@ -445,12 +445,11 @@ def test_http_method_inventory_uses_options_and_never_executes_advertised_write_
 # ============================================================================
 """Stage 03 - dns_intelligence_validation (formerly Stage 11 server_dns_checks): 5 tests (consolidated from the original per-topic test files)."""
 
-from security_analyzer.core.resource_governor import ProcessResult as src4_ProcessResult
-from security_analyzer.core.scope_engine import ScopeDecision as src4_ScopeDecision
-from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy
-from security_analyzer.scanners.dns_infrastructure_scanner import _query_txt_records as src4__query_txt_records
-from security_analyzer.scanners.dns_infrastructure_scanner import _resolve_scoped_host as src4__resolve_scoped_host
+from security_analyzer.core.resource_governor import ProcessResult as src4_ProcessResult  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src4_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src4_ScopePolicy  # noqa: E402
+from security_analyzer.scanners.dns_infrastructure_scanner import _query_txt_records as src4__query_txt_records  # noqa: E402
+from security_analyzer.scanners.dns_infrastructure_scanner import _resolve_scoped_host as src4__resolve_scoped_host  # noqa: E402
 
 
 class src4__FakeGovernor:
@@ -587,29 +586,30 @@ def test_dns_txt_query_refuses_to_run_without_governor(monkeypatch):
 # ============================================================================
 """Stage 12 - api_js_intelligence: 18 tests (consolidated from the original per-topic test files)."""
 
-import json as src1_json
-import json as src2_json
-from http.server import BaseHTTPRequestHandler as src2_BaseHTTPRequestHandler
-from pathlib import Path
+import json as src1_json  # noqa: E402
+import json as src2_json  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src2_BaseHTTPRequestHandler  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-import requests as src1_requests
+import requests as src1_requests  # noqa: E402
 
-from security_analyzer.core.scope_engine import ScopeDecision as src1_ScopeDecision
-from security_analyzer.core.scope_engine import ScopeDecision as src3_ScopeDecision
-from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy
-from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src1_UnifiedEndpointInventory
-from security_analyzer.intelligence.graphql_analyzer import GraphQlAnalyzer as src1_GraphQlAnalyzer
-from security_analyzer.intelligence.graphql_analyzer import GraphQlAnalyzer as src3_GraphQlAnalyzer
-from security_analyzer.intelligence.js_bundle_analyzer import API_PATH_RE as src5_API_PATH_RE
-from security_analyzer.intelligence.js_bundle_analyzer import JsBundleAnalyzer as src1_JsBundleAnalyzer
-from security_analyzer.intelligence.js_bundle_analyzer import JsBundleAnalyzer as src3_JsBundleAnalyzer
-from security_analyzer.intelligence.openapi_analyzer import OpenApiAnalyzer as src1_OpenApiAnalyzer
-from security_analyzer.intelligence.openapi_analyzer import OpenApiAnalyzer as src3_OpenApiAnalyzer
-from security_analyzer.models.finding import FindingRecord as src1_FindingRecord
-from security_analyzer.models.finding import Severity as src1_Severity
-from security_analyzer.models.finding import Verdict as src1_Verdict
-from security_analyzer.verification.poc_replayer import DeterministicPocReplayer as src1_DeterministicPocReplayer
+from security_analyzer.core.scope_engine import ScopeDecision as src1_ScopeDecision  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeDecision as src3_ScopeDecision  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy  # noqa: E402
+from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory as src1_UnifiedEndpointInventory  # noqa: E402
+from security_analyzer.intelligence.graphql_analyzer import GraphQlAnalyzer as src1_GraphQlAnalyzer  # noqa: E402
+from security_analyzer.intelligence.graphql_analyzer import GraphQlAnalyzer as src3_GraphQlAnalyzer  # noqa: E402
+from security_analyzer.intelligence.js_bundle_analyzer import API_PATH_RE as src5_API_PATH_RE  # noqa: E402
+from security_analyzer.intelligence.js_bundle_analyzer import JsBundleAnalyzer as src1_JsBundleAnalyzer  # noqa: E402
+from security_analyzer.intelligence.js_bundle_analyzer import JsBundleAnalyzer as src3_JsBundleAnalyzer  # noqa: E402
+from security_analyzer.intelligence.openapi_analyzer import OpenApiAnalyzer as src1_OpenApiAnalyzer  # noqa: E402
+from security_analyzer.intelligence.openapi_analyzer import OpenApiAnalyzer as src3_OpenApiAnalyzer  # noqa: E402
+from security_analyzer.models.finding import FindingRecord as src1_FindingRecord  # noqa: E402
+from security_analyzer.models.finding import Severity as src1_Severity  # noqa: E402
+from security_analyzer.models.finding import Verdict as src1_Verdict  # noqa: E402
+from security_analyzer.verification.poc_replayer import DeterministicPocReplayer as src1_DeterministicPocReplayer  # noqa: E402
+
 
 class src1__Decision:
     allowed = True

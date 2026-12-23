@@ -4,14 +4,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Mapping
 
-from .tokens import ContextBudget
-
 from ..compression.evidence import EvidenceVault, is_protected_line
 from ..compression.semantic import compress_checked
 from ..contracts import QitoMode, TaskType
 from ..policies import escalation
 from ..provider_adapter import ProviderAdapter
 from .filtering import omit_stub
+from .tokens import ContextBudget
 
 _OUTPUT_FRACTION = {
     TaskType.REPORT: 0.25,

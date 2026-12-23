@@ -4,11 +4,11 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from qito import AIExecutionSettings, QITO, QitoConfig, QitoEngine, QitoRequest
+from qito import QITO, AIExecutionSettings, QitoConfig, QitoEngine, QitoRequest
 from qito.compression.structured import expand_tables
 from qito.context.budgeting import allocate, build_budget
 from qito.context.tokens import ContextBudget, estimate_tokens
-from qito.contracts import QitoMode, TaskType, OptimizeRequest
+from qito.contracts import OptimizeRequest, QitoMode, TaskType
 from qito.engine import use_engine
 from qito.gateway import capture, optimize_messages, optimize_prompt
 from qito.provider_adapter import ProviderAdapter
@@ -80,7 +80,7 @@ class TokenAccountingTests(unittest.TestCase):
 
     def test_invalid_tokenizer_result_falls_back(self):
         for value in (True, -1, 1.5, "5"):
-            fake = SimpleNamespace(token_counter=lambda **kwargs: value)
+            fake = SimpleNamespace(token_counter=lambda **kwargs: value)  # noqa: B023
             with patch.dict(sys.modules, {"litellm": fake}):
                 self.assertEqual(self.adapter.count_tokens_with_source("hello")["source"],
                                  "conservative_estimate")

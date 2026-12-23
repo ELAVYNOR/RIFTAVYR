@@ -43,18 +43,19 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import json
-from types import SimpleNamespace
-from security_analyzer import main
-from security_analyzer.core import preflight_checks
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.integrations import riftavyr_evolution as evo
-from security_analyzer.runtime.final_commit import commit_stage_artifacts
-import unittest
-from security_analyzer.integrations.memory_adapter import ScanMemoryStore
-from security_analyzer.ai.gateway import build_capabilities
+import json  # noqa: E402
+import unittest  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
+from security_analyzer.ai.gateway import build_capabilities  # noqa: E402
+
+from security_analyzer import main  # noqa: E402
+from security_analyzer.core import preflight_checks  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS, StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.integrations import riftavyr_evolution as evo  # noqa: E402
+from security_analyzer.integrations.memory_adapter import ScanMemoryStore  # noqa: E402
+from security_analyzer.runtime.final_commit import commit_stage_artifacts  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_riftavyr_evolution_integration.py
@@ -226,7 +227,7 @@ class ProjectRegistrationIsolationTests(unittest.TestCase):
         workspace = SimpleNamespace(scan_id="scan-one", append_jsonl=lambda *a: None)
         store = ScanMemoryStore(workspace)
 
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception):  # noqa: B017
             store._memory(
                 SimpleNamespace(
                     project="security_analyzer",

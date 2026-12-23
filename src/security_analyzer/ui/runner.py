@@ -48,9 +48,9 @@ def run_scan_with_ui(*, mode: str, target: str, start: Start) -> tuple[int, dict
     def ready(orchestrator: Any) -> None:
         orchestrator.add_listener(progress.on_event)
         if monitor is not None:
-            try:
+            try:  # noqa: SIM105
                 monitor.attach(orchestrator)  # read-only: the monitor only reads recorded state
-            except Exception:  # noqa: BLE001 - monitoring never affects the scan
+            except Exception:  # noqa: BLE001, S110
                 pass
 
     try:

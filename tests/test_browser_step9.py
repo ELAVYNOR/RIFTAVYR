@@ -5,47 +5,33 @@ import logging
 import os
 import re
 import sqlite3
+import stat
 from pathlib import Path
 from urllib.parse import urlsplit
+
 import pytest
 from cryptography.fernet import Fernet
+from keyring.errors import NoKeyringError
+from pydantic import SecretStr
+from test_browser_step3 import MemoryBackend
+
 import browser as package
 from browser.browser_manager.navigation_policy import NavigationPolicy
 from browser.browser_manager.process_manager import LAUNCH_ARGS
-from browser.contracts.errors import BrowserContextError
-from browser.contracts.errors import DuplicateRequest
-from browser.contracts.errors import SecretStoreError
-from browser.contracts.requests import BrowserMessage
-from browser.contracts.requests import BrowserRequest
+from browser.contracts.errors import BrowserContextError, DuplicateRequest, SecretStoreError
+from browser.contracts.requests import BrowserMessage, BrowserRequest
 from browser.contracts.responses import BrowserResponse
 from browser.contracts.states import ExecutionStatus
 from browser.conversation_manager.conversation_store import ConversationStore
 from browser.request_handler.idempotency import claim
-from browser.security.audit import AuditLog
-from browser.security.audit import main
-from browser.security.audit import scan_for_secrets
+from browser.security.audit import AuditLog, main, scan_for_secrets
 from browser.security.field_cipher import FieldCipher
-from browser.security.permissions import harden_tree
-from browser.security.permissions import is_owner_only
+from browser.security.permissions import ensure_owner_only, harden_tree, is_owner_only
 from browser.security.profile_isolation import assert_isolated
-from browser.security.redaction import install_redaction
+from browser.security.redaction import install_redaction, redact, redact_exception, redact_mapping
+from browser.security.secret_manager import EncryptedFileBackend, KeyringBackend, SecretManager, TokenSet
 from browser.storage.database import Database
 from browser.storage.retention import RetentionManager
-from browser.security.redaction import redact
-from browser.security.redaction import redact_exception
-from browser.security.redaction import redact_mapping
-import stat
-from browser.security.permissions import ensure_owner_only
-from keyring.errors import NoKeyringError
-from pydantic import SecretStr
-from browser.security.secret_manager import EncryptedFileBackend
-from browser.security.secret_manager import KeyringBackend
-from browser.security.secret_manager import SecretManager
-from browser.security.secret_manager import TokenSet
-from test_browser_step3 import MemoryBackend
-from test_browser_step1 import isolated_secret_store, settings
-
-
 
 # ---- Hardening ----
 

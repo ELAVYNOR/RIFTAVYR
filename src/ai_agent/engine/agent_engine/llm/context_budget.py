@@ -5,11 +5,11 @@ large configurable fallback for models LiteLLM doesn't map.
 
 from __future__ import annotations
 
-from ai_agent.engine import host as _engine_host
-
 import logging
 from functools import lru_cache
 from typing import Any
+
+from ai_agent.engine import host as _engine_host
 
 load_settings = _engine_host.load("agent_engine.config", "load_settings")
 

@@ -1,3 +1,4 @@
+import contextlib
 import hashlib
 import os
 import re
@@ -119,10 +120,8 @@ class ProfileManager:
         except OSError:
             owns_lock = False
         finally:
-            try:
+            with contextlib.suppress(OSError):
                 os.close(fd)
-            except OSError:
-                pass
         if owns_lock:
             lock.unlink(missing_ok=True)
 

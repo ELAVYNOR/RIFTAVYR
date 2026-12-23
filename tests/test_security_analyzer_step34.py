@@ -39,11 +39,11 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import hashlib
-import json
+import hashlib  # noqa: E402
+import json  # noqa: E402
 
-from security_analyzer.runtime.durability import artifact_recovery as ar
-from security_analyzer.ui import execution_history as eh
+from security_analyzer.runtime.durability import artifact_recovery as ar  # noqa: E402
+from security_analyzer.ui import execution_history as eh  # noqa: E402
 
 
 class Ws:

@@ -39,11 +39,11 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-from qito import benchmark as bench
-from qito import governance as gov
-from qito import receipt
-from qito.api import QITO, shared_controller
-from qito.provider_adapter import detect_provider, normalize_provider
+from qito import benchmark as bench  # noqa: E402
+from qito import governance as gov  # noqa: E402
+from qito import receipt  # noqa: E402
+from qito.api import QITO, shared_controller  # noqa: E402
+from qito.provider_adapter import detect_provider, normalize_provider  # noqa: E402
 
 
 @pytest.fixture

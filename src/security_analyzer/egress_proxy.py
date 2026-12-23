@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import ipaddress
 import json
 import os
@@ -9,16 +10,15 @@ import select
 import socket
 import struct
 import threading
-import time
-
-import yaml
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from socketserver import BaseRequestHandler, ThreadingUDPServer
 from urllib.parse import urlsplit
 
-from security_analyzer.core.target_context import TargetContext
+import yaml
+
 from security_analyzer.core.docker_proxy_scope import DockerProxyScope, load_docker_proxy_scope
+from security_analyzer.core.target_context import TargetContext
 
 MAX_REQUEST_BODY = 10 * 1024 * 1024
 CONNECT_TIMEOUT = 10
@@ -170,10 +170,8 @@ class ScopedProxyHandler(BaseHTTPRequestHandler):
         except OSError:
             pass
         finally:
-            try:
+            with contextlib.suppress(OSError):
                 upstream.close()
-            except OSError:
-                pass
 
     def _tunnel(self, client: socket.socket, upstream: socket.socket) -> None:
         # Blocking sockets: sendall() completes fully instead of raising
@@ -487,7 +485,7 @@ def main() -> None:
             (ScopedDNSHandler,),
             {"scope_engine": dns_engine, "active_scope_dir": None},
         )
-        dns_server = ScopedDNSServer(("0.0.0.0", 53), dns_handler)
+        dns_server = ScopedDNSServer(("0.0.0.0", 53), dns_handler)  # noqa: S104
         dns_thread = threading.Thread(target=dns_server.serve_forever, daemon=True)
         dns_thread.start()
 

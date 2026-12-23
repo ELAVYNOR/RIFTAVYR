@@ -9,7 +9,6 @@ from typing import Any
 
 import yaml
 
-
 _ACCOUNT_ID = re.compile(r"^[0-9]{12}$")
 _SUBSCRIPTION_ID = re.compile(r"^[0-9a-fA-F-]{36}$")
 _PROJECT_ID = re.compile(r"^[a-z][a-z0-9-]{4,28}[a-z0-9]$")
@@ -27,7 +26,7 @@ class CloudScope:
     fingerprint: str
 
     @classmethod
-    def load(cls, path: Path) -> "CloudScope":
+    def load(cls, path: Path) -> CloudScope:
         if path.is_symlink() or not path.is_file():
             raise ValueError("cloud scope file is missing, not a regular file, or is a symlink")
         raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -37,7 +36,7 @@ class CloudScope:
         return cls.from_dict(raw)
 
     @classmethod
-    def from_dict(cls, raw: Any) -> "CloudScope":
+    def from_dict(cls, raw: Any) -> CloudScope:
         if not isinstance(raw, dict) or raw.get("schema_version", 1) != 1:
             raise ValueError("cloud scope must be a schema_version 1 YAML mapping")
         providers = raw.get("providers", {})

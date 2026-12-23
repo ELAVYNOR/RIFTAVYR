@@ -163,7 +163,7 @@ def summarize(outcomes: list[dict[str, Any]]) -> dict[str, Any]:
 
 def grade(inputs: dict[str, Any], raw: dict[str, Any]) -> dict[str, Any]:
     per_case = []
-    for case, scan in zip(inputs["cases"], raw["scans"]):
+    for case, scan in zip(inputs["cases"], raw["scans"], strict=False):
         truth = normalize_ground_truth(case["truth"])
         scan = scan or {**normalize_scan_result(case["scan"]), "findings": []}
         per_case.append(match_case(_filter(scan, inputs["cutoffs"], set()), truth)["outcomes"])
@@ -172,10 +172,10 @@ def grade(inputs: dict[str, Any], raw: dict[str, Any]) -> dict[str, Any]:
         idx = [i for i, c in enumerate(inputs["cases"])
                if (c["real"] and c["split"] == "holdout" if name == "real" else c["split"] == name)]
         groups[name] = {"cases": len(idx), "index": idx, **summarize([o for i in idx for o in per_case[i]])}
-    correct = [got == want for got, want in zip(raw["causes"], inputs["expected"])]
+    correct = [got == want for got, want in zip(raw["causes"], inputs["expected"], strict=False)]
     return {"per_case": per_case, "groups": groups, "diagnosis_correct": correct,
             "diagnosis_accuracy": rate(sum(correct), len(correct)),
-            "retrieval_precision": sum(g == c for g, c in zip(raw["retrieval"], FACTS)) / len(FACTS),
+            "retrieval_precision": sum(g == c for g, c in zip(raw["retrieval"], FACTS, strict=False)) / len(FACTS),
             "errors": raw["errors"], "cpu_seconds": raw["cpu_seconds"], "peak_mem_mb": raw["peak_mem_mb"],
             "duration_ms": raw["duration_ms"]}
 
@@ -207,8 +207,8 @@ def summarize_counts(cases: list[list[dict]], metric: str) -> float | None:
 
 
 def mcnemar_p(before: list[bool], after: list[bool]) -> float:
-    gained = sum(not x and y for x, y in zip(before, after))
-    lost = sum(x and not y for x, y in zip(before, after))
+    gained = sum(not x and y for x, y in zip(before, after, strict=False))
+    lost = sum(x and not y for x, y in zip(before, after, strict=False))
     n = gained + lost
     if n == 0:
         return 1.0

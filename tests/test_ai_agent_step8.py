@@ -76,8 +76,7 @@ def _isolate_approval_history(monkeypatch, tmp_path_factory, _hermetic_environme
 # ============================================================================
 # merged from test_context_compaction__cost_tracking.py
 # ============================================================================
-import pytest as _merge_pytest
-
+import pytest as _merge_pytest  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_57_engine_context_cost_e2e_models.py
@@ -87,15 +86,14 @@ import pytest as _merge_pytest
 # ============================================================================
 """Combined tests from: test_compaction.py, test_context_budget.py."""
 
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any
+from types import SimpleNamespace  # noqa: E402
+from typing import TYPE_CHECKING, Any  # noqa: E402
 
-import pytest
-from litellm.exceptions import BadRequestError, ContextWindowExceededError, RateLimitError
-from openai.types.responses import ResponseOutputMessage, ResponseOutputText
-
-from security_analyzer.agent_engine.config import ContextSettings, load_settings
-from security_analyzer.agent_engine.llm import compaction, context_budget
+import pytest  # noqa: E402
+from litellm.exceptions import BadRequestError, ContextWindowExceededError, RateLimitError  # noqa: E402
+from openai.types.responses import ResponseOutputMessage, ResponseOutputText  # noqa: E402
+from security_analyzer.agent_engine.config import ContextSettings, load_settings  # noqa: E402
+from security_analyzer.agent_engine.llm import compaction, context_budget  # noqa: E402
 
 if TYPE_CHECKING:
     from agents.memory.session_settings import SessionSettings
@@ -495,23 +493,24 @@ def test_count_tokens_empty_is_zero() -> None:
 """Tests for provider-reported LLM cost capture."""
 
 
-import json
-import uuid
-from datetime import UTC, datetime, timedelta
-from unittest.mock import MagicMock, call, patch
+import json  # noqa: E402
+import uuid  # noqa: E402
+from datetime import UTC, datetime, timedelta  # noqa: E402
+from unittest.mock import MagicMock, call, patch  # noqa: E402
 
-import httpx
-import litellm
-from litellm.types.utils import LlmProviders
-from litellm.utils import ProviderConfigManager
-
-from security_analyzer.agent_engine.config.models import (
+import httpx  # noqa: E402
+import litellm  # noqa: E402
+from litellm.types.utils import LlmProviders  # noqa: E402
+from litellm.utils import ProviderConfigManager  # noqa: E402
+from security_analyzer.agent_engine.config.models import (  # noqa: E402
     _configure_litellm_compatibility,
     _install_openrouter_stream_cost_capture,
 )
-from security_analyzer.agent_engine.core.hooks import ReportUsageHooks
-from security_analyzer.agent_engine.llm import request_log
-from security_analyzer.agent_engine.report.state import (
+from security_analyzer.agent_engine.core.hooks import ReportUsageHooks  # noqa: E402
+from security_analyzer.agent_engine.llm import request_log  # noqa: E402
+from security_analyzer.agent_engine.report.usage import LLMUsageLedger  # noqa: E402
+
+from security_analyzer.agent_engine.report.state import (  # noqa: E402
     ReportState,
     litellm_cost_callback,
     openrouter_stream_cost,
@@ -519,7 +518,6 @@ from security_analyzer.agent_engine.report.state import (
     set_global_report_state,
     streamed_openrouter_costs,
 )
-from security_analyzer.agent_engine.report.usage import LLMUsageLedger
 
 if TYPE_CHECKING:
     from litellm.types.llms.openai import AllMessageValues
@@ -1048,16 +1046,16 @@ async def test_tool_call_timings_land_in_run_record() -> None:
 # ============================================================================
 # merged from test_e2e_budget_lifecycle.py
 # ============================================================================
-import asyncio
-from typing import TYPE_CHECKING
+import asyncio  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
+from security_analyzer.agent_engine.core.agents import AgentCoordinator, WaitKind  # noqa: E402
+from security_analyzer.agent_engine.core.execution import _start_child_runner, run_agent_loop  # noqa: E402
+from security_analyzer.agent_engine.core.hooks import BudgetExceededError  # noqa: E402
+from security_analyzer.agent_engine.core.sessions import open_agent_session  # noqa: E402
 
-from security_analyzer.agent_engine.core import execution
-from security_analyzer.agent_engine.core.agents import AgentCoordinator, WaitKind
-from security_analyzer.agent_engine.core.execution import _start_child_runner, run_agent_loop
-from security_analyzer.agent_engine.core.hooks import BudgetExceededError
-from security_analyzer.agent_engine.core.sessions import open_agent_session
+from security_analyzer.agent_engine.core import execution  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Callable
@@ -1430,24 +1428,24 @@ async def test_interactive_budget_pause_then_user_message_extends_and_resumes(
 """Tests for the scan-wide budget-stop signal on the agent coordinator."""
 
 
-import contextlib
-from typing import cast
+import contextlib  # noqa: E402
+from typing import cast  # noqa: E402
 
-from agents import RunConfig
-from agents.exceptions import MaxTurnsExceeded
-from agents.items import MessageOutputItem
-from agents.memory import SQLiteSession
-from agents.run_config import CallModelData, ModelInputData
-from agents.tool_context import ToolContext
-from openai.types.responses import ResponseOutputRefusal
-
-from security_analyzer.agent_engine.core.execution import (
+from agents import RunConfig  # noqa: E402
+from agents.exceptions import MaxTurnsExceeded  # noqa: E402
+from agents.items import MessageOutputItem  # noqa: E402
+from agents.memory import SQLiteSession  # noqa: E402
+from agents.run_config import CallModelData, ModelInputData  # noqa: E402
+from agents.tool_context import ToolContext  # noqa: E402
+from openai.types.responses import ResponseOutputRefusal  # noqa: E402
+from security_analyzer.agent_engine.core.execution import (  # noqa: E402
     _notify_root_on_budget_reserve,
     notify_parent_on_terminal,
 )
-from security_analyzer.agent_engine.core.sessions import seed_initial_input
-from security_analyzer.agent_engine.tools.agents_graph.tools import agent_finish, stop_agent
-from security_analyzer.agent_engine.tools.finish.tool import finish_scan
+from security_analyzer.agent_engine.core.sessions import seed_initial_input  # noqa: E402
+from security_analyzer.agent_engine.tools.agents_graph.tools import agent_finish, stop_agent  # noqa: E402
+
+from security_analyzer.agent_engine.tools.finish.tool import finish_scan  # noqa: E402
 
 _NO_STREAM_EVENTS: list[Any] = []
 
@@ -3039,10 +3037,9 @@ behavior the pre-SDK engine had.
 
 
 
-from agents.retry import ModelRetryNormalizedError, RetryPolicyContext
-
-from security_analyzer.agent_engine.config import codex
-from security_analyzer.agent_engine.config.models import DEFAULT_MODEL_RETRY, _retry_statusless_provider_errors
+from agents.retry import ModelRetryNormalizedError, RetryPolicyContext  # noqa: E402
+from security_analyzer.agent_engine.config import codex  # noqa: E402
+from security_analyzer.agent_engine.config.models import DEFAULT_MODEL_RETRY, _retry_statusless_provider_errors  # noqa: E402
 
 
 def _context(
@@ -3130,15 +3127,14 @@ def test_policy_helper_matches_statusless_only(monkeypatch, managed) -> None:
 """Tests for LLM model configuration helpers."""
 
 
-import pytest
-from agents.extensions.models.litellm_model import LitellmModel
-from agents.model_settings import ModelSettings
-from agents.models import _openai_shared
-from agents.models.openai_chatcompletions import OpenAIChatCompletionsModel
-from agents.models.openai_responses import OpenAIResponsesModel
-
-from security_analyzer.agent_engine.config import models
-from security_analyzer.agent_engine.config.models import (
+import pytest  # noqa: E402
+from agents.extensions.models.litellm_model import LitellmModel  # noqa: E402
+from agents.model_settings import ModelSettings  # noqa: E402
+from agents.models import _openai_shared  # noqa: E402
+from agents.models.openai_chatcompletions import OpenAIChatCompletionsModel  # noqa: E402
+from agents.models.openai_responses import OpenAIResponsesModel  # noqa: E402
+from security_analyzer.agent_engine.config import models  # noqa: E402
+from security_analyzer.agent_engine.config.models import (  # noqa: E402
     RiftavyrAgentProvider,
     _NonStreamingModel,
     _TurnGuardModel,
@@ -3150,8 +3146,8 @@ from security_analyzer.agent_engine.config.models import (
     supports_strict_tool_schemas,
     uses_chat_completions_tool_schema,
 )
-from security_analyzer.agent_engine.config.settings import Settings
-from security_analyzer.agent_engine.llm.request_log import RequestLoggingModel
+from security_analyzer.agent_engine.config.settings import Settings  # noqa: E402
+from security_analyzer.agent_engine.llm.request_log import RequestLoggingModel  # noqa: E402
 
 
 def test_request_timeout_extra_args_positive() -> None:
@@ -3352,21 +3348,18 @@ def test_image_support_follows_the_catalog(monkeypatch: pytest.MonkeyPatch) -> N
 # ============================================================================
 # merged from test_pricing__reporting.py
 # ============================================================================
-import pytest as _merge_pytest
-
-
 # ============================================================================
 # merged from test_pricing.py
 # ============================================================================
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING  # noqa: E402
 
-import pytest
-from agents.usage import Usage
-from pydantic import ValidationError
-
-from security_analyzer.agent_engine.config import loader
-from security_analyzer.agent_engine.config.settings import LlmSettings
-from security_analyzer.agent_engine.report.pricing import resolve_litellm_model
+import pytest  # noqa: E402
+import pytest as _merge_pytest  # noqa: E402
+from agents.usage import Usage  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
+from security_analyzer.agent_engine.config import loader  # noqa: E402
+from security_analyzer.agent_engine.config.settings import LlmSettings  # noqa: E402
+from security_analyzer.agent_engine.report.pricing import resolve_litellm_model  # noqa: E402
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -3646,11 +3639,10 @@ def test_resolver_does_not_guess_between_differently_priced_providers() -> None:
 # ============================================================================
 """Combined tests from: test_report_writer.py, test_reporting_tool.py."""
 
-import csv
-from typing import TYPE_CHECKING
+import csv  # noqa: E402
+from typing import TYPE_CHECKING  # noqa: E402
 
-
-from security_analyzer.agent_engine.report.writer import (
+from security_analyzer.agent_engine.report.writer import (  # noqa: E402
     atomic_write_text,
     read_run_record,
     render_vulnerability_md,
@@ -3658,7 +3650,7 @@ from security_analyzer.agent_engine.report.writer import (
     write_run_record,
     write_vulnerabilities,
 )
-from security_analyzer.agent_engine.tools.reporting.tool import _calculate_cvss
+from security_analyzer.agent_engine.tools.reporting.tool import _calculate_cvss  # noqa: E402
 
 if TYPE_CHECKING:
     from pathlib import Path as Path__m2

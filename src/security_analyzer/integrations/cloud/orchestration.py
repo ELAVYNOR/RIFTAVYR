@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from security_analyzer.integrations.cloud.cli import ReadOnlyCli
 from security_analyzer.integrations.cloud.assessor import _asset, _finding
+from security_analyzer.integrations.cloud.cli import ReadOnlyCli
 
 
 def assess_kubernetes(cli: ReadOnlyCli, cfg: dict[str, Any]) -> tuple[list, list, dict]:

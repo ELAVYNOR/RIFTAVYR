@@ -39,15 +39,15 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import contextlib
-import io
-import json
-import shutil
+import contextlib  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+import shutil  # noqa: E402
 
-import step2_cli
-import step3_cli
-import step4_cli
-from continuous import dataset, evaluate
+import step2_cli  # noqa: E402
+import step3_cli  # noqa: E402
+import step4_cli  # noqa: E402
+from continuous import dataset, evaluate  # noqa: E402
 
 EVO = Path(__file__).resolve().parents[1] / "src" / "riftavyr_evolution"
 

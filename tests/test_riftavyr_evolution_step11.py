@@ -39,12 +39,12 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import ai.providers as ev_providers
-from context import code_index as ci
-from reasoning import confidence_calibrator as cal
-from reasoning import failure_taxonomy as taxonomy
-from reasoning import hypothesis_builder as hb
-from reasoning import self_assessment as sa
+import ai.providers as ev_providers  # noqa: E402
+from context import code_index as ci  # noqa: E402
+from reasoning import confidence_calibrator as cal  # noqa: E402
+from reasoning import failure_taxonomy as taxonomy  # noqa: E402
+from reasoning import hypothesis_builder as hb  # noqa: E402
+from reasoning import self_assessment as sa  # noqa: E402
 
 EVO = Path(__file__).resolve().parents[1] / "src" / "riftavyr_evolution"
 
@@ -122,7 +122,7 @@ class TestSelfAssessment:
 # --- Evolution provider adapters (offline) ------------------------------------------------------------------
 class TestEvolutionProviders:
     def test_unknown_provider_name_is_rejected(self):
-        with pytest.raises(Exception):
+        with pytest.raises(Exception):  # noqa: B017
             ev_providers.build_evolution_provider("not-a-provider", {})
 
     def test_offline_provider_builds(self):

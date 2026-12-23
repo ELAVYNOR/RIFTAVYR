@@ -39,11 +39,11 @@ def _hermetic_environment() -> Iterator[None]:
         os.environ.update(saved)
         env_loader._fallback_env_files = original_fallback_env_files
 
-import hashlib
+import hashlib  # noqa: E402
 
-from evolution import patchset
-from evolution.ledger import Ledger
-from evolution.patchset import PatchSetError
+from evolution import patchset  # noqa: E402
+from evolution.ledger import Ledger  # noqa: E402
+from evolution.patchset import PatchSetError  # noqa: E402
 
 SPEC = {"task_id": "t1", "opportunity_id": "opp-1", "hypothesis_id": "h1", "kind": "rule", "target": "python/m.py"}
 

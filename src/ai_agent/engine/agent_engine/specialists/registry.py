@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from ai_agent.engine import host as _engine_host
 
 api_security = _engine_host.load("agent_engine.specialists", "api_security")
@@ -8,7 +9,8 @@ business_logic = _engine_host.load("agent_engine.specialists", "business_logic")
 injection = _engine_host.load("agent_engine.specialists", "injection")
 ssrf = _engine_host.load("agent_engine.specialists", "ssrf")
 xss = _engine_host.load("agent_engine.specialists", "xss")
-from ai_agent.engine.agent_engine.specialists.base import BaseSpecialist
+from ai_agent.engine.agent_engine.specialists.base import BaseSpecialist  # noqa: E402
+
 PROFILE_BY_ID = _engine_host.load("intelligence.specialist_profiles", "PROFILE_BY_ID")
 
 

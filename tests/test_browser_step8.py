@@ -1,54 +1,50 @@
 """Browser regression tests: consolidated step 8."""
 
-from browser.contracts.requests import BrowserMessage
-from browser.contracts.requests import BrowserRequest
-from browser.contracts.responses import BrowserResponse
-from browser.contracts.states import ExecutionStatus
-from browser.conversation_manager.conversation_store import ConversationStore
-from browser.recovery.reconciliation import Reconciler
-from browser.recovery.reconciliation import UnresolvedRequest
-from browser.request_handler.idempotency import claim
-from browser.storage.database import Database
 import asyncio
+import os
+import sqlite3
+import subprocess
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
+
 import pytest
-from browser.contracts.errors import AuthenticationRequired
-from browser.contracts.errors import BrowserProcessError
-from browser.contracts.errors import DuplicateRequest
-from browser.contracts.errors import ExecutionUnknown
-from browser.contracts.errors import ProviderError
-from browser.contracts.errors import ProviderUnavailable
-from browser.contracts.errors import RateLimited
+from pydantic import ValidationError
+
+from browser.browser_manager.profile_manager import ProfileManager
+from browser.browser_methods.input_delivery import BrowserSubmissionReceipt
+from browser.config import settings as module
+from browser.config.settings import BrowserSettings
+from browser.contracts.errors import (
+    AuthenticationRequired,
+    BrowserProcessError,
+    DuplicateRequest,
+    ExecutionUnknown,
+    ProfileLocked,
+    ProviderError,
+    ProviderUnavailable,
+    RateLimited,
+    StorageError,
+)
 from browser.contracts.providers import ProviderHealth
-from browser.contracts.states import ConnectionStatus
+from browser.contracts.requests import BrowserMessage, BrowserRequest
+from browser.contracts.responses import BrowserResponse
+from browser.contracts.states import ConnectionStatus, ExecutionStatus
+from browser.conversation_manager.conversation_store import ConversationStore
 from browser.health_monitor.compatibility_health import CompatibilityHealth
 from browser.health_monitor.provider_health import ProviderHealthMonitor
 from browser.recovery.checkpoint_store import trail
+from browser.recovery.reconciliation import Reconciler, UnresolvedRequest
 from browser.recovery.recovery_controller import RecoveryController
 from browser.request_handler.dispatcher import Dispatcher
+from browser.request_handler.idempotency import claim
 from browser.scheduler.backpressure import ProviderGate
 from browser.scheduler.queue import RequestQueue
-from browser.scheduler.retry_policy import RetryPolicy
-from browser.scheduler.retry_policy import parse_retry_after
+from browser.scheduler.retry_policy import RetryPolicy, parse_retry_after
 from browser.scheduler.scheduler import Scheduler
-from browser.browser_manager.profile_manager import ProfileManager
-from browser.contracts.errors import ProfileLocked
-from pydantic import ValidationError
-from browser.config.settings import BrowserSettings
-import os
-import subprocess
-import sys
-from browser.config import settings as module
-import sqlite3
-from datetime import UTC
-from datetime import datetime
-from browser.browser_methods.input_delivery import BrowserSubmissionReceipt
-from browser.contracts.errors import StorageError
+from browser.storage.database import Database
 from browser.storage.migrations import MIGRATIONS
 from browser.storage.submission_store import SubmissionStore
-from test_browser_step1 import isolated_secret_store, settings
-
-
 
 # ---- Reconciliation Browser Capture ----
 

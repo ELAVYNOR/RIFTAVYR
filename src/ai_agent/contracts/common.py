@@ -27,7 +27,7 @@ def _need(cond: bool, message: str) -> None:
         raise ContractValidationError(message)
 
 
-class TaskType(str, enum.Enum):
+class TaskType(enum.StrEnum):
     GENERATE = "generate"
     STRUCTURED = "structured"
     REASONING = "reasoning"
@@ -46,7 +46,7 @@ class TaskType(str, enum.Enum):
     SPECIALIST = "specialist"
 
 
-class ExecutionState(str, enum.Enum):
+class ExecutionState(enum.StrEnum):
     PENDING = "pending"
     RUNNING = "running"
     SUCCEEDED = "succeeded"
@@ -111,7 +111,7 @@ class Usage:
     def total_tokens(self) -> int:
         return self.input_tokens + self.output_tokens
 
-    def __add__(self, other: "Usage") -> "Usage":
+    def __add__(self, other: Usage) -> Usage:
         return Usage(self.input_tokens + other.input_tokens, self.output_tokens + other.output_tokens,
                      self.cost_usd + other.cost_usd, self.cost_known and other.cost_known)
 
@@ -134,7 +134,7 @@ class ExecutionMetadata:
     conversation_id: str = ""
     response_sha256: str = ""
     cached_input_tokens: int | None = None
-    provider_token_source: str = "unknown"
+    provider_token_source: str = "unknown"  # noqa: S105
     cost_source: str = "unknown"
 
 

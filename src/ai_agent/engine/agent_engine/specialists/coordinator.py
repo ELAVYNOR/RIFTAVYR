@@ -1,5 +1,4 @@
 from __future__ import annotations
-from ai_agent.engine import host as _engine_host
 
 import contextlib
 import contextvars
@@ -10,10 +9,12 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from typing import Any, Callable
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.engine.agent_engine.specialists.base import ToolView
 from ai_agent.engine.agent_engine.specialists.contracts import OUTPUT_FILES, SCHEMA_VERSION
 from ai_agent.engine.agent_engine.specialists.registry import SpecialistRegistry, default_registry
 from ai_agent.engine.agent_engine.specialists.reviewer import ReviewerAgent
+
 DelegationError = _engine_host.load("intelligence.delegation", "DelegationError")
 DelegationScheduler = _engine_host.load("intelligence.delegation", "DelegationScheduler")
 GLOBAL_SLOTS = _engine_host.load("runtime.durability.agent_execution", "GLOBAL_SLOTS")
@@ -306,7 +307,7 @@ class SpecialistCoordinator:
                 self._beat(tid)
                 tools = ToolView(spec, self.tool_executors, self.scope_engine, scope,
                                  time.monotonic() + spec.max_seconds, on_beat=lambda: self._beat(tid))
-                out = _run_with_scope(lambda: agent.execute(task, self.runner, tools), scope, spec.max_seconds,
+                out = _run_with_scope(lambda: agent.execute(task, self.runner, tools), scope, spec.max_seconds,  # noqa: B023
                                       beat_key=beat_key, heartbeat=self.heartbeat,
                                       stale_after=self.heartbeat_stale_sec, orphans=self.orphans)
                 record["reasoning_summary"] = str(out["reasoning_summary"])[:1000]
@@ -417,7 +418,7 @@ def run_specialists(workspace: Any, scope_engine: Any, runner: Callable[..., dic
                 src = h["source_location"]
                 source_ctx.setdefault(src["path"], {"evidence_ids": [], "hypotheses": []})
                 source_ctx[src["path"]]["hypotheses"].append({"line": h["line"], "cwe": h["cwe"], "status": h["status"]})
-    except Exception:  # noqa: BLE001
+    except Exception:  # noqa: BLE001, S110
         pass
     if global_max_concurrency:
         set_global_agent_limit(global_max_concurrency)

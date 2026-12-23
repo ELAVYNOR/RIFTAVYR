@@ -1,3 +1,4 @@
+import contextlib
 import http.client
 import json
 import os
@@ -191,10 +192,8 @@ class ServiceTests(unittest.TestCase):
         (reports / ".hidden.json").write_text("{}", encoding="utf-8")
         outside = Path(fx.tmp.name) / "outside.json"
         outside.write_text("{}", encoding="utf-8")
-        try:
+        with contextlib.suppress(OSError):
             (reports / "link.json").symlink_to(outside)
-        except OSError:
-            pass
         (fx.scan_dir / "secrets.json").write_text("{}", encoding="utf-8")
         store = ReportStore(fx.scan_dir)
         names = sorted(r["name"] for r in store.listing())
@@ -309,13 +308,13 @@ class LifecycleTests(unittest.TestCase):
     def test_non_loopback_bind_is_refused(self):
         with self.assertRaises(ValueError):
             from frontend.server import PreviewServer
-            PreviewServer("0.0.0.0", 0)
+            PreviewServer("0.0.0.0", 0)  # noqa: S104
 
     def test_disabled_by_environment_and_start_failure_is_silent(self):
         with mock.patch.dict(os.environ, {"RIFTAVYR_MONITOR": "off"}):
             self.assertIsNone(start_monitor())
         with mock.patch.object(MonitorService, "start", side_effect=OSError("nope")):
-            self.assertIsNone(start_monitor(stream=open(os.devnull, "w")))
+            self.assertIsNone(start_monitor(stream=open(os.devnull, "w")))  # noqa: SIM115
 
     def test_runner_attaches_reads_and_stops_without_changing_the_result(self):
         from security_analyzer.ui import runner
@@ -334,13 +333,13 @@ class LifecycleTests(unittest.TestCase):
         real = monitor.start_monitor
 
         def capture(**kw):
-            seen["svc"] = real(stream=open(os.devnull, "w"), **kw)
+            seen["svc"] = real(stream=open(os.devnull, "w"), **kw)  # noqa: SIM115
             return seen["svc"]
 
         listeners = []
         fx.orchestrator.add_listener = listeners.append
         original_stop = monitor.MonitorService.stop
-        with mock.patch.object(monitor, "start_monitor", capture), mock.patch.object(monitor.MonitorService, "stop", lambda self, *a, **k: original_stop(self, 0)):
+        with mock.patch.object(monitor, "start_monitor", capture), mock.patch.object(monitor.MonitorService, "stop", lambda self, *a, **k: original_stop(self, 0)):  # noqa: SIM117
             with mock.patch("sys.stderr", open(os.devnull, "w")):
                 code, state = runner.run_scan_with_ui(mode="plain", target="https://example.com", start=start)
         self.assertEqual((code, state), (3, {"scan_id": fx.scan_id}))

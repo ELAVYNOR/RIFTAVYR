@@ -7,11 +7,11 @@ import json
 import math
 import re
 import sqlite3
-from contextlib import contextmanager
 import time
+import urllib.error
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Callable, Iterable
-import urllib.error
 
 CATEGORIES = ("failure_pattern", "successful_reasoning", "rejected_hypothesis", "improvement_outcome", "knowledge")
 DIM = 256
@@ -43,7 +43,7 @@ def normalize(text: str) -> str:
 def hash_embed(text: str) -> list[float]:
     tokens = _TOKEN.findall(text.lower())
     vec = [0.0] * DIM
-    grams = tokens + [f"{a}_{b}" for a, b in zip(tokens, tokens[1:])]
+    grams = tokens + [f"{a}_{b}" for a, b in zip(tokens, tokens[1:], strict=False)]
     for gram in grams:
         digest = hashlib.blake2b(gram.encode("utf-8"), digest_size=8).digest()
         idx = int.from_bytes(digest[:4], "big") % DIM
@@ -57,6 +57,7 @@ hash_embed.kind = "lexical"
 
 def ollama_embedder(base_url: str, model: str, timeout: float = 10.0) -> Embedder:
     import ai  # noqa: F401 - puts src/ on the path
+
     from ai_agent.providers.embeddings import ollama_embed
 
     def embed(text: str) -> list[float]:
@@ -86,7 +87,7 @@ def cosine(a: Iterable[float], b: Iterable[float]) -> float:
     a, b = list(a), list(b)
     if len(a) != len(b):
         return 0.0
-    return sum(x * y for x, y in zip(a, b))
+    return sum(x * y for x, y in zip(a, b, strict=False))
 
 
 class MemoryStore:
@@ -145,7 +146,7 @@ class MemoryStore:
         col = "successes" if success else "failures"
         ts = self.now()
         with self._session() as c:
-            c.execute(f"UPDATE memories SET {col} = {col} + 1, last_used_at = ?, updated_at = ? WHERE id = ?", (ts, ts, memory_id))
+            c.execute(f"UPDATE memories SET {col} = {col} + 1, last_used_at = ?, updated_at = ? WHERE id = ?", (ts, ts, memory_id))  # noqa: S608
 
     def _score(self, row: sqlite3.Row, qvec: list[float]) -> dict[str, float | str]:
         sim = max(0.0, cosine(json.loads(row["embedding_json"]), qvec))
@@ -165,7 +166,7 @@ class MemoryStore:
                 where.append(f"{col} = ?")
                 args.append(val)
         with self._session() as c:
-            rows = c.execute(f"SELECT * FROM memories WHERE {' AND '.join(where)}", args).fetchall()
+            rows = c.execute(f"SELECT * FROM memories WHERE {' AND '.join(where)}", args).fetchall()  # noqa: S608
         qvec = self.embed(query)
         ranked = []
         for row in rows:

@@ -14,25 +14,23 @@ import logging
 import threading
 import time
 from collections import OrderedDict
+from contextlib import contextmanager, suppress
+from contextvars import ContextVar
 from typing import Any
 
-from contextlib import contextmanager
-from contextvars import ContextVar
-
-from .contracts import QitoMode
-from .compression.semantic import compress_checked
-from .context.tokens import estimate_tokens
 from . import receipt as _rc
 from .adapters.hooks import current_app
 from .compression.integrity import redact_secrets
-from .contracts import TaskType
+from .compression.semantic import compress_checked
+from .context.tokens import estimate_tokens
+from .contracts import QitoMode, TaskType
 from .engine import get_engine
 from .policies import policy_for
 from .provider_adapter import ProviderAdapter
 
 logger = logging.getLogger(__name__)
 _CACHE_MAX, _CACHE_TTL = 128, 300.0
-_cache: "OrderedDict[str, tuple[float, str]]" = OrderedDict()
+_cache: OrderedDict[str, tuple[float, str]] = OrderedDict()
 _lock = threading.Lock()
 BYPASS = ("token_count", "pricing", "cost")
 TOOL_OUTPUT_TYPES = frozenset({"function_call_output", "custom_tool_call_output"})
@@ -82,9 +80,9 @@ def _live_begin(stage: str) -> tuple[Any, str]:
 def _live_end(live: Any, sid: str, stats: dict[str, Any] | None, *, dispatches: bool = True) -> None:
     if live is None or not sid:
         return
-    try:
+    try:  # noqa: SIM105
         live.qito_end(sid, stats, dispatches=dispatches)
-    except Exception:  # noqa: BLE001 - display must never affect optimization
+    except Exception:  # noqa: BLE001, S110
         pass
 
 
@@ -408,10 +406,8 @@ def optimize_messages(messages: list[dict[str, Any]], *, model: str = "", provid
     except QitoGatewayError:
         raise
     except Exception as exc:  # noqa: BLE001 - provider requests must fail closed
-        try:
+        with suppress(Exception):
             get_engine().telemetry.record_failure()
-        except Exception:
-            pass
         logger.exception("QITO message optimization failed stage=%s", stage)
         raise QitoGatewayError(
             f"QITO message optimization failed for stage {stage!r} ({type(exc).__name__})"

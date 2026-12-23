@@ -14,7 +14,8 @@ from security_analyzer.core.exceptions import ScopeViolationError
 from security_analyzer.core.orchestrator import ExecutionContext
 from security_analyzer.core.resource_governor import ResourceLimitExceeded
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
-from security_analyzer.deep_checks.authz_matrix import build_matrix, evaluate as evaluate_authz_cell
+from security_analyzer.deep_checks.authz_matrix import build_matrix
+from security_analyzer.deep_checks.authz_matrix import evaluate as evaluate_authz_cell
 from security_analyzer.deep_checks.response_diff import (
     ResponseFingerprint,
     compare_response_fingerprints,
@@ -79,14 +80,14 @@ def _record_coverage_test(
             evidence=evidence,
             reason=reason,
         )
-    except Exception:
+    except Exception:  # noqa: BLE001
         # Coverage must not change the authorization test's security behavior.
         return
 
 def _role_of(auth_mgr: Any, identity_id: str) -> str:
     try:
         return str(getattr(auth_mgr.get_context(identity_id), "role", "") or "").strip().lower()
-    except Exception:
+    except Exception:  # noqa: BLE001
         return ""
 
 
@@ -277,7 +278,7 @@ def run_authorization_idor(ctx: ExecutionContext, stage_def: StageDefinition) ->
     for identity_id in auth_mgr.list_identities():
         try:
             identity = auth_mgr.get_context(identity_id)
-        except Exception:
+        except Exception:  # noqa: BLE001,S112
             continue
         if identity_id != "anonymous" and not (
             identity.authenticated and identity.session_valid
@@ -294,7 +295,7 @@ def run_authorization_idor(ctx: ExecutionContext, stage_def: StageDefinition) ->
                 governor=ctx.resource_governor,
                 assessment_mode=get_assessment_mode(ctx.config),
             )
-        except Exception:
+        except Exception:  # noqa: BLE001,S112
             continue
 
     authenticated_ids = [
@@ -493,7 +494,7 @@ def run_authorization_idor(ctx: ExecutionContext, stage_def: StageDefinition) ->
         for identity_id in sorted(fingerprints):
             try:
                 identity_ctx = auth_mgr.get_context(identity_id)
-            except Exception:
+            except Exception:  # noqa: BLE001,S112
                 continue
             profile = getattr(auth_mgr, "profiles", {}).get(identity_id)
             identity_rows.append({

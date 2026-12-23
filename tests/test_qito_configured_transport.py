@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 from qito.api import QITO
+from qito.configured_transport import OpenAICompatibleTransport
+from qito.contracts import QitoRequest
 from qito.credentials import CredentialResolver
 from qito.executor import ExecutionRequest, ExecutionRoute
 from qito.runtime_config import AIExecutionSettings, APITransportSettings
-from qito.contracts import QitoRequest
-from qito.configured_transport import OpenAICompatibleTransport
 
 
 def _settings() -> AIExecutionSettings:

@@ -49,38 +49,35 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/5: qito/test_qito_step2.py
 # ==========================================================================
-import re
-from qito import QitoConfig, QitoEngine, QitoMode, TaskType
-from qito.compression import semantic
-from qito.compression.deduplication import (dedupe_findings, deduplicate,
-                                                              normalize_endpoint)
-from qito.compression.evidence import EvidenceVault, protect
-from qito.compression.integrity import has_secrets, redact_secrets, validate
-from qito.compression.semantic import (compress, compress_checked,
-                                                         compress_history, compress_text)
-from qito.context.budgeting import allocate
-from qito.context.filtering import filter_context
-from qito.context.relevance import detect_focus
-from qito.provider_adapter import ProviderAdapter
-import json
-import threading
-import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-import pytest as pytest__qito_remaining
-from qito import QITO, QitoRequest
-from qito.compression.integrity import redact_secrets as redact_secrets__qito_remaining
-from qito.compression.semantic import compress_checked as compress_checked__qito_remaining
-from qito.gateway import optimize_messages
-from qito.server import create_server
-from qito.compression.evidence import EvidenceVault as EvidenceVault__qito_step1_code
-from qito.compression.semantic import looks_like_code
-from qito.contracts import QitoMode as QitoMode__qito_step1_code
-import base64
-from types import SimpleNamespace
-from qito.compression.evidence import REF_RE
-from qito.engine import get_engine as get_engine__qito_step3_retrieval, reset_engine as reset_engine__qito_step3_retrieval
-from qito.receipt import STORE
+import base64  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
+import threading  # noqa: E402
+import urllib.request  # noqa: E402
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
+import pytest as pytest__qito_remaining  # noqa: E402
+
+from qito import QITO, QitoConfig, QitoEngine, QitoMode, QitoRequest, TaskType  # noqa: E402
+from qito.compression import semantic  # noqa: E402
+from qito.compression.deduplication import dedupe_findings, deduplicate, normalize_endpoint  # noqa: E402
+from qito.compression.evidence import REF_RE, EvidenceVault, protect  # noqa: E402
+from qito.compression.evidence import EvidenceVault as EvidenceVault__qito_step1_code  # noqa: E402
+from qito.compression.integrity import has_secrets, redact_secrets, validate  # noqa: E402
+from qito.compression.integrity import redact_secrets as redact_secrets__qito_remaining  # noqa: E402
+from qito.compression.semantic import compress, compress_checked, compress_history, compress_text, looks_like_code  # noqa: E402
+from qito.compression.semantic import compress_checked as compress_checked__qito_remaining  # noqa: E402
+from qito.context.budgeting import allocate  # noqa: E402
+from qito.context.filtering import filter_context  # noqa: E402
+from qito.context.relevance import detect_focus  # noqa: E402
+from qito.contracts import QitoMode as QitoMode__qito_step1_code  # noqa: E402
+from qito.engine import get_engine as get_engine__qito_step3_retrieval  # noqa: E402
+from qito.engine import reset_engine as reset_engine__qito_step3_retrieval  # noqa: E402
+from qito.gateway import optimize_messages  # noqa: E402
+from qito.provider_adapter import ProviderAdapter  # noqa: E402
+from qito.receipt import STORE  # noqa: E402
+from qito.server import create_server  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_55_qito_steps2_to_4_production_readiness.py
@@ -157,8 +154,9 @@ def test_precision_does_not_group():
 @pytest.mark.usefixtures("_reset_qito")
 def test_message_dedup_keeps_structure():
     big = "repeated tool output line\n" * 20
-    call = lambda cid: {"role": "assistant", "content": "", "tool_calls": [
-        {"id": cid, "type": "function", "function": {"name": "x", "arguments": "{}"}}]}
+    def call(cid):
+        return {"role": "assistant", "content": "", "tool_calls": [
+            {"id": cid, "type": "function", "function": {"name": "x", "arguments": "{}"}}]}
     msgs = [{"role": "user", "content": "start"}, call("c1"),
             {"role": "tool", "tool_call_id": "c1", "content": big}, call("c2"),
             {"role": "tool", "tool_call_id": "c2", "content": big},
@@ -335,15 +333,16 @@ def test_step1_compat():
 # ==========================================================================
 # Source section 2/5: qito/test_qito_step2_provider_integration.py
 # ==========================================================================
-import sys
-import types
+import sys  # noqa: E402
+import types  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-import qito.provider_adapter as providers
-from qito.contracts import QitoMode as QitoMode__2, TaskType as TaskType__2
-from qito.gateway import optimize_prompt
-from qito.telemetry import QitoTelemetry
+import qito.provider_adapter as providers  # noqa: E402
+from qito.contracts import QitoMode as QitoMode__2  # noqa: E402
+from qito.contracts import TaskType as TaskType__2  # noqa: E402
+from qito.gateway import optimize_prompt  # noqa: E402
+from qito.telemetry import QitoTelemetry  # noqa: E402
 
 
 @pytest.mark.usefixtures("_reset_qito")
@@ -436,7 +435,8 @@ def test_primary_prompt_content_is_never_relevance_filtered():
 @pytest.mark.usefixtures("_reset_qito")
 def test_model_pricing_uses_resolved_model_and_cached_usage(monkeypatch):
     from security_analyzer.agent_engine.report.pricing import (
-        estimate_usage_cost, resolve_litellm_model,
+        estimate_usage_cost,
+        resolve_litellm_model,
     )
 
     observed = {}
@@ -458,14 +458,15 @@ def test_model_pricing_uses_resolved_model_and_cached_usage(monkeypatch):
 # ==========================================================================
 # Source section 3/5: qito/test_qito_step3.py
 # ==========================================================================
-import pathlib
-import qito.gateway as gw
-from qito import reset_engine
+import pathlib  # noqa: E402
+
+import qito.gateway as gw  # noqa: E402
+from qito import reset_engine  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1] / "src/security_analyzer"
 
 def setup_function():
-    gw._cache.clear(); reset_engine()
+    gw._cache.clear(); reset_engine()  # noqa: E702
 
 @pytest.mark.usefixtures("_reset_qito")
 def test_gateway_reduces_and_preserves_evidence():
@@ -513,14 +514,11 @@ def test_all_generation_calls_routed():
 # ==========================================================================
 # Source section 4/5: qito/test_qito_step4.py
 # ==========================================================================
-import pytest
+import pytest  # noqa: E402
 
-from qito.benchmark import benchmark, dashboard
-from qito.contracts import TaskType as TaskType__4
-from qito.engine import get_engine
-
-
-
+from qito.benchmark import benchmark, dashboard  # noqa: E402
+from qito.contracts import TaskType as TaskType__4  # noqa: E402
+from qito.engine import get_engine  # noqa: E402
 
 
 # 4.3 benchmarking: before/after, cached reported separately, never as saved
@@ -592,14 +590,14 @@ def test_telemetry_records_optimization():
 # ==========================================================================
 # Source section 5/5: qito/test_qito_production_readiness.py
 # ==========================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-import qito.gateway as gateway
-from qito import get_engine as get_engine__5
-from qito.provider_adapter import normalize_provider
-from qito.recovery.overflow import is_overflow
+import qito.gateway as gateway  # noqa: E402
+from qito import get_engine as get_engine__5  # noqa: E402
+from qito.provider_adapter import normalize_provider  # noqa: E402
+from qito.recovery.overflow import is_overflow  # noqa: E402
 
 
 @pytest.fixture
@@ -829,7 +827,7 @@ def test_proxy_extra_endpoints():
         def call(path, body=None):
             request = urllib.request.Request(f"http://127.0.0.1:{proxy.server_port}{path}",
                                              data=json.dumps(body).encode() if body else None)
-            assert urllib.request.urlopen(request, timeout=10).status == 200
+            assert urllib.request.urlopen(request, timeout=10).status == 200  # noqa: S310
             return seen[-1]
 
         assert call("/v1/models")[0] == "/v1/models"
@@ -991,7 +989,7 @@ def test_latest_question_identical():
 def test_without_retrieval_documents_complete():
     messages = _messages("what failed?")
     out = optimize_messages(messages, model="gpt-4o")
-    for before, after in zip(messages, out):
+    for before, after in zip(messages, out, strict=False):
         assert after["content"] == before["content"]
     assert "qito://" not in str(out)
 
@@ -1012,7 +1010,7 @@ def test_with_retrieval_reference_returns_original(tmp_path):
 
 
 def test_json_null_values_kept_without_retrieval():
-    text = "[" + ", ".join('{"id": %d, "error": null, "tags": []}' % i for i in range(100)) + "]"
+    text = "[" + ", ".join('{"id": %d, "error": null, "tags": []}' % i for i in range(100)) + "]"  # noqa: UP031
     assert compress_checked(text).text.count("null") == 100
 
 

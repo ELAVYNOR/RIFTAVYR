@@ -11,7 +11,6 @@ from typing import Any, Sequence
 
 from .adapters.hooks import get_override, resolve_limits, resolve_profile
 from .context.tokens import estimate_tokens
-
 from .contracts import ProviderCapabilities
 
 _DEFAULT_WINDOW = 32_000
@@ -112,7 +111,7 @@ def detect_provider(model: str) -> str:
         return "openai"
     if "deepseek" in low:
         return "deepseek"
-    if "llama" in low and not "/" in value:
+    if "llama" in low and "/" not in value:
         return "ollama"
     return head if "/" in value else "custom"
 
@@ -198,7 +197,7 @@ class ProviderAdapter:
                 value = int(limits.get("context_window") or 0)
                 if value > 0:
                     return value
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001, S110
                 pass
         profile = resolve_profile(self.model)
         if profile:
@@ -206,7 +205,7 @@ class ProviderAdapter:
                 value = int(profile.get("context_window") or 0)
                 if value > 0:
                     return value
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001, S110
                 pass
         return _DEFAULT_WINDOW
 
@@ -221,7 +220,7 @@ class ProviderAdapter:
                     value = int(limits.get("output_limit") or 0)
                     if value > 0:
                         return value
-                except Exception:  # noqa: BLE001
+                except Exception:  # noqa: BLE001, S110
                     pass
         profile = resolve_profile(self.model)
         if profile:
@@ -229,6 +228,6 @@ class ProviderAdapter:
                 value = int(profile.get("output_limit") or 0)
                 if value > 0:
                     return value
-            except Exception:  # noqa: BLE001
+            except Exception:  # noqa: BLE001, S110
                 pass
         return _DEFAULT_OUTPUT

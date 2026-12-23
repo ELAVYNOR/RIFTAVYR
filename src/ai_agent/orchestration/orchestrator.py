@@ -11,12 +11,29 @@ from typing import Any, Mapping
 from ai_agent.agents.registry import AgentFactory, AgentRegistry
 from ai_agent.config.schema import AIAgentConfig
 from ai_agent.contracts.agents import AgentServices
-from ai_agent.contracts.common import (AIRequest, AIResponse, ExecutionMetadata, ExecutionState, StatusRecord, TaskType,
-                                       Usage, new_id)
+from ai_agent.contracts.common import (
+    AIRequest,
+    AIResponse,
+    ExecutionMetadata,
+    ExecutionState,
+    StatusRecord,
+    TaskType,
+    Usage,
+    new_id,
+)
 from ai_agent.contracts.context import ModelExecution, QitoGateway
 from ai_agent.contracts.memory import MemoryStore
-from ai_agent.core.errors import (AIAgentError, AITimeoutError, AgentNotFoundError, DuplicateRequestError,
-                                  InvalidModelOutputError, InvalidRequestError, LifecycleError, ProjectCapabilityError, QitoUnavailableError)
+from ai_agent.core.errors import (
+    AgentNotFoundError,
+    AIAgentError,
+    AITimeoutError,
+    DuplicateRequestError,
+    InvalidModelOutputError,
+    InvalidRequestError,
+    LifecycleError,
+    ProjectCapabilityError,
+    QitoUnavailableError,
+)
 from ai_agent.governance.usage import UsageService
 from ai_agent.integrations.projects import ProjectRegistry
 from ai_agent.models.router import ModelRouter
@@ -241,7 +258,7 @@ class Orchestrator:
         started = time.monotonic()
         try:
             result = await asyncio.wait_for(runtime.run(request, spec, services), self._timeout(request))
-        except asyncio.TimeoutError as exc:
+        except TimeoutError as exc:
             raise AITimeoutError("agent run timed out") from exc
         total = result.usage
         for u in spent:

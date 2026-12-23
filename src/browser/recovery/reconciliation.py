@@ -23,7 +23,7 @@ UNRESOLVED = (
     ExecutionStatus.INTERNAL_ERROR,
 )
 _SELECT = (
-    "SELECT request_id, correlation_id, provider, status FROM requests "
+    "SELECT request_id, correlation_id, provider, status FROM requests "  # noqa: S608
     f"WHERE status IN ({','.join('?' * len(UNRESOLVED))})"
 )
 

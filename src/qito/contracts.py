@@ -2,17 +2,17 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from typing import Any, Mapping
 
 
-class QitoMode(str, Enum):
+class QitoMode(StrEnum):
     BALANCED = "balanced"
     AGGRESSIVE = "aggressive"
     PRECISION = "precision"
 
 
-class TaskType(str, Enum):
+class TaskType(StrEnum):
     GENERAL = "general"
     RECON = "recon"
     TRIAGE = "triage"
@@ -74,7 +74,7 @@ class OptimizedRequest:
     evidence_refs: dict[str, str] = field(default_factory=dict)
     stats: dict[str, int] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
-    token_count_source: str = "local_request_estimate"
+    token_count_source: str = "local_request_estimate"  # noqa: S105
     cost_target_tokens: int = 0
     cost_target_exceeded: bool = False
 
@@ -156,7 +156,7 @@ class QitoResult:
     receipt_token: str
     context_window: int
     notes: list[str] = field(default_factory=list)
-    token_count_source: str = "local_request_estimate"
+    token_count_source: str = "local_request_estimate"  # noqa: S105
     input_limit: int = 0
     output_reserve: int = 0
     needs_compaction: bool = False

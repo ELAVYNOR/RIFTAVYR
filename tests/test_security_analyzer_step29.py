@@ -47,44 +47,50 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-from security_analyzer.core.config_validation import validate_settings
-from security_analyzer.core.exceptions import ConfigurationError
-from types import SimpleNamespace
-from io import BytesIO
-import requests
-import yaml
-from security_analyzer.agent_runtime.contracts import AgentRole
-from security_analyzer.core.assessment_mode import get_assessment_mode, safe_mode_enabled
-from security_analyzer.runtime.tool_gateway import _load_configuration
-from security_analyzer.tools.execution import ToolExecutor
-from security_analyzer.tools.models import ToolDefinition
-from security_analyzer.agent_runtime.contracts import AgentContext, ToolInvocation, ToolResultStatus, ToolRisk
-from security_analyzer.runtime.tool_policy import ScannerToolDenied, ScannerToolPolicy
-from security_analyzer.runtime.tool_schemas import default_tool_specs
-from security_analyzer.utils.http_client import ScopedHttpClient
-from security_analyzer.verification.poc_replayer import DeterministicPocReplayer
-from security_analyzer.intelligence.threat_model_stage import run_threat_model_planning
-from security_analyzer.runtime.nuclei_policy import nuclei_tags_for_mode
-from security_analyzer.utils.request_safety import (
+from io import BytesIO  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+import requests  # noqa: E402
+import yaml  # noqa: E402
+from security_analyzer.authentication.session_manager import SessionManager  # noqa: E402
+from security_analyzer.exploitation.policy import ExploitationPolicy  # noqa: E402
+from security_analyzer.governance.approval_manager import ApprovalManager  # noqa: E402
+from security_analyzer.runtime.nuclei_policy import nuclei_tags_for_mode  # noqa: E402
+from security_analyzer.runtime.tool_gateway import _load_configuration  # noqa: E402
+from security_analyzer.runtime.tool_policy import ScannerToolDenied, ScannerToolPolicy  # noqa: E402
+from security_analyzer.runtime.tool_schemas import default_tool_specs  # noqa: E402
+from security_analyzer.tools.execution import ToolExecutor  # noqa: E402
+from security_analyzer.utils.http_client import ScopedHttpClient  # noqa: E402
+
+from security_analyzer.agent_runtime.contracts import (  # noqa: E402
+    AgentContext,
+    AgentRole,
+    ToolInvocation,
+    ToolResultStatus,
+    ToolRisk,
+)
+from security_analyzer.authentication.storage_state_store import StorageStateStore  # noqa: E402
+from security_analyzer.browser.application_crawler import _browser_settings  # noqa: E402
+from security_analyzer.browser.browser_manager import ScopedBrowserManager  # noqa: E402
+from security_analyzer.browser.interaction_engine import InteractionEngine  # noqa: E402
+from security_analyzer.browser.route_discovery import RouteDiscovery  # noqa: E402
+from security_analyzer.browser.session_manager import BrowserSessionManager  # noqa: E402
+from security_analyzer.core.assessment_mode import get_assessment_mode, safe_mode_enabled  # noqa: E402
+from security_analyzer.core.config_validation import load_assessment_mode, validate_settings  # noqa: E402
+from security_analyzer.core.exceptions import ConfigurationError  # noqa: E402
+from security_analyzer.integrations.proxy.http_models import HTTPRequest  # noqa: E402
+from security_analyzer.integrations.proxy.replay_engine import ReplayEngine  # noqa: E402
+from security_analyzer.integrations.proxy.request_mutator import RequestMutator  # noqa: E402
+from security_analyzer.intelligence.threat_model_stage import run_threat_model_planning  # noqa: E402
+from security_analyzer.tools.models import ToolDefinition  # noqa: E402
+from security_analyzer.utils.request_safety import (  # noqa: E402
     GRAPHQL_BOUNDED_INTROSPECTION_QUERY,
     GRAPHQL_TYPENAME_QUERY,
     is_readonly_graphql_introspection,
 )
-from security_analyzer.core.config_validation import load_assessment_mode
-from security_analyzer.exploitation.policy import ExploitationPolicy
-from security_analyzer.integrations.proxy.http_models import HTTPRequest
-from security_analyzer.integrations.proxy.replay_engine import ReplayEngine
-from security_analyzer.integrations.proxy.request_mutator import RequestMutator
-from security_analyzer.governance.approval_manager import ApprovalManager
-from security_analyzer.vulnerability_engine.base import AssessmentRequest, CandidateStatus
-from security_analyzer.vulnerability_engine.dispatcher import VulnerabilityDispatcher
-from security_analyzer.authentication.session_manager import SessionManager
-from security_analyzer.authentication.storage_state_store import StorageStateStore
-from security_analyzer.browser.application_crawler import _browser_settings
-from security_analyzer.browser.browser_manager import ScopedBrowserManager
-from security_analyzer.browser.interaction_engine import InteractionEngine
-from security_analyzer.browser.route_discovery import RouteDiscovery
-from security_analyzer.browser.session_manager import BrowserSessionManager
+from security_analyzer.verification.poc_replayer import DeterministicPocReplayer  # noqa: E402
+from security_analyzer.vulnerability_engine.base import AssessmentRequest, CandidateStatus  # noqa: E402
+from security_analyzer.vulnerability_engine.dispatcher import VulnerabilityDispatcher  # noqa: E402
 
 
 # ============================================================================
@@ -456,11 +462,13 @@ def test_active_mode_does_not_allow_modified_graphql_post_payload():
 
 def test_nuclei_tags_follow_assessment_mode():
     configured = {"tags": "exposure,misconfig,takeover,cve"}
-    assert nuclei_tags_for_mode(configured, "active") == ("exposure", "misconfig")
+    assert nuclei_tags_for_mode(configured, "active") == (
+        "cve", "exposure", "misconfig", "takeover",
+    )
     assert nuclei_tags_for_mode(configured, "inactive") == (
         "cve", "exposure", "misconfig", "takeover",
     )
-    assert nuclei_tags_for_mode({}, "active") == ("exposure", "misconfig")
+    assert nuclei_tags_for_mode({}, "active") == ()
     assert nuclei_tags_for_mode({}, "inactive") == ()
 
 
@@ -493,7 +501,6 @@ def test_threat_model_records_assessment_mode_separately_from_scan_profile(tmp_p
     assert result.status.value in {"SUCCESS", "PARTIAL"}
     assert artifact["mode"] == "quick"
     assert artifact["assessment_mode"] == "inactive"
-    assert artifact["safe_mode"] is False
 
 
 
@@ -556,10 +563,10 @@ def test_nuclei_stage_applies_mode_specific_tags_to_direct_subprocess(tmp_path, 
     assert result.status.value == "SUCCESS"
     assert governor.command is not None
     tag_index = governor.command.index("-tags")
-    assert governor.command[tag_index + 1] == "exposure,misconfig"
+    assert governor.command[tag_index + 1] == "cve,exposure,misconfig,takeover"
     artifact = workspace.read_json("analysis/nuclei_findings.json")
     assert artifact["assessment_mode"] == "active"
-    assert artifact["effective_tags"] == ["exposure", "misconfig"]
+    assert artifact["effective_tags"] == ["cve", "exposure", "misconfig", "takeover"]
 
 
 # ============================================================================

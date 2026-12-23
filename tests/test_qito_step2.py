@@ -44,24 +44,27 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import asyncio
-import re
-from concurrent.futures import ThreadPoolExecutor
+import asyncio  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
 # ==========================================================================
 # Source section 1/3: qito/test_qito_step1.py
 # ==========================================================================
-import pytest as pytest__54_qito_step1_workspace_co
-from qito import QitoConfig as QitoConfig__54_qito_step1_workspace_co, QitoEngine, QitoMode, TaskType, reset_engine
-from qito.policies import policy_for
-from qito.provider_adapter import ProviderAdapter, detect_provider
-from qito.recovery.overflow import is_overflow
-from qito.context.budgeting import build_budget
-import json
-from types import SimpleNamespace
-from security_analyzer.intelligence.context_budget import estimate_tokens
-from qito import reset_engine as reset_engine__60_qito_wiring_fixes
-from qito.gateway import optimize_messages as optimize_messages__60_qito_wiring_fixes, optimize_prompt
+import pytest as pytest__54_qito_step1_workspace_co  # noqa: E402
 
+from qito import QitoConfig as QitoConfig__54_qito_step1_workspace_co  # noqa: E402
+from qito import QitoEngine, QitoMode, TaskType, reset_engine  # noqa: E402
+from qito import reset_engine as reset_engine__60_qito_wiring_fixes  # noqa: E402
+from qito.context.budgeting import build_budget  # noqa: E402
+from qito.gateway import optimize_messages as optimize_messages__60_qito_wiring_fixes  # noqa: E402
+from qito.gateway import optimize_prompt  # noqa: E402
+from qito.policies import policy_for  # noqa: E402
+from qito.provider_adapter import ProviderAdapter, detect_provider  # noqa: E402
+from qito.recovery.overflow import is_overflow  # noqa: E402
+from security_analyzer.intelligence.context_budget import estimate_tokens  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_step1_qito_usage_only.py
@@ -69,10 +72,9 @@ from qito.gateway import optimize_messages as optimize_messages__60_qito_wiring_
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from qito import governance as gov
-from qito.api import QITO
-from qito.contracts import QitoRequest
-from qito.executor import (
+from qito import governance as gov  # noqa: E402
+from qito.contracts import QitoRequest  # noqa: E402
+from qito.executor import (  # noqa: E402
     ExecutionRequest,
     ExecutionRoute,
     NativeCall,
@@ -80,8 +82,8 @@ from qito.executor import (
     QitoExecutionError,
     dispatch_native,
 )
-from qito.policies import QitoConfig
-from qito.transport import TransportChunk, TransportError, TransportReply
+from qito.policies import QitoConfig  # noqa: E402
+from qito.transport import TransportChunk, TransportError, TransportReply  # noqa: E402
 
 
 @pytest.fixture()
@@ -407,10 +409,10 @@ def test_execution_py_wired():
 # ==========================================================================
 # Source section 2/3: qito/test_qito_step1_workspace.py
 # ==========================================================================
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-from security_analyzer.core.workspace import WorkspaceManager
-from qito.gateway import optimize_messages
+from qito.gateway import optimize_messages  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
 
 
 def _workspace(root: Path, scan_id: str) -> WorkspaceManager:
@@ -516,18 +518,18 @@ def test_engine_accepts_per_request_aggressive_mode():
 # ==========================================================================
 # Source section 3/3: qito/test_qito_correction.py
 # ==========================================================================
-import pytest as pytest__54_qito_step1_workspace_co
+import pytest as pytest__54_qito_step1_workspace_co  # noqa: E402
 
-import qito.gateway as gw
-from qito import get_engine
-from qito.context.budgeting import allocate
-from qito.contracts import TaskType as TaskType__3
+import qito.gateway as gw  # noqa: E402
+from qito import get_engine  # noqa: E402
+from qito.context.budgeting import allocate  # noqa: E402
+from qito.contracts import TaskType as TaskType__3  # noqa: E402
 
 REP = "endpoint /api/users?id=42 role=admin status=200\n" * 80
 
 
 def setup_function():
-    gw._cache.clear(); reset_engine()
+    gw._cache.clear(); reset_engine()  # noqa: E702
 
 
 def test_single_prompt_actually_compresses_and_preserves_evidence():
@@ -548,7 +550,7 @@ def test_optimize_messages_preserves_system_tool_multimodal_and_no_double():
 
 
 def test_overflow_recovery_bounded_and_recorded():
-    eng = get_engine(); calls = {"n": 0}
+    eng = get_engine(); calls = {"n": 0}  # noqa: E702
     def flaky(req):
         calls["n"] += 1
         if calls["n"] < 3:
@@ -696,7 +698,6 @@ def test_turn_guard_model_compresses_string_input_end_to_end():
 
     from agents.model_settings import ModelSettings
     from agents.models.interface import Model, ModelTracing
-
     from security_analyzer.agent_engine.config.models import _TurnGuardModel
 
     captured: list[object] = []
@@ -741,7 +742,6 @@ def test_runner_sends_compressed_tool_output_to_model():
         ResponseOutputMessage,
         ResponseOutputText,
     )
-
     from security_analyzer.agent_engine.core.execution import _with_qito_filter
 
     big = _big_recon()

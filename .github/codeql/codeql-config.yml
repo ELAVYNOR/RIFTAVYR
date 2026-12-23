@@ -1,0 +1,8 @@
+name: RIFTAVYR CodeQL configuration
+disable-default-queries: false
+paths-ignore:
+  - "tests/**"
+  - "archive/**"
+  - "build/**"
+  - "dist/**"
+  - "output/**"

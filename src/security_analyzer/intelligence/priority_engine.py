@@ -1,6 +1,7 @@
 """Deterministic, explainable prioritization of in-scope investigation gaps."""
 from __future__ import annotations
 
+import contextlib
 from typing import Any
 
 _CLASS_WEIGHT = {
@@ -30,10 +31,8 @@ class PriorityEngine:
         for hypothesis in coverage.get("hypotheses", []) if isinstance(coverage, dict) else []:
             if isinstance(hypothesis, dict):
                 key = (str(hypothesis.get("endpoint_id") or ""), str(hypothesis.get("vulnerability_class") or "").lower())
-                try:
+                with contextlib.suppress(TypeError, ValueError):
                     hypothesis_scores[key] = max(hypothesis_scores.get(key, 0.0), float(hypothesis.get("score") or 0.0))
-                except (TypeError, ValueError):
-                    pass
         parameter_counts: dict[str, int] = {}
         high_value_params: dict[str, set[str]] = {}
         for edge in graph.get("edges", []):

@@ -12,13 +12,12 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Callable
 
-from security_analyzer.core.coverage_tracker import CoverageTracker
 from security_analyzer.core.assessment_mode import get_assessment_mode
+from security_analyzer.core.coverage_tracker import CoverageTracker
 from security_analyzer.core.exceptions import ArtifactValidationError, StageExecutionError
 from security_analyzer.core.recoverable import IO_ERRORS, STORE_ERRORS
 from security_analyzer.core.resource_governor import ResourceGovernor, ResourceLimitExceeded
 from security_analyzer.core.scan_state import stamp_workflow_metadata
-from security_analyzer.core.target_context import TargetContext
 from security_analyzer.core.stage_registry import (
     STAGE_DEFINITIONS,
     StageDefinition,
@@ -27,6 +26,7 @@ from security_analyzer.core.stage_registry import (
     compute_overall_status,
     validate_stage_artifacts,
 )
+from security_analyzer.core.target_context import TargetContext
 from security_analyzer.core.workspace import WorkspaceManager
 from security_analyzer.intelligence.coverage_registry import get_endpoint_coverage_registry
 from security_analyzer.runtime.durability import DurabilityManager

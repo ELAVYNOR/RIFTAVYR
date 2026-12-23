@@ -5,8 +5,8 @@ from __future__ import annotations
 import threading
 from collections import Counter
 
-from security_analyzer.tools.base import ToolBudgetExceeded
 from security_analyzer.core.stage_contracts import COMPLETION_DRIVEN_STAGE_IDS
+from security_analyzer.tools.base import ToolBudgetExceeded
 
 
 class ToolBudget:

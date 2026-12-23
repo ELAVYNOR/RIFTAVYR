@@ -44,20 +44,21 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-from security_analyzer.browser.console_monitor import ConsoleMonitor
-from security_analyzer.browser.network_capture import NetworkCapture
-from security_analyzer.browser.screenshot_capture import ScreenshotCapture
-from security_analyzer.authentication.identity_context import load_auth_profiles
-from security_analyzer.browser.application_crawler import _write_browser_frontier_checkpoint
-from security_analyzer.core.config_validation import validate_settings
-from security_analyzer.core.resource_governor import ResourceGovernor
-from security_analyzer.discovery.http_probing import _probe_one
-import json
-import threading
-from types import SimpleNamespace
-import asyncio
-from security_analyzer.core.stage_contracts import COMPLETION_DRIVEN_STAGE_IDS
+import asyncio  # noqa: E402
+import json  # noqa: E402
+import threading  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
 
+from security_analyzer.authentication.identity_context import load_auth_profiles  # noqa: E402
+
+from security_analyzer.browser.application_crawler import _write_browser_frontier_checkpoint  # noqa: E402
+from security_analyzer.browser.console_monitor import ConsoleMonitor  # noqa: E402
+from security_analyzer.browser.network_capture import NetworkCapture  # noqa: E402
+from security_analyzer.browser.screenshot_capture import ScreenshotCapture  # noqa: E402
+from security_analyzer.core.config_validation import validate_settings  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceGovernor  # noqa: E402
+from security_analyzer.core.stage_contracts import COMPLETION_DRIVEN_STAGE_IDS  # noqa: E402
+from security_analyzer.discovery.http_probing import _probe_one  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/test_16_stage05_browser_capture_stage06_directory_discovery.py
@@ -70,43 +71,43 @@ from security_analyzer.core.stage_contracts import COMPLETION_DRIVEN_STAGE_IDS
 # ============================================================================
 """Stage 05 - browser_capture: 35 tests (consolidated from the original per-topic test files)."""
 
-import threading as src1_threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from http.server import BaseHTTPRequestHandler as src1_BaseHTTPRequestHandler
-from http.server import ThreadingHTTPServer as src1_ThreadingHTTPServer
-from pathlib import Path
-from unittest.mock import patch as src1_patch
+import threading as src1_threading  # noqa: E402
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer  # noqa: E402
+from http.server import BaseHTTPRequestHandler as src1_BaseHTTPRequestHandler  # noqa: E402
+from http.server import ThreadingHTTPServer as src1_ThreadingHTTPServer  # noqa: E402
+from pathlib import Path  # noqa: E402
+from unittest.mock import patch as src1_patch  # noqa: E402
 
-import pytest
-import pytest as src1_pytest
+import pytest  # noqa: E402
+import pytest as src1_pytest  # noqa: E402
 
-from security_analyzer.browser import RouteDiscovery as src1_RouteDiscovery
-from security_analyzer.browser import is_playwright_installed as src1_is_playwright_installed
-from security_analyzer.browser import run_browser_capture as src1_run_browser_capture
-from security_analyzer.browser.browser_manager import ScopedBrowserManager as src3_ScopedBrowserManager
-from security_analyzer.browser.har_recorder import HarRecorder as src1_HarRecorder
-from security_analyzer.browser.network_capture import sanitize_headers as src3_sanitize_headers
-from security_analyzer.browser.route_discovery import RouteDiscovery as src2_RouteDiscovery
-from security_analyzer.core.config_validation import validate_settings as src2_validate_settings
-from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker
-from security_analyzer.core.egress import policy_is_lab_only as src2_policy_is_lab_only
-from security_analyzer.core.egress import resolve_browser_egress as src2_resolve_browser_egress
-from security_analyzer.core.orchestrator import ExecutionContext as src1_ExecutionContext
-from security_analyzer.core.resource_governor import ResourceGovernor as src3_ResourceGovernor
-from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine
-from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine
-from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy
-from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src1_STAGE_DEFINITIONS
-from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src4_STAGE_DEFINITIONS
-from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager
-from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src3_EndpointNormalizer
-from security_analyzer.integrations.proxy.backend import ProxyUnavailable
-from security_analyzer.integrations.proxy.burp_client import BurpBackend
-from security_analyzer.integrations.proxy.service import ProxyService, redact_headers
+from security_analyzer.browser import RouteDiscovery as src1_RouteDiscovery  # noqa: E402
+from security_analyzer.browser import is_playwright_installed as src1_is_playwright_installed  # noqa: E402
+from security_analyzer.browser import run_browser_capture as src1_run_browser_capture  # noqa: E402
+from security_analyzer.browser.browser_manager import ScopedBrowserManager as src3_ScopedBrowserManager  # noqa: E402
+from security_analyzer.browser.har_recorder import HarRecorder as src1_HarRecorder  # noqa: E402
+from security_analyzer.browser.network_capture import sanitize_headers as src3_sanitize_headers  # noqa: E402
+from security_analyzer.browser.route_discovery import RouteDiscovery as src2_RouteDiscovery  # noqa: E402
+from security_analyzer.core.config_validation import validate_settings as src2_validate_settings  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker as src1_CoverageTracker  # noqa: E402
+from security_analyzer.core.egress import policy_is_lab_only as src2_policy_is_lab_only  # noqa: E402
+from security_analyzer.core.egress import resolve_browser_egress as src2_resolve_browser_egress  # noqa: E402
+from security_analyzer.core.orchestrator import ExecutionContext as src1_ExecutionContext  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceGovernor as src3_ResourceGovernor  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src1_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine as src3_ScopeEngine  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src1_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src2_ScopePolicy  # noqa: E402
+from security_analyzer.core.scope_engine import ScopePolicy as src3_ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src1_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.stage_registry import STAGE_DEFINITIONS as src4_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src1_StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src1_WorkspaceManager  # noqa: E402
+from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer as src3_EndpointNormalizer  # noqa: E402
+from security_analyzer.integrations.proxy.backend import ProxyUnavailable  # noqa: E402
+from security_analyzer.integrations.proxy.burp_client import BurpBackend  # noqa: E402
+from security_analyzer.integrations.proxy.service import ProxyService, redact_headers  # noqa: E402
 
 
 class src1__SpaTestHandler(src1_BaseHTTPRequestHandler):
@@ -835,10 +836,10 @@ def test_proxy_service_honors_bounded_reconnect_configuration(tmp_path):
 """Stage 06 - directory_discovery: 3 tests (consolidated from the original per-topic test files)."""
 
 
-from security_analyzer.core.coverage_tracker import CoverageTracker as src3_CoverageTracker
-from security_analyzer.core.stage_registry import StageStatus as src3_StageStatus
-from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager
-from security_analyzer.discovery.directory_discovery import _run_ffuf as src4__run_ffuf
+from security_analyzer.core.coverage_tracker import CoverageTracker as src3_CoverageTracker  # noqa: E402
+from security_analyzer.core.stage_registry import StageStatus as src3_StageStatus  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager as src3_WorkspaceManager  # noqa: E402
+from security_analyzer.discovery.directory_discovery import _run_ffuf as src4__run_ffuf  # noqa: E402
 
 
 def test_ffuf_requires_runtime_proxy(monkeypatch):
@@ -1041,6 +1042,7 @@ def test_directory_discovery_opens_host_circuit_and_continues_other_hosts(tmp_pa
 
 def test_graphql_operation_metadata_is_not_truncated_at_8192_characters() -> None:
     import json
+
     from security_analyzer.browser.network_capture import _graphql_metadata
 
     query = (" " * 8200) + "query CompleteOperation { account { id } }"
@@ -1229,8 +1231,9 @@ def test_streamed_scanner_stdout_is_not_lost_to_preview_capture_limit():
 
 
 def test_zap_task_ledger_skips_completed_origin_on_resume(tmp_path, monkeypatch):
-    import security_analyzer.tools.adapters.zap as module
     from types import SimpleNamespace
+
+    import security_analyzer.tools.adapters.zap as module
 
     class Workspace:
         scan_id = "zap-resume-test"
@@ -1274,7 +1277,7 @@ def test_zap_task_ledger_skips_completed_origin_on_resume(tmp_path, monkeypatch)
     first = module.run_zap_assessment(ctx, stage)
     assert first.status.value == "PARTIAL"  # active scan explicitly disabled
     first_call_count = len(calls)
-    second = module.run_zap_assessment(ctx, stage)
+    module.run_zap_assessment(ctx, stage)
     assert len(calls) == first_call_count
     rows = [json.loads(line) for line in ctx.workspace.resolve_path("analysis/zap_tasks.jsonl").read_text().splitlines()]
     assert any(row["state"] == "completed" and row["task_type"] == "zap_baseline_origin" for row in rows)
@@ -1388,7 +1391,7 @@ def test_nuclei_processes_inventory_beyond_legacy_target_and_url_caps(tmp_path, 
     assert first.status.value == "SUCCESS"
     assert governor.calls == 1
     assert governor.target_count == 2606  # root plus all 2,605 discovered routes
-    assessment = json.loads(workspace_path := (tmp_path / "analysis/nuclei_findings.json").read_text())
+    assessment = json.loads(_workspace_path := (tmp_path / "analysis/nuclei_findings.json").read_text())
     assert assessment["template_inventory"]["eligible_templates"] == 1
     assert assessment["template_inventory"]["profile_excluded_templates"] == 1
     task_rows = [json.loads(line) for line in (tmp_path / "analysis/nuclei_tasks.jsonl").read_text().splitlines()]
@@ -1401,7 +1404,9 @@ def test_nuclei_processes_inventory_beyond_legacy_target_and_url_caps(tmp_path, 
 
 def test_testssl_json_array_is_incrementally_decoded_without_record_loss(tmp_path):
     from security_analyzer.scanners.tls_posture_scanner import (
-        _iter_testssl_report, _map_testssl_findings, _testssl_report_usable,
+        _iter_testssl_report,
+        _map_testssl_findings,
+        _testssl_report_usable,
     )
 
     report = tmp_path / "testssl.json"

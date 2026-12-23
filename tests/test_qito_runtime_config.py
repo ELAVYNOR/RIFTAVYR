@@ -9,7 +9,7 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from qito import QITO, load_ai_execution_settings
+from qito import QITO, load_ai_execution_settings  # noqa: E402
 
 
 def _write_settings(path: Path, body: str) -> Path:
@@ -142,7 +142,8 @@ ai: {provider: legacy-provider, model: legacy-model, api_key: must-not-be-used}
 
 
 def test_browser_selection_is_not_silently_converted_to_api(tmp_path: Path) -> None:
-    from security_analyzer.core.easy_config import load as load_riftavyr_config, resolve_ai
+    from security_analyzer.core.easy_config import load as load_riftavyr_config
+    from security_analyzer.core.easy_config import resolve_ai
 
     (tmp_path / "riftavyr.yaml").write_text("scan: {mode: deep}\n", encoding="utf-8")
     _write_settings(

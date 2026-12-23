@@ -1,11 +1,11 @@
 """Bounded telemetry with secret redaction. Prompts and completions are never recorded."""
 from __future__ import annotations
 
-from copy import deepcopy
 import logging
 import threading
 import time
 from collections import Counter, deque
+from copy import deepcopy
 from typing import Any, Callable, Mapping
 
 __all__ = ["Telemetry"]

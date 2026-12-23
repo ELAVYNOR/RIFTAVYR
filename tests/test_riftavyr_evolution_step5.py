@@ -44,17 +44,15 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import json
-import shutil
-import stat
-import subprocess
-import tempfile
-import unittest
-import asyncio
-import hashlib
-import time
-from unittest import mock
-
+import asyncio  # noqa: E402
+import hashlib  # noqa: E402
+import json  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+import time  # noqa: E402
+import unittest  # noqa: E402
+from unittest import mock  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/evolution_legacy/test_phase1.py
@@ -80,6 +78,7 @@ from ai.router import ModelRouter  # noqa: E402
 from bridge import analyzer_bridge as bridge  # noqa: E402
 from continuous import evaluate  # noqa: E402
 from memory.store import MemoryStore, cosine, hash_embed  # noqa: E402
+
 from security_analyzer.core import easy_config  # noqa: E402
 from security_analyzer.integrations import riftavyr_evolution as integration  # noqa: E402
 

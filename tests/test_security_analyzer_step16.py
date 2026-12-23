@@ -49,10 +49,15 @@ def _hermetic_environment() -> Iterator[None]:
 # ============================================================================
 # merged from test_proxy_intelligence.py
 # ============================================================================
-import base64
-from security_analyzer.integrations.proxy.intelligence import (
-    HistoryFilters, inspect_exchange, parse_http_message, redact_body,
-    redact_headers, search_history,
+import base64  # noqa: E402
+
+from security_analyzer.integrations.proxy.intelligence import (  # noqa: E402
+    HistoryFilters,
+    inspect_exchange,
+    parse_http_message,
+    redact_body,
+    redact_headers,
+    search_history,
 )
 
 
@@ -142,12 +147,12 @@ async def test_inspection_redacts_request_and_response():
 # ============================================================================
 # merged from test_proxy_step5.py
 # ============================================================================
-from security_analyzer.integrations.proxy.http_models import HTTPRequest, HTTPResponse
-from security_analyzer.integrations.proxy.request_engine import RequestEngine
-from security_analyzer.integrations.proxy.request_mutator import RequestMutator
-from security_analyzer.integrations.proxy.response_analyzer import ResponseAnalyzer
-from security_analyzer.integrations.proxy.replay_engine import ReplayEngine
-from security_analyzer.integrations.proxy.traffic_correlator import TrafficCorrelator
+from security_analyzer.integrations.proxy.http_models import HTTPRequest, HTTPResponse  # noqa: E402
+from security_analyzer.integrations.proxy.replay_engine import ReplayEngine  # noqa: E402
+from security_analyzer.integrations.proxy.request_engine import RequestEngine  # noqa: E402
+from security_analyzer.integrations.proxy.request_mutator import RequestMutator  # noqa: E402
+from security_analyzer.integrations.proxy.response_analyzer import ResponseAnalyzer  # noqa: E402
+from security_analyzer.integrations.proxy.traffic_correlator import TrafficCorrelator  # noqa: E402
 
 
 def test_unified_request_redacts_secrets_and_fingerprints_stably():
@@ -342,6 +347,7 @@ def test_browser_adapter_creates_metadata_only_exchange():
 
 def test_burp_adapter_parses_and_redacts_exchange_on_serialization():
     import base64
+
     from security_analyzer.integrations.proxy.adapters import from_burp_exchange
     request = b"GET /?token=secret HTTP/1.1\r\nHost: app.example\r\nAuthorization: Bearer secret\r\n\r\n"
     response = b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nok"
@@ -421,6 +427,7 @@ def test_parameter_analyzer_prioritizes_security_relevant_names_without_values()
 
 def test_scoped_http_response_adapter_uses_shared_exchange_model():
     from types import SimpleNamespace
+
     from security_analyzer.integrations.proxy.adapters import from_requests_response
     prepared = SimpleNamespace(
         method="POST", url="https://app.example/api",
@@ -444,22 +451,22 @@ def test_scoped_http_response_adapter_uses_shared_exchange_model():
 # ============================================================================
 # merged from test_step6_final_reporting.py
 # ============================================================================
-import json
-import sys
-from pathlib import Path
-from types import ModuleType, SimpleNamespace
+import json  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+from types import ModuleType, SimpleNamespace  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
-from security_analyzer.core.stage_registry import DEFAULT_STAGE_DEFINITIONS
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.reporting import pdf_renderer
-from security_analyzer.reporting.export_stage import run_report_export_history
-from security_analyzer.reporting.html_renderer import HtmlRenderer
-from security_analyzer.reporting.markdown_renderer import MarkdownRenderer, _md_escape
-from security_analyzer.reporting.pdf_renderer import PdfRenderer
-from security_analyzer.reporting.report_builder import ReportBuilder
-from security_analyzer.reporting.sarif_renderer import SarifRenderer
+from security_analyzer.core.stage_registry import DEFAULT_STAGE_DEFINITIONS  # noqa: E402
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.reporting import pdf_renderer  # noqa: E402
+from security_analyzer.reporting.export_stage import run_report_export_history  # noqa: E402
+from security_analyzer.reporting.html_renderer import HtmlRenderer  # noqa: E402
+from security_analyzer.reporting.markdown_renderer import MarkdownRenderer, _md_escape  # noqa: E402
+from security_analyzer.reporting.pdf_renderer import PdfRenderer  # noqa: E402
+from security_analyzer.reporting.report_builder import ReportBuilder  # noqa: E402
+from security_analyzer.reporting.sarif_renderer import SarifRenderer  # noqa: E402
 
 BADGES = (
     "AI-Confirmed (replayed evidence)",
@@ -763,9 +770,9 @@ def test_export_order_and_pdf_failure_does_not_stop_sarif(monkeypatch, tmp_path)
 # ============================================================================
 # merged from test_step6_proxy_runtime.py
 # ============================================================================
-import asyncio
+import asyncio  # noqa: E402
 
-from security_analyzer.integrations.proxy.service import ProxyService
+from security_analyzer.integrations.proxy.service import ProxyService  # noqa: E402
 
 
 class _Policy:
@@ -875,24 +882,23 @@ def test_proxy_service_rejects_stale_scope_fingerprint_before_history_read():
 # ============================================================================
 """Combined tests from: test_safety_invariants.py, test_engine_safety.py."""
 
-import builtins
-import symtable
-from pathlib import Path
+import builtins  # noqa: E402
+import symtable  # noqa: E402
+from pathlib import Path  # noqa: E402
 
+import pytest as pytest__34_safety_invariants_outpu  # noqa: E402
+import yaml  # noqa: E402
+from security_analyzer.governance.action_policy import ActionPolicy  # noqa: E402
 
-import pytest as pytest__34_safety_invariants_outpu
-import yaml
-
-from security_analyzer.agent_engine.core import command_policy as cp
-from security_analyzer.agents.stage import run_ai_agent_investigation
-from security_analyzer.core.coverage_tracker import CoverageTracker
-from security_analyzer.core.easy_config import resolve_ai
-from security_analyzer.core.exceptions import ScopeViolationError
-from security_analyzer.core.orchestrator import PipelineOrchestrator
-from security_analyzer.core.resource_governor import ResourceGovernor, ResourceLimitExceeded
-from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy
-from security_analyzer.core.stage_registry import StageDefinition, StageStatus
-from security_analyzer.governance.action_policy import ActionPolicy
+from security_analyzer.agent_engine.core import command_policy as cp  # noqa: E402
+from security_analyzer.agents.stage import run_ai_agent_investigation  # noqa: E402
+from security_analyzer.core.coverage_tracker import CoverageTracker  # noqa: E402
+from security_analyzer.core.easy_config import resolve_ai  # noqa: E402
+from security_analyzer.core.exceptions import ScopeViolationError  # noqa: E402
+from security_analyzer.core.orchestrator import PipelineOrchestrator  # noqa: E402
+from security_analyzer.core.resource_governor import ResourceGovernor, ResourceLimitExceeded  # noqa: E402
+from security_analyzer.core.scope_engine import ScopeEngine, ScopePolicy  # noqa: E402
+from security_analyzer.core.stage_registry import StageDefinition, StageStatus  # noqa: E402
 
 # ----------------------------------------------------------------------------
 # Merged from test_safety_invariants.py
@@ -1091,7 +1097,7 @@ def test_engine_proxy_respects_shared_request_budget(monkeypatch):
 # merged from test_scanner_output_normalization.py
 # ============================================================================
 
-from security_analyzer.runtime.tool_output import normalize_scanner_output
+from security_analyzer.runtime.tool_output import normalize_scanner_output  # noqa: E402
 
 
 def test_nuclei_jsonl_is_candidate_only_and_url_query_values_are_removed():

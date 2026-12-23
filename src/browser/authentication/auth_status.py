@@ -10,7 +10,7 @@ class AuthState(StrEnum):
     REFRESHING = "refreshing"
     REAUTHORIZATION_REQUIRED = "reauthorization_required"
     INTEGRATION_NOT_AVAILABLE = "integration_not_available"
-    SECRET_STORE_UNAVAILABLE = "secret_store_unavailable"
+    SECRET_STORE_UNAVAILABLE = "secret_store_unavailable"  # noqa: S105
 
 
 @dataclass(frozen=True, slots=True)

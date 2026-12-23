@@ -1,11 +1,10 @@
 from __future__ import annotations
-import logging
 
-from security_analyzer.runtime.binary_resolver import scanner_binary
-
+import contextlib
 import hashlib
 import ipaddress
 import json
+import logging
 import os
 import sqlite3
 import time
@@ -17,16 +16,17 @@ from urllib.parse import urljoin, urlsplit
 
 import requests
 
-from security_analyzer.core.egress import is_trusted_scope_proxy
 from security_analyzer.core.assessment_mode import get_assessment_mode
+from security_analyzer.core.egress import is_trusted_scope_proxy
 from security_analyzer.core.exceptions import ScopeViolationError
 from security_analyzer.core.finding_classifier import classify_all
 from security_analyzer.core.orchestrator import ExecutionContext
 from security_analyzer.core.resource_governor import ResourceLimitExceeded
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
-from security_analyzer.runtime.result_merge import make_item
 from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
+from security_analyzer.runtime.binary_resolver import scanner_binary
+from security_analyzer.runtime.result_merge import make_item
 from security_analyzer.utils.http_client import ScopedHttpClient
 
 BUILTIN_COMMON_PATHS: tuple[str, ...] = (
@@ -142,15 +142,11 @@ class DirectoryTaskLedger:
         if self.path.is_symlink():
             raise ValueError("directory task ledger must not be a symlink")
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        try:
+        with contextlib.suppress(OSError):
             os.chmod(self.path.parent, 0o700)
-        except OSError:
-            pass
         self.connection = sqlite3.connect(self.path, timeout=30)
-        try:
+        with contextlib.suppress(OSError):
             os.chmod(self.path, 0o600)
-        except OSError:
-            pass
         self.connection.execute("PRAGMA journal_mode=WAL")
         self.connection.execute("PRAGMA synchronous=FULL")
         self.connection.execute(
@@ -757,7 +753,7 @@ def _run_ffuf(
 
 def _body_fingerprint(content: bytes | None) -> tuple[int, str]:
     data = content or b""
-    return len(data), hashlib.sha1(data).hexdigest()[:16]
+    return len(data), hashlib.sha1(data).hexdigest()[:16]  # noqa: S324
 
 
 def _probe_soft_404_baseline(client, base_url: str, stage_id: str, check_dns_decision) -> dict[str, Any] | None:

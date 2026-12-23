@@ -9,7 +9,6 @@ from typing import Any
 
 import yaml
 
-
 _SKIP_DIRS = {
     ".git", ".hg", ".svn", ".venv", "venv", "node_modules", "__pycache__",
     ".terraform", "output", "dist", "build", "vendor", ".next",
@@ -226,7 +225,7 @@ def _analyze_compose(doc: dict, path: str, text: str, findings: list, assets: li
                 port_number = int(host_port.split("-")[0])
             except (TypeError, ValueError):
                 continue
-            if port_number in _SENSITIVE_PORTS and host_ip in {"", "0.0.0.0", "::"}:
+            if port_number in _SENSITIVE_PORTS and host_ip in {"", "0.0.0.0", "::"}:  # noqa: S104
                 findings.append(_finding("compose_sensitive_port_published", "Compose publishes a sensitive port on all host interfaces",
                     "HIGH", path, _line_for(text, re.escape(str(published))), resource,
                     f"A sensitive port ({port_number}) is published without a restrictive host IP.",
@@ -261,7 +260,7 @@ def _analyze_kubernetes_yaml(doc: dict, path: str, text: str, findings: list,
     pod_spec = spec.get("template", {}).get("spec", {}) if isinstance(spec.get("template"), dict) else spec
     if not isinstance(pod_spec, dict):
         pod_spec = {}
-    pod_security = pod_spec.get("securityContext") if isinstance(pod_spec.get("securityContext"), dict) else {}
+    pod_spec.get("securityContext") if isinstance(pod_spec.get("securityContext"), dict) else {}
     if pod_spec.get("hostNetwork") is True or pod_spec.get("hostPID") is True or pod_spec.get("hostIPC") is True:
         findings.append(_finding("k8s_host_namespace", "Kubernetes workload shares a host namespace",
             "HIGH", path, _line_for(text, r"host(?:Network|PID|IPC)"), resource,

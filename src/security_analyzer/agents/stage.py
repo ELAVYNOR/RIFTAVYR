@@ -51,7 +51,7 @@ def _run_async(coro):
 def _read(ctx, rel: str) -> dict:
     try:
         data = ctx.workspace.read_json(rel)
-    except Exception:
+    except Exception:  # noqa: BLE001
         return {}
     return data if isinstance(data, dict) else {}
 
@@ -235,7 +235,8 @@ def build_brief(ctx) -> str:
                       *[f"- {item}" for item in nuclei_context]])
     from security_analyzer.intelligence.hypothesis_ranker import group_by_class
     from security_analyzer.intelligence.task_decomposer import (
-        decompose_investigation, specialist_task_key,
+        decompose_investigation,
+        specialist_task_key,
     )
     groups = group_by_class(hypotheses)
     group_names = ", ".join(sorted(groups)[:int(limits["max_parallel_agents"])]) or "general"
@@ -396,6 +397,7 @@ def run_ai_agent_investigation(ctx, stage_def) -> StageResult:
                            "AI off: no API key in .env (RIFTAVYR_LLM_API_KEY) or no ai.model in riftavyr.yaml")
     try:
         import agents  # noqa: F401  (OpenAI Agents SDK)
+
         from ai_agent.engine.agent_engine.config import load_settings as load_agent_settings
         from security_analyzer.runtime.runtime_mode import resolve_runtime_mode
         agent_settings = load_agent_settings()
@@ -450,7 +452,6 @@ def _validated_adaptive_inputs(workspace):
         "analysis/authorization_matrix.json": "authorization_idor",
         "analysis/business_logic.json": "business_logic_checks",
         "browser/crawl_routes.json": "browser_capture",
-        "analysis/security_headers.json": "security_review",
         "analysis/tls_posture.json": "online_security_checks",
         "analysis/dns_infrastructure.json": "dns_intelligence_validation",
         "discovery/redirects.json": "redirect_analysis",
@@ -608,13 +609,13 @@ def _run_agent_engine_stage(ctx, stage_def, config: dict) -> StageResult:
     try:
         import agents  # noqa: F401
 
+        from ai_agent.api import run_interactive
+        from ai_agent.engine.agent_engine.config import load_settings as load_agent_settings
         from security_analyzer.agent_engine.bridge.findings import (
             attach_proxy_evidence,
             to_finding,
             write_finding_records_artifact,
         )
-        from ai_agent.engine.agent_engine.config import load_settings as load_agent_settings
-        from ai_agent.api import run_interactive
         from security_analyzer.agent_engine.core.scope_guard import reset_scope_engine, set_scope_engine
         from security_analyzer.agent_engine.report.state import (
             ReportState,
@@ -634,8 +635,9 @@ def _run_agent_engine_stage(ctx, stage_def, config: dict) -> StageResult:
 
     try:
         from datetime import UTC, datetime, timedelta
-        from security_analyzer.intelligence.adaptive_planner import AdaptiveInvestigationPlanner
+
         from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
+        from security_analyzer.intelligence.adaptive_planner import AdaptiveInvestigationPlanner
 
         dynamic_policy = config.get("dynamic_planning") if isinstance(config.get("dynamic_planning"), dict) else {}
         dynamic_policy = dict(dynamic_policy)
@@ -650,7 +652,7 @@ def _run_agent_engine_stage(ctx, stage_def, config: dict) -> StageResult:
                 dynamic_policy["deadline_at"] = (
                     datetime.now(UTC) + timedelta(seconds=remaining_seconds)
                 ).isoformat()
-            except Exception:
+            except Exception:  # noqa: BLE001
                 dynamic_policy["deadline_at"] = datetime.now(UTC).isoformat()
         planner = AdaptiveInvestigationPlanner(
             ctx.workspace, policy=dynamic_policy, assessment_mode=_assessment_mode(ctx),
@@ -659,7 +661,7 @@ def _run_agent_engine_stage(ctx, stage_def, config: dict) -> StageResult:
         try:
             from security_analyzer.ui.ai_live import BUS as _live_bus
             _live_bus.set_probe("ai_agent_investigation", planner.progress_detail)
-        except Exception:  # noqa: BLE001 - live UI is optional
+        except Exception:  # noqa: BLE001, S110
             pass
         pipeline_seed_summary = {}
         pipeline_seed_error = ""
@@ -728,11 +730,11 @@ def _run_agent_engine_stage(ctx, stage_def, config: dict) -> StageResult:
     report_cleanup_status = "completed"
     try:
         agent_settings = load_agent_settings()
-        from security_analyzer.agent_engine.core.limits_guard import reset_governor, set_governor
-        from security_analyzer.core.resource_governor import ResourceLimitExceeded
-        from security_analyzer.agent_engine.tools.verification import tool as verify_tool
-        from security_analyzer.verification.poc_replayer import DeterministicPocReplayer
         from qito.governance import configure_scan_budget
+        from security_analyzer.agent_engine.core.limits_guard import reset_governor, set_governor
+        from security_analyzer.agent_engine.tools.verification import tool as verify_tool
+        from security_analyzer.core.resource_governor import ResourceLimitExceeded
+        from security_analyzer.verification.poc_replayer import DeterministicPocReplayer
 
         limits = _limits(ctx)
         configure_scan_budget(ctx.workspace, ctx.workspace.scan_id)

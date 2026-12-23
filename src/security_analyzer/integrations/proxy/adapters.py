@@ -6,7 +6,9 @@ import binascii
 from typing import Any
 
 from security_analyzer.integrations.proxy.http_models import (
-    HTTPExchange, HTTPRequest, HTTPResponse,
+    HTTPExchange,
+    HTTPRequest,
+    HTTPResponse,
 )
 
 

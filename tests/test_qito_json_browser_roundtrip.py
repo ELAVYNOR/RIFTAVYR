@@ -14,10 +14,9 @@ from ai_agent.integrations.qito.client import QitoContextClient
 from ai_agent.main import AIAgentApp
 from browser.contracts.responses import BrowserResponse
 from browser.contracts.states import ExecutionStatus
-from qito import QITO, ExecutionRequest, QitoRequest, QitoExecutionError
+from qito import QITO, ExecutionRequest, QitoExecutionError, QitoRequest
 from qito.runtime_config import AIExecutionSettings, BrowserTransportSettings
 from qito.task_package import deserialize_json
-from qito.transport import TransportError
 
 SCHEMA = {"type": "object", "required": ["label"], "additionalProperties": False,
           "properties": {"label": {"type": "string"}}}

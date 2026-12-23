@@ -11,8 +11,8 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 import requests
 
 from security_analyzer.agent_runtime.contracts import AgentRole
-from security_analyzer.core.exceptions import ScopeViolationError
 from security_analyzer.core.assessment_mode import get_assessment_mode
+from security_analyzer.core.exceptions import ScopeViolationError
 from security_analyzer.core.orchestrator import ExecutionContext
 from security_analyzer.core.resource_governor import ResourceLimitExceeded
 from security_analyzer.core.stage_registry import StageDefinition, StageResult, StageStatus
@@ -266,21 +266,20 @@ def run_security_review(
         ctx.workspace.append_jsonl(task_journal, row)
         latest_tasks[task_id] = row
 
-    if findings_path := ctx.workspace.resolve_path(findings_journal):
-        if findings_path.is_file():
-            with findings_path.open("r", encoding="utf-8") as stream:
-                for line in stream:
-                    try:
-                        row = json.loads(line)
-                    except json.JSONDecodeError:
-                        continue
-                    if row.get("scan_id") == ctx.workspace.scan_id and row.get("stage_id") == stage_def.stage_id:
-                        finding = row.get("finding")
-                        if isinstance(finding, dict):
-                            findings_raw_count += 1
-                            _add_grouped_finding(finding_groups, finding)
-                            evidence = str(finding.get("evidence") or "").lower()
-                            wordpress_evidence = wordpress_evidence or "wp-content" in evidence or "wp-includes" in evidence
+    if (findings_path := ctx.workspace.resolve_path(findings_journal)) and findings_path.is_file():
+        with findings_path.open("r", encoding="utf-8") as stream:
+            for line in stream:
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if row.get("scan_id") == ctx.workspace.scan_id and row.get("stage_id") == stage_def.stage_id:
+                    finding = row.get("finding")
+                    if isinstance(finding, dict):
+                        findings_raw_count += 1
+                        _add_grouped_finding(finding_groups, finding)
+                        evidence = str(finding.get("evidence") or "").lower()
+                        wordpress_evidence = wordpress_evidence or "wp-content" in evidence or "wp-includes" in evidence
 
     def record_finding(finding: dict[str, Any]) -> None:
         nonlocal findings_raw_count, wordpress_evidence

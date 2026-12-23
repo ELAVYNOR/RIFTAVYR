@@ -256,7 +256,7 @@ class RiftavyrAgentDockerSandboxClient(DockerSandboxClient):
         create_kwargs["read_only"] = True
         create_kwargs["init"] = True
         create_kwargs["tmpfs"] = {
-            "/tmp": "rw,noexec,nosuid,nodev,size=128m",
+            "/tmp": "rw,noexec,nosuid,nodev,size=128m",  # noqa: S108
             "/run": "rw,noexec,nosuid,nodev,size=16m",
             "/home/scanner": "rw,noexec,nosuid,nodev,size=128m,uid=1000,gid=1000,mode=0700",
         }

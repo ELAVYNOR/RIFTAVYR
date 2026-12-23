@@ -2,9 +2,8 @@ import importlib.util
 import io
 import json
 import os
-from pathlib import Path
 import subprocess
-import sys
+from pathlib import Path
 from urllib.request import urlopen
 
 import pytest
@@ -54,7 +53,7 @@ def test_catalog_and_loopback(tmp_path):
     service = serve_recorded(tmp_path/"output", port=0)
     try:
         def get(params):
-            with urlopen(service.url.rstrip("/") + "/api/live/stage-results?" + params, timeout=10) as response:
+            with urlopen(service.url.rstrip("/") + "/api/live/stage-results?" + params, timeout=10) as response:  # noqa: S310
                 return json.load(response)
 
         assert get("")["stages"] == ["review"]
@@ -93,12 +92,13 @@ def test_no_linked_files_or_folders(tmp_path):
 
 
 def test_root_only(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from ai_agent.config.loader import resolve_secret
     from browser.config.settings import BrowserSettings
     from qito.credentials import CredentialResolver
     from qito.runtime_config import AIExecutionSettings
     from security_analyzer.core.env_loader import load_env_file
-    from ai_agent.config.loader import resolve_secret
-    from types import SimpleNamespace
     nested = tmp_path/"src/browser"
     nested.mkdir(parents=True)
     (tmp_path/".env").write_text("BROWSER_ACCOUNT_ID=primary\nDEMO_UNIT_API_KEY=example\n")
@@ -124,11 +124,12 @@ def test_root_only(tmp_path, monkeypatch):
 
 
 def test_encrypted_sessions_and_browser(tmp_path, monkeypatch):
+    from cryptography.fernet import Fernet
+    from pydantic import SecretStr
+
     from browser.config.settings import BrowserSettings
     from browser.security.secret_manager import EncryptedFileBackend
     from security_analyzer.authentication.storage_state_store import StorageStateStore
-    from cryptography.fernet import Fernet
-    from pydantic import SecretStr
     checkout = tmp_path/"project"
     run = checkout/"output/Alpha"
     run.mkdir(parents=True)

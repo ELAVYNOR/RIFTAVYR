@@ -6,7 +6,11 @@ from __future__ import annotations
 
 from security_analyzer.verification.replay_methods import ReplayMethodSpec, register
 from security_analyzer.verification.verification_toolbox import (
-    VerificationOutcome, VerificationResult, boolean_error_differential, differential_test, _require_approval_guard,
+    VerificationOutcome,
+    VerificationResult,
+    _require_approval_guard,
+    boolean_error_differential,
+    differential_test,
 )
 
 
@@ -93,7 +97,6 @@ def replay_race_condition(send, *, concurrent_requests_fn, expected_single_succe
     _require_approval_guard(approval_guard, method="replay_race_condition")
     results = concurrent_requests_fn()
     successes = sum(1 for r in results if 200 <= r.status_code < 300)
-    confirmed = successes > expected_single_success
     return VerificationOutcome(
         result=VerificationResult.INCONCLUSIVE,
         method="race_condition", evidence_refs=(str(successes),),

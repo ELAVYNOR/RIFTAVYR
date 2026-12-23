@@ -11,14 +11,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from runtime_paths import project_paths  # noqa: E402
-
 from evaluation.corpus_loader import iter_cases, load_manifest  # noqa: E402
 from evaluation.replay_eval import _filter  # noqa: E402
 from ingest.ground_truth_matcher import match_case  # noqa: E402
 from ingest.result_ingestor import load_strict_json, normalize_ground_truth, normalize_scan_result  # noqa: E402
 from knowledge.knowledge_store import KnowledgeStore  # noqa: E402
 from reasoning.root_cause_engine import diagnose_all  # noqa: E402
+from runtime_paths import project_paths  # noqa: E402
 
 CRITICAL = ("sqli", "command_injection", "broken_auth", "broken_access_control",
             "insecure_deserialization", "api_bola")
@@ -96,7 +95,7 @@ def run(root: Path, active: dict, max_candidates: int) -> dict:
         f1 = 2 * m["tp"] / max(1, 2 * m["tp"] + m["fp"] + m["fn"])
         ranked.append((-f1, cut, cutoffs, m))
     candidates = []
-    for _, cut, cutoffs, train_metrics in sorted(ranked, key=lambda r: (r[0], r[1]))[:max_candidates]:
+    for _, cut, cutoffs, train_metrics in sorted(ranked, key=lambda r: (r[0], r[1]))[:max_candidates]:  # noqa: B007
         after = metrics(score(cases["holdout"], cutoffs))
         recall = lambda m: m["tp"] / max(1, m["tp"] + m["fn"])  # noqa: E731
         folds = [cases["holdout"][i::3] for i in range(3)]

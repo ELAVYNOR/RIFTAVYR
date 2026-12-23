@@ -85,7 +85,7 @@ class ServerHardeningTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             copy = Path(tmp) / "demo_state.json"
             copy.write_text(config.DEMO_FIXTURE.read_text(encoding="utf-8"), encoding="utf-8")
-            with mock.patch.object(config, "DEMO_FIXTURE", copy):
+            with mock.patch.object(config, "DEMO_FIXTURE", copy):  # noqa: SIM117
                 with mock.patch.object(server, "validate_demo_state", wraps=server.validate_demo_state) as loads:
                     server.load_demo_state()
                     server.load_demo_state()

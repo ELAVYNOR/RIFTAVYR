@@ -1,35 +1,27 @@
 """Browser regression tests: consolidated step 2."""
 
-from pathlib import Path
-from browser.browser_manager.context_manager import ManagedContext
-from browser.browser_manager.engine import BrowserEngine
-from browser.contracts.providers import ProviderHealth
-from browser.contracts.requests import BrowserRequest
-from browser.contracts.responses import BrowserResponse
-from browser.contracts.states import ConnectionStatus
-from browser.contracts.states import ExecutionStatus
-import pytest
 import asyncio
 import os
-from browser.contracts.errors import BrowserProcessError
-from browser.contracts.errors import ProfileLocked
+from pathlib import Path
 from typing import Any
-from browser.browser_manager.context_manager import ProfileMode
-from browser.browser_manager.engine import EngineState
-from browser.contracts.errors import BrowserContextError
-from browser.browser_gateway import BrowserGateway
-from browser.config.settings import BrowserSettings
+
+import pytest
 from cryptography.fernet import Fernet
 from pydantic import SecretStr
-from browser.contracts.requests import BrowserMessage
+
 from browser import BrowserStreamEvent
-from browser.contracts.providers import ApplicationDescriptor
-from browser.registry.application_registry import ApplicationRegistry
-from browser.registry import CapabilityRegistry
+from browser.browser_gateway import BrowserGateway
+from browser.browser_manager.context_manager import ManagedContext, ProfileMode
+from browser.browser_manager.engine import BrowserEngine, EngineState
+from browser.config.settings import BrowserSettings
+from browser.contracts.errors import BrowserContextError, BrowserProcessError, ProfileLocked
+from browser.contracts.providers import ApplicationDescriptor, ProviderHealth
+from browser.contracts.requests import BrowserMessage, BrowserRequest
+from browser.contracts.responses import BrowserResponse
+from browser.contracts.states import ConnectionStatus, ExecutionStatus
 from browser.provider_adapters import register_builtin_applications
-from test_browser_step1 import isolated_secret_store, settings
-
-
+from browser.registry import CapabilityRegistry
+from browser.registry.application_registry import ApplicationRegistry
 
 # ---- Mock Adapter ----
 
@@ -387,8 +379,16 @@ async def test_failed_start_releases_lock(tmp_path: Path, monkeypatch) -> None:
 
 # ---- Gateway Auth ----
 
-async def test_gateway_reports_auth_state_without_secret_store(tmp_path: Path) -> None:
-    settings = BrowserSettings(_env_file=None, browser_data_dir=tmp_path, browser_headless=True)
+async def test_gateway_reports_auth_state_without_secret_store(tmp_path: Path) -> None:  # noqa: S101
+    from cryptography.fernet import Fernet as _Fernet
+    from pydantic import SecretStr as _SecretStr
+
+    settings = BrowserSettings(
+        _env_file=None,
+        browser_data_dir=tmp_path,
+        browser_headless=True,
+        browser_secret_store_key=_SecretStr(_Fernet.generate_key().decode()),
+    )
     gateway = BrowserGateway(settings)
     await gateway.initialize()
     try:

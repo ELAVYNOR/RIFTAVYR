@@ -44,27 +44,28 @@ def _hermetic_environment() -> Iterator[None]:
         env_loader._fallback_env_files = original_fallback_env_files
 
 
-import hashlib
-import importlib
-import json
-import re
-from ai_agent.core.errors import ContextError
-from ai_agent.integrations import completion
-from security_analyzer.agent_engine.core.command_policy import (
+import hashlib  # noqa: E402
+import importlib  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
+
+from security_analyzer.agent_engine.core.command_policy import (  # noqa: E402
     action_requires_approval,
     command_risk,
     policy_gate,
 )
-from security_analyzer.agent_engine.core.scope_guard import (
+from security_analyzer.agent_engine.core.scope_guard import (  # noqa: E402
     current_assessment_mode,
     reset_assessment_mode,
     safe_mode_enabled,
     set_assessment_mode,
     validate_adaptive_task_permissions,
 )
-from security_analyzer.agent_runtime.contracts import ToolRisk
-from security_analyzer.governance.action_policy import ActionPolicy
+from security_analyzer.governance.action_policy import ActionPolicy  # noqa: E402
 
+from ai_agent.core.errors import ContextError  # noqa: E402
+from ai_agent.integrations import completion  # noqa: E402
+from security_analyzer.agent_runtime.contracts import ToolRisk  # noqa: E402
 
 # ============================================================================
 # Merged from legacy tests/migrated_step2/test_step2_compat.py
@@ -74,10 +75,9 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 import security_analyzer  # noqa: E402,F401  binds the engine host
-from security_analyzer.agent_engine import specialists  # noqa: E402
-
 from ai_agent.engine.agent_engine.specialists import coordinator, registry  # noqa: E402
 from ai_agent.governance.ownership import INVENTORY  # noqa: E402
+from security_analyzer.agent_engine import specialists  # noqa: E402
 
 MANIFEST = json.loads((SRC / "ai_agent/governance/step1_manifest.json").read_text())["files"]
 
@@ -130,7 +130,7 @@ def test_legacy_names_are_the_canonical_objects():
     for name in specialists.__all__:
         assert getattr(specialists, name)
     with pytest.raises(AttributeError):
-        specialists.nope
+        specialists.nope  # noqa: B018
 
 
 def test_legacy_submodules_alias_central_modules():
@@ -248,7 +248,6 @@ def test_policy_folder_has_exactly_five_modules():
 
 
 def test_policy_bundle_contains_all_47_original_modules():
-    import importlib
     from security_analyzer import policy
 
     assert policy.BUNDLED_MODULE_COUNT == 47
@@ -259,10 +258,11 @@ def test_policy_bundle_contains_all_47_original_modules():
 
 def test_policy_bundle_preserves_public_imports_and_source_inspection():
     import inspect
+
+    from security_analyzer.governance.permission_engine import PermissionEngine
     from security_analyzer.runtime.policy_enforcer import PolicyEnforcer
     from security_analyzer.runtime.tool_gateway import ScannerToolGateway
     from security_analyzer.runtime.tool_schemas import default_tool_specs
-    from security_analyzer.governance.permission_engine import PermissionEngine
 
     assert inspect.getsource(PolicyEnforcer)
     assert ScannerToolGateway

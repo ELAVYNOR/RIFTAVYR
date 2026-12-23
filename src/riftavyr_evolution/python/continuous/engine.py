@@ -116,7 +116,7 @@ def cycle(root: Path, main_db: Path, intel_db: Path, failed: set[str], inbox: Pa
             memory = MemoryStore(intel_db)
             report["memory"] = {"stale": memory.age(), "consolidated": memory.consolidate()}
             status = "completed"
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             report["error"] = f"{type(exc).__name__}: {exc}"[:600]
         report["status"] = status
         sql(intel_db, "UPDATE cycles SET status=?, evolved=?, report_json=? WHERE id=?", (status, evolved, json.dumps(report), number))

@@ -39,7 +39,7 @@ class EvidenceEnvelope:
     payload: Any = None
 
     @classmethod
-    def from_dict(cls, value: dict[str, Any]) -> "EvidenceEnvelope":
+    def from_dict(cls, value: dict[str, Any]) -> EvidenceEnvelope:
         fields = cls.__dataclass_fields__
         return cls(**{key: value[key] for key in fields if key in value})
 

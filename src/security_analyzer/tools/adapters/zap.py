@@ -16,8 +16,8 @@ from security_analyzer.agent_runtime.contracts import AgentRole
 from security_analyzer.core.stage_registry import StageResult, StageStatus
 from security_analyzer.models.asset import make_asset_id
 from security_analyzer.models.finding import FindingRecord, Severity, Verdict
-from security_analyzer.runtime.stage_tool_client import StageToolClient
 from security_analyzer.runtime.stage_task_journal import append_task_state, latest_task_states, read_jsonl_rows
+from security_analyzer.runtime.stage_tool_client import StageToolClient
 from security_analyzer.tools.adapters.base import StageAdapter
 from security_analyzer.utils.redaction import scrub_text
 
@@ -205,7 +205,7 @@ def _collect_candidates(ctx) -> tuple[list[dict[str, Any]], int, int, list[dict[
                         "response_available": bool(exchange.get("response_available")),
                         "evidence_status": "inspected",
                     })
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     burp_evidence.append({
                         "request_id": request_id,
                         "url": _redact_url(url),
@@ -215,7 +215,7 @@ def _collect_candidates(ctx) -> tuple[list[dict[str, Any]], int, int, list[dict[
                     })
         finally:
             run_coro_sync(backend.close())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         burp_status = f"unavailable:{type(exc).__name__}"
 
     sqlmap = upstream.get("sqlmap_assessment", {})
@@ -237,7 +237,7 @@ def _collect_candidates(ctx) -> tuple[list[dict[str, Any]], int, int, list[dict[
             continue
         try:
             decision = ctx.scope_engine.evaluate_url(url, check_dns=check_dns)
-        except Exception:
+        except Exception:  # noqa: BLE001
             rejected += 1
             continue
         if not getattr(decision, "allowed", False):
@@ -501,7 +501,7 @@ def run_zap_assessment(ctx, stage_def) -> StageResult:
         status = StageStatus.PARTIAL if rejected else StageStatus.SKIPPED
         return StageResult(stage_def.stage_id, status, empty["reason"],
                            artifacts=["analysis/zap_assessment.json", "analysis/zap_findings.json",
-                   tasks_rel, executions_rel, alerts_rel, findings_rel],
+                   tasks_rel, executions_rel, alerts_rel, findings_rel],  # noqa: F821
                            metrics=empty["summary"])
 
     origins: dict[str, dict[str, Any]] = {}

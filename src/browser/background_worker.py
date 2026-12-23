@@ -1,4 +1,5 @@
 import asyncio
+import contextlib
 import logging
 import os
 import sqlite3
@@ -124,10 +125,8 @@ class BackgroundWorker:
             if active:
                 await asyncio.gather(*active, return_exceptions=True)
             task.cancel()
-            try:
+            with contextlib.suppress(asyncio.CancelledError):
                 await task
-            except asyncio.CancelledError:
-                pass
         finally:
             self._task = None
             self._live.pop(self.owner, None)
@@ -378,10 +377,8 @@ class BackgroundWorker:
                     job = None
                 if job is None:
                     self._wake.clear()
-                    try:
+                    with contextlib.suppress(TimeoutError):
                         await asyncio.wait_for(self._wake.wait(), timeout=1.0)
-                    except TimeoutError:
-                        pass
                     continue
                 task = asyncio.create_task(
                     self._process(job), name=f"browser-background-job-{job.request_id}"
@@ -450,7 +447,7 @@ class BackgroundWorker:
             else:
                 await self._set_status(job.request_id, BackgroundJobStatus.PAUSED, error.code)
             self._last_error = error.code
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001
             code = getattr(error, "code", type(error).__name__.upper())
             await self._set_status(job.request_id, BackgroundJobStatus.FAILED, str(code))
             self._last_error = str(code)
@@ -477,7 +474,7 @@ class BackgroundWorker:
                 values.append(available_at)
             values.append(request_id)
             db.execute(
-                f"UPDATE background_jobs SET {', '.join(fields)} WHERE request_id = ?",
+                f"UPDATE background_jobs SET {', '.join(fields)} WHERE request_id = ?",  # noqa: S608
                 values,
             )
 

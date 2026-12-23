@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from security_analyzer.intelligence.intel_artifacts import write_intel_artifacts
-
 import hashlib
 import re
 from datetime import UTC, datetime
@@ -16,10 +14,11 @@ from security_analyzer.core.stage_registry import StageDefinition, StageResult, 
 from security_analyzer.discovery.endpoint_normalizer import EndpointNormalizer
 from security_analyzer.discovery.inventory_store import UnifiedEndpointInventory
 from security_analyzer.intelligence.graphql_analyzer import GraphQlAnalyzer
+from security_analyzer.intelligence.intel_artifacts import write_intel_artifacts
 from security_analyzer.intelligence.js_bundle_analyzer import JsBundleAnalyzer
 from security_analyzer.intelligence.openapi_analyzer import ApiOperationRecord, OpenApiAnalyzer
-from security_analyzer.utils.http_client import ScopedHttpClient
 from security_analyzer.runtime.stage_task_journal import read_jsonl_rows
+from security_analyzer.utils.http_client import ScopedHttpClient
 
 _TEMPLATE_PARAMETER_RE = re.compile(r"\{([^{}]+)\}")
 # The old pattern `id$` matched any name ending in "id" (paid, valid, grid, invalid).
@@ -77,7 +76,7 @@ def _inventory_api_operations(endpoints, scope_engine, *, check_dns: bool) -> li
             continue
         try:
             decision = scope_engine.evaluate_url(url, check_dns=check_dns)
-        except Exception:
+        except Exception:  # noqa: BLE001,S112
             continue
         if not decision.allowed:
             continue
@@ -143,7 +142,7 @@ def _arjun_candidates(operations, inventory, scope_engine, *, check_dns: bool) -
             return
         try:
             decision = scope_engine.evaluate_url(url, check_dns=check_dns)
-        except Exception:
+        except Exception:  # noqa: BLE001
             return
         if not decision.allowed:
             return
@@ -227,7 +226,7 @@ def _run_arjun_parameter_discovery(ctx, stage_def, targets: list[str]) -> dict[s
         client = StageToolClient.from_context(
             ctx, stage_def.stage_id, role=AgentRole.API_SECURITY,
         )
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         result.update(status="failed", reason=f"Scanner gateway unavailable ({type(exc).__name__})")
         return result
 
@@ -353,7 +352,7 @@ def _run_arjun_parameter_discovery(ctx, stage_def, targets: list[str]) -> dict[s
                 decision = ctx.scope_engine.evaluate_url(
                     item_url, check_dns=bool(ctx.config.get("scope", {}).get("check_dns", False)),
                 )
-            except Exception:
+            except Exception:  # noqa: BLE001,S112
                 continue
             if not decision.allowed:
                 continue
@@ -593,7 +592,7 @@ def run_api_js_intelligence(ctx: ExecutionContext, stage_def: StageDefinition) -
                     for resource_id in profile.owned_resource_ids
                     if str(resource_id)
                 )
-        except Exception:
+        except Exception:  # noqa: BLE001
             # The authentication lifecycle reports invalid profiles; discovery remains
             # conservative and uses the generic sample if no valid owned IDs are available.
             owned_ids = []

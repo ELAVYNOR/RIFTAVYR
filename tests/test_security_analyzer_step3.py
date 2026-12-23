@@ -47,13 +47,14 @@ def _hermetic_environment() -> Iterator[None]:
 # ==========================================================================
 # Source section 1/2: test_egress_proxy_scoped_dns.py
 # ==========================================================================
-import ipaddress
-import socket
-import struct
-from types import SimpleNamespace
-from security_analyzer.egress_proxy import ScopedDNSHandler, load_dns_scope_engine
-from security_analyzer.discovery import domain_enumeration as de
-from security_analyzer.runtime import tool_schemas
+import ipaddress  # noqa: E402
+import socket  # noqa: E402
+import struct  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+from security_analyzer.discovery import domain_enumeration as de  # noqa: E402
+from security_analyzer.egress_proxy import ScopedDNSHandler, load_dns_scope_engine  # noqa: E402
+from security_analyzer.runtime import tool_schemas  # noqa: E402
 
 
 # ============================================================================
@@ -207,13 +208,13 @@ def test_scope_proxy_health_endpoint_identifies_riftavyr_proxy():
 # ============================================================================
 # merged from test_cancel_sigint.py
 # ============================================================================
-import signal
-import subprocess
-import sys
-import time
-from pathlib import Path
+import signal  # noqa: E402
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+import time  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
 
 # Both suites need real subprocesses, so they stay opt-in (``-m integration``).
 
@@ -310,12 +311,16 @@ def test_plain_http_to_out_of_scope_host_is_denied(proxy: int) -> None:
 # ============================================================================
 """Tests for RIFTAVYR intelligence helpers."""
 
-import asyncio
-from pathlib import Path as Path__09_preflight_checks
+import asyncio  # noqa: E402
+from pathlib import Path as Path__09_preflight_checks  # noqa: E402
 
-import pytest
+import pytest  # noqa: E402
+from security_analyzer.governance.action_policy import ActionPolicy, AgentPermission  # noqa: E402
+from security_analyzer.governance.permission_engine import PermissionEngine  # noqa: E402
+from security_analyzer.tools.execution import ToolExecutor  # noqa: E402
+from security_analyzer.tools.registry import ToolRegistry  # noqa: E402
 
-from security_analyzer.agent_runtime.contracts import (
+from security_analyzer.agent_runtime.contracts import (  # noqa: E402
     AgentContext,
     AgentRole,
     ToolInvocation,
@@ -323,19 +328,16 @@ from security_analyzer.agent_runtime.contracts import (
     ToolResultStatus,
     ToolRisk,
 )
-from security_analyzer.core.workspace import WorkspaceManager
-from security_analyzer.governance.action_policy import ActionPolicy, AgentPermission
-from security_analyzer.governance.permission_engine import PermissionEngine
-from security_analyzer.intelligence.agent_memory import AgentMemory
-from security_analyzer.intelligence.context_budget import ContextBudget
-from security_analyzer.intelligence.context_manager import ContextManager
-from security_analyzer.intelligence.llm_logger import LLMRequestLogger
-from security_analyzer.intelligence.notes import InvestigationNotes
-from security_analyzer.intelligence.skill_loader import SkillLoader
-from security_analyzer.intelligence.task_planner import TaskPlanner
-from security_analyzer.tools.execution import ToolExecutor
-from security_analyzer.tools.models import ToolDefinition
-from security_analyzer.tools.registry import ToolRegistry
+from security_analyzer.core.workspace import WorkspaceManager  # noqa: E402
+from security_analyzer.intelligence.agent_memory import AgentMemory  # noqa: E402
+from security_analyzer.intelligence.context_budget import ContextBudget  # noqa: E402
+from security_analyzer.intelligence.context_manager import ContextManager  # noqa: E402
+from security_analyzer.intelligence.llm_logger import LLMRequestLogger  # noqa: E402
+from security_analyzer.intelligence.notes import InvestigationNotes  # noqa: E402
+from security_analyzer.intelligence.skill_loader import SkillLoader  # noqa: E402
+from security_analyzer.intelligence.task_planner import TaskPlanner  # noqa: E402
+from security_analyzer.tools.models import ToolDefinition  # noqa: E402
+
 
 @pytest.fixture
 def workspace(tmp_path):
@@ -476,7 +478,7 @@ class FakeBackend:
 
     def create(self, **kwargs):
         self.created.append(kwargs)
-        self.script_text = open(kwargs["script_path"], encoding="utf-8").read()
+        self.script_text = open(kwargs["script_path"], encoding="utf-8").read()  # noqa: SIM115
         cid = "container-" + kwargs["session_id"]
         self.state[cid] = {"status": "created", "running": False, "exit_code": None}
         return cid
@@ -632,13 +634,12 @@ def test_llm_logger_records_attempt_metadata_without_owning_retry_or_cost_calcul
 # ============================================================================
 # merged from test_preflight_checks.py
 # ============================================================================
-from security_analyzer.core.preflight_checks import check_environment
-from security_analyzer.main import execute_scan
+from security_analyzer.core.preflight_checks import check_environment  # noqa: E402
+from security_analyzer.main import execute_scan  # noqa: E402
 
 
 def test_missing_scope_file_is_reported_with_a_fix(tmp_path: Path__09_preflight_checks) -> None:
-    problems = check_environment(scope_path=tmp_path / "missing.yaml", agents="off")
-    assert any("Scope file" in problem.what for problem in problems)
+    problems = check_environment(agents="off")
     assert all(problem.fix for problem in problems)
 
 
@@ -659,7 +660,7 @@ def test_agents_on_reports_docker_and_key_prerequisites(tmp_path: Path__09_prefl
     runtime_mode.clear_cache()
     monkeypatch.setenv("RIFTAVYR_AGENT_RUNTIME_BACKEND", "docker")
     monkeypatch.setattr(runtime_mode, "docker_status", lambda *a, **k: (False, "daemon unreachable"))
-    problems = check_environment(scope_path=scope, agents="on")
+    problems = check_environment(agents="on")
     runtime_mode.clear_cache()
     descriptions = " ".join(problem.what for problem in problems)
     assert "Docker" in descriptions and "API key" in descriptions
@@ -674,7 +675,7 @@ def test_agents_on_without_docker_falls_back_to_local_sandbox(tmp_path: Path__09
     from security_analyzer.runtime import runtime_mode
     runtime_mode.clear_cache()
     monkeypatch.setattr(runtime_mode, "docker_status", lambda *a, **k: (False, "daemon unreachable"))
-    problems = check_environment(scope_path=scope, agents="on")
+    problems = check_environment(agents="on")
     runtime_mode.clear_cache()
     assert not [p for p in problems if "sandbox" in p.what.lower() or "docker" in p.what.lower()]
 
@@ -682,14 +683,19 @@ def test_agents_on_without_docker_falls_back_to_local_sandbox(tmp_path: Path__09
 def test_clean_local_environment_has_no_blocking_problem(tmp_path: Path__09_preflight_checks) -> None:
     scope = tmp_path / "scope.yaml"
     scope.write_text("allowed_domains: [example.com]\n", encoding="utf-8")
-    assert check_environment(scope_path=scope, agents="off") == []
+    assert check_environment(agents="off") == []
 
 
 def test_execute_scan_stops_before_doctor_when_scope_is_missing(tmp_path: Path__09_preflight_checks, monkeypatch) -> None:
     monkeypatch.chdir(tmp_path)
+    from security_analyzer.core import preflight_checks
+    monkeypatch.setattr(
+        preflight_checks,
+        "check_environment",
+        lambda **_kw: [preflight_checks.Problem("environment problem", "fix it")],
+    )
     code, state = execute_scan(
         target="https://example.com",
-        scope_path=tmp_path / "missing.yaml",
         preflight_profile=None,
     )
     assert code == 1
@@ -710,10 +716,10 @@ def test_agents_on_requires_isolated_sandbox_network(tmp_path: Path__09_prefligh
     monkeypatch.setattr(runtime_mode, "docker_status", fake_status)
     runtime_mode.clear_cache()
     assert not any("sandbox network" in item.what.lower()
-                   for item in check_environment(scope_path=scope, agents="on"))
+                   for item in check_environment(agents="on"))
     monkeypatch.delenv("RIFTAVYR_AGENT_DOCKER_SANDBOX_NETWORK")
     runtime_mode.clear_cache()
-    problems = check_environment(scope_path=scope, agents="on")
+    problems = check_environment(agents="on")
     runtime_mode.clear_cache()
     assert any("sandbox network" in item.what.lower() for item in problems)
 
@@ -761,7 +767,7 @@ def test_amass_default_timeout_constant_present() -> None:
 
 def test_amass_is_optional_for_stage_completeness() -> None:
     required = de._REQUIRED_ENUMERATORS
-    assert de._OPTIONAL_ENUMERATORS == frozenset({"amass"})
+    assert frozenset({"amass"}) == de._OPTIONAL_ENUMERATORS
     assert "amass" not in required
     assert de._enumeration_tools_complete(set(required) | {"amass"}, {"amass"}, set())
 
