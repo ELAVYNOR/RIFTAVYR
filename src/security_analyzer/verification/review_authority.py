@@ -69,10 +69,10 @@ def apply_ai_verdict_change(
                 **asdict(change), "applied": False, "reason_rejected": "deterministic check did not agree",
             })
             return finding
-        previous = finding.verdict
+        previous_verdict = finding.verdict
         finding.verdict = Verdict.FALSE_POSITIVE
         finding.metadata.setdefault("review_log", []).append(
-            asdict(change) | {"previous_verdict": previous.value, "applied": True}
+            asdict(change) | {"previous_verdict": previous_verdict.value, "applied": True}
         )
         return finding
 

@@ -68,9 +68,9 @@ class AptPackageManager:
         sudo_path = shutil.which(self.sudo)
         if os.geteuid() != 0 and not sudo_path:
             raise PackageManagerError("APT installation requires root or sudo; no privilege escalation was attempted.")
-        prefix = [] if os.geteuid() == 0 else [sudo_path]
+        prefix = [] if os.geteuid() == 0 else [str(sudo_path)]
         if os.geteuid() != 0:
-            sudo_check = self._run([sudo_path, "-v"], timeout_sec=120)
+            sudo_check = self._run([str(sudo_path), "-v"], timeout_sec=120)
             if sudo_check.returncode:
                 raise PackageManagerError(f"sudo authorization failed: {sudo_check.stderr or sudo_check.stdout}")
         update = self._run([*prefix, apt, "update"], timeout_sec=self.timeout_sec)

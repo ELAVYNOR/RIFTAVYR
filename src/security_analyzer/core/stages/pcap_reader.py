@@ -27,7 +27,8 @@ def _dns_query(payload: bytes) -> str | None:
     flags, qd = struct.unpack(">HH", payload[2:6])
     if flags & 0x8000 or qd < 1:
         return None
-    labels, i = [], 12
+    labels: list[str] = []
+    i = 12
     while i < len(payload) and len(labels) < 32:
         n = payload[i]
         if n == 0:

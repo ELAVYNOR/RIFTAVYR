@@ -95,7 +95,7 @@ def dependencies_for(profile: str) -> tuple[DependencySpec, ...]:
 def apt_packages_for(profile: str) -> list[str]:
     if profile not in PROFILES:
         raise ValueError(f"Unknown profile {profile!r}; choose from {', '.join(PROFILES)}")
-    packages = BASE_APT_PACKAGES
+    packages: tuple[str, ...] = BASE_APT_PACKAGES
     if profile == "full-scanner":
         packages = FULL_SCANNER_APT_PACKAGES
     return list(dict.fromkeys(packages))

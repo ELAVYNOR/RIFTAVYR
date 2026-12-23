@@ -381,7 +381,8 @@ class FindingDeduplicator:
             )
             # Preserve distinct SAST/source findings at separate source locations
             # instead of collapsing them merely because they share an endpoint.
-            source_location = meta.get("source_location") if isinstance(meta.get("source_location"), dict) else {}
+            raw_source = meta.get("source_location")
+            source_location = raw_source if isinstance(raw_source, dict) else {}
             source_path = str(source_location.get("path") or source_location.get("uri") or meta.get("source_path") or "").replace("\\", "/").strip()
             source_line = source_location.get("start_line") or source_location.get("line") or meta.get("line_number") or ""
             if source_path:

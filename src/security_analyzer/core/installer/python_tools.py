@@ -88,8 +88,8 @@ class PythonRuntimeInstaller:
         try:
             import importlib.util
             spec = importlib.util.spec_from_file_location("_riftavyr_clean_generated_metadata", helper)
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
+            module = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
+            spec.loader.exec_module(module)  # type: ignore[union-attr]
             result = module.clean(Path(root), apply=True, build_metadata=False)
             for message in result["refused"]:
                 print(f"WARNING: source metadata cleanup skipped: {message}", file=sys.stderr)

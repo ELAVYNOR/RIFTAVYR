@@ -139,7 +139,7 @@ def build_domain_quality(payload: dict[str, Any]) -> dict[str, Any]:
     tool_ratio = _ratio(len(working), len(attempted))
     resolved_ratio = _ratio(len(resolved), len(hosts), empty=0.0)
     corroborated = _ratio(len(multi), len(hosts), empty=0.0) if len(attempted) > 1 else 1.0
-    block = {
+    block: dict[str, Any] = {
         "host_count": len(hosts),
         "root_domain_count": len(roots),
         "hosts_per_root_domain": dict(sorted(roots.items())),
@@ -191,7 +191,7 @@ def build_dns_quality(payload: dict[str, Any]) -> dict[str, Any]:
     resolve_ratio = _ratio(len(resolved), total, empty=0.0)
     txt_ratio = _ratio(len(txt_checked), total, empty=0.0)
     whois_ratio = _ratio(len(whois_checked), total, empty=0.0)
-    block = {
+    block: dict[str, Any] = {
         "hosts_checked": total,
         "resolved_ratio": resolve_ratio,
         "resolution_failures": len(failed),
@@ -218,12 +218,12 @@ def build_dns_quality(payload: dict[str, Any]) -> dict[str, Any]:
 def build_network_quality(payload: dict[str, Any]) -> dict[str, Any]:
     services = [s for s in _as_list(payload.get("services")) if isinstance(s, dict)]
     outcomes = [o for o in _as_list(payload.get("scanner_outcomes")) if isinstance(o, dict)]
-    ports = Counter()
+    ports: Counter[int] = Counter()
     host_ports: dict[str, set[int]] = {}
     host_sources: dict[str, set[str]] = {}
     for s in services:
         try:
-            port = int(s.get("port"))
+            port = int(s.get("port"))  # type: ignore[arg-type]
         except (TypeError, ValueError):
             continue
         host = str(s.get("hostname") or s.get("address") or "")
@@ -240,7 +240,7 @@ def build_network_quality(payload: dict[str, Any]) -> dict[str, Any]:
     attempted_ratio = _ratio(int(payload.get("scanner_targets_attempted", 0) or 0),
                              int(payload.get("scanner_targets_total", 0) or 0), empty=0.0)
     named_ratio = _ratio(len(services) - len(unknown), len(services), empty=0.0)
-    block = {
+    block: dict[str, Any] = {
         "service_count": len(services),
         "host_count": len(host_ports),
         "top_ports": [{"port": p, "count": n} for p, n in ports.most_common(10)],
@@ -275,7 +275,7 @@ def build_http_quality(payload: dict[str, Any]) -> dict[str, Any]:
     reach_ratio = _ratio(len(reachable), len(probes), empty=0.0)
     tech_ratio = _ratio(sum(1 for p in reachable if _as_list(p.get("technologies"))), len(reachable), empty=0.0)
     ok_ratio = _ratio(classes.get("2xx", 0) + classes.get("3xx", 0), len(reachable), empty=0.0)
-    block = {
+    block: dict[str, Any] = {
         "probe_count": len(probes),
         "reachable_ratio": reach_ratio,
         "status_class_counts": dict(sorted(classes.items())),
@@ -315,7 +315,7 @@ def build_source_quality(payload: dict[str, Any]) -> dict[str, Any]:
     agentic = _as_dict(payload.get("agentic"))
     agentic_status = str(agentic.get("status", "disabled")).lower()
     scanner_ratio = _ratio(len(ran_ok), len(scanners), empty=0.0)
-    block = {
+    block: dict[str, Any] = {
         "scanner_count": len(scanners),
         "scanner_success_ratio": scanner_ratio,
         "scanners_with_errors": sorted(str(s.get("scanner")) for s in scanners if s.get("error_code")),
@@ -366,7 +366,7 @@ def build_auth_quality(payload: dict[str, Any]) -> dict[str, Any]:
             revoked.append(name)
     authed = _count(payload.get("authenticated_identities"))
     auth_ratio = _ratio(authed, configured, empty=0.0) if configured else None
-    block = {
+    block: dict[str, Any] = {
         "total_identities": _count(payload.get("total_identities")) or len(records),
         "configured_identities": configured,
         "authenticated_identities": authed,
@@ -418,7 +418,7 @@ def build_browser_quality(payload: dict[str, Any]) -> dict[str, Any]:
     katana = _as_dict(payload.get("katana"))
     katana_status = str(katana.get("status", "")).lower()
     err_ratio = _ratio(len(nav_errors), len(pages) + len(nav_errors), empty=0.0)
-    block = {
+    block: dict[str, Any] = {
         "pages_visited": len(pages),
         "navigation_error_count": len(nav_errors),
         "navigation_error_ratio": err_ratio,
@@ -472,7 +472,7 @@ def build_directory_quality(payload: dict[str, Any]) -> dict[str, Any]:
     wordlist_score = min(1.0, wordlist / 5000.0)
     host_health = 1.0 - fail_ratio
     tool_ratio = min(1.0, len(tools) / 3.0)
-    block = {
+    block: dict[str, Any] = {
         "path_count": len(rows),
         "status_class_counts": dict(sorted(classes.items())),
         "source_counts": dict(sources),
@@ -515,13 +515,13 @@ def build_packet_quality(payload: dict[str, Any]) -> dict[str, Any]:
         ok = str(tshark.get("status", "")).upper() == "SUCCESS"
         refs = _as_list(tshark.get("output_refs"))
         raw_capture = capture.get("mode") not in (None, "supplied_pcap")
-        block = {
+        block: dict[str, Any] = {
             "analysis_mode": "pcap_tshark" if tshark else mode,
             "capture_source": "riftavyr_raw_capture" if raw_capture else "supplied_pcap",
             "tool_succeeded": ok,
             "output_reference_count": len(refs),
         }
-        score = 50 * ok + 30 * (1 if refs else 0) + 20 * (1 if capture else 0)
+        score: float = 50 * ok + 30 * (1 if refs else 0) + 20 * (1 if capture else 0)
         return _finish(block, score, "50% tshark succeeded + 30% output evidence stored + 20% capture details recorded")
 
     # ---- wire-metadata mode ----
@@ -633,7 +633,7 @@ def build_redirect_quality(payload: dict[str, Any]) -> dict[str, Any]:
     bad_chain = sum(v for k, v in reasons.items() if k not in {"completed", "unknown"}) + len(loops)
     health = _ratio(max(0, traced - bad_chain), traced)
     hygiene = 1.0 if not downgrades else max(0.0, 1 - 0.5 * len(downgrades))
-    block = {
+    block: dict[str, Any] = {
         "chain_count": traced, "unprocessed_chains": unprocessed, "trace_coverage_ratio": coverage,
         "no_redirects_observed": traced == 0,
         "termination_reasons": dict(reasons),
@@ -677,7 +677,7 @@ def build_api_quality(payload: dict[str, Any]) -> dict[str, Any]:
                          for o in unauth if str(o.get("method", "")).upper() in _MUTATING})
     introspection = [str(g.get("url") or g.get("endpoint") or "") for g in gql if g.get("introspection_enabled")]
     flags = {k: bool(payload.get(k)) for k in ("budget_exhausted", "deadline_hit", "inventory_cap_hit")}
-    block = {
+    block: dict[str, Any] = {
         "operation_count": len(ops), "spec_count": len(specs), "graphql_endpoint_count": len(gql),
         "operations_by_source": dict(sources), "operations_by_method": dict(methods),
         "auth_metadata_ratio": _ratio(len(auth_known), len(ops)),
@@ -712,7 +712,7 @@ def build_js_quality(payload: dict[str, Any]) -> dict[str, Any]:
     secrets = sum(len(_as_list(b.get("secret_indicators"))) for b in bundles)
     workers = sum(len(_as_list(b.get("service_worker_registrations"))) for b in bundles)
     large = sorted(str(b.get("url")) for b in bundles if _int(b.get("size_bytes")) > 1_000_000)
-    block = {
+    block: dict[str, Any] = {
         "bundles_analyzed": len(bundles), "bundles_with_routes": len(with_routes),
         "route_extraction_ratio": _ratio(len(with_routes), len(bundles), empty=0.5),
         "total_routes_extracted": _int(payload.get("extracted_routes_count")),
@@ -740,7 +740,7 @@ def build_security_review_quality(payload: dict[str, Any]) -> dict[str, Any]:
     reviewed = _int(payload.get("endpoints_reviewed"))
     unreachable = len(_as_list(payload.get("unreachable_targets")))
     oversize = _int(payload.get("oversize_skipped"))
-    cats = Counter()
+    cats: Counter[str] = Counter()
     for finding in findings:
         cats[str(finding.get("category"))] += _int(finding.get("affected_count")) or 1
     missing = {c: n for c, n in cats.items() if c.startswith("missing_")}
@@ -763,7 +763,7 @@ def build_security_review_quality(payload: dict[str, Any]) -> dict[str, Any]:
     capped = any("capped" in n.lower() or "limit applied" in n.lower() for n in notes)
     attempted = reviewed + unreachable + oversize
     coverage = _ratio(reviewed, attempted, empty=0.0)
-    block = {
+    block: dict[str, Any] = {
         "endpoints_reviewed": reviewed, "unreachable_count": unreachable, "oversize_skipped": oversize,
         "review_coverage_ratio": coverage, "review_capped": capped,
         "finding_group_count": len(findings), "finding_raw_count": raw_count,
@@ -795,14 +795,14 @@ def build_tls_quality(payload: dict[str, Any]) -> dict[str, Any]:
     legacy_origins = sorted({str(f.get("location") or "") for f in findings
                              if str(f.get("category", "")).startswith("tls_legacy")})
     invalid = sorted(str(r.get("url")) for r in done if r.get("certificate_valid") is False)
-    days = [(str(r.get("url")), r.get("days_remaining")) for r in done if isinstance(r.get("days_remaining"), int)]
+    days = [(str(r.get("url")), r["days_remaining"]) for r in done if isinstance(r.get("days_remaining"), int)]
     expiring = sorted(u for u, d in days if 0 <= d <= 30)
     expired = sorted(u for u, d in days if d < 0)
     self_signed = sorted(str(r.get("url")) for r in done if r.get("subject") and r.get("subject") == r.get("issuer"))
     weak_cipher = sorted(str(r.get("url")) for r in done
                          if any(t.lower() in str(r.get("cipher", "")).lower() for t in _WEAK_CIPHER))
     testssl = sum(1 for r in done if r.get("testssl_used"))
-    block = {
+    block: dict[str, Any] = {
         "origins_total": len(results), "origins_inspected": len(done), "handshake_failed": len(failed),
         "inspection_ratio": _ratio(len(done), len(results), empty=0.0),
         "protocol_versions": dict(versions), "modern_protocol_ratio": _ratio(modern, len(done)),
@@ -837,7 +837,7 @@ def build_threat_model_quality(payload: dict[str, Any]) -> dict[str, Any]:
     covered = set(cats)
     top = [{"id": h.get("hypothesis_id"), "category": h.get("category"), "endpoint": h.get("endpoint"),
             "score": h.get("score")} for h in hyps[:10]]
-    block = {
+    block: dict[str, Any] = {
         "hypothesis_count": len(hyps), "entrypoint_count": len(entrypoints),
         "unique_endpoints_with_hypotheses": len(per_ep),
         "hypotheses_by_category": dict(cats), "hypotheses_by_agent": dict(agents),
@@ -867,7 +867,7 @@ def build_nuclei_quality(payload: dict[str, Any]) -> dict[str, Any]:
     stderr_clean = not str(ex.get("stderr_excerpt") or "").strip()
     rich = [f for f in findings if f.get("extracted_results") or f.get("matcher_name")]
     hit_locations = {str(f.get("location")) for f in findings if f.get("location")}
-    block = {
+    block: dict[str, Any] = {
         "targets_scanned": len(targets), "finding_count": len(findings),
         "execution_completed": completed, "execution_problems": problems,
         "stderr_clean": stderr_clean, "rate_limit": ex.get("rate_limit"), "concurrency": ex.get("concurrency"),
@@ -894,7 +894,7 @@ def build_sqlmap_quality(payload: dict[str, Any]) -> dict[str, Any]:
     findings = _dicts(payload.get("findings"))
     summary = _as_dict(payload.get("summary"))
     completed = sum(1 for row in executions if row.get("status") in {"SUCCESS", "FAILED", "TIMEOUT", "UNAVAILABLE", "BLOCKED_BY_POLICY"})
-    block = {
+    block: dict[str, Any] = {
         "candidate_count": len(candidates),
         "execution_count": len(executions),
         "completed_execution_count": completed,
@@ -925,7 +925,7 @@ def build_metasploit_quality(payload: dict[str, Any]) -> dict[str, Any]:
     evidence_backed = sum(1 for row in validations
                           if _as_dict(row.get("supporting_evidence")).get("output_excerpt")
                           or _as_dict(row.get("supporting_evidence")).get("raw_evidence_ref"))
-    block = {
+    block: dict[str, Any] = {
         "candidate_count": len(candidates),
         "eligible_candidate_count": _int(summary.get("eligible")),
         "module_candidate_count": len(_dicts(payload.get("module_candidates"))),
@@ -972,7 +972,7 @@ def build_authz_quality(payload: dict[str, Any]) -> dict[str, Any]:
     errors = _int(s.get("request_errors"))
     attempted = tested * max(1, len(_as_list(payload.get("identities_tested")))) + errors
     incomplete = {k: bool(s.get(k)) for k in ("budget_exhausted", "deadline_hit", "graphql_coverage_incomplete")}
-    block = {
+    block: dict[str, Any] = {
         "identities_tested": len(_as_list(payload.get("identities_tested"))),
         "authenticated_identities": len(authed), "ready_for_horizontal_idor": len(authed) >= 2,
         "endpoint_coverage_ratio": _ratio(tested, total, empty=0.0),
@@ -1008,7 +1008,7 @@ def build_logic_quality(payload: dict[str, Any]) -> dict[str, Any]:
     }
     active = [k for k, v in families.items() if v]
     incomplete = {k: bool(s.get(k)) for k in ("budget_exhausted", "deadline_hit")}
-    block = {
+    block: dict[str, Any] = {
         "eligible_endpoints": eligible, "endpoints_evaluated": evaluated,
         "evaluation_coverage_ratio": _ratio(evaluated, eligible, empty=0.0),
         "response_ratio": _ratio(responded, evaluated, empty=0.0),
@@ -1038,7 +1038,7 @@ def build_correlation_quality(payload: dict[str, Any]) -> dict[str, Any]:
     all_candidates = all(c.get("verified") in (False, None) and "candidate" in str(c.get("status", "candidate"))
                          for c in corr) and payload.get("status", "hypothesis_only") == "hypothesis_only"
     fanout = Counter(f"{c.get('method')} {c.get('route')}" for c in corr)
-    block = {
+    block: dict[str, Any] = {
         "correlation_count": len(corr), "routes_matched": len(routes_matched), "routes_unmatched": len(unmatched),
         "route_match_ratio": _ratio(len(routes_matched), len(routes_matched) + len(unmatched), empty=0.0),
         "correlations_with_source_findings": len(linked),
@@ -1062,7 +1062,7 @@ def build_credential_quality(payload: dict[str, Any]) -> dict[str, Any]:
     summary = _as_dict(payload.get("summary"))
     hashes = _int(summary.get("hashes_submitted"))
     withheld = payload.get("credential_material") == "withheld" and summary.get("recovered_plaintext") == "withheld"
-    block = {
+    block: dict[str, Any] = {
         "tools_run": sorted(tools), "tools_succeeded": ok,
         "tool_success_ratio": _ratio(len(ok), len(tools), empty=0.0),
         "hashes_submitted": hashes, "tool_exit_code": summary.get("tool_exit_code"),
@@ -1095,7 +1095,7 @@ def build_verification_quality(payload: dict[str, Any]) -> dict[str, Any]:
     sev_by_verdict: dict[str, Counter[str]] = {}
     for f in findings:
         sev_by_verdict.setdefault(str(f.get("verdict")), Counter())[str(f.get("severity"))] += 1
-    block = {
+    block: dict[str, Any] = {
         "total_findings": total, "verdicts": dict(verdicts),
         "verification_completed": _int(s.get("verification_completed")),
         "verification_incomplete": _int(s.get("verification_incomplete")),
@@ -1137,7 +1137,7 @@ def build_agent_quality(payload: dict[str, Any]) -> dict[str, Any]:
     done = sum(v for k, v in task_states.items() if k in _DONE)
     stuck = sum(v for k, v in task_states.items() if k in {"PLANNED", "RUNNING", "PENDING", "FAILED"})
     leaked = sum(1 for c in candidates if c.get("verified") is True)
-    block = {
+    block: dict[str, Any] = {
         "status": status, "candidate_count": len(candidates), "task_count": len(tasks),
         "task_states": dict(task_states), "task_completion_ratio": _ratio(done, len(tasks), empty=0.0),
         "tasks_not_finished": stuck,
@@ -1165,7 +1165,7 @@ def build_triage_quality(payload: dict[str, Any]) -> dict[str, Any]:
     rejected = len(_as_list(payload.get("rejected_requests")))
     verdict_rows = _dicts(payload.get("verdicts"))
     total, sent, reviewed = _int(s.get("findings_total")), _int(s.get("findings_sent")), _int(s.get("findings_reviewed"))
-    block = {
+    block: dict[str, Any] = {
         "state": state, "findings_total": total, "findings_sent_to_model": sent, "findings_reviewed": reviewed,
         "input_coverage_ratio": _ratio(sent, total), "review_coverage_ratio": _ratio(reviewed, sent, empty=1.0 if state == "no_findings" else 0.0),
         "rerun_requests": len(reruns), "rerun_outcomes": dict(outcomes), "rejected_rerun_requests": rejected,
@@ -1194,7 +1194,7 @@ def build_remediation_quality(payload: dict[str, Any]) -> dict[str, Any]:
     explained = [r for r in with_patch if str(r.get("fix_explanation") or "").strip()]
     applied = [r for r in rows if r.get("applied_files")]
     changed = sum(len(_as_list(r.get("changed_files"))) for r in with_patch)
-    block = {
+    block: dict[str, Any] = {
         "status": status, "source_available": bool(payload.get("source_available")),
         "eligible": eligible, "staged": staged, "rejected_by_safety_gate": rejected,
         "truncated": _int(s.get("truncated")),
@@ -1233,7 +1233,7 @@ def build_final_review_quality(payload: dict[str, Any]) -> dict[str, Any]:
     has_digest = bool(payload.get("final_digest_sha256")) and bool(payload.get("digest_path"))
     healthy = state not in {"stage_error", "error", "failed"} and not error
     disabled = state in {"disabled", "skipped", "not_configured"}
-    block = {
+    block: dict[str, Any] = {
         "state": state, "error": error[:200], "model_calls": _int(s.get("model_calls")),
         "findings_total": total, "findings_reviewed": reviewed,
         "review_coverage_ratio": _ratio(reviewed, total, empty=1.0 if healthy else 0.0),
@@ -1275,7 +1275,7 @@ def build_report_quality(payload: dict[str, Any]) -> dict[str, Any]:
     enrichment = [correlation_ok, provenance.get("status") != "unavailable", durability.get("status") != "unknown"]
     provenance_ok = [bool(cfg.get("config_hash")), bool(scope.get("fingerprint") or cfg.get("scope_fingerprint")),
                      bool(cfg.get("snapshot_available"))]
-    block = {
+    block: dict[str, Any] = {
         "sections_present": present, "section_completeness_ratio": _ratio(len(present), len(_REPORT_SECTIONS)),
         "report_warning_count": len(warnings), "report_warnings": [str(w)[:160] for w in warnings[:10]],
         "scan_provenance": {"config_hash": provenance_ok[0], "scope_fingerprint": provenance_ok[1],
@@ -1311,7 +1311,7 @@ def build_export_quality(payload: dict[str, Any]) -> dict[str, Any]:
     optional_ok = [n for n in _OPTIONAL_EXPORTS if n in names]
     order = [n for n in names if n in _REQUIRED_EXPORTS]
     expected_order = [n for n in _REQUIRED_EXPORTS if n in order]
-    block = {
+    block: dict[str, Any] = {
         "exports": names, "export_count": len(names),
         "required_formats_produced": required_ok,
         "required_formats_missing": [n for n in _REQUIRED_EXPORTS if n not in names],

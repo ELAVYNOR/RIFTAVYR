@@ -65,15 +65,15 @@ def safe_extract(
         return
     if tarfile.is_tarfile(archive):
         with tarfile.open(archive, "r:*") as bundle:
-            members = bundle.getmembers()
-            if sum(item.size for item in members if item.isfile()) > max_unpacked_bytes:
+            tar_members = bundle.getmembers()
+            if sum(item.size for item in tar_members if item.isfile()) > max_unpacked_bytes:
                 raise ReleaseInstallError("Archive expands beyond the configured size limit.")
-            for member in members:
-                target = (destination / member.name).resolve()
+            for tar_member in tar_members:
+                target = (destination / tar_member.name).resolve()
                 if target != root and root not in target.parents:
                     raise ReleaseInstallError("Archive contains a path traversal entry.")
-                if member.issym() or member.islnk() or member.isdev():
+                if tar_member.issym() or tar_member.islnk() or tar_member.isdev():
                     raise ReleaseInstallError("Archive links and device nodes are not accepted.")
-            bundle.extractall(destination, members=members, filter="data")
+            bundle.extractall(destination, members=tar_members, filter="data")
         return
     raise ReleaseInstallError("Unsupported release archive format.")

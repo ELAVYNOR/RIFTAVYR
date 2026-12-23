@@ -209,7 +209,7 @@ def collect_wire_metadata(ctx, stage_def, cfg: dict[str, Any], *, reason: str = 
             row["http"] = {
                 "status_code": resp.status_code,
                 "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
-                "http_version": {10: "HTTP/1.0", 11: "HTTP/1.1"}.get(version, "unknown"),
+                "http_version": {10: "HTTP/1.0", 11: "HTTP/1.1"}.get(version or 0, "unknown"),
                 "server": (resp.headers.get("Server") or "")[:80],
                 "content_length": len(resp.content or b""),
             }

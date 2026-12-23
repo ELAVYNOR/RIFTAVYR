@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from security_analyzer.agent_runtime.contracts import AgentRole
+from security_analyzer.agent_runtime.contracts import AgentRole  # type: ignore[attr-defined]
 from security_analyzer.core.stage_registry import StageResult, StageStatus
 from security_analyzer.runtime.stage_tool_client import StageToolClient
 

@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import errno
 import os
+import sys
 import time
 from collections.abc import Callable
 from typing import Any, cast
 
 
 def lock_fd(fd: int, *, blocking: bool = True) -> None:
-    if os.name != "nt":
+    if sys.platform != "win32":
         import fcntl
         fcntl.flock(fd, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
         return
@@ -33,7 +34,7 @@ def lock_fd(fd: int, *, blocking: bool = True) -> None:
 
 
 def unlock_fd(fd: int) -> None:
-    if os.name != "nt":
+    if sys.platform != "win32":
         import fcntl
         fcntl.flock(fd, fcntl.LOCK_UN)
         return

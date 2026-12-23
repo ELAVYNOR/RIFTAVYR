@@ -98,7 +98,8 @@ class TargetContext:
             return True, ""
 
         # IPv4-mapped IPv6 literals must inherit the embedded IPv4 restrictions.
-        if getattr(address, "ipv4_mapped", None) is not None and address.ipv4_mapped.is_loopback:
+        mapped = getattr(address, "ipv4_mapped", None)
+        if mapped is not None and mapped.is_loopback:
             return False, f"Loopback address is not permitted: {address}"
 
         for raw_network in self.policy.allowed_cidrs:
@@ -122,7 +123,7 @@ class TargetContext:
             if expanded == decoded:
                 break
             decoded = expanded
-        segments = []
+        segments: list[str] = []
         for segment in decoded.replace("\\", "/").split("/"):
             # Matrix parameters do not change the underlying path segment.
             segment = segment.split(";", 1)[0]

@@ -361,9 +361,9 @@ def run_evidence_verification(
                 )
 
             finding.verdict = outcome.verdict
-            integrity = outcome.evidence_integrity if outcome.evidence_record is not None else False
+            integrity_ok = outcome.evidence_integrity if outcome.evidence_record is not None else False
             finding.confidence, basis = ConfidenceScorer.explain(
-                finding, outcome, evidence_integrity=integrity
+                finding, outcome, evidence_integrity=integrity_ok
             )
             finding.metadata["confidence_basis"] = basis
             finding.metadata["verification"] = {
@@ -532,7 +532,7 @@ def run_evidence_verification(
         )
         registry = getattr(ctx, "endpoint_coverage", None)
         if registry is not None:
-            with contextlib.suppress(IO_ERRORS):
+            with contextlib.suppress(*IO_ERRORS):
                 registry.flush()
     finally:
         store.close()

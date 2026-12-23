@@ -74,7 +74,7 @@ def redact_evidence(value: Any, *, _depth: int = 0) -> Any:
     if _depth > 12:
         return "[MAX_DEPTH]"
     if isinstance(value, dict):
-        result = {}
+        result: dict[str, Any] = {}
         for index, (key, item) in enumerate(value.items()):
             if index >= 500:
                 result["_truncated_fields"] = True
@@ -256,7 +256,7 @@ class UnifiedEvidenceStore:
         evidence_type = str(evidence_type or "").strip().lower()
         if not re.fullmatch(r"[a-z][a-z0-9_.-]{1,79}", evidence_type):
             raise ValueError("evidence_type must be a canonical identifier")
-        producer_id = self._validate_identifier(producer_id, "producer_id")
+        producer_id = self._validate_identifier(producer_id, "producer_id")  # type: ignore[assignment]
         stage_id = self._validate_identifier(stage_id, "stage_id")
         endpoint_id = self._validate_identifier(endpoint_id, "endpoint_id")
         agent_id = self._validate_identifier(agent_id, "agent_id")

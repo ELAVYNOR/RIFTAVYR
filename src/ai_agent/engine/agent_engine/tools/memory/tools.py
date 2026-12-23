@@ -8,6 +8,7 @@ from typing import Any
 
 from agents import RunContextWrapper, function_tool
 
+from ai_agent.engine import host as _engine_host
 from ai_agent.memory.agent_memory import AgentMemory
 
 _MEMORY_LOCK = threading.RLock()
@@ -47,7 +48,7 @@ def _json_list(raw: str, field: str, *, maximum: int) -> list[str]:
 def _validate_evidence_refs(workspace: Any, evidence_refs: list[str]) -> None:
     if not evidence_refs:
         return
-    UnifiedEvidenceStore = _engine_host.load("verification.unified_evidence", "UnifiedEvidenceStore")  # noqa: F821
+    UnifiedEvidenceStore = _engine_host.load("verification.unified_evidence", "UnifiedEvidenceStore")
 
     store = UnifiedEvidenceStore(workspace)
     try:
