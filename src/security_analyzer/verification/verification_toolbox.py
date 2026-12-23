@@ -161,7 +161,7 @@ def authorization_matrix_check(
         )
     resp_as_b = send({**resource_request, "identity": identity_b})
     body = getattr(resp_as_b, "content", b"")
-    marker_seen = bool(expected_owner_marker) and expected_owner_marker.encode() in body
+    marker_seen = expected_owner_marker is not None and bool(expected_owner_marker) and expected_owner_marker.encode() in body
     accessed = 200 <= resp_as_b.status_code < 300 and marker_seen
     return VerificationOutcome(
         result=(VerificationResult.CONFIRMED if accessed else

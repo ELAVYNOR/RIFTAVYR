@@ -15,7 +15,7 @@ import yaml
 
 from ai_agent.config.connection import AI_OPTION_KEYS, resolve_api_key, resolve_connection, validate_ai_options
 from security_analyzer.core import env_loader
-from security_analyzer.core.ai_provider_registry import PROVIDERS as _PROVIDER_SPECS
+from security_analyzer.core.ai_provider_registry import PROVIDERS as _PROVIDER_SPECS  # type: ignore[attr-defined]
 from security_analyzer.core.env_loader import load_env_file
 
 logger = logging.getLogger(__name__)

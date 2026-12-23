@@ -502,7 +502,7 @@ class PipelineOrchestrator:
         its resulting fingerprint happens to match the prior run. The live
         auth-session lifecycle is intentionally excluded from the dirty set.
         """
-        dirty = getattr(self, "_dirty_stages", set())
+        dirty: set[str] = getattr(self, "_dirty_stages", set())
         if any(dependency in dirty for dependency in stage_def.dependencies):
             return False
         if self._can_reuse_completed_stage(stage_def, current_fp):

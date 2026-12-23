@@ -211,7 +211,7 @@ def _direct_tshark_summary(pcap_path, *, via_stdin: bool = False) -> tuple[dict 
                                 stderr=stderr_file, text=False, shell=False,
                                 env=env, cwd=str(tmpd), bufsize=0)
         packets = 0
-        columns = [set() for _ in range(5)]
+        columns: list[set[str]] = [set() for _ in range(5)]
         deadline = time.monotonic() + 90.0  # per-operation hang detection, not a record quota
         assert proc.stdout is not None
         selector = selectors.DefaultSelector()

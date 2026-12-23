@@ -8,7 +8,7 @@ import tempfile
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from security_analyzer.core.exceptions import WorkspaceBoundaryError
 
@@ -171,18 +171,20 @@ class WorkspaceManager:
             self.stage_output_dir(stage_id)
 
     def stage_tool_path(self, stage_id: str, tool: str) -> str:
+        scan_dir = cast(Path, self.scan_dir)
         from security_analyzer.runtime.artifact_bus import safe_tool_name
 
         directory = self.stage_output_dir(stage_id)
-        relative = f"{directory.relative_to(self.scan_dir).as_posix()}/{safe_tool_name(tool)}.json"
-        if (self.scan_dir / relative).is_symlink():
+        relative = f"{directory.relative_to(scan_dir).as_posix()}/{safe_tool_name(tool)}.json"
+        if (scan_dir / relative).is_symlink():
             raise WorkspaceBoundaryError("Stage tool output cannot be a symlink")
         return relative
 
     def stage_final_output_path(self, stage_id: str) -> str:
+        scan_dir = cast(Path, self.scan_dir)
         directory = self.stage_output_dir(stage_id)
-        relative = f"{directory.relative_to(self.scan_dir).as_posix()}/final_output.json"
-        if (self.scan_dir / relative).is_symlink():
+        relative = f"{directory.relative_to(scan_dir).as_posix()}/final_output.json"
+        if (scan_dir / relative).is_symlink():
             raise WorkspaceBoundaryError("Stage final output cannot be a symlink")
         return relative
 
@@ -243,9 +245,10 @@ class WorkspaceManager:
 
     def is_final_txt_path(self, relative_path: str | Path) -> bool:
         """True when the path points inside the output-only TXT report directory."""
+        scan_dir = cast(Path, self.scan_dir)
         target = self.resolve_path(relative_path)
         try:
-            return target.relative_to(self.scan_dir / FINAL_TXT_DIRNAME) is not None
+            return target.relative_to(scan_dir / FINAL_TXT_DIRNAME) is not None
         except ValueError:
             return False
 
@@ -265,6 +268,7 @@ class WorkspaceManager:
 
     def _validate_disposable_relative(self, relative_path: str | Path) -> str:
         """Validate a scan-local disposable path without following its final component."""
+        scan_dir = cast(Path, self.scan_dir)
         raw = str(relative_path).replace("\\", "/")
         parts = tuple(part for part in raw.split("/") if part)
         if not raw or raw.startswith("/") or any(part in {".", ".."} for part in parts):
@@ -273,14 +277,14 @@ class WorkspaceManager:
         if not any(len(parts) > len(prefix) and parts[:len(prefix)] == prefix
                    for prefix in self._DISPOSABLE_PREFIXES):
             raise WorkspaceBoundaryError("Disposable path must be below tmp/ or agent_runtime/tmp/")
-        current = self.scan_dir
+        current = scan_dir
         for part in parts[:-1]:
             current = current / part
             if current.is_symlink():
                 raise WorkspaceBoundaryError("Disposable path cannot contain symlinked parents")
-        candidate = self.scan_dir.joinpath(*parts)
+        candidate = scan_dir.joinpath(*parts)
         try:
-            candidate.parent.resolve(strict=False).relative_to(self.scan_dir.resolve(strict=True))
+            candidate.parent.resolve(strict=False).relative_to(scan_dir.resolve(strict=True))
         except ValueError as exc:
             raise WorkspaceBoundaryError("Disposable path escapes the scan workspace") from exc
         if candidate.is_symlink():

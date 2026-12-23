@@ -66,6 +66,9 @@ jobs:
       - name: Run unit and default regression suite
         if: runner.os == 'Linux'
         run: python -m pytest -q
+      - name: Mypy
+        if: runner.os == 'Linux'
+        run: python -m mypy
       - name: Ruff (advisory until full lint cleanup)
         if: runner.os == 'Linux'
         continue-on-error: true

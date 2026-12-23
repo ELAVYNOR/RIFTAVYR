@@ -14,7 +14,7 @@ from security_analyzer.core.assessment_mode import get_assessment_mode
 from security_analyzer.core.coverage_tracker import CoverageTracker
 from security_analyzer.core.exceptions import ScopeViolationError
 from security_analyzer.core.resource_governor import ResourceGovernor
-from security_analyzer.core.scope_engine import ScopeEngine
+from security_analyzer.core.target_context import TargetContext
 from security_analyzer.core.workspace import WorkspaceManager
 from security_analyzer.deep_checks.response_diff import (
     ResponseFingerprint,
@@ -64,7 +64,7 @@ class DeterministicPocReplayer:
         self,
         *,
         workspace: WorkspaceManager,
-        scope_engine: ScopeEngine,
+        scope_engine: TargetContext,
         coverage: CoverageTracker,
         inventory: UnifiedEndpointInventory,
         auth_manager: AuthManager | None,

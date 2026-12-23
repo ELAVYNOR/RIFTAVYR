@@ -354,7 +354,6 @@ def test_context_manager_includes_shared_memory_and_adaptive_tasks(workspace):
     assert "dyn_123" in snapshot.sections["adaptive_task_state"]
 
 
-@pytest.mark.xfail(strict=True, reason='production defect: tools/memory/tools.py references undefined name _engine_host (NameError)')
 def test_memory_tool_evidence_refs_must_exist_in_same_scan(workspace):
     pytest.importorskip("agents")
     from security_analyzer.agent_engine.tools.memory.tools import _validate_evidence_refs

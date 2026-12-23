@@ -52,7 +52,8 @@ def consistency_checks(finding: dict[str, Any], evidence: list[dict[str, Any]]) 
 
 def evidence_gaps(evidence: dict[str, Any]) -> list[str]:
     missing = [field for field in REQUIRED_EVIDENCE_FIELDS if not evidence.get(field)]
-    metadata = evidence.get("metadata") if isinstance(evidence.get("metadata"), dict) else {}
+    raw_metadata = evidence.get("metadata")
+    metadata = raw_metadata if isinstance(raw_metadata, dict) else {}
     confidence = evidence.get("confidence", metadata.get("confidence"))
     if confidence is None:
         missing.append("confidence")

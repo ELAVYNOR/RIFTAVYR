@@ -213,7 +213,7 @@ def _resolve_ips(hostname: str, port: int, cap: int | None = None) -> list[str]:
         return []
     ips: list[str] = []
     for info in infos:
-        ip = info[4][0]
+        ip = str(info[4][0])
         if ip not in ips:
             ips.append(ip)
     return ips

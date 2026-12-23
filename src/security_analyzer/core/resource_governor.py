@@ -43,6 +43,7 @@ class ResourceGovernor:
     def __init__(self, limits: dict[str, Any] | None = None, *, workspace=None) -> None:
         cfg = limits or {}
         self.workspace = workspace
+        self.raw_sink: Any = None
         self._active_processes: dict[int, dict[str, Any]] = {}
         self.max_requests = cfg.get("max_total_requests")
         if self.max_requests is not None:

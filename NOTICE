@@ -5,8 +5,8 @@ This product includes software derived from an upstream open-source agent
 framework, Copyright 2025 OmniSecure Inc., licensed under the Apache License,
 Version 2.0.
 
-The AI agent engine under src/security_analyzer/agent_engine/ is adapted from
-that upstream project. Every adapted file carries a "Modified by RIFTAVYR
+The AI agent engine under src/security_analyzer/agent_engine/ and
+src/ai_agent/engine/agent_engine/ is adapted from that upstream project. Every adapted file carries a "Modified by RIFTAVYR
 contributors" marker (see scripts/mark_modified.py) and retains the original
 copyright and license terms. RIFTAVYR-original modules (for example
 intelligence/, governance/, verification/, runtime/) are not derived from it.
