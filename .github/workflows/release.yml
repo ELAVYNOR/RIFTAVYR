@@ -29,7 +29,7 @@ jobs:
           PYCODE
       - run: python -m pip install build twine
       - run: python scripts/build_native_package.py --outdir native-dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: native-dist/
