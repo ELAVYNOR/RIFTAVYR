@@ -38,7 +38,7 @@ jobs:
         run: scripts/benchmark_run_all.sh juice-shop http://127.0.0.1:3000 "$MANIFEST" off 3
       - name: Upload benchmark output
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: benchmark-juice-shop
           path: output/bench/
