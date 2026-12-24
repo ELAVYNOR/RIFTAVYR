@@ -9,6 +9,10 @@ concurrency:
 jobs:
   test:
     uses: ./.github/workflows/native-install.yml
+    with:
+      # GitHub often cannot assign a macOS runner, which blocks the release.
+      # macOS is still tested by ci.yml on every push.
+      os: '["ubuntu-latest", "windows-latest"]'
 
   build:
     needs: test
