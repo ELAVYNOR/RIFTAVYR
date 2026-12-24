@@ -13,6 +13,7 @@
 | Know every command and flag, or use CI | [Usage](usage.md) |
 | Edit config, scope, identities or permissions | [Configuration reference](reference.md) |
 | See what each of the 30 stages does | [Stages](stages.md) |
+| See which external tools are used | [Integrated tools](tools.md) |
 | Understand the design | [Architecture](architecture.md) |
 | Understand the safety controls | [Safety](safety.md) |
 | Set up AI, QITO, browser worker, Burp, MCP | [Integrations](integrations.md) |

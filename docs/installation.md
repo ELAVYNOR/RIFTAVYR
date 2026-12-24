@@ -8,7 +8,24 @@ Three supported paths. Pick one.
 | Scanners | in the image | installed by `install.py` | not provisioned |
 | Network isolation | yes | host-dependent | host-dependent |
 
-## Docker
+## Release installer (Docker)
+
+```bash
+curl -fsSL https://github.com/ELAVYNOR/RIFTAVYR/releases/latest/download/install.sh | sh
+```
+
+It verifies the bundle checksum and installs into `~/.riftavyr` (`RIFTAVYR_HOME` changes this). Set `RIFTAVYR_VERSION=v0.2.0` to install a specific release. Running it again upgrades and keeps `.env`, `riftavyr.yaml`, `config/` and `output/`.
+
+## Python package
+
+```bash
+pipx install riftavyr-scanner
+pipx upgrade riftavyr-scanner
+```
+
+External scanners and Chromium are not included.
+
+## Docker from source
 
 ```bash
 git clone https://github.com/ELAVYNOR/RIFTAVYR.git && cd RIFTAVYR
@@ -105,3 +122,19 @@ make update        # scripts/bootstrap.sh update
 ```
 
 Do not publish stale `build/`, `dist/`, `*.state` (for example `ferox-*.state`) or virtual-environment folders; they are excluded by `MANIFEST.in` and should stay out of Git.
+
+## Uninstall
+
+Docker installer. Copy `output/` somewhere safe first if you want to keep reports.
+
+```bash
+cd ~/.riftavyr
+docker compose down --volumes
+cd ~
+rm -f ~/.local/bin/riftavyr      # only if it points into ~/.riftavyr
+sudo rm -rf ~/.riftavyr          # some files belong to the container user
+```
+
+Images remain until you remove them with `docker image rm`.
+
+Python package: `pipx uninstall riftavyr-scanner`. Source install: delete the cloned folder and its `.venv`.

@@ -59,3 +59,25 @@ Edit `docs/*.md` and `mkdocs.yml`. The README and component notes live outside `
 ## Pull requests
 
 Include affected paths, reproduction with synthetic data, expected and observed behaviour. Add one case with missing data and one with a measured zero for reporting changes. Remove credentials and customer data. See [CONTRIBUTING.md](https://github.com/ELAVYNOR/RIFTAVYR/blob/main/CONTRIBUTING.md), the [ledger](implementation_ledger.md) and [versioning](VERSIONING.md).
+
+## Project layout
+
+```text
+.
+├── src/
+│   ├── security_analyzer/   # scanner: core, discovery, scanners, deep_checks, verification,
+│   │                        #   governance, runtime, tools, intelligence, reporting, ci, ui, integrations
+│   ├── ai_agent/            # AI agent engine (API, prompts, skills, sandbox tools)
+│   ├── qito/                # AI transport + token optimisation layer
+│   ├── browser/             # standalone authenticated-browser worker (riftavyr-browser-worker)
+│   ├── frontend/            # loopback dashboard + recorded-run inspector (riftavyr-frontend)
+│   ├── riftavyr_evolution/    # R-AEE: Go + Python self-improvement engine (review-only)
+│   └── riftavyr_local/        # local helpers
+├── riftavyr_audit/            # live and project verifiers (riftavyr-audit)
+├── riftavyr-burp-extension/   # Burp Suite (Montoya API) bridge: [README](riftavyr-burp-extension/README.md)
+├── deploy/                  # Dockerfile, compose overrides, sandbox image, systemd egress units
+├── scripts/                 # bootstrap, installers, docker launcher, ops, benchmarks, checks
+├── config/                  # settings, permissions, scope, auth, wordlists, nuclei templates, SAST rules
+├── tests/                   # pytest suite (+ tests/frontend)
+├── docs/  assets/  docker-compose.yml  action.yml  Makefile  pyproject.toml  install.py
+```

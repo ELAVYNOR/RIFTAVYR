@@ -1,18 +1,27 @@
 # Quickstart
 
-Goal: your first authorised scan in a few minutes. For all install options see [Installation](installation.md).
+Goal: your first authorised scan. All install options are in [Installation](installation.md).
 
 ## 1. Install
 
+Docker (recommended, Linux):
+
 ```bash
-git clone https://github.com/ELAVYNOR/RIFTAVYR.git && cd RIFTAVYR
-sh scripts/bootstrap.sh docker
+curl -fsSL https://github.com/ELAVYNOR/RIFTAVYR/releases/latest/download/install.sh | sh
+cd ~/.riftavyr
 sh scripts/riftavyr-docker.sh doctor
 ```
 
-Native alternative (Kali, Debian, Ubuntu):
+Python package (no external scanners):
 
 ```bash
+pipx install riftavyr-scanner
+```
+
+Native from source (Kali, Debian, Ubuntu):
+
+```bash
+git clone https://github.com/ELAVYNOR/RIFTAVYR.git && cd RIFTAVYR
 python3 -m venv .venv && source .venv/bin/activate
 python install.py
 riftavyr doctor --native --profile full-scanner
@@ -20,7 +29,14 @@ riftavyr doctor --native --profile full-scanner
 
 ## 2. Define scope
 
-Create `config/scope.yaml` (or let `riftavyr-docker.sh init` do it) and list only hosts you may test:
+Run the wizard and confirm that you are authorised to test the target:
+
+```bash
+sh scripts/riftavyr-docker.sh init     # Docker
+riftavyr init                          # native or Python package
+```
+
+It creates the configuration, including `config/scope.yaml`. Check that it lists only hosts you may test:
 
 ```yaml
 allowed_domains: ["example.com"]
@@ -34,7 +50,7 @@ allow_private_ips: false
 ## 3. Scan
 
 ```bash
-riftavyr -u https://example.com/ -s config/scope.yaml --mode quick
+riftavyr -u https://example.com/ --mode quick
 ```
 
 Modes: `quick`, `standard`, `deep`, `diff`. Add `--source ./app` for static analysis, `--auth-profiles config/auth_profiles.yaml` for multi-user IDOR checks, `--agents on` for AI investigation.

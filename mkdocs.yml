@@ -37,6 +37,7 @@ nav:
       - Dashboard: dashboard.md
       - Safety: safety.md
       - Stages: stages.md
+      - Integrated tools: tools.md
   - How RIFTAVYR works:
       - Architecture: architecture.md
       - Integrations: integrations.md

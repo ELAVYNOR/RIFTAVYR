@@ -5,6 +5,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 ## Unreleased
 
 ### Documentation
+- Shortened `README.md` to install, first scan and results; moved the tool list, output layout and project layout into `docs/`.
+- Removed the non-existent `-s/--scope` scan option from the docs and documented `riftavyr init`, updating and uninstalling.
 - Rewrote `README.md` for open-source discovery: features, 30-stage table, install paths, CLI, safety model, CI usage and keywords.
 - Added `docs/installation.md`, `docs/stages.md` (generated from the stage registry), `docs/safety.md` and `docs/dashboard.md`; added `CONTRIBUTING.md` and `SECURITY.md`.
 - Rewrote `docs/usage.md`, `docs/reference.md`, `docs/architecture.md` and `docs/integrations.md` around the real CLI, configuration files and package layout.

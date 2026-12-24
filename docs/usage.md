@@ -5,7 +5,7 @@
 ```bash
 riftavyr -u https://example.com/
 riftavyr /u https://example.com/                      # scan + post-run verification
-riftavyr -u https://example.com/ -s config/scope.yaml --mode standard
+riftavyr -u https://example.com/ --mode standard
 riftavyr -u https://example.com/ --source ./app --agents on --auth-profiles config/auth_profiles.yaml
 riftavyr -u https://example.com/ --apk app.apk --pcap capture.pcap --fix
 ```
@@ -14,6 +14,8 @@ riftavyr -u https://example.com/ --apk app.apk --pcap capture.pcap --fix
 
 | Command | Purpose |
 |---|---|
+| `riftavyr init` | Create the scope and config files for an authorised target |
+| `riftavyr view` | Open the agent dashboard for a scan |
 | `riftavyr stages` | List stages and dependencies |
 | `riftavyr doctor` | Check tools and environment (`--native`, `--profile`, `--fix`, `--dry-run`) |
 | `riftavyr status --scan-id ID` | Progress and coverage |
@@ -33,7 +35,24 @@ riftavyr -u https://example.com/ --apk app.apk --pcap capture.pcap --fix
 
 ## Options
 
-`-u/--target`, `-s/--scope`, `--mode quick|standard|deep|diff`, `--source`, `--apk`, `--pcap`, `--hash-inventory`, `--agents on|off|auto`, `--fix/--no-fix`, `--auth-profiles`, `--baseline`, `--output-root`, `--settings`, `--preflight off|core-only|browser-enabled|full-scanner`, `--ui auto|tui|plain|off`, `-n`, `--strict`, `--audit-level strict|standard`, `--fail-on`, `--fail-on-include`, `--allow-partial`, `--scope-mode auto|diff|full`, `--diff-base REF`.
+`-u/--target`, `--mode quick|standard|deep|diff`, `--source`, `--apk`, `--pcap`, `--hash-inventory`, `--agents on|off|auto`, `--fix/--no-fix`, `--auth-profiles`, `--baseline`, `--output-root`, `--settings`, `--preflight off|core-only|browser-enabled|full-scanner`, `--ui auto|tui|plain|off`, `-n`, `--strict`, `--audit-level strict|standard`, `--fail-on`, `--fail-on-include`, `--allow-partial`, `--scope-mode auto|diff|full`, `--diff-base REF`.
+
+A scan has no scope-file option. It uses the configuration in the folder you run it from; create it with `riftavyr init`. Only `riftavyr agent` takes `--scope FILE`.
+
+## Output
+
+```text
+output/<scan_id>/
+├── stages/NN_<name>/          # final_output.json + per-tool JSON per stage
+├── inventory/  evidence/      # canonical endpoint inventory, SHA-256 evidence index
+├── reports/
+│   ├── security_report.json   # canonical
+│   ├── security_report.md / .html / .pdf / .sarif.json
+│   ├── coverage_summary.json  export_manifest.json
+├── final_outputtxt/stage_NN/stage_NN.txt   # human-readable per-stage text (output only)
+├── logs/execution.jsonl
+└── scan_state.json  scope_snapshot.json  coverage_summary.json
+```
 
 ## Exit codes
 
