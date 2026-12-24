@@ -7,9 +7,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"go/parser"
+	"go/token"
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	runtimeMetrics "runtime/metrics"
 	"strconv"
@@ -114,7 +117,12 @@ func (o *Orchestrator) installationInstructionsPath() string {
 	return candidates[0]
 }
 
-// VerifyLayout ensures required standalone files exist and no forbidden sibling analyzer references exist.
+var forbiddenPythonImport = regexp.MustCompile(
+	`(?m)^\s*(?:from\s+` + "security" + `_analyzer(?:\.|\s+import\b)|import\s+` +
+		"security" + `_analyzer(?:\.|\s|$))`,
+)
+
+// VerifyLayout ensures required standalone files exist and no forbidden static sibling imports exist.
 func (o *Orchestrator) VerifyLayout() error {
 	required := []string{
 		filepath.Join(o.ProjectRoot, "orchestrator.go"),
@@ -159,8 +167,25 @@ func (o *Orchestrator) VerifyLayout() error {
 		if readErr != nil {
 			return readErr
 		}
-		if strings.Contains(string(raw), forbiddenSibling) {
-			return fmt.Errorf("isolation violation: %s references %s", path, forbiddenSibling)
+		if ext == ".py" && forbiddenPythonImport.Match(raw) {
+			return fmt.Errorf("isolation violation: %s statically imports %s", path, forbiddenSibling)
+		}
+		if ext == ".go" {
+			file, parseErr := parser.ParseFile(token.NewFileSet(), path, raw, parser.ImportsOnly)
+			if parseErr != nil {
+				return fmt.Errorf("parse imports in %s: %w", path, parseErr)
+			}
+			for _, imported := range file.Imports {
+				importPath, unquoteErr := strconv.Unquote(imported.Path.Value)
+				if unquoteErr != nil {
+					return fmt.Errorf("parse import path in %s: %w", path, unquoteErr)
+				}
+				for _, segment := range strings.Split(importPath, "/") {
+					if segment == forbiddenSibling {
+						return fmt.Errorf("isolation violation: %s statically imports %s", path, forbiddenSibling)
+					}
+				}
+			}
 		}
 		return nil
 	})

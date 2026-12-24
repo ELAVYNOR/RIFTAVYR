@@ -75,9 +75,14 @@ class DeploymentTests(unittest.TestCase):
         release = read(".github/workflows/release.yml")
         self.assertEqual(release.count("file: deploy/Dockerfile"), 4)
         self.assertLess(release.index("trivy-action"), release.index("push: true"))
+        self.assertEqual(release.count("skip-dirs: /opt/nuclei-templates"), 2)
         self.assertIn("riftavyr.yaml", release)
         self.assertNotIn("riftavyr_evolution", read("docker-compose.yml"))
         self.assertIn("COPY src/riftavyr_evolution/ /app/src/riftavyr_evolution/", read("deploy/Dockerfile"))
+        dockerfile = read("deploy/Dockerfile")
+        self.assertIn("FROM --platform=$BUILDPLATFORM golang:1.26-bookworm AS tools-patched", dockerfile)
+        for tool in ("nuclei", "subfinder", "httpx", "ffuf", "gau", "amass", "assetfinder", "waybackurls"):
+            self.assertIn(f"COPY --from=tools-patched /out/bin/{tool} /usr/local/bin/{tool}", dockerfile)
         for name in ("scripts/install.sh", "scripts/bootstrap.sh", "scripts/docker-common.sh", ".env.example"):
             self.assertIn(name, release)
             self.assertTrue((ROOT / name).is_file())

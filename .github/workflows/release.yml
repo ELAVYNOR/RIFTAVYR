@@ -86,6 +86,8 @@ jobs:
           ignore-unfixed: true
           vuln-type: os,library
           severity: CRITICAL
+          # Secret-detection patterns in the templates match themselves.
+          skip-dirs: /opt/nuclei-templates
       - name: Scan slim image for critical vulnerabilities
         uses: aquasecurity/trivy-action@v0.35.0
         with:
@@ -95,6 +97,8 @@ jobs:
           ignore-unfixed: true
           vuln-type: os,library
           severity: CRITICAL
+          # Secret-detection patterns in the templates match themselves.
+          skip-dirs: /opt/nuclei-templates
 
       - uses: docker/build-push-action@v6
         with:

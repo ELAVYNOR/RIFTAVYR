@@ -207,6 +207,33 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 # none of these are the final image).
 # ============================================================
 
+# --- Rebuilt scanner tools (current Go toolchain) ----------------------------
+# Rebuild these tools with current module dependencies to avoid known critical
+# CVEs in the upstream release binaries. Cross-compiling on the build host keeps
+# arm64 builds independent of emulation.
+FROM --platform=$BUILDPLATFORM golang:1.26-bookworm AS tools-patched
+COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
+ARG TARGETARCH
+ENV CGO_ENABLED=0 GOOS=linux GOTOOLCHAIN=auto
+
+# Usage: gobuild <name> <package@version> [module@fixed-version ...]
+RUN printf '%s\n' '#!/bin/sh' 'set -eu' 'name=$1; pkg=$2; shift 2' \
+      'work=$(mktemp -d); cd "$work"; go mod init build' \
+      'rv-retry 4 20 go get "$pkg" "$@"' \
+      'GOARCH="$TARGETARCH" go build -trimpath -ldflags="-s -w" -o "/out/bin/$name" "${pkg%@*}"' \
+      > /usr/local/bin/gobuild && chmod 0755 /usr/local/bin/gobuild && mkdir -p /out/bin
+
+RUN gobuild assetfinder github.com/tomnomnom/assetfinder@v0.1.1
+RUN gobuild waybackurls github.com/tomnomnom/waybackurls@v0.1.0
+RUN gobuild ffuf github.com/ffuf/ffuf/v2@v2.1.0
+RUN gobuild gau github.com/lc/gau/v2/cmd/gau@v2.2.4
+RUN gobuild subfinder github.com/projectdiscovery/subfinder/v2/cmd/subfinder@v2.6.7
+RUN gobuild httpx github.com/projectdiscovery/httpx/cmd/httpx@v1.6.9
+RUN gobuild amass github.com/owasp-amass/amass/v4/cmd/amass@v4.2.0 \
+      github.com/jackc/pgx/v5@v5.9.0
+RUN gobuild nuclei github.com/projectdiscovery/nuclei/v3/cmd/nuclei@v3.3.7 \
+      github.com/getkin/kin-openapi@v0.144.0 github.com/go-git/go-git/v5@v5.13.0
+
 # --- Go tools (Go 1.24 toolchain) --------------------------------------------
 FROM golang:1.24-bookworm AS tools-go
 COPY --from=net-helpers /usr/local/bin/ /usr/local/bin/
@@ -460,15 +487,15 @@ COPY --from=builder /opt/bbot-venv /opt/bbot-venv
 COPY --from=builder /opt/testssl /opt/testssl
 COPY --from=builder --chown=scanner:scanner /opt/nuclei-templates /opt/nuclei-templates
 
-COPY --from=builder /usr/local/bin/nuclei /usr/local/bin/nuclei
-COPY --from=builder /usr/local/bin/subfinder /usr/local/bin/subfinder
-COPY --from=builder /usr/local/bin/httpx /usr/local/bin/httpx
-COPY --from=builder /usr/local/bin/ffuf /usr/local/bin/ffuf
-COPY --from=builder /usr/local/bin/gau /usr/local/bin/gau
+COPY --from=tools-patched /out/bin/nuclei /usr/local/bin/nuclei
+COPY --from=tools-patched /out/bin/subfinder /usr/local/bin/subfinder
+COPY --from=tools-patched /out/bin/httpx /usr/local/bin/httpx
+COPY --from=tools-patched /out/bin/ffuf /usr/local/bin/ffuf
+COPY --from=tools-patched /out/bin/gau /usr/local/bin/gau
 COPY --from=builder /usr/local/bin/feroxbuster /usr/local/bin/feroxbuster
-COPY --from=builder /usr/local/bin/amass /usr/local/bin/amass
-COPY --from=builder /usr/local/bin/assetfinder /usr/local/bin/assetfinder
-COPY --from=builder /usr/local/bin/waybackurls /usr/local/bin/waybackurls
+COPY --from=tools-patched /out/bin/amass /usr/local/bin/amass
+COPY --from=tools-patched /out/bin/assetfinder /usr/local/bin/assetfinder
+COPY --from=tools-patched /out/bin/waybackurls /usr/local/bin/waybackurls
 COPY --from=builder /usr/local/bin/findomain /usr/local/bin/findomain
 COPY --from=builder /usr/local/bin/hurl /usr/local/bin/hurl
 

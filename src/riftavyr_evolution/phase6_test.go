@@ -183,11 +183,26 @@ func TestPhase6StandaloneArchiveFindsPackagedInstallationInstructions(t *testing
 	if err := os.Remove(filepath.Join(repoRoot, "INSTALLATION.txt")); err != nil {
 		t.Fatalf("remove repository-level installation file: %v", err)
 	}
+
 	if err := os.WriteFile(filepath.Join(root, "INSTALLATION.txt"), []byte("standalone package instructions\\n"), 0600); err != nil {
 		t.Fatalf("write packaged installation file: %v", err)
 	}
 	controller := NewOrchestrator(root, "python3", io.Discard)
 	if err := controller.VerifyLayout(); err != nil {
 		t.Fatalf("standalone archive layout should validate using its packaged installation file: %v", err)
+	}
+}
+
+func TestVerifyLayoutRejectsStaticAnalyzerImports(t *testing.T) {
+	root := setupTestProject(t)
+	source := []byte("from security_analyzer.ai import gateway\n")
+	path := filepath.Join(root, "python", "forbidden_import.py")
+	if err := os.WriteFile(path, source, 0600); err != nil {
+		t.Fatalf("write forbidden import: %v", err)
+	}
+
+	err := NewOrchestrator(root, "python3", io.Discard).VerifyLayout()
+	if err == nil || !strings.Contains(err.Error(), "statically imports") {
+		t.Fatalf("expected static analyzer import to be rejected, got %v", err)
 	}
 }
