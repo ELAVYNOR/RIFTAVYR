@@ -1,0 +1,5 @@
+# kin-openapi 0.126.0 inside nuclei 3.3.7. The flaw is in ValidationHandler.Load(),
+# HTTP server middleware that nuclei does not call. 0.144.0 does not compile with
+# nuclei 3.3.7. Remove this when nuclei is upgraded.
+GHSA-r277-6w6q-xmqw
+CVE-2026-73501

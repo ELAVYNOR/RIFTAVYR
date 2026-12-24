@@ -232,7 +232,7 @@ RUN gobuild httpx github.com/projectdiscovery/httpx/cmd/httpx@v1.6.9
 RUN gobuild amass github.com/owasp-amass/amass/v4/cmd/amass@v4.2.0 \
       github.com/jackc/pgx/v5@v5.9.0
 RUN gobuild nuclei github.com/projectdiscovery/nuclei/v3/cmd/nuclei@v3.3.7 \
-      github.com/getkin/kin-openapi@v0.144.0 github.com/go-git/go-git/v5@v5.13.0
+      github.com/go-git/go-git/v5@v5.13.0
 
 # --- Go tools (Go 1.24 toolchain) --------------------------------------------
 FROM golang:1.24-bookworm AS tools-go
