@@ -61,7 +61,7 @@ reporting = [
     "weasyprint>=62.0",
 ]
 agent = [
-    "openai-agents[litellm]>=0.19.0,<0.20",
+    "openai-agents[litellm]>=0.19.0,<0.28",
     "openai>=2.45.0,<3",
     # Exclude the compromised 1.107.0 release reported on 2026-10-21.
     "litellm>=1.101.0,!=1.107.0",
@@ -84,7 +84,7 @@ agent = [
 dev = [
     "pytest>=8.0.0",
     # central AI Agent engine runtime (imported by ai_agent.engine); required to run the AI test suites
-    "openai-agents[litellm]>=0.19.0,<0.20",
+    "openai-agents[litellm]>=0.19.0,<0.28",
     "pydantic>=2.11.3",
     "httpx>=0.27",
     "setuptools>=77.0",
