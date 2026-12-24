@@ -219,7 +219,7 @@ def main() -> int:
                 })
     manifest_cases.sort(key=lambda c: c["case_id"])
     manifest = {
-        "benchmark_id": "q-aee-real-v1", "version": "1.0.0", "seed": SEED, "cases": manifest_cases,
+        "benchmark_id": "r-aee-real-v1", "version": "1.0.0", "seed": SEED, "cases": manifest_cases,
         "cases_hash": sha256_bytes(dump(manifest_cases)),
     }
     MANIFEST_PATH.write_bytes(dump(manifest))

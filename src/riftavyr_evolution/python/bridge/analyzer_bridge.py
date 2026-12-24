@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scope-limited bridge between Q-AEE and the analyzer. It never imports the analyzer.
+"""Scope-limited bridge between R-AEE and the analyzer. It never imports the analyzer.
 
 config/bridge.json keys: analyzer_dir, scan_command, artifact_dir, evidence_dir, and allowed_targets.
 Commands:
@@ -107,7 +107,7 @@ def apply_artifacts(
         raise ValueError(f"unknown artifact names: {sorted(unknown)}")
     verify_approval(approved, approval, approvals_dir)
     analyzer_path = Path(cfg["analyzer_path"]).resolve()
-    artifact_dir = cfg.get("artifact_dir", "qaee_artifacts")
+    artifact_dir = cfg.get("artifact_dir", "raee_artifacts")
     if not isinstance(artifact_dir, str) or not artifact_dir:
         raise ValueError("artifact_dir must be a non-empty relative path")
     out = (analyzer_path / artifact_dir).resolve()
@@ -183,7 +183,7 @@ def status(cfg: dict | None = None) -> dict:
         "analyzer_runnable": runnable,
         "analyzer_problem": reason,
         "scan_command": cfg["scan_command"],
-        "artifact_dir": cfg.get("artifact_dir", "qaee_artifacts"),
+        "artifact_dir": cfg.get("artifact_dir", "raee_artifacts"),
         "allowed_targets": list(cfg.get("allowed_targets", [])),
         "target_policy": "exact_allowlist",
     }

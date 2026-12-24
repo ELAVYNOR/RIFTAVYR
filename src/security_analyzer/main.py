@@ -4,6 +4,7 @@ import importlib.util
 import logging
 import os
 import shutil
+import sys
 from pathlib import Path
 from typing import Any, Callable
 
@@ -618,6 +619,18 @@ def status_to_exit_code(status: StageStatus) -> int:
     return 1
 
 
+def _report_missing_tools(report: dict[str, Any]) -> None:
+    """List what the scan will run without. Never stops the scan."""
+    if report.get("ready", False):
+        return
+    missing = sorted({
+        str(item) for key in ("missing_required", "missing_optional", "missing_preflight_assets")
+        for item in report.get(key, [])
+    })
+    detail = ", ".join(missing) if missing else "see 'riftavyr doctor'"
+    print(f"[riftavyr] Missing tools, related stages will be partial or skipped: {detail}", file=sys.stderr)
+
+
 def execute_scan(
     *,
     target: str,
@@ -649,7 +662,9 @@ def execute_scan(
         )
         if problems:
             return 1, {"error": "Environment check failed:\n" + format_problems(problems)}
-        if preflight_profile:
+        if preflight_profile == "auto":
+            _report_missing_tools(run_doctor(profile="full-scanner", settings_path=settings_path))
+        elif preflight_profile:
             doctor_report = run_doctor(profile=preflight_profile, settings_path=settings_path)
             if not doctor_report.get("ready", False):
                 return 1, {

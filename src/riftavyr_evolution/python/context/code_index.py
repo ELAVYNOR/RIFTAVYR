@@ -91,7 +91,7 @@ def _go_file(source: str) -> dict[str, Any]:
 def _go_ast_tool(root: Path) -> dict[str, dict[str, Any]] | None:
     from runtime_paths import runtime_file
 
-    binary = runtime_file(root / "bin" / "qaee-index")
+    binary = runtime_file(root / "bin" / "raee-index")
     if not binary.is_file():
         return None
     try:

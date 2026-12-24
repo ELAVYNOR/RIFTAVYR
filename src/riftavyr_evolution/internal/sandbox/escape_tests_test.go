@@ -17,7 +17,7 @@ func run(t *testing.T, spec Spec) *Result {
 }
 
 func TestRunsAndCleansScratch(t *testing.T) {
-	result := run(t, Spec{Cmd: "sh", Args: []string{"-c", "echo hi > $QAEE_SCRATCH/f; cat $QAEE_SCRATCH/f"}})
+	result := run(t, Spec{Cmd: "sh", Args: []string{"-c", "echo hi > $RAEE_SCRATCH/f; cat $RAEE_SCRATCH/f"}})
 	if result.ExitCode != 0 || strings.TrimSpace(result.Stdout) != "hi" || !result.ScratchGone {
 		t.Fatalf("unexpected result %+v", result)
 	}
@@ -32,7 +32,7 @@ func TestTimeoutKillsInfiniteLoopAndChildren(t *testing.T) {
 }
 
 func TestEnvironmentIsNotLeaked(t *testing.T) {
-	t.Setenv("QAEE_SECRET_TOKEN", "leak-me")
+	t.Setenv("RAEE_SECRET_TOKEN", "leak-me")
 	result := run(t, Spec{Cmd: "sh", Args: []string{"-c", "env"}})
 	if strings.Contains(result.Stdout, "leak-me") {
 		t.Fatal("parent environment leaked into the sandbox")
@@ -64,7 +64,7 @@ func TestCPULimitStopsBusyLoop(t *testing.T) {
 }
 
 func TestFileSizeLimit(t *testing.T) {
-	result := run(t, Spec{Cmd: "sh", Args: []string{"-c", "dd if=/dev/zero of=$QAEE_SCRATCH/big bs=1M count=20 2>/dev/null"}, MaxFileBytes: 1 << 20})
+	result := run(t, Spec{Cmd: "sh", Args: []string{"-c", "dd if=/dev/zero of=$RAEE_SCRATCH/big bs=1M count=20 2>/dev/null"}, MaxFileBytes: 1 << 20})
 	if result.ExitCode == 0 {
 		t.Fatal("file size limit not applied")
 	}

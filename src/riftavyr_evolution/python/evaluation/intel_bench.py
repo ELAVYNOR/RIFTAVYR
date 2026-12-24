@@ -131,7 +131,7 @@ def retrieval_quality(root: Path) -> dict[str, Any]:
 def run(root: Path) -> dict[str, Any]:
     manifest = load_manifest(root)
     report = {
-        "report_type": "q-aee-intelligence-bench-v1", "corpus_hash": manifest["cases_hash"],
+        "report_type": "r-aee-intelligence-bench-v1", "corpus_hash": manifest["cases_hash"],
         "root_cause_train": root_cause_accuracy(root, "train"), "root_cause_holdout": root_cause_accuracy(root, "holdout"),
         "hallucination": hallucination_rate(root), "consistency": consistency(root), "retrieval": retrieval_quality(root),
     }

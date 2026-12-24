@@ -1,4 +1,4 @@
-// Command qaee-baseline runs the Step 1 Python baseline under the real profiler and
+// Command raee-baseline runs the Step 1 Python baseline under the real profiler and
 // embeds the measured worker resource usage into the baseline report.
 package main
 

@@ -22,7 +22,7 @@ State and stage inputs are tracked. On resume the orchestrator checks interrupte
 | `qito` | AI transport, compression and accounting |
 | `browser` | Standalone authenticated browser worker |
 | `frontend` | Loopback dashboard and recorded-run reader |
-| `riftavyr_evolution` | Q-AEE self-improvement engine (Go + Python) |
+| `riftavyr_evolution` | R-AEE self-improvement engine (Go + Python) |
 | `riftavyr_local` | Local helpers |
 
 Outside `src/`: `riftavyr_audit` (verifiers), `riftavyr-burp-extension` (Java), `deploy`, `scripts`, `config`.

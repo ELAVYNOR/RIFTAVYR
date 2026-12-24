@@ -86,5 +86,5 @@ def assess(root: Path, index: dict[str, Any], analyses: list[dict[str, Any]], me
     for c in caps:
         counts[c["status"]] = counts.get(c["status"], 0) + 1
     found = find_opportunities(root, index, caps, analyses, memory)
-    return {"report_type": "q-aee-self-assessment-v1", "index_hash": index["root_hash"], "capabilities": caps, "status_counts": dict(sorted(counts.items())),
+    return {"report_type": "r-aee-self-assessment-v1", "index_hash": index["root_hash"], "capabilities": caps, "status_counts": dict(sorted(counts.items())),
             "disconnected": disconnected(index), **found}

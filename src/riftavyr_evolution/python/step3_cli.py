@@ -31,7 +31,7 @@ def main() -> int:
     main_db = runtime_file(args.db) if args.db else state / contract["db_filename"]
     intel_db = state / "intelligence.db"
     if args.command == "evolve":
-        out = evolve(root, main_db, intel_db, set(json.loads(args.failed)), root / "bin" / "qaee-guard")
+        out = evolve(root, main_db, intel_db, set(json.loads(args.failed)), root / "bin" / "raee-guard")
     elif args.command == "evolve-history":
         ledger = Ledger(intel_db)
         out = {"candidate": ledger.get(args.query)} if args.query else {"candidates": ledger.history()}

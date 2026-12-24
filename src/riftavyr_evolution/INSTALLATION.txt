@@ -1,4 +1,4 @@
-RIFTAVYR AUTONOMOUS EVOLUTION ENGINE (Q-AEE)
+RIFTAVYR AUTONOMOUS EVOLUTION ENGINE (R-AEE)
 ==========================================
 
 Supported baseline
@@ -70,4 +70,4 @@ Executable-code promotion is intentionally disabled until a separately verified
 strong sandbox exists. A subprocess alone is not treated as a security sandbox.
 Performance reports must distinguish measured values from unavailable metrics.
 The existing security analyzer is outside this project and is never imported,
-modified, or invoked by Q-AEE.
+modified, or invoked by R-AEE.

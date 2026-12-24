@@ -59,7 +59,7 @@ def build_plan(root: Path, assessment: dict[str, Any], analyses: list[dict[str, 
             "trace": {"evidence": opp["evidence"], "analysis_ids": [a["analysis_id"] for a in analyses if a["analysis_id"] in opp["evidence"]],
                       "root_cause_ids": sorted({r for a in analyses if a["analysis_id"] in opp["evidence"] for r in a["root_cause_ids"]})[:50]},
         })
-    plan: dict[str, Any] = {"plan_type": "q-aee-improvement-plan-v1", "index_hash": assessment["index_hash"], "items": items,
+    plan: dict[str, Any] = {"plan_type": "r-aee-improvement-plan-v1", "index_hash": assessment["index_hash"], "items": items,
                             "excluded_hypotheses": sorted(failed_ids | rejected), "deferred": [o["opportunity_id"] for o in assessment["deferred_high_uncertainty"]]}
     plan["review"] = _review(router, items) if router else {"status": "skipped"}
     plan["plan_id"] = "plan_" + hashlib.sha256(json.dumps({k: v for k, v in plan.items() if k != "review"}, sort_keys=True).encode()).hexdigest()[:16]

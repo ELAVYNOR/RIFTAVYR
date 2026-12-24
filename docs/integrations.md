@@ -51,4 +51,4 @@ Wait for the terminal result of a stream. When a transport reports no token coun
 
 ## Evolution
 
-The optional Q-AEE component consumes verified results; see [Evolution](evolution.md).
+The optional R-AEE component consumes verified results; see [Evolution](evolution.md).

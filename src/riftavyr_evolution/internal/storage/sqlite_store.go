@@ -1444,7 +1444,7 @@ func (s *Store) Backup(ctx context.Context, destPath string) error {
 	return nil
 }
 
-// verifySQLiteSnapshot validates an existing Q-AEE database without migrations or writes.
+// verifySQLiteSnapshot validates an existing R-AEE database without migrations or writes.
 func verifySQLiteSnapshot(ctx context.Context, path string) error {
 	uri := (&url.URL{Scheme: "file", Path: path}).String() + "?mode=ro"
 	db, err := sql.Open("sqlite", uri)
@@ -1532,7 +1532,7 @@ func Restore(ctx context.Context, backupPath, targetDBPath string) error {
 		return fmt.Errorf("inspect backup migration metadata: %w", err)
 	}
 	if migrationTable != 1 {
-		return errors.New("backup does not contain the Q-AEE schema_migrations table")
+		return errors.New("backup does not contain the R-AEE schema_migrations table")
 	}
 	var schemaVersion int
 	if err := roDB.QueryRowContext(ctx, `SELECT COALESCE(MAX(version), 0) FROM schema_migrations`).Scan(&schemaVersion); err != nil {
@@ -1553,7 +1553,7 @@ func Restore(ctx context.Context, backupPath, targetDBPath string) error {
 		return fmt.Errorf("open backup: %w", err)
 	}
 	defer src.Close()
-	tmp, err := os.CreateTemp(filepath.Dir(targetAbs), ".q-aee-restore-*.tmp")
+	tmp, err := os.CreateTemp(filepath.Dir(targetAbs), ".r-aee-restore-*.tmp")
 	if err != nil {
 		return fmt.Errorf("create staged restore: %w", err)
 	}

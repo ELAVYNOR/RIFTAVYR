@@ -2,17 +2,17 @@
 
 # ============================================================
 # NETWORK-RESILIENCE HELPERS (shared by every stage below)
-# qv-retry <tries> <sleep> cmd...   re-run a flaky command
-# qv-fetch <url> <file>             curl with retries + stall detection
-# qv-clone <url> <dir> [branch]     shallow git clone, retried from clean
+# rv-retry <tries> <sleep> cmd...   re-run a flaky command
+# rv-fetch <url> <file>             curl with retries + stall detection
+# rv-clone <url> <dir> [branch]     shallow git clone, retried from clean
 # ============================================================
 FROM scratch AS net-helpers
 
-COPY --chmod=0755 deploy/build-support/qv-retry /usr/local/bin/qv-retry
+COPY --chmod=0755 deploy/build-support/rv-retry /usr/local/bin/rv-retry
 
-COPY --chmod=0755 deploy/build-support/qv-fetch /usr/local/bin/qv-fetch
+COPY --chmod=0755 deploy/build-support/rv-fetch /usr/local/bin/rv-fetch
 
-COPY --chmod=0755 deploy/build-support/qv-clone /usr/local/bin/qv-clone
+COPY --chmod=0755 deploy/build-support/rv-clone /usr/local/bin/rv-clone
 
 COPY --chmod=0644 deploy/build-support/80-riftavyr-network /etc/apt/apt.conf.d/80-riftavyr-network
 
@@ -31,7 +31,7 @@ WORKDIR /build
 
 # System dependencies required for downloading, building,
 # and installing security tools and Playwright.
-RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-install-recommends \
+RUN rv-retry 4 20 apt-get update && rv-retry 4 20 apt-get install -y --no-install-recommends \
     curl \
     unzip \
     tar \
@@ -77,8 +77,8 @@ RUN set -eux; \
       tool="${spec%%:*}"; ver="${spec##*:}"; \
       base="https://github.com/projectdiscovery/${tool}/releases/download/v${ver}"; \
       zipfile="${tool}_${ver}_linux_${ARCH}.zip"; \
-      qv-fetch "${base}/${zipfile}" "${zipfile}"; \
-      qv-fetch "${base}/${tool}_${ver}_checksums.txt" "${tool}_checksums.txt"; \
+      rv-fetch "${base}/${zipfile}" "${zipfile}"; \
+      rv-fetch "${base}/${tool}_${ver}_checksums.txt" "${tool}_checksums.txt"; \
       grep " ${zipfile}$" "${tool}_checksums.txt" > "${tool}.sha256"; \
       sha256sum -c "${tool}.sha256"; \
       unzip -q "${zipfile}" "${tool}" -d /usr/local/bin/; \
@@ -97,13 +97,13 @@ RUN set -eux; \
       arm64) GO_ARCH="arm64"; RUST_ARCH="aarch64-linux"; FEROX_EXT="zip" ;; \
       *) echo "Unsupported build architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
-    qv-fetch "https://github.com/ffuf/ffuf/releases/download/v${FFUF_VERSION}/ffuf_${FFUF_VERSION}_linux_${GO_ARCH}.tar.gz" /tmp/ffuf.tar.gz; \
+    rv-fetch "https://github.com/ffuf/ffuf/releases/download/v${FFUF_VERSION}/ffuf_${FFUF_VERSION}_linux_${GO_ARCH}.tar.gz" /tmp/ffuf.tar.gz; \
     tar -xzf /tmp/ffuf.tar.gz -C /usr/local/bin ffuf; \
-    qv-fetch "https://github.com/lc/gau/releases/download/v${GAU_VERSION}/gau_${GAU_VERSION}_linux_${GO_ARCH}.tar.gz" /tmp/gau.tar.gz; \
+    rv-fetch "https://github.com/lc/gau/releases/download/v${GAU_VERSION}/gau_${GAU_VERSION}_linux_${GO_ARCH}.tar.gz" /tmp/gau.tar.gz; \
     tar -xzf /tmp/gau.tar.gz -C /usr/local/bin gau; \
-    qv-fetch "https://github.com/epi052/feroxbuster/releases/download/v${FEROXBUSTER_VERSION}/${RUST_ARCH}-feroxbuster.${FEROX_EXT}" "/tmp/ferox.${FEROX_EXT}"; \
+    rv-fetch "https://github.com/epi052/feroxbuster/releases/download/v${FEROXBUSTER_VERSION}/${RUST_ARCH}-feroxbuster.${FEROX_EXT}" "/tmp/ferox.${FEROX_EXT}"; \
     if [ "${FEROX_EXT}" = "zip" ]; then unzip -q -o /tmp/ferox.zip feroxbuster -d /usr/local/bin/; else tar -xzf /tmp/ferox.tar.gz -C /usr/local/bin feroxbuster; fi; \
-    qv-fetch "https://github.com/owasp-amass/amass/releases/download/v${AMASS_VERSION}/amass_Linux_${GO_ARCH}.zip" /tmp/amass.zip; \
+    rv-fetch "https://github.com/owasp-amass/amass/releases/download/v${AMASS_VERSION}/amass_Linux_${GO_ARCH}.zip" /tmp/amass.zip; \
     unzip -q -j /tmp/amass.zip "*/amass" -d /usr/local/bin/; \
     chmod +x /usr/local/bin/ffuf /usr/local/bin/gau /usr/local/bin/feroxbuster /usr/local/bin/amass; \
     rm -f /tmp/*.tar.gz /tmp/*.zip
@@ -113,8 +113,8 @@ RUN set -eux; \
 # ------------------------------------------------------------
 
 RUN set -eux; \
-    qv-retry 4 20 env GOBIN=/usr/local/bin go install "github.com/tomnomnom/assetfinder@${ASSETFINDER_VERSION}"; \
-    qv-retry 4 20 env GOBIN=/usr/local/bin go install "github.com/tomnomnom/waybackurls@${WAYBACKURLS_VERSION}"; \
+    rv-retry 4 20 env GOBIN=/usr/local/bin go install "github.com/tomnomnom/assetfinder@${ASSETFINDER_VERSION}"; \
+    rv-retry 4 20 env GOBIN=/usr/local/bin go install "github.com/tomnomnom/waybackurls@${WAYBACKURLS_VERSION}"; \
     rm -rf /root/go /root/.cache/go-build
 
 # ------------------------------------------------------------
@@ -127,7 +127,7 @@ RUN set -eux; \
       arm64) FINDOMAIN_ASSET="findomain-aarch64.zip" ;; \
       *) echo "Unsupported architecture for Findomain: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
-    qv-fetch "https://github.com/Findomain/Findomain/releases/download/${FINDOMAIN_VERSION}/${FINDOMAIN_ASSET}" /tmp/findomain.zip; \
+    rv-fetch "https://github.com/Findomain/Findomain/releases/download/${FINDOMAIN_VERSION}/${FINDOMAIN_ASSET}" /tmp/findomain.zip; \
     unzip -q /tmp/findomain.zip findomain -d /usr/local/bin/; \
     chmod 0755 /usr/local/bin/findomain; \
     /usr/local/bin/findomain --help >/dev/null; \
@@ -139,7 +139,7 @@ RUN set -eux; \
       arm64) HURL_ARCH="aarch64-unknown-linux-gnu" ;; \
       *) echo "Unsupported build architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
-    qv-fetch "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl-${HURL_VERSION}-${HURL_ARCH}.tar.gz" /tmp/hurl.tar.gz; \
+    rv-fetch "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl-${HURL_VERSION}-${HURL_ARCH}.tar.gz" /tmp/hurl.tar.gz; \
     tar -xzf /tmp/hurl.tar.gz -C /tmp; \
     install -m 0755 "/tmp/hurl-${HURL_VERSION}-${HURL_ARCH}/bin/hurl" /usr/local/bin/hurl; \
     rm -rf /tmp/hurl*
@@ -149,7 +149,7 @@ RUN set -eux; \
 # ------------------------------------------------------------
 
 RUN set -eux; \
-    qv-clone https://github.com/testssl/testssl.sh.git /opt/testssl "${TESTSSL_VERSION}"; \
+    rv-clone https://github.com/testssl/testssl.sh.git /opt/testssl "${TESTSSL_VERSION}"; \
     test -f /opt/testssl/testssl.sh; \
     rm -rf /opt/testssl/.git; \
     chmod 0755 /opt/testssl/testssl.sh
@@ -161,7 +161,7 @@ RUN set -eux; \
 # ------------------------------------------------------------
 
 RUN set -eux; \
-    qv-clone https://github.com/projectdiscovery/nuclei-templates.git /opt/nuclei-templates "${NUCLEI_TEMPLATES_REF}"; \
+    rv-clone https://github.com/projectdiscovery/nuclei-templates.git /opt/nuclei-templates "${NUCLEI_TEMPLATES_REF}"; \
     rm -rf /opt/nuclei-templates/.git /opt/nuclei-templates/.github; \
     test -n "$(find /opt/nuclei-templates -type f \( -name '*.yaml' -o -name '*.yml' \) -print -quit)"
 
@@ -171,8 +171,8 @@ RUN set -eux; \
 
 RUN --mount=type=cache,target=/root/.cache/pip \
     python -m venv /opt/bbot-venv && \
-    qv-retry 4 20 /opt/bbot-venv/bin/pip install --upgrade pip && \
-    qv-retry 5 20 /opt/bbot-venv/bin/pip install bbot
+    rv-retry 4 20 /opt/bbot-venv/bin/pip install --upgrade pip && \
+    rv-retry 5 20 /opt/bbot-venv/bin/pip install bbot
 
 # ------------------------------------------------------------
 # Build RIFTAVYR application environment
@@ -193,12 +193,12 @@ COPY config/ ./config/
 ARG INSTALL_BROWSER=true
 
 RUN --mount=type=cache,target=/root/.cache/pip \
-    qv-retry 4 20 pip install --upgrade pip && \
-    qv-retry 5 20 python /tmp/install-application.py --browser "${INSTALL_BROWSER}" && \
+    rv-retry 4 20 pip install --upgrade pip && \
+    rv-retry 5 20 python /tmp/install-application.py --browser "${INSTALL_BROWSER}" && \
     python -m pip check && \
     if [ "${INSTALL_BROWSER}" = "true" ]; then \
       PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright \
-        qv-retry 5 30 python -m playwright install chromium; \
+        rv-retry 5 30 python -m playwright install chromium; \
     fi
 
 
@@ -214,7 +214,7 @@ COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.con
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
-RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-install-recommends \
+RUN rv-retry 4 20 apt-get update && rv-retry 4 20 apt-get install -y --no-install-recommends \
     build-essential libpcap-dev ca-certificates git \
     && rm -rf /var/lib/apt/lists/*
 
@@ -230,23 +230,23 @@ ARG GOVULNCHECK_VERSION=1.1.4
 ARG KATANA_VERSION=1.1.0
 
 RUN mkdir -p /out/bin && \
-    CGO_ENABLED=1 qv-retry 4 20 go install github.com/projectdiscovery/katana/cmd/katana@v${KATANA_VERSION}
+    CGO_ENABLED=1 rv-retry 4 20 go install github.com/projectdiscovery/katana/cmd/katana@v${KATANA_VERSION}
 
-RUN CGO_ENABLED=1 qv-retry 4 20 go install github.com/projectdiscovery/naabu/v2/cmd/naabu@v${NAABU_VERSION}
+RUN CGO_ENABLED=1 rv-retry 4 20 go install github.com/projectdiscovery/naabu/v2/cmd/naabu@v${NAABU_VERSION}
 
-RUN CGO_ENABLED=0 qv-retry 4 20 go install github.com/projectdiscovery/vulnx/v2/cmd/vulnx@v${VULNX_VERSION}
+RUN CGO_ENABLED=0 rv-retry 4 20 go install github.com/projectdiscovery/vulnx/v2/cmd/vulnx@v${VULNX_VERSION}
 
-RUN CGO_ENABLED=0 qv-retry 4 20 go install github.com/jaeles-project/gospider@v${GOSPIDER_VERSION}
+RUN CGO_ENABLED=0 rv-retry 4 20 go install github.com/jaeles-project/gospider@v${GOSPIDER_VERSION}
 
-RUN CGO_ENABLED=0 qv-retry 4 20 go install github.com/projectdiscovery/interactsh/cmd/interactsh-client@v${INTERACTSH_VERSION} && \
-    CGO_ENABLED=0 qv-retry 4 20 go install golang.org/x/vuln/cmd/govulncheck@v${GOVULNCHECK_VERSION}
+RUN CGO_ENABLED=0 rv-retry 4 20 go install github.com/projectdiscovery/interactsh/cmd/interactsh-client@v${INTERACTSH_VERSION} && \
+    CGO_ENABLED=0 rv-retry 4 20 go install golang.org/x/vuln/cmd/govulncheck@v${GOVULNCHECK_VERSION}
 
-RUN CGO_ENABLED=0 qv-retry 4 20 go install -ldflags "-X github.com/zricethezav/gitleaks/v8/version.Version=8.30.1" \
+RUN CGO_ENABLED=0 rv-retry 4 20 go install -ldflags "-X github.com/zricethezav/gitleaks/v8/version.Version=8.30.1" \
       github.com/zricethezav/gitleaks/v8@v8.30.1
 
 # RIFTAVYR Evolution loop binary (used by security_analyzer.integrations.riftavyr_evolution).
 COPY src/riftavyr_evolution/ /build/riftavyr_evolution/
-RUN cd /build/riftavyr_evolution && CGO_ENABLED=0 qv-retry 4 20 go build -o /out/bin/qaee-loop ./cmd/qaee-loop
+RUN cd /build/riftavyr_evolution && CGO_ENABLED=0 rv-retry 4 20 go build -o /out/bin/raee-loop ./cmd/raee-loop
 
 # --- Node tools and tree-sitter grammars -------------------------------------
 FROM node:22-bookworm-slim AS tools-npm
@@ -255,7 +255,7 @@ COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.con
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
-RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-install-recommends \
+RUN rv-retry 4 20 apt-get update && rv-retry 4 20 apt-get install -y --no-install-recommends \
     git ca-certificates python3 make g++ \
     && rm -rf /var/lib/apt/lists/*
 
@@ -270,15 +270,15 @@ RUN --mount=type=cache,target=/root/.npm \
     mkdir -p /opt/npm-global && \
     npm config set fetch-retries 6 && npm config set fetch-retry-mintimeout 20000 && \
     npm config set fetch-retry-maxtimeout 120000 && npm config set fetch-timeout 300000 && \
-    qv-retry 4 30 npm install -g retire@${RETIRE_VERSION} eslint@${ESLINT_VERSION} js-beautify@${JS_BEAUTIFY_VERSION} jshint@${JSHINT_VERSION} \
+    rv-retry 4 30 npm install -g retire@${RETIRE_VERSION} eslint@${ESLINT_VERSION} js-beautify@${JS_BEAUTIFY_VERSION} jshint@${JSHINT_VERSION} \
       @ast-grep/cli@${AST_GREP_VERSION} tree-sitter-cli@${TREE_SITTER_VERSION} agent-browser@0.26.0
 
 RUN set -eux; \
     mkdir -p /opt/tree-sitter-parsers /opt/tree-sitter-config; \
     for repo in tree-sitter-java tree-sitter-javascript tree-sitter-python tree-sitter-go tree-sitter-bash tree-sitter-json tree-sitter-typescript; do \
-      qv-clone "https://github.com/tree-sitter/${repo}.git" "/opt/tree-sitter-parsers/${repo}"; \
+      rv-clone "https://github.com/tree-sitter/${repo}.git" "/opt/tree-sitter-parsers/${repo}"; \
     done; \
-    qv-clone https://github.com/tree-sitter-grammars/tree-sitter-yaml.git /opt/tree-sitter-parsers/tree-sitter-yaml; \
+    rv-clone https://github.com/tree-sitter-grammars/tree-sitter-yaml.git /opt/tree-sitter-parsers/tree-sitter-yaml; \
     ln -sfn /opt/tree-sitter-parsers/tree-sitter-typescript/typescript /opt/tree-sitter-parsers/tree-sitter-typescript-typescript; \
     ln -sfn /opt/tree-sitter-parsers/tree-sitter-typescript/tsx /opt/tree-sitter-parsers/tree-sitter-typescript-tsx; \
     printf '{"parser-directories":["/opt/tree-sitter-parsers"]}\n' > /opt/tree-sitter-config/config.json
@@ -304,31 +304,31 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python \
     UV_PYTHON_PREFERENCE=only-managed \
     UV_LINK_MODE=copy
 
-RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-install-recommends \
+RUN rv-retry 4 20 apt-get update && rv-retry 4 20 apt-get install -y --no-install-recommends \
     curl ca-certificates git tar unzip openssl \
     && rm -rf /var/lib/apt/lists/* \
-    && qv-retry 4 20 pip install --no-cache-dir uv
+    && rv-retry 4 20 pip install --no-cache-dir uv
 
 RUN set -eux; \
     mkdir -p /opt/riftavyr-tools/bin; \
-    qv-clone https://github.com/aravind0x7/JS-Snooper.git /opt/riftavyr-tools/JS-Snooper; \
-    qv-clone https://github.com/xchopath/jsniper.sh.git /opt/riftavyr-tools/jsniper.sh; \
-    qv-clone https://github.com/ticarpi/jwt_tool.git /opt/riftavyr-tools/jwt_tool; \
+    rv-clone https://github.com/aravind0x7/JS-Snooper.git /opt/riftavyr-tools/JS-Snooper; \
+    rv-clone https://github.com/xchopath/jsniper.sh.git /opt/riftavyr-tools/jsniper.sh; \
+    rv-clone https://github.com/ticarpi/jwt_tool.git /opt/riftavyr-tools/jwt_tool; \
     chmod +x /opt/riftavyr-tools/JS-Snooper/js_snooper.sh /opt/riftavyr-tools/jsniper.sh/jsniper.sh /opt/riftavyr-tools/jwt_tool/jwt_tool.py
 
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv venv --clear /opt/riftavyr-tools-venv --python 3.12 && \
-    qv-retry 5 20 uv pip install --python /opt/riftavyr-tools-venv/bin/python \
+    rv-retry 5 20 uv pip install --python /opt/riftavyr-tools-venv/bin/python \
       arjun dirsearch "setuptools<81" wafw00f bandit wapiti3 sqlmap \
       checkov semgrep \
       requests httpx beautifulsoup4 lxml pyjwt cryptography && \
-    qv-retry 5 20 uv pip install --python /opt/riftavyr-tools-venv/bin/python -r /opt/riftavyr-tools/jwt_tool/requirements.txt && \
+    rv-retry 5 20 uv pip install --python /opt/riftavyr-tools-venv/bin/python -r /opt/riftavyr-tools/jwt_tool/requirements.txt && \
     printf '#!/bin/sh\nexec /opt/riftavyr-tools-venv/bin/python /opt/riftavyr-tools/jwt_tool/jwt_tool.py "$@"\n' > /opt/riftavyr-tools/bin/jwt_tool && \
     chmod 0755 /opt/riftavyr-tools/bin/jwt_tool
 
 RUN --mount=type=cache,target=/root/.cache/uv \
-    qv-retry 4 30 uv venv --clear /opt/theharvester-venv --python 3.14 && \
-    qv-retry 5 20 uv pip install --python /opt/theharvester-venv/bin/python \
+    rv-retry 4 30 uv venv --clear /opt/theharvester-venv --python 3.14 && \
+    rv-retry 5 20 uv pip install --python /opt/theharvester-venv/bin/python \
       "git+https://github.com/laramies/theHarvester.git" && \
     test -x /opt/theharvester-venv/bin/theHarvester
 
@@ -338,15 +338,15 @@ RUN set -eux; \
       arm64) T_ARCH="ARM64";  T_SHA="${TRIVY_SHA256_AARCH64}" ;; \
       *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
-    qv-fetch "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-${T_ARCH}.tar.gz" /tmp/trivy.tgz; \
+    rv-fetch "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-${T_ARCH}.tar.gz" /tmp/trivy.tgz; \
     echo "${T_SHA}  /tmp/trivy.tgz" | sha256sum -c -; \
     tar -xzf /tmp/trivy.tgz -C /tmp trivy; \
     install -m 0755 /tmp/trivy /usr/local/bin/trivy; \
     rm -f /tmp/trivy /tmp/trivy.tgz
 
 RUN set -eux; \
-    qv-fetch "https://github.com/trufflesecurity/trufflehog/releases/download/v${TRUFFLEHOG_VERSION}/trufflehog_${TRUFFLEHOG_VERSION}_linux_${TARGETARCH}.tar.gz" /tmp/th.tgz; \
-    qv-fetch "https://github.com/trufflesecurity/trufflehog/releases/download/v${TRUFFLEHOG_VERSION}/trufflehog_${TRUFFLEHOG_VERSION}_checksums.txt" /tmp/th_checksums.txt; \
+    rv-fetch "https://github.com/trufflesecurity/trufflehog/releases/download/v${TRUFFLEHOG_VERSION}/trufflehog_${TRUFFLEHOG_VERSION}_linux_${TARGETARCH}.tar.gz" /tmp/th.tgz; \
+    rv-fetch "https://github.com/trufflesecurity/trufflehog/releases/download/v${TRUFFLEHOG_VERSION}/trufflehog_${TRUFFLEHOG_VERSION}_checksums.txt" /tmp/th_checksums.txt; \
     grep " trufflehog_${TRUFFLEHOG_VERSION}_linux_${TARGETARCH}.tar.gz$" /tmp/th_checksums.txt > /tmp/th.sha256; \
     sed -i 's| trufflehog_.*\.tar\.gz| th.tgz|' /tmp/th.sha256; \
     (cd /tmp && sha256sum -c th.sha256); \
@@ -360,12 +360,12 @@ RUN set -eux; \
       arm64) O_ARCH="aarch64"; O_SHA="${OPENGREP_SHA256_AARCH64}" ;; \
       *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
-    qv-fetch "https://github.com/opengrep/opengrep/releases/download/v${OPENGREP_VERSION}/opengrep_manylinux_${O_ARCH}" /tmp/opengrep; \
+    rv-fetch "https://github.com/opengrep/opengrep/releases/download/v${OPENGREP_VERSION}/opengrep_manylinux_${O_ARCH}" /tmp/opengrep; \
     echo "${O_SHA}  /tmp/opengrep" | sha256sum -c -; \
     install -m 0755 /tmp/opengrep /usr/local/bin/opengrep; \
     rm -f /tmp/opengrep; \
     mkdir -p /opt/opengrep-rules; \
-    qv-fetch "https://codeload.github.com/opengrep/opengrep-rules/tar.gz/${OPENGREP_RULES_REF}" /tmp/og-rules.tgz; \
+    rv-fetch "https://codeload.github.com/opengrep/opengrep-rules/tar.gz/${OPENGREP_RULES_REF}" /tmp/og-rules.tgz; \
     tar -xz --strip-components=1 -C /opt/opengrep-rules -f /tmp/og-rules.tgz; \
     rm -f /tmp/og-rules.tgz; \
     cd /opt/opengrep-rules; \
@@ -386,12 +386,12 @@ ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 ARG JADX_VERSION=1.5.1
 ARG APKTOOL_VERSION=2.11.1
-RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-install-recommends curl unzip ca-certificates \
+RUN rv-retry 4 20 apt-get update && rv-retry 4 20 apt-get install -y --no-install-recommends curl unzip ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
-    && qv-fetch "https://github.com/skylot/jadx/releases/download/v${JADX_VERSION}/jadx-${JADX_VERSION}.zip" /tmp/jadx.zip \
+    && rv-fetch "https://github.com/skylot/jadx/releases/download/v${JADX_VERSION}/jadx-${JADX_VERSION}.zip" /tmp/jadx.zip \
     && unzip -q /tmp/jadx.zip -d /opt/jadx \
     && mkdir -p /opt/riftavyr-tools/bin \
-    && qv-fetch "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar" /opt/apktool.jar \
+    && rv-fetch "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar" /opt/apktool.jar \
     && printf '#!/bin/sh\nexec java -jar /opt/apktool.jar "$@"\n' > /opt/riftavyr-tools/bin/apktool \
     && chmod 0755 /opt/riftavyr-tools/bin/apktool /opt/jadx/bin/jadx \
     && rm -f /tmp/jadx.zip
@@ -414,7 +414,7 @@ COPY --from=net-helpers /etc/apt/apt.conf.d/80-riftavyr-network /etc/apt/apt.con
 ENV PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=10 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     UV_HTTP_TIMEOUT=300 UV_HTTP_CONNECT_TIMEOUT=60 UV_HTTP_RETRIES=10 UV_LINK_MODE=copy
 
-RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-install-recommends \
+RUN rv-retry 4 20 apt-get update && rv-retry 4 20 apt-get install -y --no-install-recommends \
     bash git \
     curl jq ripgrep parallel netcat-openbsd file less libpcap0.8 \
     dnsrecon tcptraceroute hydra tshark john hashcat perl libnet-ssleay-perl \
@@ -433,7 +433,7 @@ RUN qv-retry 4 20 apt-get update && qv-retry 4 20 apt-get install -y --no-instal
     procps \
     xxd \
     bsdextrautils \
-    && qv-retry 4 20 gem install wpscan --no-document \
+    && rv-retry 4 20 gem install wpscan --no-document \
     && rm -rf /var/lib/apt/lists/*
 
 ARG INSTALL_BROWSER=true
@@ -492,7 +492,7 @@ RUN ln -sf /usr/local/bin/httpx /usr/local/bin/httpx-toolkit && \
 # stages).
 # ------------------------------------------------------------
 
-RUN qv-clone https://github.com/sullo/nikto.git /opt/nikto 2.5.0 \
+RUN rv-clone https://github.com/sullo/nikto.git /opt/nikto 2.5.0 \
     && printf '#!/bin/sh\nexec perl /opt/nikto/program/nikto.pl "$@"\n' > /usr/local/bin/nikto \
     && chmod +x /usr/local/bin/nikto \
     && rm -rf /opt/nikto/.git /var/lib/apt/lists/*
@@ -551,7 +551,7 @@ ENV RIFTAVYR_IMAGE_BROWSER="${INSTALL_BROWSER}" \
 WORKDIR /app
 
 # Build-time network helpers are not needed at runtime.
-RUN rm -f /usr/local/bin/qv-retry /usr/local/bin/qv-fetch /usr/local/bin/qv-clone \
+RUN rm -f /usr/local/bin/rv-retry /usr/local/bin/rv-fetch /usr/local/bin/rv-clone \
           /etc/apt/apt.conf.d/80-riftavyr-network
 
 RUN mkdir -p /home/scanner && chown scanner:scanner /home/scanner

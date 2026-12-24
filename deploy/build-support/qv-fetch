@@ -1,5 +1,0 @@
-#!/bin/sh
-# Usage: qv-fetch <url> <output-file>
-set -eu
-exec qv-retry 5 10 curl -fsSL --connect-timeout 30 --speed-limit 1024 --speed-time 120 \
-  --retry 3 --retry-delay 5 --retry-all-errors "$1" -o "$2"

@@ -1,4 +1,4 @@
-// Command qaee-guard exposes the patch checker and strict sandbox to the Python evolution pipeline.
+// Command raee-guard exposes the patch checker and strict sandbox to the Python evolution pipeline.
 package main
 
 import (
@@ -19,7 +19,7 @@ const maxPatchedBytes = 200000
 
 func run() error {
 	if len(os.Args) < 2 {
-		return errors.New("usage: qaee-guard patch|exec")
+		return errors.New("usage: raee-guard patch|exec")
 	}
 	switch os.Args[1] {
 	case "patch":

@@ -171,7 +171,7 @@ func LockWithRuntimeRoot(root, runtimeRoot string) error {
 func (e *Engine) verify() error {
 	m, err := protected.Load(filepath.Join(e.RuntimeRoot, LockFile))
 	if err != nil {
-		return fmt.Errorf("protected manifest missing, run 'qaee-loop lock': %w", err)
+		return fmt.Errorf("protected manifest missing, run 'raee-loop lock': %w", err)
 	}
 	for _, f := range ProtectedFiles {
 		if !m.Contains(f) {
@@ -289,9 +289,9 @@ func readAuditKey(path string) ([]byte, error) {
 }
 
 func auditKey(root string) ([]byte, error) {
-	if env := os.Getenv("QAEE_AUDIT_KEY"); env != "" {
+	if env := os.Getenv("RAEE_AUDIT_KEY"); env != "" {
 		if len(env) < 32 {
-			return nil, errors.New("QAEE_AUDIT_KEY must contain at least 32 bytes")
+			return nil, errors.New("RAEE_AUDIT_KEY must contain at least 32 bytes")
 		}
 		return []byte(env), nil
 	}

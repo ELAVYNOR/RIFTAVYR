@@ -42,13 +42,13 @@ func RunStrict(ctx context.Context, spec Spec) (*Result, error) {
 	if !StrictAvailable() {
 		return nil, errors.New("sandbox: filesystem isolation unavailable (install bubblewrap)")
 	}
-	args := append(baseBwrap(), "--setenv", "QAEE_SCRATCH", "/tmp")
+	args := append(baseBwrap(), "--setenv", "RAEE_SCRATCH", "/tmp")
 	if spec.InputDir != "" {
 		abs, err := filepath.Abs(spec.InputDir)
 		if err != nil {
 			return nil, err
 		}
-		args = append(args, "--ro-bind", abs, "/input", "--setenv", "QAEE_INPUT", "/input")
+		args = append(args, "--ro-bind", abs, "/input", "--setenv", "RAEE_INPUT", "/input")
 	}
 	args = append(append(args, "--", spec.Cmd), spec.Args...)
 	spec.Cmd, spec.Args, spec.RequireIsolation = "bwrap", args, false

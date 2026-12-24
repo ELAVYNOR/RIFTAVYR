@@ -34,7 +34,7 @@ func Rate(num, den int) (float64, bool) {
 
 func Markdown(c Cycle) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "# Q-AEE cycle %d\n\nMode: %s\nGraded cases: %d\nUngraded scans: %d\n\n## Causes of misses and false positives\n", c.Number, c.Mode, c.Cases, c.Ungraded)
+	fmt.Fprintf(&b, "# R-AEE cycle %d\n\nMode: %s\nGraded cases: %d\nUngraded scans: %d\n\n## Causes of misses and false positives\n", c.Number, c.Mode, c.Cases, c.Ungraded)
 	keys := make([]string, 0, len(c.Causes))
 	for k := range c.Causes {
 		keys = append(keys, k)

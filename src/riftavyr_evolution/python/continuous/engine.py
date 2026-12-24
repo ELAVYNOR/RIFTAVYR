@@ -78,7 +78,7 @@ def cycle(root: Path, main_db: Path, intel_db: Path, failed: set[str], inbox: Pa
     if (root / "state" / "KILL").exists():
         raise RuntimeError("kill switch engaged")
     cfg = evaluate.config(root)
-    guard = root / "bin" / "qaee-guard"
+    guard = root / "bin" / "raee-guard"
     runner = runner or guard_runner(guard)
     (root / "state").mkdir(exist_ok=True)
     with open(root / "state" / "continuous.lock", "w") as lock:

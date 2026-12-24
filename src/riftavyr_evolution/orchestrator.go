@@ -59,7 +59,7 @@ type RunSummary struct {
 	Goroutines                 int                               `json:"goroutines"`
 }
 
-// Orchestrator is the ONLY authoritative top-level lifecycle controller for Q-AEE.
+// Orchestrator is the ONLY authoritative top-level lifecycle controller for R-AEE.
 type Orchestrator struct {
 	ProjectRoot string
 	RuntimeRoot string
@@ -249,7 +249,7 @@ func (o *Orchestrator) ExecuteLifecycle(ctx context.Context, command string, opt
 			rssText = fmt.Sprintf("current=%d bytes, peak=%d bytes", rss, peakRSS)
 		}
 		perfPath := filepath.Join(o.RuntimeRoot, "PERFORMANCE_PROFILE.txt")
-		perf := fmt.Sprintf("Q-AEE SYNTHETIC WORKFLOW PERFORMANCE PROFILE\nGenerated: %s\nPlatform: %s/%s\nGo: %s\nSelf-check startup duration: %d ms\nEnd-to-end workflow wall time: %d ms\nProcess CPU seconds: %s\nProcess I/O delta: %s\nProcess RSS: %s\nGo heap allocation: %d bytes\nGo heap system: %d bytes\nGoroutines at completion: %d\nCandidate benchmark evaluations: %d\nCandidate evaluations per wall-clock second: %.6f\n\nScope: process CPU/I/O/RSS values cover the Go controller process; Python worker subprocess resource use is not included. I/O/RSS depend on Linux /proc. This is a synthetic local workload, not a production throughput claim.\n",
+		perf := fmt.Sprintf("R-AEE SYNTHETIC WORKFLOW PERFORMANCE PROFILE\nGenerated: %s\nPlatform: %s/%s\nGo: %s\nSelf-check startup duration: %d ms\nEnd-to-end workflow wall time: %d ms\nProcess CPU seconds: %s\nProcess I/O delta: %s\nProcess RSS: %s\nGo heap allocation: %d bytes\nGo heap system: %d bytes\nGoroutines at completion: %d\nCandidate benchmark evaluations: %d\nCandidate evaluations per wall-clock second: %.6f\n\nScope: process CPU/I/O/RSS values cover the Go controller process; Python worker subprocess resource use is not included. I/O/RSS depend on Linux /proc. This is a synthetic local workload, not a production throughput claim.\n",
 			time.Now().UTC().Format(time.RFC3339Nano), runtime.GOOS, runtime.GOARCH, runtime.Version(),
 			selfCheck.DurationMS, summary.DurationMS, cpuText, ioText, rssText, mem.HeapAlloc, mem.HeapSys,
 			runtime.NumGoroutine(), evaluations, throughput)
@@ -914,7 +914,7 @@ func (o *Orchestrator) ExecuteLifecycle(ctx context.Context, command string, opt
 	case "backup":
 		destPath := opts["dest"]
 		if destPath == "" {
-			destPath = filepath.Join(o.RuntimeRoot, cfg.BackupDir, fmt.Sprintf("q_aee_backup_%s.db", time.Now().UTC().Format("20060102T150405Z")))
+			destPath = filepath.Join(o.RuntimeRoot, cfg.BackupDir, fmt.Sprintf("r_aee_backup_%s.db", time.Now().UTC().Format("20060102T150405Z")))
 		}
 		if err := store.Backup(ctx, destPath); err != nil {
 			return summary, err

@@ -13,7 +13,7 @@ from typing import Any
 
 SKIP = {"state", "logs", "workspaces", "releases", "rollback", "bin", "__pycache__", ".git", "vendor"}
 FORBIDDEN_PREFIXES = ("config/", "benchmarks/", "contracts/", "state/", "internal/sandbox/", "internal/patchcheck/",
-                      "internal/protected/", "internal/killswitch/", "internal/promotion/", "python/evolution/", "cmd/qaee-guard/",
+                      "internal/protected/", "internal/killswitch/", "internal/promotion/", "python/evolution/", "cmd/raee-guard/",
                       "python/continuous/", "python/step4_cli.py")
 SUFFIXES = (".py", ".go", ".json", ".yml", ".sql")
 MAX_FILES = 12

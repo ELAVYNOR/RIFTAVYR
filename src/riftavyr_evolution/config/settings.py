@@ -1,4 +1,4 @@
-"""Single authoritative configuration for RIFTAVYR Autonomous Evolution Engine (Q-AEE).
+"""Single authoritative configuration for RIFTAVYR Autonomous Evolution Engine (R-AEE).
 
 Security & Governance Rules:
 1. AUTO_APPLY_VALIDATED_UPGRADES defaults to False and must fail closed if

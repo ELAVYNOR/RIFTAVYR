@@ -4,7 +4,7 @@ The scan process only starts a worker and tells it when the scan ended. The work
 reads finalized artifacts from the scan directory and writes only under
 ``<project root>/QR upgradation``. It never contacts the target.
 
-One-time operator step (snapshots the engine, builds qaee-loop, locks protected files):
+One-time operator step (snapshots the engine, builds raee-loop, locks protected files):
     python -m security_analyzer.integrations.riftavyr_evolution setup
 """
 from __future__ import annotations
@@ -277,10 +277,10 @@ def run_lifecycle(binary: str, art: Path, inbox: Path, timeout: int) -> list[dic
 
 
 def loop_binary(art: Path) -> str | None:
-    built = art / "bin/qaee-loop"
+    built = art / "bin/raee-loop"
     if built.is_symlink():
         return None
-    return str(built) if built.is_file() else shutil.which("qaee-loop")
+    return str(built) if built.is_file() else shutil.which("raee-loop")
 
 
 def setup() -> int:
@@ -302,11 +302,11 @@ def setup() -> int:
         shutil.copyfile(source / name, target)
     if shutil.which("go"):
         subprocess.run(["go", "build", "-o", str(art / "bin/riftavyr-evolution"), "."], cwd=source, check=True)
-        subprocess.run(["go", "build", "-o", str(art / "bin/qaee-guard"), "./cmd/qaee-guard"], cwd=source, check=True)
-        subprocess.run(["go", "build", "-o", str(art / "bin/qaee-loop"), "./cmd/qaee-loop"], cwd=source, check=True)
+        subprocess.run(["go", "build", "-o", str(art / "bin/raee-guard"), "./cmd/raee-guard"], cwd=source, check=True)
+        subprocess.run(["go", "build", "-o", str(art / "bin/raee-loop"), "./cmd/raee-loop"], cwd=source, check=True)
     binary = loop_binary(art)
     if not binary:
-        print("qaee-loop is unavailable (install Go and run setup again); evidence collection only.")
+        print("raee-loop is unavailable (install Go and run setup again); evidence collection only.")
         return 1
     subprocess.run([binary, "-root", str(art), "lock"], check=True)
     print(f"RIFTAVYR Evolution is set up in {art}")

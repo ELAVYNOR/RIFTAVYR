@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://riftavyr.local/schemas/experiment-v1.schema.json",
-  "title": "Q-AEE Phase 4 experiment result",
+  "title": "R-AEE Phase 4 experiment result",
   "type": "object",
   "required": [
     "candidate_id",

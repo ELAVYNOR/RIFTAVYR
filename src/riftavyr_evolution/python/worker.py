@@ -1,4 +1,4 @@
-"""Strict JSON-lines subprocess analytical worker for Q-AEE.
+"""Strict JSON-lines subprocess analytical worker for R-AEE.
 
 Protocol rules:
 - Accepts exactly one JSON object per line on stdin.

@@ -1,4 +1,4 @@
-Q-AEE REQUIREMENT-LEVEL AUDIT MATRIX
+R-AEE REQUIREMENT-LEVEL AUDIT MATRIX
 Source comparison: the first 748 lines are identical in both Markdown specifications; the longer file adds a 107-line Phase 1 audit addendum.
 Archive: riftavyr_evolution(4).zip; ZIP integrity check passed; 90 entries extracted.
 Pass definitions: P1 = specification trace; P2 = source/architecture/security review; P3 = runtime/test evidence.

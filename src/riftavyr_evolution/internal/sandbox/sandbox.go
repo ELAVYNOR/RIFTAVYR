@@ -95,7 +95,7 @@ func Run(ctx context.Context, spec Spec) (*Result, error) {
 	if spec.RequireIsolation && !isolated {
 		return nil, errors.New("sandbox: network isolation unavailable on this system")
 	}
-	scratch, err := os.MkdirTemp("", "qaee-sandbox-")
+	scratch, err := os.MkdirTemp("", "raee-sandbox-")
 	if err != nil {
 		return nil, err
 	}
@@ -119,8 +119,8 @@ func Run(ctx context.Context, spec Spec) (*Result, error) {
 	cmd.Env = []string{
 		"PATH=/usr/local/bin:/usr/bin:/bin",
 		"HOME=" + scratch,
-		"QAEE_SCRATCH=" + scratch,
-		"QAEE_INPUT=" + spec.InputDir,
+		"RAEE_SCRATCH=" + scratch,
+		"RAEE_INPUT=" + spec.InputDir,
 	}
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	var out, errb capBuffer

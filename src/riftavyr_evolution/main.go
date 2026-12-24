@@ -119,7 +119,7 @@ func detectProjectRoot() string {
 }
 
 func printUsage() {
-	fmt.Println(`RIFTAVYR Autonomous Evolution Engine (Q-AEE) — Standalone CLI
+	fmt.Println(`RIFTAVYR Autonomous Evolution Engine (R-AEE) — Standalone CLI
 
 Usage:
   riftavyr-evolution <command> [flags]

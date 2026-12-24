@@ -1,5 +1,5 @@
 {
-  "generated_by": "quiver",
+  "generated_by": "riftavyr",
   "schema_version": 1,
   "tools": {
     "amass": {
@@ -14359,7 +14359,7 @@
     },
     "katana": {
       "available": true,
-      "binary": "/home/devil/.local/share/quiver/bin/katana",
+      "binary": "/home/devil/.local/share/riftavyr/bin/katana",
       "extracted_at": "2026-12-03T19:34:10+00:00",
       "features": [
         "concurrency",
@@ -18485,7 +18485,7 @@
     },
     "nuclei": {
       "available": true,
-      "binary": "/home/devil/.local/share/quiver/bin/nuclei",
+      "binary": "/home/devil/.local/share/riftavyr/bin/nuclei",
       "extracted_at": "2026-12-03T19:34:10+00:00",
       "features": [
         "concurrency",
@@ -24938,7 +24938,7 @@
     },
     "subfinder": {
       "available": true,
-      "binary": "/home/devil/.local/share/quiver/bin/subfinder",
+      "binary": "/home/devil/.local/share/riftavyr/bin/subfinder",
       "extracted_at": "2026-12-03T19:34:10+00:00",
       "features": [
         "active",
