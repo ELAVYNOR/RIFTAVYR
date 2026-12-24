@@ -12,7 +12,7 @@ from security_analyzer.core.config_validation import load_assessment_mode
 def _assessment_mode_for_workspace(workspace) -> str:
     root = Path(getattr(workspace, "project_root", Path.cwd()))
     settings = root / "config" / "settings.yaml"
-    return load_assessment_mode(settings)
+    return load_assessment_mode(settings if settings.is_file() else None)
 
 
 def build_proxy_service(workspace, *, client=None, provider: str | None = None):

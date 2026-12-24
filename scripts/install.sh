@@ -38,22 +38,45 @@ if actual is None:
     actual = digest.hexdigest()
 if len(expected) != 2 or expected[1].lstrip("*") != archive.name or actual.lower() != expected[0].lower():
     raise SystemExit("Checksum mismatch. Aborting before extraction.")
-if destination.exists() or destination.is_symlink():
-    raise SystemExit("Destination already exists; use the installed updater or choose a new RIFTAVYR_HOME.")
+upgrade = destination.exists() or destination.is_symlink()
+if upgrade and (destination.is_symlink() or not (destination / "docker-compose.yml").is_file()
+                or not (destination / "scripts/docker-common.sh").is_file()):
+    raise SystemExit("Destination exists and is not a RIFTAVYR install; choose another RIFTAVYR_HOME.")
 with tarfile.open(archive, "r:gz") as bundle:
     members = bundle.getmembers()
+    selected = []
     for member in members:
         name = pathlib.PurePosixPath(member.name)
         if name.is_absolute() or ".." in name.parts or not (member.isfile() or member.isdir()):
             raise SystemExit("Unsafe release archive member.")
-    destination.mkdir(parents=True, exist_ok=False)
-    for member in members:
-        member.mode &= 0o755
-    bundle.extractall(destination, members=members)
+        target = destination.joinpath(*name.parts)
+        if any(destination.joinpath(*name.parts[:i]).is_symlink() for i in range(1, len(name.parts) + 1)):
+            raise SystemExit(f"Refusing to write through a symlink: {target}")
+        # Settings the user may have edited are kept; new files are still added.
+        kept = str(name) == "riftavyr.yaml" or name.parts[:1] == ("config",)
+        if not (kept and target.exists()):
+            member.mode &= 0o755
+            selected.append(member)
+    destination.mkdir(parents=True, exist_ok=upgrade)
+    bundle.extractall(destination, members=selected)
 PY
 cd "$DEST"
 # Tags are published by the image-release workflow without the leading v.
 case "$VERSION" in v*) RIFTAVYR_VERSION=${VERSION#v} ;; *) RIFTAVYR_VERSION=$VERSION ;; esac
 export RIFTAVYR_VERSION
-(set -C; printf 'RIFTAVYR_VERSION=%s\n' "$RIFTAVYR_VERSION" > .env)
+python3 - "$RIFTAVYR_VERSION" <<'PY'
+import os
+import pathlib
+import sys
+
+env = pathlib.Path(".env")
+if env.is_symlink():
+    raise SystemExit("Refusing symlinked .env")
+lines = env.read_text().splitlines() if env.exists() else []
+lines = [line for line in lines if not line.startswith("RIFTAVYR_VERSION=")]
+lines.append(f"RIFTAVYR_VERSION={sys.argv[1]}")
+with os.fdopen(os.open(env, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as handle:
+    handle.write("\n".join(lines) + "\n")
+PY
 RIFTAVYR_DOCKER_USE_PUBLISHED=1 sh scripts/bootstrap.sh docker
+printf '\n[riftavyr] Installed in %s\n[riftavyr] Next: cd "%s" && sh scripts/riftavyr-docker.sh init\n' "$DEST" "$DEST"

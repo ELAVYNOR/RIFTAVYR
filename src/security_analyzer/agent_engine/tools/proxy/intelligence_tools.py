@@ -120,7 +120,7 @@ async def preview_proxy_mutation(
             settings_path = Path(root) / "config" / "settings.yaml" if root else None
             if settings_path is not None and settings_path.is_file():
                 from security_analyzer.core.config_validation import load_assessment_mode
-                mode = load_assessment_mode(settings_path)
+                mode = load_assessment_mode(settings_path if settings_path.is_file() else None)
         parsed = RequestMutator(assessment_mode=mode).preview(
             HTTPRequest(
                 method=request.get("method", "GET"),

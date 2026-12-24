@@ -252,7 +252,8 @@ class AdaptiveInvestigationPlanner:
                 from pathlib import Path
 
                 from security_analyzer.core.config_validation import load_assessment_mode
-                assessment_mode = load_assessment_mode(Path(project_root) / "config" / "settings.yaml")
+                selected = Path(project_root) / "config" / "settings.yaml"
+                assessment_mode = load_assessment_mode(selected if selected.is_file() else None)
             else:
                 from security_analyzer.agent_engine.core.scope_guard import current_assessment_mode
                 assessment_mode = current_assessment_mode()

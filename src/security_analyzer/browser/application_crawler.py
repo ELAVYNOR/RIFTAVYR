@@ -834,7 +834,7 @@ def _browser_settings(ctx) -> dict[str, Any]:
     if mode is None:
         from security_analyzer.core.config_validation import load_assessment_mode
         settings_path = root / "config" / "settings.yaml"
-        mode = load_assessment_mode(settings_path)
+        mode = load_assessment_mode(settings_path if settings_path.is_file() else None)
     if mode not in {"active", "inactive"}:
         raise ValueError("assessment.mode must be 'active' or 'inactive'")
     safe_mode = mode == "active"
