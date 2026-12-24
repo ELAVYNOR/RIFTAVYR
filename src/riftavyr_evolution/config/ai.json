@@ -4,7 +4,7 @@
   "max_retries": 2,
   "backoff_seconds": 0.5,
   "providers": {
-    "offline": {"kind": "offline", "model": "qaee-offline-rules", "version": "1", "quality": 1, "context_tokens": 32000,
+    "offline": {"kind": "offline", "model": "raee-offline-rules", "version": "1", "quality": 1, "context_tokens": 32000,
                 "cost_per_1k_in": 0.0, "cost_per_1k_out": 0.0, "local": true},
     "local_llm": {"kind": "openai_compat", "base_url": "http://127.0.0.1:11434/v1", "model": "qwen2.5-coder:14b", "version": "ollama",
                   "quality": 3, "context_tokens": 16000, "cost_per_1k_in": 0.0, "cost_per_1k_out": 0.0, "local": true, "api_key_env": ""},

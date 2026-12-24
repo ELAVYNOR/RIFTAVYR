@@ -88,4 +88,5 @@ def print_tui_summary(state: dict[str, Any], code: int, output_root: str | None)
         line += f" in {fmt_duration(float(elapsed))}"
     if output_root:
         line += f" — results: {output_root}"
-    print(style_text(("✓ " if unicode_ok else "") + line, "32" if code == 0 else "31", color_ok=color_ok))
+    mark = ("✓ " if code == 0 else "✗ ") if unicode_ok else ""
+    print(style_text(mark + line, "32" if code == 0 else "31", color_ok=color_ok))

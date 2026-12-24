@@ -101,14 +101,14 @@ func (o *Orchestrator) step4(ctx context.Context, store *storage.Store, runID, c
 
 	switch command {
 	case "evaluate", "code-release", "monitor", "continuous":
-		binary := filepath.Join(o.RuntimeRoot, "bin", "qaee-guard")
+		binary := filepath.Join(o.RuntimeRoot, "bin", "raee-guard")
 		if err := os.MkdirAll(filepath.Dir(binary), 0o700); err != nil {
 			return nil, err
 		}
-		build := exec.CommandContext(ctx, "go", "build", "-o", binary, "./cmd/qaee-guard")
+		build := exec.CommandContext(ctx, "go", "build", "-o", binary, "./cmd/raee-guard")
 		build.Dir = o.ProjectRoot
 		if out, err := build.CombinedOutput(); err != nil {
-			return nil, fmt.Errorf("build qaee-guard: %w: %.300s", err, out)
+			return nil, fmt.Errorf("build raee-guard: %w: %.300s", err, out)
 		}
 	}
 	inbox := opts["src"]

@@ -38,7 +38,7 @@ def run(root: Path) -> dict:
         cause_counts[d["cause"]] = cause_counts.get(d["cause"], 0) + 1
     hypotheses = build_hypotheses(diagnoses)
     return {
-        "report_type": "q-aee-step2-v1",
+        "report_type": "r-aee-step2-v1",
         "knowledge": store.summary(),
         "diagnosis_coverage": coverage(diagnoses),
         "cause_counts": {k: cause_counts[k] for k in sorted(cause_counts)},

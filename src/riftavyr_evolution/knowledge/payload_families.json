@@ -51,7 +51,7 @@
       "family_id": "PF-COMMAND_INJECTION-ECHO_CANARY",
       "name": "echo_canary",
       "probes": [
-        "; echo qaee{n}"
+        "; echo raee{n}"
       ],
       "version": "1.0.0"
     },
@@ -196,7 +196,7 @@
       "family_id": "PF-XSS_DOM-DOM_MARKER",
       "name": "dom_marker",
       "probes": [
-        "#qaee{n}<i>x"
+        "#raee{n}<i>x"
       ],
       "version": "1.0.0"
     },
@@ -207,7 +207,7 @@
       "family_id": "PF-XSS_REFLECTED-INERT_MARKER",
       "name": "inert_marker",
       "probes": [
-        "qaee{n}\"'<b>x"
+        "raee{n}\"'<b>x"
       ],
       "version": "1.0.0"
     },
@@ -218,7 +218,7 @@
       "family_id": "PF-XSS_STORED-INERT_MARKER_STORE",
       "name": "inert_marker_store",
       "probes": [
-        "qaee{n}-stored<i>x"
+        "raee{n}-stored<i>x"
       ],
       "version": "1.0.0"
     },
@@ -229,7 +229,7 @@
       "family_id": "PF-XXE-INTERNAL_ENTITY",
       "name": "internal_entity",
       "probes": [
-        "<!DOCTYPE a [<!ENTITY e \"qaee{n}\">]><a>&e;</a>"
+        "<!DOCTYPE a [<!ENTITY e \"raee{n}\">]><a>&e;</a>"
       ],
       "version": "1.0.0"
     }

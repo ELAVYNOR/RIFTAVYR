@@ -515,7 +515,7 @@ def test_technology_signals_are_normalized_and_bounded():
 def test_canary_plans_do_not_claim_to_send_requests():
     plan = build_safe_canary_plan("xss", "q")
     assert plan["execution"] == "manual_or_approved_read_only"
-    assert plan["marker"].startswith("<qv-canary>")
+    assert plan["marker"].startswith("<rv-canary>")
 
 
 # ============================================================================

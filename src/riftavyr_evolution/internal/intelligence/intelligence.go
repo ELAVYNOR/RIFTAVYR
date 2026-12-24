@@ -67,12 +67,12 @@ func (r Runner) Run(ctx context.Context, command, dbPath, query string, failedHy
 }
 
 func (r Runner) BuildIndex(ctx context.Context) error {
-	cmd := exec.CommandContext(ctx, "go", "build", "-o", filepath.Join(r.Root, "bin", "qaee-index"), "./cmd/qaee-index")
+	cmd := exec.CommandContext(ctx, "go", "build", "-o", filepath.Join(r.Root, "bin", "raee-index"), "./cmd/raee-index")
 	cmd.Dir = r.Root
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil {
-		return fmt.Errorf("build qaee-index: %w: %.300s", err, stderr.String())
+		return fmt.Errorf("build raee-index: %w: %.300s", err, stderr.String())
 	}
 	return nil
 }

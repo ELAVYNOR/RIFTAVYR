@@ -1,1 +1,1 @@
-"""Analytical learning and telemetry helpers for Q-AEE."""
+"""Analytical learning and telemetry helpers for R-AEE."""

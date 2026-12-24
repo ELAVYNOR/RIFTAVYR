@@ -1,4 +1,4 @@
-"""Load, hash-verify, validate and query the Q-AEE knowledge files (standard library only)."""
+"""Load, hash-verify, validate and query the R-AEE knowledge files (standard library only)."""
 
 from __future__ import annotations
 

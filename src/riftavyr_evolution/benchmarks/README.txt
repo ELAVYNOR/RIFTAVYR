@@ -1,4 +1,4 @@
-Q-AEE Phase 4 synthetic benchmark assets
+R-AEE Phase 4 synthetic benchmark assets
 ========================================
 synthetic-v1.json is the versioned synthetic fixture manifest. It contains
 positive, negative, edge, malformed-input, and false-positive-trap cases.

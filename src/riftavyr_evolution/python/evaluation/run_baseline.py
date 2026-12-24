@@ -57,7 +57,7 @@ def run(root: Path) -> dict:
         "baseline_fpr_meets_ceiling": None if holdout_fpr is None else holdout_fpr <= thresholds["maximum_false_positive_rate"],
     }
     report = {
-        "report_type": "q-aee-baseline-v1",
+        "report_type": "r-aee-baseline-v1",
         "benchmark_id": manifest["benchmark_id"],
         "benchmark_cases_hash": manifest["cases_hash"],
         "thresholds_version": thresholds["thresholds_version"],

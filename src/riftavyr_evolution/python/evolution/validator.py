@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 PROLOGUE = ('set -e; export HOME=/tmp GOCACHE=/tmp/gocache GOFLAGS=-mod=vendor GOPROXY=off GOTOOLCHAIN=local '
-            'PYTHONDONTWRITEBYTECODE=1 PATH="$PATH:/usr/local/go/bin:/usr/lib/go/bin"; cp -r "$QAEE_INPUT" /tmp/w; cd /tmp/w; ')
+            'PYTHONDONTWRITEBYTECODE=1 PATH="$PATH:/usr/local/go/bin:/usr/lib/go/bin"; cp -r "$RAEE_INPUT" /tmp/w; cd /tmp/w; ')
 PY_COMPILE = ("python3 -c \"import ast,pathlib;[ast.parse(p.read_text(),str(p)) for p in pathlib.Path('python').rglob('*.py')]\"")
 PY_IMPORT = ("cd python && python3 -c \"import importlib,pathlib;[importlib.import_module('.'.join(p.with_suffix('').parts)) "
              "for p in sorted(pathlib.Path('.').rglob('*.py')) if p.name not in ('__init__.py','__main__.py') and len(p.parts)>1]\"")

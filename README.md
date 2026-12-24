@@ -54,7 +54,7 @@ RIFTAVYR is built around three ideas:
 | **Optional AI (QITO)** | Agent investigation, triage and final review through a token-optimising layer. AI can re-prioritise and request re-runs; it **cannot confirm** a finding. |
 | **CI/CD ready** | Severity gates, SARIF for GitHub code scanning, a composite GitHub Action and stable exit codes. |
 | **Resume, diff, history** | Checkpointed runs, `riftavyr resume`, baseline comparison, export/import with integrity manifest. |
-| **Self-improvement (opt-in)** | Q-AEE (Go + Python) studies verified results and writes *review-only proposals*; nothing is auto-applied in review mode. |
+| **Self-improvement (opt-in)** | R-AEE (Go + Python) studies verified results and writes *review-only proposals*; nothing is auto-applied in review mode. |
 
 ## Quick start
 
@@ -343,7 +343,7 @@ Inputs also include `llm-api-key`, `llm-provider` and `llm-model` (all optional)
 │   ├── qito/                # AI transport + token optimisation layer
 │   ├── browser/             # standalone authenticated-browser worker (riftavyr-browser-worker)
 │   ├── frontend/            # loopback dashboard + recorded-run inspector (riftavyr-frontend)
-│   ├── riftavyr_evolution/    # Q-AEE: Go + Python self-improvement engine (review-only)
+│   ├── riftavyr_evolution/    # R-AEE: Go + Python self-improvement engine (review-only)
 │   └── riftavyr_local/        # local helpers
 ├── riftavyr_audit/            # live and project verifiers (riftavyr-audit)
 ├── riftavyr-burp-extension/   # Burp Suite (Montoya API) bridge: [README](riftavyr-burp-extension/README.md)

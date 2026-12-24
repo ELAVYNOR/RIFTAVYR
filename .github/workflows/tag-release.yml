@@ -29,7 +29,8 @@ jobs:
             config/mcp_servers.example.json config/permissions.yaml \
             config/settings.yaml config/sast/rules config/wordlists \
             scripts/bootstrap.sh scripts/docker-common.sh scripts/riftavyr-docker.sh \
-            scripts/ops.py scripts/install.sh
+            scripts/ops.py scripts/install.sh \
+            src/security_analyzer/core/init_wizard.py
           sha256sum riftavyr-bundle.tar.gz > riftavyr-bundle.sha256
       - uses: softprops/action-gh-release@v2
         with:

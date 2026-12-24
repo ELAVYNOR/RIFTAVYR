@@ -151,9 +151,10 @@ def _add_scan_arguments(parser: argparse.ArgumentParser) -> None:
                              "API key and model are configured")
     parser.add_argument(
         "--preflight",
-        choices=["off", "core-only", "browser-enabled", "full-scanner"],
-        default="full-scanner",
-        help="Run preflight doctor check before starting the scan (default: full-scanner)",
+        choices=["auto", "off", "core-only", "browser-enabled", "full-scanner"],
+        default="auto",
+        help="Preflight check before the scan: auto (default) reports missing tools and continues; "
+             "a named profile stops if it is not ready",
     )
     parser.add_argument(
         "--ui",
@@ -188,7 +189,7 @@ def build_parser() -> argparse.ArgumentParser:
         "      --auth-profiles F   Authenticated test identities for IDOR/authorization checks\n"
         "      --output-root DIR   Where scan results are stored (default: output)\n"
         "      --baseline SCAN_ID  Compare against an earlier scan\n"
-        "      --preflight MODE    Preflight profile before scanning (default: full-scanner)\n"
+        "      --preflight MODE    Preflight profile before scanning (default: auto)\n"
         "\n"
         "Other commands:\n"
         "  riftavyr -h | --help | -help                             Show this help message\n"
@@ -339,6 +340,8 @@ def build_parser() -> argparse.ArgumentParser:
     diff_p.add_argument("--baseline", required=True, metavar="BASELINE_SCAN_ID")
     diff_p.add_argument("--settings", type=Path, default=Path("config/settings.yaml"))
     diff_p.add_argument("--output-root", default=None)
+
+    sub.add_parser("init", help="Create the scope and config files for an authorized target")
 
     fix_p = sub.add_parser("fix", help="Stage remediation patches for confirmed findings in a finished scan")
     fix_p.add_argument("scan_id")
@@ -743,6 +746,13 @@ def _install_cancel_handlers() -> None:
         signal.signal(signal.SIGTERM, raise_interrupt)
 
 
+_COMMANDS = frozenset({
+    "doctor", "install", "init", "scan", "attack", "resume", "status", "view", "report",
+    "diff", "fix", "apply", "cleanup", "stages", "verify", "verify-project",
+    "history", "compare", "export", "import", "agent",
+})
+
+
 def _normalize_argv(argv: list[str] | None) -> list[str]:
     invoked = os.path.basename(sys.argv[0]) if sys.argv and sys.argv[0] else ""
     raw = list(sys.argv[1:] if argv is None else argv)
@@ -754,42 +764,11 @@ def _normalize_argv(argv: list[str] | None) -> list[str]:
     raw = ["--help" if item == "-help" else item for item in raw]
 
     # Support direct `attack --target ...` or `attack -h` invocation without repeating `attack`.
-    if invoked == "attack" and (
-        not raw
-        or raw[0] not in {
-            "doctor",
-            "install",
-            "scan",
-            "attack",
-            "resume",
-            "status",
-            "view",
-            "report",
-            "diff",
-            "cleanup",
-            "stages",
-            "verify", "verify-project", "history", "compare", "export", "import",
-            "agent",
-        }
-    ):
+    if invoked == "attack" and (not raw or raw[0] not in _COMMANDS):
         return ["attack", *raw]
 
     # Support bare URL shorthand: `riftavyr https://example.com`.
-    if raw and not raw[0].startswith("-") and raw[0] not in {
-        "doctor",
-        "install",
-        "scan",
-        "attack",
-        "resume",
-        "status",
-        "view",
-        "report",
-        "diff",
-        "cleanup",
-        "stages",
-        "verify", "verify-project", "history", "compare", "export", "import",
-        "agent",
-    }:
+    if raw and not raw[0].startswith("-") and raw[0] not in _COMMANDS:
         return ["attack", "--target", *raw]
 
     if raw and raw[0].startswith("-") and raw[0] not in {"-h", "--help", "-v", "--version"}:
@@ -893,6 +872,20 @@ def _apply_easy_config(args: argparse.Namespace) -> None:
         queue_startup_info("config", label.strip(), value.strip())
     for note in auth_notes:
         queue_startup_info("config", "Note", note)
+
+
+def _explain_exit(code: int, state: Any) -> int:
+    """Say why a scan ended non-zero and what to run next."""
+    if not code or not isinstance(state, dict):
+        return code
+    error, scan_id = state.get("error"), state.get("scan_id")
+    if error:
+        print(f"Reason: {scrub_text(str(error))}", file=sys.stderr)
+    if scan_id:
+        print(f"Next: riftavyr status --scan-id {scan_id}", file=sys.stderr)
+    elif error:
+        print("Next: riftavyr doctor", file=sys.stderr)
+    return code
 
 
 def _apply_ci_exit_policy(
@@ -1107,6 +1100,9 @@ def main(argv: list[str] | None = None) -> int:
     if _raw and _raw[0] == "audit":  # `riftavyr audit project|scan|run ...` -> riftavyr_audit
         from riftavyr_audit.cli import main as audit_main
         return audit_main(_raw[1:])
+    if _raw and _raw[0] == "init":
+        from security_analyzer.core.init_wizard import main as init_main
+        return init_main(_raw[1:], docker_setup=False)
     parser = build_parser()
     normalized_argv = _normalize_argv(argv)
     args = parser.parse_args(normalized_argv)
@@ -1225,7 +1221,7 @@ def main(argv: list[str] | None = None) -> int:
                 verify_code = _run_verify(argparse.Namespace(scan_id=scan_id, settings=args.settings, output_root=args.output_root))
                 if verify_code:
                     code = verify_code
-            return _apply_ci_exit_policy(
+            final_code = _apply_ci_exit_policy(
                 code,
                 state,
                 fail_on=args.fail_on,
@@ -1233,6 +1229,7 @@ def main(argv: list[str] | None = None) -> int:
                 allow_partial=args.allow_partial,
                 output_root=args.output_root,
             )
+            return _explain_exit(final_code, state)
 
         if args.command == "resume":
             requested_stages = set(args.stage) if args.stage else None
@@ -1269,7 +1266,7 @@ def main(argv: list[str] | None = None) -> int:
                 print_tui_summary(state, code, args.output_root)
             else:
                 print(json.dumps(state, indent=2, sort_keys=True))
-            return _apply_ci_exit_policy(
+            final_code = _apply_ci_exit_policy(
                 code,
                 state,
                 fail_on=args.fail_on,
@@ -1277,6 +1274,7 @@ def main(argv: list[str] | None = None) -> int:
                 allow_partial=args.allow_partial,
                 output_root=args.output_root,
             )
+            return _explain_exit(final_code, state)
 
         if args.command == "view":
             if importlib.util.find_spec("textual") is None:

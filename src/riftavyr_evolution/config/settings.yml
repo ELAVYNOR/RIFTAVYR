@@ -1,4 +1,4 @@
-# Q-AEE control panel. The engine never writes this file. Any invalid value means mode "off".
+# R-AEE control panel. The engine never writes this file. Any invalid value means mode "off".
 autonomy_mode: review
 executable_code_promotion: false
 allowed_directories: [artifacts, benchmarks, contracts, knowledge, logs, proposals, python, reports, state]

@@ -91,7 +91,7 @@ func TestAuditChainIsKeyed(t *testing.T) {
 	if _, err := VerifyAudit(engine.Root); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("QAEE_AUDIT_KEY", "an-attacker-key-that-is-long-enough-0000")
+	t.Setenv("RAEE_AUDIT_KEY", "an-attacker-key-that-is-long-enough-0000")
 	if _, err := VerifyAudit(engine.Root); err == nil {
 		t.Fatal("chain verified under a different key")
 	}

@@ -43,7 +43,7 @@ class DeploymentTests(unittest.TestCase):
     def test_build_helpers_shared(self):
         for path in ("deploy/Dockerfile", "deploy/sandbox/Dockerfile"):
             recipe = read(path)
-            for name in ("qv-retry", "qv-fetch", "qv-clone", "80-riftavyr-network"):
+            for name in ("rv-retry", "rv-fetch", "rv-clone", "80-riftavyr-network"):
                 self.assertEqual(recipe.count(f"deploy/build-support/{name} "), 1)
                 self.assertTrue((ROOT / "deploy/build-support" / name).is_file())
             self.assertNotIn("COPY <<", recipe)
@@ -84,12 +84,12 @@ class DeploymentTests(unittest.TestCase):
 
     def test_shell_syntax(self):
         for name in ("scripts/bootstrap.sh", "scripts/docker-common.sh", "scripts/install.sh",
-                     "scripts/riftavyr-docker.sh", "deploy/build-support/qv-retry",
-                     "deploy/build-support/qv-fetch", "deploy/build-support/qv-clone"):
+                     "scripts/riftavyr-docker.sh", "deploy/build-support/rv-retry",
+                     "deploy/build-support/rv-fetch", "deploy/build-support/rv-clone"):
             subprocess.run(["sh", "-n", str(ROOT / name)], check=True)
 
     def test_retry_returns_failure_and_retries(self):
-        helper = ROOT / "deploy/build-support/qv-retry"
+        helper = ROOT / "deploy/build-support/rv-retry"
         failed = subprocess.run(["sh", str(helper), "2", "0", "sh", "-c", "exit 7"], capture_output=True)
         self.assertEqual(failed.returncode, 7)
         with tempfile.TemporaryDirectory() as temporary:

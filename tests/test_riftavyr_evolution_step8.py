@@ -112,7 +112,7 @@ class TestStep3Cli:
 
     def test_source_map_lists_entry_points(self, evo_root, monkeypatch):
         _, out = run_cli(step3_cli, monkeypatch, "source-map", "--root", str(evo_root))
-        assert "cmd/qaee-guard/main.go" in out["entry_points"]
+        assert "cmd/raee-guard/main.go" in out["entry_points"]
         assert "python/config_contract.py" in out["entry_points"]
 
     def test_unknown_candidate_history_query_is_empty(self, evo_root, monkeypatch):

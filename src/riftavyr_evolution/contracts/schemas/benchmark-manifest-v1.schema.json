@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Q-AEE synthetic benchmark manifest v1",
+  "title": "R-AEE synthetic benchmark manifest v1",
   "type": "object",
   "required": [
     "benchmark_id",

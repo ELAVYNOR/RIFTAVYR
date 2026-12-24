@@ -227,7 +227,7 @@ class BridgeTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             cfg = {
-                "analyzer_path": Path(tmp), "scan_command": ["true"], "artifact_dir": "qaee_artifacts",
+                "analyzer_path": Path(tmp), "scan_command": ["true"], "artifact_dir": "raee_artifacts",
                 "allowed_targets": [],
             }
             approvals = Path(tmp) / "approvals"

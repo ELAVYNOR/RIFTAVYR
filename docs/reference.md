@@ -52,7 +52,7 @@ AI transport, provider and model are **not** configured here; they live in `conf
 | `output_root`, `baseline_scan_id` | Output folder; scan to diff against |
 | `ai` | `enabled`, `transport: api\|browser`, `api.{provider,model,base_url,api_key_env}`, `browser.{provider,profile,headless}` |
 | `tls`, `durability` | Certificate verification; strict checkpointing |
-| `riftavyr_evolution` | Q-AEE: `enabled`, `required`, `autonomy_mode: off\|review`, artifact dir `QR upgradation`, resource caps |
+| `riftavyr_evolution` | R-AEE: `enabled`, `required`, `autonomy_mode: off\|review`, artifact dir `QR upgradation`, resource caps |
 | `timeouts` | HTTP defaults and per-tool limits (subfinder, amass, nuclei, sqlmap, ZAP, ...) |
 | `limits` | Concurrency, per-host rate, response and process output caps, scan duration |
 | `scanner_tools` | Gateway: concurrency, rate/thread/aggression caps, egress proxy requirement, wordlists, per-tool settings (naabu, ffuf, dirsearch, arjun, sqlmap, wpscan, nikto) |

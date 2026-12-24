@@ -1,12 +1,12 @@
-# Evolution (Q-AEE)
+# Evolution (R-AEE)
 
-Q-AEE, the RIFTAVYR Autonomous Evolution Engine in `src/riftavyr_evolution/`, studies verified scan results and proposes improvements. It is **optional**, uses no AI at runtime and writes only under the artifact directory (`QR upgradation`).
+R-AEE, the RIFTAVYR Autonomous Evolution Engine in `src/riftavyr_evolution/`, studies verified scan results and proposes improvements. It is **optional**, uses no AI at runtime and writes only under the artifact directory (`QR upgradation`).
 
 ## Components
 
 | Part | Detail |
 |---|---|
-| Go core | Go 1.23+, binaries in `cmd/`: `qaee-baseline`, `qaee-guard`, `qaee-index`, `qaee-loop`; orchestrator and protocol in `internal/` |
+| Go core | Go 1.23+, binaries in `cmd/`: `raee-baseline`, `raee-guard`, `raee-index`, `raee-loop`; orchestrator and protocol in `internal/` |
 | Python worker | Standard library only; `python/` has ingest, evaluation, continuous, learning, memory, reasoning, optimisation, codegen, bridge |
 | Contracts | Versioned schemas in `contracts/schemas/`, bridge contract in `contracts/bridge-contract.md` |
 | Config | `config/settings.yml` (review mode, executable promotion off), `continuous.json` |

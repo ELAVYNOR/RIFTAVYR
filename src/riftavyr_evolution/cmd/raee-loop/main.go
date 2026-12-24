@@ -1,4 +1,4 @@
-// qaee-loop is the command line entry point of the closed loop.
+// raee-loop is the command line entry point of the closed loop.
 package main
 
 import (
@@ -18,7 +18,7 @@ import (
 	"riftavyr_evolution/internal/sandbox"
 )
 
-const usage = "usage: qaee-loop [-root dir] lock|once|forever|approve <id>|stop|resume|scorecard"
+const usage = "usage: raee-loop [-root dir] lock|once|forever|approve <id>|stop|resume|scorecard"
 
 func run() error {
 	root := flag.String("root", ".", "riftavyr_evolution directory")

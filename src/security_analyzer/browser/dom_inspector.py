@@ -114,10 +114,10 @@ class DOMInspector:
             raise ValueError("DOM canary marker must be 8-40 alphanumeric characters")
         result = page.evaluate("""(marker) => {
           const original = location.hash;
-          const tag = `<qv-canary data-qv=\"${marker}\">${marker}</qv-canary>`;
+          const tag = `<rv-canary data-rv=\"${marker}\">${marker}</rv-canary>`;
           location.hash = encodeURIComponent(tag);
           return new Promise(resolve => setTimeout(() => {
-            const node = document.querySelector(`qv-canary[data-qv=\"${marker}\"]`);
+            const node = document.querySelector(`rv-canary[data-rv=\"${marker}\"]`);
             const text = (document.body?.innerText || '').includes(marker);
             const html = !!node;
             location.hash = original;

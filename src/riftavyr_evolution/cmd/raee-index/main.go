@@ -1,4 +1,4 @@
-// Command qaee-index parses every Go file under a root with go/ast.
+// Command raee-index parses every Go file under a root with go/ast.
 package main
 
 import (
@@ -115,7 +115,7 @@ func parseFile(fset *token.FileSet, path string) fileInfo {
 
 func main() {
 	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "usage: qaee-index <root>")
+		fmt.Fprintln(os.Stderr, "usage: raee-index <root>")
 		os.Exit(2)
 	}
 	root, err := filepath.Abs(os.Args[1])

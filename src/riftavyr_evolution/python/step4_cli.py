@@ -34,7 +34,7 @@ def main() -> int:
     state = root / contract["state_dir"]
     main_db = runtime_file(args.db) if args.db else state / contract["db_filename"]
     db = state / "intelligence.db"
-    runner = guard_runner(root / "bin" / "qaee-guard")
+    runner = guard_runner(root / "bin" / "raee-guard")
     inbox = runtime_file(args.inbox) if args.inbox else None
     if args.command == "dataset-import":
         out = dataset.import_inbox(root, inbox or state / "inbox")
