@@ -550,6 +550,9 @@ ENV RIFTAVYR_IMAGE_BROWSER="${INSTALL_BROWSER}" \
 
 WORKDIR /app
 
+# Python side of R-AEE; published images and release bundles have no source mount.
+COPY src/riftavyr_evolution/ /app/src/riftavyr_evolution/
+
 # Build-time network helpers are not needed at runtime.
 RUN rm -f /usr/local/bin/rv-retry /usr/local/bin/rv-fetch /usr/local/bin/rv-clone \
           /etc/apt/apt.conf.d/80-riftavyr-network

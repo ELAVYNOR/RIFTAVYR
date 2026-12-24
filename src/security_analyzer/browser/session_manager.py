@@ -42,7 +42,7 @@ class BrowserSessionManager:
         if mode is None:
             from security_analyzer.core.config_validation import load_assessment_mode
             settings_path = Path(getattr(workspace, "project_root", Path.cwd())) / "config" / "settings.yaml"
-            mode = load_assessment_mode(settings_path)
+            mode = load_assessment_mode(settings_path if settings_path.is_file() else None)
         if mode not in {"active", "inactive"}:
             raise ValueError("assessment.mode must be 'active' or 'inactive'")
         self.assessment_mode = mode

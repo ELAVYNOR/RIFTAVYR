@@ -58,6 +58,24 @@ RIFTAVYR is built around three ideas:
 
 ## Quick start
 
+**Full scanner (Docker):**
+
+```bash
+curl -fsSL https://github.com/ELAVYNOR/RIFTAVYR/releases/latest/download/install.sh | sh
+```
+
+Run the same command again to upgrade. `.env`, `riftavyr.yaml`, `config/` and `output/` are kept.
+
+**Python package:**
+
+```bash
+pipx install riftavyr-scanner
+```
+
+The Python package does not include the external scanners; stages that need a missing tool are partial or skipped.
+
+**From source:**
+
 ```bash
 git clone https://github.com/ELAVYNOR/RIFTAVYR.git
 cd RIFTAVYR
@@ -322,7 +340,7 @@ AI is **off unless configured**. The `ai:` block in `config/settings.yaml` is th
 ## CI/CD and GitHub Actions
 
 ```yaml
-- uses: ELAVYNOR/RIFTAVYR@main
+- uses: ELAVYNOR/RIFTAVYR@v0
   with:
     target: https://staging.example.com
     mode: quick          # quick | standard | deep

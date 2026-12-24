@@ -1,0 +1,184 @@
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+jobs:
+  test:
+    uses: ./.github/workflows/native-install.yml
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the tag matches the package version
+        run: |
+          python - <<'PYCODE'
+          import os, tomllib
+          version = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          tag = os.environ["GITHUB_REF_NAME"]
+          if tag != f"v{version}" and not tag.startswith(f"v{version}-"):
+              raise SystemExit(f"Tag {tag} does not match version {version}")
+          PYCODE
+      - run: python -m pip install build twine
+      - run: python scripts/build_native_package.py --outdir native-dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: native-dist/
+
+  image:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/elavynor/riftavyr
+          flavor: latest=false
+          tags: |
+            type=semver,pattern={{version}}
+            type=raw,value=latest,enable=${{ !contains(github.ref_name, '-') }}
+
+      # Build for the runner and scan before anything is pushed.
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          load: true
+          tags: riftavyr-scan:full
+          build-args: INSTALL_BROWSER=true
+          cache-from: type=gha,scope=riftavyr-full
+          cache-to: type=gha,mode=max,scope=riftavyr-full
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          load: true
+          tags: riftavyr-scan:slim
+          build-args: INSTALL_BROWSER=false
+          cache-from: type=gha,scope=riftavyr-slim
+          cache-to: type=gha,mode=max,scope=riftavyr-slim
+      - name: Scan full image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.35.0
+        with:
+          image-ref: riftavyr-scan:full
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL
+      - name: Scan slim image for critical vulnerabilities
+        uses: aquasecurity/trivy-action@v0.35.0
+        with:
+          image-ref: riftavyr-scan:slim
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: INSTALL_BROWSER=true
+          cache-from: type=gha,scope=riftavyr-full
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ghcr.io/elavynor/riftavyr:${{ contains(github.ref_name, '-') && format('slim-{0}', steps.meta.outputs.version) || 'slim' }}
+          build-args: INSTALL_BROWSER=false
+          cache-from: type=gha,scope=riftavyr-slim
+
+  pypi:
+    needs: image
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build installer bundle and checksum
+        run: |
+          python3 - <<'PYCODE'
+          import os, re
+          from pathlib import Path
+          tag = os.environ["GITHUB_REF_NAME"]
+          if not re.fullmatch(r"v[A-Za-z0-9._-]+", tag):
+              raise SystemExit("Invalid version tag")
+          installer = Path("scripts/install.sh")
+          installer.write_text(installer.read_text().replace("DEFAULT_RELEASE_TAG", tag, 1))
+          PYCODE
+          cp scripts/install.sh install.sh
+          sha256sum install.sh > install.sh.sha256
+          tar -czf riftavyr-bundle.tar.gz \
+            docker-compose.yml .env.example riftavyr.yaml \
+            deploy/Dockerfile deploy/sandbox/Dockerfile deploy/build-support \
+            config/example.yaml config/intel-scope.yaml \
+            config/mcp_servers.example.json config/permissions.yaml \
+            config/settings.yaml config/sast/rules config/wordlists \
+            scripts/bootstrap.sh scripts/docker-common.sh scripts/riftavyr-docker.sh \
+            scripts/ops.py scripts/install.sh \
+            src/security_analyzer/core/init_wizard.py
+          sha256sum riftavyr-bundle.tar.gz > riftavyr-bundle.sha256
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: |
+            riftavyr-bundle.tar.gz
+            riftavyr-bundle.sha256
+            install.sh
+            install.sh.sha256
+
+  major-tag:
+    needs: [pypi, github-release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move the major version tag used by the GitHub Action
+        run: |
+          major="${GITHUB_REF_NAME%%.*}"
+          git tag -f "$major" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$major"

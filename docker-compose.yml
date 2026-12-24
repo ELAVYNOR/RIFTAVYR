@@ -75,7 +75,6 @@ services:
       - ./riftavyr.yaml:/app/riftavyr.yaml:ro
       - ./output:/app/output
       - riftavyr_sessions:/home/scanner/.local/share/riftavyr
-      - ./src/riftavyr_evolution:/app/src/riftavyr_evolution:ro
       - "./QR upgradation:/app/QR upgradation"
     extra_hosts:
       - "host.docker.internal:host-gateway"

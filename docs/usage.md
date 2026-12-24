@@ -73,7 +73,7 @@ HTML can exist when PDF fails; check the manifest before concluding a run failed
 ## CI
 
 ```yaml
-- uses: ELAVYNOR/RIFTAVYR@main
+- uses: ELAVYNOR/RIFTAVYR@v0
   with:
     target: https://staging.example.com
     mode: quick            # quick | standard | deep

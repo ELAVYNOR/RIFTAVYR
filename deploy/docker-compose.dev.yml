@@ -7,6 +7,8 @@ services:
         INSTALL_BROWSER: ${INSTALL_BROWSER:-true}
     image: security-analyzer:local
     pull_policy: missing
+    volumes:
+      - ./src/riftavyr_evolution:/app/src/riftavyr_evolution:ro
 
   egress-proxy:
     build: *riftavyr-dev-build

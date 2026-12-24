@@ -500,8 +500,7 @@ def run_zap_assessment(ctx, stage_def) -> StageResult:
         _write_outputs(ctx, empty)
         status = StageStatus.PARTIAL if rejected else StageStatus.SKIPPED
         return StageResult(stage_def.stage_id, status, empty["reason"],
-                           artifacts=["analysis/zap_assessment.json", "analysis/zap_findings.json",
-                   tasks_rel, executions_rel, alerts_rel, findings_rel],  # noqa: F821
+                           artifacts=["analysis/zap_assessment.json", "analysis/zap_findings.json"],
                            metrics=empty["summary"])
 
     origins: dict[str, dict[str, Any]] = {}
